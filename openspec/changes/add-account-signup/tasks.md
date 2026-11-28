@@ -5,6 +5,7 @@
 - [x] 1.3 Issue the existing Frappe invitation from that queue and route first sign-in to New Practice.
 - [x] 1.4 Test verification, invitation, sign-in and authorization with a synthetic mailbox. Cover duplicate requests, expiry and reissue, replay, an existing User, and operator-only approval.
 - [x] 1.5 Validate on the dedicated QA host with its outgoing mail path, using a controlled mailbox, and record proof that the invited administrator lands on New Practice.
+- [x] 1.6 Verify the shared Next step for new and returning administrators and test native sign-in with the prefilled email.
 
 ### Acceptance evidence
 
@@ -21,6 +22,8 @@ The hosted Edge run `05113f0314` verified receipt of both Frappe-generated messa
 In the assisted run, Exchange rejected Frappe's mailbox-scoped SMTP connection with `535 5.7.3`. Public signup was disabled after that run.
 
 Later on 2026-11-28, the mailbox-scoped Exchange OAuth SMTP retry succeeded. The site-level Frappe scheduler was disabled, so it was enabled on PracticeLab. In hosted run `5add85e14e`, the scheduled Frappe email worker sent both the verification and welcome invite emails as `openpractice-qa@opensoft.one`. Both were read back from the dedicated QA inbox, at 13:36:33 and 13:44:34 La Paz time respectively. Both queue entries showed Sent. The invitee set their password, landed signed in on `/new-practice`, and saved a synthetic office. Public signup remained enabled and `/start` returned HTTP 200. Temporary inbox-reader permissions and the test reader identity were removed.
+
+The disposable browser test for revision `71ef8a5` used the same work-email and Next step for returning and new users. It verified that both see the same instructions, that the native login form receives the entered address in the same tab, and that a returning administrator signs in and opens New Practice. The test also repeated the new-user verification and invitation path. [Shared entry browser test](https://github.com/opensoft/openPractice-code/actions/runs/46182910456)
 
 ## 2. Future scope
 

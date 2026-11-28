@@ -2,9 +2,9 @@
 
 ### Requirement: AS-01 Request signup with a work email
 
-The dedicated synthetic QA site SHALL expose Start now and accept an administrator work email. For a syntactically valid address the guest response SHALL be the same regardless of whether the address is unknown, previously requested, or already registered. Signup SHALL NOT create a Frappe User, practice, patient, Company, or claim at this step.
+The dedicated synthetic QA site SHALL provide a shared sign-in and signup page for practice administrators with a work email field and a Next button. After Next, the same instructions SHALL explain how returning users can continue to native Frappe sign-in and how eligible applicants can verify their work email. For a syntactically valid address the guest response SHALL be the same regardless of whether the address is unknown, previously requested, or already registered. Signup SHALL NOT create a Frappe User, practice, patient, Company, or claim at this step.
 
-#### Scenario: Start signup from the QA front door
+#### Scenario: Start signup from the shared QA front door
 - **WHEN** a guest submits an eligible work email
 - **THEN** openPractice records a pending request and queues a verification message to that address
 
@@ -12,6 +12,11 @@ The dedicated synthetic QA site SHALL expose Start now and accept an administrat
 - **WHEN** a guest resubmits an address before the resend interval or supplies an existing User's address
 - **THEN** the response matches the normal accepted response
 - **AND** no additional message is queued and existing access is unchanged
+
+#### Scenario: Sign in as a returning practice administrator
+- **WHEN** an existing practice administrator enters their work email, selects Next, and chooses password sign-in
+- **THEN** the native Frappe sign-in form uses the email entered in the same browser tab
+- **AND** successful sign-in opens New Practice
 
 ### Requirement: AS-02 Confirm control of the mailbox
 
@@ -44,7 +49,7 @@ Only a QA operator SHALL issue an invitation from a verified request. The invita
 The public signup and invitation endpoints SHALL be disabled by default. A site enabling them SHALL be dedicated to synthetic QA. A signup SHALL confer neither production membership nor patient, scheduler, or billing privileges. Practice onboarding SHALL remain independently authorized.
 
 #### Scenario: Attempt to use signup on an unconfigured site
-- **WHEN** a guest loads Start now or calls a signup endpoint on a site without the required QA configuration
+- **WHEN** a guest loads the shared entry page or calls a signup endpoint on a site without the required QA configuration
 - **THEN** signup is unavailable and no email or user is created
 
 #### Scenario: Try to use operations as an invited signup user

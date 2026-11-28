@@ -4,7 +4,8 @@
 
 | Step | Actor | Result |
 |---|---|---|
-| Start now | Guest | A work email is submitted and a verification email is queued when eligible |
+| Next | Guest | The guest enters a work email and sees the same sign-in and verification instructions. A verification email is queued when eligible |
+| Sign in with your password | Returning administrator | The entered address is carried in the browser tab to native Frappe sign-in, which opens New Practice on success |
 | Verify work email | Mailbox holder | An explicit confirmation marks the request verified |
 | Send practice invite | QA operator | Frappe creates a Website User with the existing Practice Administrator role and queues its native welcome email |
 | Set password | Invited administrator | Frappe signs the user in and opens New Practice |
