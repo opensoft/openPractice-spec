@@ -1,9 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Provider confirmation and attendance govern staffing variance
-The staff-schedule provider SHALL return the published roster, revisions with effective assignment intervals and source revision identity, and attendance with HR-approved worked intervals and unresolved exceptions. The openHR adapter SHALL supply these records for the MVP. openPractice's variance module SHALL track as-designed, as-revised and as-built separately under AP-11 and match each to the exact AP-10 demand intervals. It SHALL treat an open-shift posting as pending until the provider confirms the replacement in the revised roster.
-
-openHR SHALL own confirmation of workforce assignments and reconciliation of attendance. openPractice SHALL own staff-to-visit assignments and the affected-visit list. An open-shift request SHALL be limited to the workforce requirements, location, time window and opaque correlation reference needed for staffing.
+The staff-schedule provider SHALL return the published roster, confirmed revisions and HR-approved attendance. The openHR adapter SHALL supply these records for the MVP. The variance module SHALL compare the baseline, revisions and approved attendance separately against exact AP-10 demand. An open shift SHALL stay pending until the provider confirms the replacement in a revised roster.
 
 #### Scenario: openHR confirms an RN replacement and returns late attendance
 - **GIVEN** two overlapping procedures need two procedure-qualified RNs from 09:10 to 09:20 and the published roster assigns two qualified RNs
@@ -20,6 +18,20 @@ openHR SHALL own confirmation of workforce assignments and reconciliation of att
 - **GIVEN** the published roster is cached and an open-shift request awaits provider confirmation
 - **WHEN** the provider becomes unreachable and staff record provisional attendance
 - **THEN** openPractice shows the cached and provisional evidence with its status, keeps the request pending, and applies the confirmed revised assignment and approved attendance when openHR returns them
+
+### Requirement: openHR owns workforce approval and preserves native roster evidence
+
+openHR SHALL confirm assignments and approve attendance. openPractice SHALL own staff-to-visit assignments and the affected-visit list. Coverage requests SHALL contain only workforce requirements, location, window and an opaque correlation reference. Shift Type hour edits SHALL be rejected while submitted openPractice assignments use the type. A roster change SHALL preserve submitted attendance until its approval is withdrawn.
+
+#### Scenario: A Shift Type serves a submitted native assignment
+- **GIVEN** a submitted openPractice Shift Assignment uses a Shift Type
+- **WHEN** a manager tries to change the Shift Type's hours
+- **THEN** openHR rejects the edit and preserves the published roster and its confirmed intervals
+
+#### Scenario: A roster revision removes an assignment with approved work
+- **GIVEN** a submitted native Attendance record approves work under an openPractice assignment
+- **WHEN** a new roster revision removes the assignment
+- **THEN** the reconciliation continues to report the approved work until the Attendance approval is withdrawn
 
 ### Requirement: Staff-schedule adapters use the versioned provider contract
 
@@ -39,7 +51,7 @@ The adapter boundary SHALL use the workforce-only message schema in `contracts/s
 
 ### Requirement: QuickBooks Time publication and approval qualify staffing evidence
 
-The QuickBooks Time adapter SHALL normalize the documented Time v1 resources through the shared provider contract. The adapter SHALL freeze the first captured published roster for a configured series and append new observations as revisions. It SHALL post coverage requests as unassigned drafts and count only published assignments that meet the configured workforce qualification, interval and headcount. Approved attendance SHALL use closed, timed entries within the provider's worker approval date. Raw clock evidence SHALL remain available independently of approval.
+The QuickBooks Time adapter SHALL normalize Time v1 resources to the provider contract. It SHALL freeze the first captured published roster and append revisions for later observations. It SHALL post unassigned drafts and count only published assignments that meet the requested qualification, interval and headcount.
 
 #### Scenario: QuickBooks Time publishes the replacement and later approves attendance
 
@@ -51,9 +63,18 @@ The QuickBooks Time adapter SHALL normalize the documented Time v1 resources thr
 - **WHEN** QuickBooks Time approves the closed timecard with a 09:12 float arrival
 - **THEN** the shared attendance readback shows a two-RN-minute shortfall
 
+### Requirement: QuickBooks Time approved attendance is separate from clock evidence
+
+Approved attendance SHALL use closed, timed entries within the worker approval date reported by QuickBooks Time. Raw clock evidence SHALL remain available independently of approval.
+
+#### Scenario: QuickBooks Time returns a closed timecard before approval
+- **GIVEN** a closed, timed entry exists beyond the worker's current approval date
+- **WHEN** openPractice reads staffing evidence and clock events
+- **THEN** the raw clock events are available and the entry is excluded from approved worked intervals
+
 ### Requirement: Microsoft Teams Shifts publication and manager confirmation qualify staffing evidence
 
-The Teams Shifts adapter SHALL scope roster readback to a configured team, scheduling group and workforce mapping. It SHALL freeze the first captured shared roster for the series and record subsequent shared assignments as revisions. The adapter SHALL post open coverage as a draft, and SHALL report a request as confirmed only when an approved claim for that open shift maps unambiguously to newly shared, qualified assignments that cover the requested interval and headcount. Shifts without a mapped assignee SHALL supply no coverage. A closed timecard SHALL count as approved attendance only when Graph reports manager confirmation, with recorded breaks removed from worked intervals. Raw clock punches SHALL remain separately available.
+The Teams Shifts adapter SHALL scope roster readback by team, scheduling group and workforce mapping. It SHALL freeze the first shared roster and record later revisions. It SHALL post coverage as drafts and confirm a request only when its approved claim maps unambiguously to newly published or changed shared assignments that meet the interval, qualification and headcount. Shifts without a mapped assignee SHALL supply no coverage.
 
 #### Scenario: Teams Shifts publishes the float and confirms late attendance
 
@@ -64,3 +85,12 @@ The Teams Shifts adapter SHALL scope roster readback to a configured team, sched
 - **THEN** the revised roster closes the planned gap and the frozen roster retains the original two assignments
 - **WHEN** the manager confirms the original RN's 09:10 arrival and the float's 09:12 arrival on closed timecards ending at 09:20
 - **THEN** approved attendance shows one RN short from 09:10 to 09:12, totaling two RN-minutes
+
+### Requirement: Teams approved attendance is assigned to its site
+
+Only closed, manager-confirmed timecards SHALL supply approved attendance. The adapter SHALL exclude breaks and credit worked minutes only to scheduling-group windows that identify a single site for the worker. Overlapping site assignments SHALL leave ambiguous worked minutes unresolved. Raw clock events SHALL stay separate from approved attendance.
+
+#### Scenario: A confirmed Teams timecard spans two sites
+- **GIVEN** a worker has adjacent shared assignments at two sites and a manager-confirmed timecard spanning both
+- **WHEN** openPractice reads approved attendance for each site
+- **THEN** each site reports only the worked portion attributable to its own assignment window

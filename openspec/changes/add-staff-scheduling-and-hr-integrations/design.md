@@ -42,8 +42,8 @@ The worker master, skills, leave, roster and clock events are owned by external 
 
 - `getWorkers(location, dateRange)` - master with role, skill level, certifications + expirations.
 - `getLeave(location, dateRange)` - approved PTO, subtracted from capacity before gap detection.
-- `getRoster(location, dateRange, state)` returns the published baseline and revised assignments with source revision identity and effective intervals.
-- `getClockEvents(location, dateRange)` supplies clock events and the HR reconciliation state, including approved worked intervals when available.
+- `getStaffing(rosterSeries)` returns the published baseline, confirmed revisions with effective intervals, and the current revision's HR-approved worked intervals and unresolved exceptions.
+- `getClockEvents(location, dateRange)` returns raw clock-in and clock-out events. HR approval is represented by `staffing.attendance`.
 - `getOpenShifts(location, dateRange)` and `postOpenShift(shift)` support the resolution ladder. A posted request remains pending until the provider returns a confirmed assignment in the revised roster.
 
 Conformance tests use synthetic fixtures only. Adapters reach vendors through public APIs (REST/OData/Graph); no direct database access, matching the accounting-integration boundary in `define-mvp-practice-foundation`.
