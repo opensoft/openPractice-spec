@@ -25,9 +25,18 @@ Later on 2026-11-28, the mailbox-scoped Exchange OAuth SMTP retry succeeded. The
 
 The disposable browser test for revision `71ef8a5` used the same work-email and Next step for returning and new users. It verified that both see the same instructions, that the native login form receives the entered address in the same tab, and that a returning administrator signs in and opens New Practice. The test also repeated the new-user verification and invitation path. [Shared entry browser test](https://github.com/opensoft/openPractice-code/actions/runs/46182910456)
 
-## 2. Future scope
+## 2. Keycloak QA slice
 
-- [ ] 2.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
-- [ ] 2.2 Resolve and specify identity provider, MFA and recovery, staff invitation, lifecycle, and subscription ownership.
-- [ ] 2.3 Resolve and specify assisted claiming, transfer, revocation, audit, and practice-scoped activation gates alongside `add-practice-onboarding`.
-- [ ] 2.4 Record owner ratification for the exact agreed revision before creating a governed Speckit feature.
+- [x] 2.1 Implement Keycloak sign-in through the shared work email and Next entry.
+- [x] 2.2 Test the existing administrator's explicit link and unchanged setup on a disposable site.
+- [x] 2.3 Test the approval requirement and matching invitation before new setup access on a disposable site.
+- [ ] 2.4 Register the client in the shared QA realm, configure the hosted site, and repeat the three access cases with synthetic users.
+
+On 2026-11-29, the Keycloak browser step passed against an isolated Frappe site and Keycloak 26.4.7 at code revision `a9c8fd0`. The existing administrator retained their saved setup. A signed-in identity without access could submit a request and was denied the protected APIs. The operator issued an invitation through the test mail queue. A different Keycloak identity was denied and the intended invitee opened New Practice. With public requests paused, the linked administrator still signed in through Keycloak and the legacy password route rejected the linked user. The exact image was staged in QA ACR. Hosted activation awaits the broker client and its authorized credential handoff. [Keycloak browser test](https://github.com/opensoft/openPractice-code/actions/runs/46317646127)
+
+## 3. Future scope
+
+- [ ] 3.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
+- [ ] 3.2 Resolve and specify identity provider, MFA and recovery, staff invitation, lifecycle, and subscription ownership.
+- [ ] 3.3 Resolve and specify assisted claiming, transfer, revocation, audit, and practice-scoped activation gates alongside `add-practice-onboarding`.
+- [ ] 3.4 Record owner ratification for the exact agreed revision before creating a governed Speckit feature.

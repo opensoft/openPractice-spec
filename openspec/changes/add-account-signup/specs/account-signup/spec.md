@@ -2,7 +2,7 @@
 
 ### Requirement: AS-01 Request signup with a work email
 
-The dedicated synthetic QA site SHALL provide a shared sign-in and signup page for practice administrators with a work email field and a Next button. After Next, the same instructions SHALL explain how returning users can continue to native Frappe sign-in and how eligible applicants can verify their work email. For a syntactically valid address the guest response SHALL be the same regardless of whether the address is unknown, previously requested, or already registered. Signup SHALL NOT create a Frappe User, practice, patient, Company, or claim at this step.
+The dedicated synthetic QA site SHALL provide a shared sign-in and signup page for practice administrators with a work email field and a Next button. When Keycloak is disabled, Next SHALL show the same instructions explaining how returning users can continue to native Frappe sign-in and how eligible applicants can verify their work email. The guest response SHALL be the same for valid addresses.
 
 #### Scenario: Start signup from the shared QA front door
 - **WHEN** a guest submits an eligible work email
@@ -31,7 +31,7 @@ Verification SHALL require an explicit confirmation using a single-use, expiring
 - **WHEN** the recipient confirms with an expired, replaced, or consumed token
 - **THEN** the request's verification and invitation state stays unchanged
 
-### Requirement: AS-03 Issue the Frappe invitation and land on New Practice
+### Requirement: AS-03 Issue the native invitation when Keycloak is disabled
 
 Only a QA operator SHALL issue an invitation from a verified request. The invitation SHALL use the site's native Frappe welcome and password setup flow. A successful issue SHALL record the operator and SHALL create one Website User with only the practice setup role assigned by signup. A successful first sign-in through the invitation SHALL open New Practice.
 
@@ -55,3 +55,29 @@ The public signup and invitation endpoints SHALL be disabled by default. A site 
 #### Scenario: Try to use operations as an invited signup user
 - **WHEN** a newly invited administrator opens New Practice and then tries to access the signup register or operational patient or billing APIs
 - **THEN** New Practice is available and protected register and operational APIs deny access
+
+### Requirement: AS-05 Connect the shared QA entry to Keycloak
+
+When the synthetic QA Keycloak integration is enabled, Next SHALL send the browser to the configured QA issuer. The work email SHALL be a login hint. The callback SHALL validate the issuer, audience, signature, expiry, nonce, and single-use browser state and use PKCE. The local account SHALL be linked by issuer and subject through an explicit migration or invitation. A verified email alone SHALL grant no existing account access.
+
+#### Scenario: A linked administrator signs in
+
+- **WHEN** a linked administrator selects Next and signs in through Keycloak
+- **THEN** openPractice opens New Practice with that administrator's existing setup and permissions
+
+#### Scenario: An invited administrator accepts
+
+- **WHEN** a Keycloak user whose verified work email matches an approved, unexpired invitation accepts it
+- **THEN** openPractice consumes the invitation, creates one setup-only account, binds the identity and opens New Practice
+
+#### Scenario: A signed-in identity lacks an access grant
+
+- **WHEN** a Keycloak identity has no account link or valid invitation
+- **THEN** the identity can request approval with its verified work email
+- **AND** openPractice grants no local session, setup access, or operational access
+
+#### Scenario: The operator pauses new access requests
+
+- **WHEN** the QA operator disables signup and leaves Keycloak enabled
+- **THEN** linked administrators can still sign in through Keycloak
+- **AND** openPractice denies native password sign-in for linked users and pauses new requests and invitation acceptance

@@ -38,3 +38,11 @@ The future activation gates are scoped separately. A practice's approved intake 
 | FD-5 | Review ownership transfer, account closure, suspension and assisted claims against the authentic approval tiers before implementing them |
 
 Accounts, workflow actors, credentialed providers and schedulable staff are distinct record types. The same person can appear in several of them, linked by stable identifiers appropriate to each system. Later work must define those links without assuming that a user credential implies staff eligibility, clinician credentials, or financial authority.
+
+## Keycloak in synthetic QA
+
+The QA flag switches Next to the Keycloak authorization-code flow. Frappe retains the local session and permissions. A QA operator links a confirmed existing administrator's issuer and subject to their existing Frappe User. The callback resolves that binding without deriving an account from email.
+
+A Keycloak identity with no link can request approval using its verified email. The operator issues an expiring invitation using the existing outgoing mail account. Acceptance requires the invitation and an identity with the invited verified email. The new Frappe account, subject binding, and invitation consumption commit together. Public signup grants the practice setup role only. The existing native path is available while the QA integration is disabled. Practice membership invitations and openHR browser sign-in are separate capabilities.
+
+QA uses the shared `opensoft` realm at `https://keycloak.opensoft.dev/realms/opensoft` with a dedicated confidential `openpractice-qa` client. Register the exact callback at `https://openpractice.opensoft.dev/api/method/open_practice.frappe_keycloak.callback`. Use Authorization Code and S256 PKCE. Keep the client credential in the approved QA secret store. Enable the integration after registering the client and linking the selected existing QA administrator. An enabled, linked administrator signs in through Keycloak. The native QA operator and other unlinked local access continue to work.
