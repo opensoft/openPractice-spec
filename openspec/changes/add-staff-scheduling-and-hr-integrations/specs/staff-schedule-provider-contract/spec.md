@@ -94,3 +94,21 @@ Only closed, manager-confirmed timecards SHALL supply approved attendance. The a
 - **GIVEN** a worker has adjacent shared assignments at two sites and a manager-confirmed timecard spanning both
 - **WHEN** openPractice reads approved attendance for each site
 - **THEN** each site reports only the worked portion attributable to its own assignment window
+
+### Requirement: Gusto contributes company-scoped approved attendance
+
+The Gusto adapter SHALL read approved, closed employee timesheets scoped to one authorized company and mapped site jobs. It SHALL reconcile determinable worked intervals against the current roster revision from a scheduling provider and report ambiguous intervals as unresolved. The scheduling provider SHALL own published rosters, revisions and coverage confirmation.
+
+#### Scenario: Gusto approval follows a scheduler's float confirmation
+
+- **GIVEN** the scheduler's frozen roster assigns two qualified RNs from 09:10 to 09:20 and one calls out
+- **WHEN** Gusto reports the replacement's timesheet before the scheduler confirms coverage
+- **THEN** the open shift remains pending and the published roster is preserved
+- **WHEN** the scheduler confirms the float and Gusto returns an approved, closed 09:12 to 09:20 timesheet
+- **THEN** the revised plan covers the demand and approved attendance leaves two RN-minutes short
+
+#### Scenario: Another employer has an overlapping timesheet
+
+- **GIVEN** two clinic entities have separate Gusto company grants
+- **WHEN** the adapter reconciles a roster for the first entity
+- **THEN** only time from its company and configured site jobs can contribute to the roster's worked intervals

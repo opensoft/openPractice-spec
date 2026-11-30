@@ -26,7 +26,7 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [ ] T-11 openHR (Frappe HRMS REST) adapter - reference implementation for MVP.
 - [x] T-12 QuickBooks Time API adapter (share auth/plumbing design with LedgerLinc).
 - [x] T-13 Microsoft Graph Shifts adapter and live QA acceptance (Schedule.Read.All / Schedule.ReadWrite.All, draft and shared shift mapping, and copied shifts without a user ID). [Validation evidence](#t-13-microsoft-teams-shifts-validation-evidence)
-- [ ] T-14 Gusto API adapter (document multi-EIN handling for MedxMSO clinic entities).
+- [x] T-14 Gusto approved-attendance adapter, local conformance and MedxMSO multi-EIN handling. [Validation evidence](#t-14-gusto-validation-evidence)
 - [ ] T-15 OrangeHRM REST adapter; T-16 Horilla adapter; T-17 ADP; T-18 BambooHR; T-19 Odoo; T-20 TimeTrex - built on adoption demand, in build order from design.md section 5.
 
 ### T-12 QuickBooks Time validation evidence
@@ -96,6 +96,23 @@ synthetic accounts, and a 2026-11-26 fixture in the America/Denver time zone.
 The live receipt recorded a pass at 15:27:17 UTC under run
 `aa7db68b773042ca900ccff2499d4286`. Its SHA-256 digest is
 `5282c171ee59a0f848c485cd6778265ff8de7132f4bd293940af8595ceb5a149`.
+
+### T-14 Gusto validation evidence
+
+Five local cases passed against synthetic Gusto API responses. The
+shared conformance test used RN-01 and RN-02 on the published roster and
+RN-03 as the float. Peak demand was two procedure-qualified RNs and 20
+RN-minutes from 09:10 to 09:20. A callout left the ten-minute planned
+gap until the synthetic scheduler published the float. The original
+roster stayed frozen. Gusto's approved 09:12 arrival left a two-RN-minute
+shortfall. The other cases covered approval and interval checks, company
+and site mapping, overlapping timesheets, and unavailable or inconsistent
+responses.
+
+**Gusto demo validation remains pending.** Confirm the intended
+timesheet source is visible with a company-scoped demo grant. The local
+test uses a separate scheduler for roster publication and open-shift
+confirmation. [Gusto timesheet API](https://docs.gusto.com/app-integrations/reference/get-companies-company_uuid-time_tracking-time_sheets)
 
 ## Companion forks
 

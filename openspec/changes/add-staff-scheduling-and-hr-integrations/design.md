@@ -79,7 +79,7 @@ Bench (swap candidates): Deputy, Homebase, Connecteam (scheduling-first, disprop
 1. Frappe HRMS (openHR) - ships with openPractice; demo environment.
 2. QuickBooks Time - highest overlap with real US clinic operations; LedgerLinc reuse.
 3. Microsoft Graph (Shifts/D365 HR) - enterprise story; adapter patterns already researched.
-4. Gusto - simple API; multi-EIN for MSO.
+4. Gusto - approved attendance from the partner API; company-scoped connections for multi-EIN clinics.
 5. OrangeHRM / Horilla - open-source goodwill; low effort.
 6-10. ADP, BambooHR, Odoo, TimeTrex - built on adoption demand.
 
@@ -102,6 +102,36 @@ Use the worker's approval date and closed timecard times for attendance.
 The vendor approval date and timecard data come from separate documented
 fields. [Schedule events reference](https://tsheetsteam.github.io/api_docs/#schedule-events) ·
 [Timesheet object](https://tsheetsteam.github.io/api_docs/#the-timesheet-object)
+
+### Gusto approved attendance adapter
+
+Gusto's product UI supports scheduling, publishing shifts and approving
+timesheets. The public partner API reference exposes the company timesheet
+feed with approval status and shift timestamps. The reviewed reference has
+no workforce roster publication, open-shift or raw punch endpoints. Pay
+schedules are payroll-period settings. [Gusto Scheduling](https://support.gusto.com/article/240820142138347/Set-up-and-manage-Gusto-Time-Scheduling-for-admins) ·
+[Partner API index](https://docs.gusto.com/app-integrations/llms.txt) ·
+[Timesheet reference](https://docs.gusto.com/app-integrations/reference/get-companies-company_uuid-time_tracking-time_sheets)
+
+Use a read-only adapter with the `time_sheet:read` scope. The scheduling
+provider owns roster snapshots and coverage links. Combine its readback
+with approved, closed Gusto employee timesheets for which the site and
+worked interval can be resolved. Gusto's classified hours are totals.
+When those totals do not cover the closed shift span within reporting
+precision, record an exception because the totals cannot locate a break.
+
+For MedxMSO, bind each legal employer to its Gusto company UUID and a
+separate strict-access OAuth grant. Configure each clinic with that company
+and its employee and site-specific job UUID mapping. Within one employer,
+give each employee/job pair a single site mapping for a reporting window.
+The integration rejects provider rows from another company. Testing uses
+the Gusto demo environment once a company grant is available. Verify the
+app can see the selected source and that the source represents reviewed
+work before using it for as-built staffing. Gusto can generate timesheets
+from schedules, so source configuration matters.
+[Strict access](https://docs.gusto.com/app-integrations/docs/strict-access) ·
+[Gusto authentication](https://docs.gusto.com/app-integrations/docs/authentication) ·
+[Gusto Time tracking](https://support.gusto.com/article/112700542100000/set-up-and-manage-gusto-time-tracking-for-admins)
 
 ## 6. Companion forks: openHR and openBooks
 
