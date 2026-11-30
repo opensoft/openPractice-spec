@@ -58,7 +58,7 @@ Five open source and five commercial, selected for US medical-practice relevance
 |---|---|---|---|---|
 | 1 | Frappe HRMS (openHR fork) | GPL-3.0 (verified `license.txt`) | Master, skills, PTO, roster, clock | Primary reference implementation. Shift Type/Assignment/Schedule/Location/Request doctypes, Roster grid with drag-and-drop and swap, mobile geolocation check-in -> auto-attendance, Employee Skill Map, staffing plans. v16.60.0 released 2026-11-17. |
 | 2 | OrangeHRM Starter | GPL-3.0 | Master, PTO, time tracking, attendance | Most-established open-source HR; REST API; largest installed base. No rostering in Starter (Rostero is a separate commercial product). |
-| 3 | Horilla | LGPL-2.1 | Master, PTO, payroll, training | Modern Django, very active (v2.4.0, 2026-11). Milder copyleft. |
+| 3 | Horilla | LGPL-2.1 | Master, PTO, payroll, training, validated attendance | T-16 reads validated attendance with separate approval and site evidence. Published rosters are available in the web UI. |
 | 4 | Odoo Community HR | LGPL-3.0 | Master, time off, attendance, recruitment | Huge ecosystem; payroll and GPS attendance are Enterprise-only. |
 | 5 | TimeTrex Community | Open source CE | Roster, clock, payroll (US/Canada) | Deepest open-source scheduling/time-clock engine; thin as HR master; adapter targets roster + attendance feeds. |
 
@@ -170,6 +170,52 @@ The scheduling provider owns publication and coverage confirmation. A
 provider with approval authority supplies as-built staffing.
 [Attendance list model](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmAttendancePlugin/Api/Model/AttendanceRecordListModel.php#L69-L99) ·
 [Attendance query](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmAttendancePlugin/Dao/AttendanceDao.php#L528-L547)
+
+### Horilla approved attendance adapter
+
+Horilla HR 2.4.0 has REST endpoints for shift schedules, rotating assignments,
+and shift requests. Its dated roster and publication are web views. The
+REST surface reviewed for T-16 provides no published roster readback or
+confirmation of an open-shift replacement. Use a separate scheduler for
+both records.
+[Scheduling REST routes](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_urls/base/urls.py#L86-L178) ·
+[Web roster routes](https://github.com/horilla/horilla-hr/blob/2.4.0/base/urls.py#L1994-L2038)
+
+Read `GET /api/v1/attendance/attendance/list/validated` with a scoped
+JWT. The response has dated local clock-in and clock-out times, worked
+hours, and the validation flag. Horilla can set that flag on clock-out
+and its REST validation handler can set the flag without recording an
+approver there. The adapter accepts a current
+`openpractice-horilla-approvals/1.0` JSON export through
+`approval_export_provider`. Authorized attendance approvers control the
+export and omit revoked approvals. Scope it to the Horilla installation
+URL. Each approval identifies the employee, attendance row, approver,
+and exact clock-in and clock-out timestamps. Its ordered worked segments
+give the site and exact timestamp boundaries of each period of work.
+Breaks stay outside those segments. On reconciliation, require the
+approval to match the current closed attendance row. Validate the
+aggregate segment duration against Horilla's whole-minute worked total.
+Reject ambiguous local clock times and clip eligible segments at the
+requested site to the reporting window.
+[Attendance list and validation](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_views/attendance/views.py#L260-L324) ·
+[Manual REST validation](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_views/attendance/views.py#L407-L427) ·
+[Clock-out validation](https://github.com/horilla/horilla-hr/blob/2.4.0/attendance/views/clock_in_out.py#L381-L393)
+
+Start the history query at least one local calendar day before the
+reporting window to include overnight work. Use an earlier date if
+older rows can still overlap the window. Query a worker's attendance in
+disjoint chunks of at most 100 dates, matching the page limit and
+the one-row-per-worker-per-date constraint. Reject truncated responses
+and rows outside the requested employee or dates. Compare two complete
+reads of the attendance fields and approval export under one deadline.
+Detected changes make the reconciliation unavailable. This check can
+detect differing observations across requests. Horilla lacks a
+transaction snapshot for this REST feed. Retain disjoint approved
+segments when other segments overlap, and publish unresolved
+references even if no worked segments qualify.
+[Attendance filters](https://github.com/horilla/horilla-hr/blob/2.4.0/attendance/filters.py#L657-L675) ·
+[Pagination limits](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_methods/base/pagination.py) ·
+[Attendance uniqueness](https://github.com/horilla/horilla-hr/blob/2.4.0/attendance/models.py#L437-L446)
 
 ## 6. Companion forks: openHR and openBooks
 

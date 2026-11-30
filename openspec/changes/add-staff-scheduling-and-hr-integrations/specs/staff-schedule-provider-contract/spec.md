@@ -141,3 +141,41 @@ come from providers that own those records.
 - **GIVEN** an employee attendance response reports a total greater than its returned record count
 - **WHEN** the adapter reads the collection
 - **THEN** it reports the feed as unavailable without returning partial evidence or reading a subsequent offset page
+
+### Requirement: Horilla attendance requires verified approval and site evidence
+
+The Horilla adapter SHALL read the current HR-controlled
+`openpractice-horilla-approvals/1.0` export. An approval SHALL match the
+installation, employee, attendance row, and exact closed span and name
+an approver. Credit only explicit worked segments for the requested site
+whose combined duration across sites agrees with Horilla's minute total.
+Reconciliation SHALL preserve scheduler snapshots and coverage links.
+
+#### Scenario: Horilla validates the float's attendance before approval is verified
+
+- **GIVEN** a callout leaves one qualified RN short from 09:10 to 09:20 and Horilla validates the float's 09:12 to 09:20 attendance
+- **WHEN** the scheduler has yet to publish the float and approval evidence is absent
+- **THEN** the shift stays pending and the validated row supplies no approved worked minutes for the float
+- **WHEN** the scheduler publishes the float and trusted evidence confirms approval of the interval at the requested site
+- **THEN** the original roster stays frozen, the revised plan covers demand, and approved attendance leaves two RN-minutes short
+
+#### Scenario: An approved interval spans a break
+
+- **GIVEN** a validated span has approved segments on either side of a break
+- **WHEN** openPractice reconciles the roster against the Horilla feed
+- **THEN** only the approved segments at the requested site contribute worked time, and any discrepancy between their combined total across sites and Horilla's minutes stays unresolved
+
+### Requirement: Horilla reconciliation detects feed changes and reports unresolved work
+
+The adapter SHALL query from at least the prior local date and earlier
+if older rows can overlap the reporting window. It SHALL compare two
+complete reads of the attendance evidence and approval export within one
+deadline. The adapter SHALL report an unavailable feed if evidence changes
+or a read fails. It SHALL preserve disjoint approved work and report
+unresolved references even when nothing qualifies for worked credit.
+
+#### Scenario: An attendance correction arrives during reconciliation
+
+- **GIVEN** a validated attendance row changes while the adapter is reading attendance
+- **WHEN** the second read observes the changed row at the same collection size
+- **THEN** the adapter reports an unavailable feed
