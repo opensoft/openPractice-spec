@@ -140,7 +140,7 @@ approval APIs require separate verification.
 
 ### T-16 Horilla validation evidence
 
-Four loopback cases passed against Horilla HR 2.4.0-shaped responses.
+Ten loopback cases passed against Horilla HR 2.4.0-shaped responses.
 The same three synthetic RNs covered two procedures requiring two
 qualified RNs from 09:10 to 09:20, totaling 20 RN-minutes. RN-02's
 callout left ten RN-minutes uncovered. A validated Horilla row for
@@ -150,14 +150,19 @@ the float and preserved the original roster. Separate synthetic
 approval of the 09:12 arrival left one RN short from 09:10 to 09:12,
 totaling two RN-minutes.
 
-The cases also covered changed intervals with stale approval, closed
-and continuous worked time, site isolation, overnight work, complete
-date ranges, and unavailable or mismatched responses. The full local
-suite finished with 66 passed and three live integration tests skipped.
+The cases also covered changed intervals with stale approval, exact
+approved segments around breaks, minute-precision totals, site isolation,
+overnight work, complete date ranges, changes during reconciliation,
+deadlines, and unresolved records alongside valid work. The full local
+suite finished with 72 passed and three live integration tests skipped.
 
 **Live Horilla validation remains pending.** Verify the scoped JWT,
 the installation's clock zone, and trusted approval and site evidence
 with synthetic workers.
+
+After the code and spec legs merge, promote their exact merge commits
+with a separate assembly PR that moves both gitlinks, commit and digest
+pins, and any workflow SHA references together.
 
 ## Companion forks
 

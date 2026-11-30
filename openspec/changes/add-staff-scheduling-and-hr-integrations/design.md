@@ -185,20 +185,34 @@ Read `GET /api/v1/attendance/attendance/list/validated` with a scoped
 JWT. The response has dated local clock-in and clock-out times, worked
 hours, and the validation flag. Horilla can set that flag on clock-out
 and its REST validation handler can set the flag without recording an
-approver there. Require separate trusted human approval for the exact
-closed interval and evidence of its site. Work totals must equal the
-full span to establish continuity. If they differ, hold the interval
-unresolved because the total cannot locate a break. Reject ambiguous
-local times, and clip eligible worked intervals to the reporting window.
+approver there. The adapter accepts a current
+`openpractice-horilla-approvals/1.0` JSON export through
+`approval_export_provider`. Authorized attendance approvers control the
+export and omit revoked approvals. Scope it to the Horilla installation
+URL. Each approval identifies the employee, attendance row, approver,
+and exact clock-in and clock-out timestamps. Its ordered worked segments
+give the site and exact timestamp boundaries of each period of work.
+Breaks stay outside those segments. On reconciliation, require the
+approval to match the current closed attendance row. Validate the
+aggregate segment duration against Horilla's whole-minute worked total.
+Reject ambiguous local clock times and clip eligible segments at the
+requested site to the reporting window.
 [Attendance list and validation](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_views/attendance/views.py#L260-L324) ·
 [Manual REST validation](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_views/attendance/views.py#L407-L427) ·
 [Clock-out validation](https://github.com/horilla/horilla-hr/blob/2.4.0/attendance/views/clock_in_out.py#L381-L393)
 
-Use the employee and attendance-date filters with disjoint windows of
-at most 100 dates, matching the paginator limit and one-record-per-
-employee-per-date constraint. Verify each complete collection and
-reject a response that offers another page or returns a row outside the
-requested employee or date range.
+Start the history query at least one local calendar day before the
+reporting window to include overnight work. Use an earlier date if
+older rows can still overlap the window. Query a worker's attendance in
+disjoint chunks of at most 100 dates, matching the page limit and
+the one-row-per-worker-per-date constraint. Reject truncated responses
+and rows outside the requested employee or dates. Compare two complete
+reads of the attendance fields and approval export under one deadline.
+Detected changes make the reconciliation unavailable. This check can
+detect differing observations across requests. Horilla lacks a
+transaction snapshot for this REST feed. Retain disjoint approved
+segments when other segments overlap, and publish unresolved
+references even if no worked segments qualify.
 [Attendance filters](https://github.com/horilla/horilla-hr/blob/2.4.0/attendance/filters.py#L657-L675) ·
 [Pagination limits](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_methods/base/pagination.py) ·
 [Attendance uniqueness](https://github.com/horilla/horilla-hr/blob/2.4.0/attendance/models.py#L437-L446)
