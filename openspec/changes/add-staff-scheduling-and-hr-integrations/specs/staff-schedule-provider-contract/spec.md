@@ -141,3 +141,25 @@ come from providers that own those records.
 - **GIVEN** an employee attendance response reports a total greater than its returned record count
 - **WHEN** the adapter reads the collection
 - **THEN** it reports the feed as unavailable without returning partial evidence or reading a subsequent offset page
+
+### Requirement: Horilla attendance requires verified approval and site evidence
+
+The Horilla adapter SHALL credit a closed validated interval only when
+trusted evidence confirms human approval of that exact interval at the
+requested site and reported work covers the entire span. It SHALL
+reconcile worked intervals against the current scheduler roster without
+changing published assignments, revisions, or coverage links.
+
+#### Scenario: Horilla validates the float's attendance before approval is verified
+
+- **GIVEN** a callout leaves one qualified RN short from 09:10 to 09:20 and Horilla validates the float's 09:12 to 09:20 attendance
+- **WHEN** the scheduler has yet to publish the float and approval evidence is absent
+- **THEN** the shift stays pending and the validated row supplies no approved worked minutes for the float
+- **WHEN** the scheduler publishes the float and trusted evidence confirms approval of the interval at the requested site
+- **THEN** the original roster stays frozen, the revised plan covers demand, and approved attendance leaves two RN-minutes short
+
+#### Scenario: A validated interval has an unresolved break or site
+
+- **GIVEN** a validated attendance row with closed endpoints whose worked total differs from the span or whose site cannot be established
+- **WHEN** openPractice reconciles the roster against the Horilla feed
+- **THEN** the uncertain interval supplies no approved worked minutes

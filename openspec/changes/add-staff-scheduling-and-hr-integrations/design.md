@@ -58,7 +58,7 @@ Five open source and five commercial, selected for US medical-practice relevance
 |---|---|---|---|---|
 | 1 | Frappe HRMS (openHR fork) | GPL-3.0 (verified `license.txt`) | Master, skills, PTO, roster, clock | Primary reference implementation. Shift Type/Assignment/Schedule/Location/Request doctypes, Roster grid with drag-and-drop and swap, mobile geolocation check-in -> auto-attendance, Employee Skill Map, staffing plans. v16.60.0 released 2026-11-17. |
 | 2 | OrangeHRM Starter | GPL-3.0 | Master, PTO, time tracking, attendance | Most-established open-source HR; REST API; largest installed base. No rostering in Starter (Rostero is a separate commercial product). |
-| 3 | Horilla | LGPL-2.1 | Master, PTO, payroll, training | Modern Django, very active (v2.4.0, 2026-11). Milder copyleft. |
+| 3 | Horilla | LGPL-2.1 | Master, PTO, payroll, training, validated attendance | T-16 reads validated attendance with separate approval and site evidence. Published rosters are available in the web UI. |
 | 4 | Odoo Community HR | LGPL-3.0 | Master, time off, attendance, recruitment | Huge ecosystem; payroll and GPS attendance are Enterprise-only. |
 | 5 | TimeTrex Community | Open source CE | Roster, clock, payroll (US/Canada) | Deepest open-source scheduling/time-clock engine; thin as HR master; adapter targets roster + attendance feeds. |
 
@@ -170,6 +170,38 @@ The scheduling provider owns publication and coverage confirmation. A
 provider with approval authority supplies as-built staffing.
 [Attendance list model](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmAttendancePlugin/Api/Model/AttendanceRecordListModel.php#L69-L99) ·
 [Attendance query](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmAttendancePlugin/Dao/AttendanceDao.php#L528-L547)
+
+### Horilla approved attendance adapter
+
+Horilla HR 2.4.0 has REST endpoints for shift schedules, rotating assignments,
+and shift requests. Its dated roster and publication are web views. The
+REST surface reviewed for T-16 provides no published roster readback or
+confirmation of an open-shift replacement. Use a separate scheduler for
+both records.
+[Scheduling REST routes](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_urls/base/urls.py#L86-L178) ·
+[Web roster routes](https://github.com/horilla/horilla-hr/blob/2.4.0/base/urls.py#L1994-L2038)
+
+Read `GET /api/v1/attendance/attendance/list/validated` with a scoped
+JWT. The response has dated local clock-in and clock-out times, worked
+hours, and the validation flag. Horilla can set that flag on clock-out
+and its REST validation handler can set the flag without recording an
+approver there. Require separate trusted human approval for the exact
+closed interval and evidence of its site. Work totals must equal the
+full span to establish continuity. If they differ, hold the interval
+unresolved because the total cannot locate a break. Reject ambiguous
+local times, and clip eligible worked intervals to the reporting window.
+[Attendance list and validation](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_views/attendance/views.py#L260-L324) ·
+[Manual REST validation](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_views/attendance/views.py#L407-L427) ·
+[Clock-out validation](https://github.com/horilla/horilla-hr/blob/2.4.0/attendance/views/clock_in_out.py#L381-L393)
+
+Use the employee and attendance-date filters with disjoint windows of
+at most 100 dates, matching the paginator limit and one-record-per-
+employee-per-date constraint. Verify each complete collection and
+reject a response that offers another page or returns a row outside the
+requested employee or date range.
+[Attendance filters](https://github.com/horilla/horilla-hr/blob/2.4.0/attendance/filters.py#L657-L675) ·
+[Pagination limits](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_methods/base/pagination.py) ·
+[Attendance uniqueness](https://github.com/horilla/horilla-hr/blob/2.4.0/attendance/models.py#L437-L446)
 
 ## 6. Companion forks: openHR and openBooks
 

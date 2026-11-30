@@ -28,7 +28,8 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [x] T-13 Microsoft Graph Shifts adapter and live QA acceptance (Schedule.Read.All / Schedule.ReadWrite.All, draft and shared shift mapping, and copied shifts without a user ID). [Validation evidence](#t-13-microsoft-teams-shifts-validation-evidence)
 - [x] T-14 Gusto approved-attendance adapter, local conformance and MedxMSO multi-EIN handling. [Validation evidence](#t-14-gusto-validation-evidence)
 - [x] T-15 OrangeHRM Starter REST clock evidence adapter and local conformance. [Validation evidence](#t-15-orangehrm-starter-validation-evidence)
-- [ ] T-16 Horilla, T-17 ADP, T-18 BambooHR, T-19 Odoo, and T-20 TimeTrex adapters, built on adoption demand in the order in design.md section 5.
+- [x] T-16 Horilla validated-attendance REST adapter and local conformance. [Validation evidence](#t-16-horilla-validation-evidence)
+- [ ] T-17 ADP, T-18 BambooHR, T-19 Odoo, and T-20 TimeTrex adapters, built on adoption demand in the order in design.md section 5.
 
 ### T-12 QuickBooks Time validation evidence
 
@@ -136,6 +137,27 @@ skipped. [Starter attendance response fixtures](https://github.com/orangehrm/ora
 authentication and punch readback against a Starter instance with
 synthetic workers. Rostero publication and Advanced Attendance Sheet
 approval APIs require separate verification.
+
+### T-16 Horilla validation evidence
+
+Four loopback cases passed against Horilla HR 2.4.0-shaped responses.
+The same three synthetic RNs covered two procedures requiring two
+qualified RNs from 09:10 to 09:20, totaling 20 RN-minutes. RN-02's
+callout left ten RN-minutes uncovered. A validated Horilla row for
+RN-03 supplied no approved work until the approval and site were
+verified. The synthetic scheduler's published revision confirmed
+the float and preserved the original roster. Separate synthetic
+approval of the 09:12 arrival left one RN short from 09:10 to 09:12,
+totaling two RN-minutes.
+
+The cases also covered changed intervals with stale approval, closed
+and continuous worked time, site isolation, overnight work, complete
+date ranges, and unavailable or mismatched responses. The full local
+suite finished with 66 passed and three live integration tests skipped.
+
+**Live Horilla validation remains pending.** Verify the scoped JWT,
+the installation's clock zone, and trusted approval and site evidence
+with synthetic workers.
 
 ## Companion forks
 
