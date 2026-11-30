@@ -19,3 +19,19 @@ From the pinned code leg, use the registry workflow in `code/.github/workflows/r
 2. Apply the candidate alpha.2 migration from that build. Prove one registry practice/office binding across reruns, with the same setup and Company connection. Ensure the setup account alone sees no registry data. Grant a named registrar using the approved scoped operator path. Search and register a synthetic patient through Flutter, then repeat the lifecycle smoke.
 3. Verify a user in the second practice and a setup-only user cannot discover the patient or case. Check no live registry traffic, the audit verifier and the recovery gates. Record both release revisions, code and spec pins, running image digests, smoke and recovery results, operator and security reviewer.
 4. Repeat hosted smoke on the exact promoted assembly `main` candidate before the release owner approves the root alpha.2 tag. Record source package verification separately.
+
+## Initial local build evidence
+
+The registry code branch fast-forwarded from the seed to reviewed code main `99f4f614d6283db9c4bc9d7ccd6e2a9f2dfb1a8b`. Main has staffing and adapter modules and does not yet package an openPractice site app. The first test-first increment adds minimal Frappe app metadata and the internal authorization decision for trusted named staff grants. The [pushed handoff](https://github.com/opensoft/openPractice-spec/commit/60ad5e65e4e87a5a3e1ae8c5f2dd4fcde4b44c0d) continues to govern this work.
+
+Native Python 3.12 recorded RED before the module and metadata existed. Two additional fail-closed tests reproduced grants with unknown active state and incomplete office scope before the guards were tightened. GREEN is 17 registry unit tests. Eight existing offline staffing and loopback adapter tests also passed against their current published schema. The wheel check verifies packaged resources and import. Frappe bench installation, HTTP authorization and CSRF, database tests and deployments still need separate verification on the pinned runtime. T002, T003, T006 and T010 remain open.
+
+## Pinned authorization bench evidence
+
+GitHub Actions passed the feature-branch run on code `7cb47fbdb5791d27d1425720c63fe4a025357de0`. A disposable internal Docker network ran Frappe 15.128.0, Python 3.11.18 and Bench 5.31.1 with the locked MariaDB and Redis images. The fresh site installed and migrated successfully. Its application list contained exactly `frappe` and `open_practice`. [Run 46332700202](https://github.com/opensoft/openPractice-code/actions/runs/46332700202/job/141565948814)
+
+- The database fixture loaded the four registry scope and grant tables, verified the two practices and the named staff grants, and refused revoked and wrong-scope access using persisted state.
+- The HTTP fixture used real Frappe login cookies and CSRF validation. It verified authorized staff access and refusals for guest, setup-only, unscoped System Manager, wrong-practice or office, revoked grant, API-key transport and raw DocType access. The probe is injected only into the disposable bench and exercises the app's authorization adapter.
+- The same run passed 26 portable tests. To repeat the bench independently on Linux with Docker, run `bash deploy/registry/run-bench-tests.sh` from the code leg. The runner provisions synthetic services and cleans them up at the end.
+
+This records authorization-foundation evidence. The patient API, audit, the remaining secure bench configuration and the integrated alpha.1-to-alpha.2 smoke still have their own acceptance tasks.

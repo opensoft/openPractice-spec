@@ -7,7 +7,7 @@ Paths starting with `code/` belong to the paired code leg. Paths starting with `
 
 ## Phase 1 · Setup
 
-- [ ] T001 Reconcile the current approved code base and exact ratified spec with the paired worktrees. Select the reviewed shared app base or schedule minimal standard Frappe scaffold if the accepted base is still a seed. Record SHAs, shared app status and release path in `code/deploy/registry/README.md` and `spec/specs/002-patient-registry/quickstart.md` (SC-001, SC-004).
+- [x] T001 Reconcile the current approved code base and exact ratified spec with the paired worktrees. Select the reviewed shared app base or schedule minimal standard Frappe scaffold if the accepted base is still a seed. Record SHAs, shared app status and release path in `code/deploy/registry/README.md` and `spec/specs/002-patient-registry/quickstart.md` (SC-001, SC-004).
 - [ ] T002 Lock the Frappe, Python, MariaDB, Redis and Flutter inputs described in research and write version/app-list verification in `code/deploy/registry/runtime-lock.yml` and `code/.github/workflows/registry-qa.yml` (FR-007, SC-004).
 - [ ] T003 Establish the clean bench and runner. If the reviewed base is still a seed, approve a RED install smoke then create the standard minimal `open_practice` package. Configure disposable HTTPS, encryption, key management and idle sessions in `code/deploy/registry/compose.yml` and `code/deploy/registry/README.md` (FR-004, FR-007, FR-012).
 - [ ] T004 [P] Author visibly synthetic two-practice roster, actor, time, audit and dependency fixtures plus fixture lint in `code/tests/registry/fixtures/` and `code/tests/registry/test_synthetic_fixtures.py` (FR-007, FR-011, FR-012, SC-001).
