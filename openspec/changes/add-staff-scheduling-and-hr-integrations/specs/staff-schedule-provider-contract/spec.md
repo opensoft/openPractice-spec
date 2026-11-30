@@ -112,3 +112,32 @@ The Gusto adapter SHALL read approved, closed employee timesheets scoped to one 
 - **GIVEN** two clinic entities have separate Gusto company grants
 - **WHEN** the adapter reconciles a roster for the first entity
 - **THEN** only time from its company and configured site jobs can contribute to the roster's worked intervals
+
+### Requirement: OrangeHRM Starter contributes site-scoped raw clock evidence
+
+The Starter adapter SHALL return raw clock events in UTC only for punches
+with trusted evidence of the requested site. The adapter SHALL treat a
+truncated or over-limit employee collection as unavailable and SHALL
+read each employee's collection in one bounded request. Roster
+publication, coverage confirmation, and approved worked intervals SHALL
+come from providers that own those records.
+
+#### Scenario: A closed Starter punch arrives while the float is pending
+
+- **GIVEN** two procedures require two qualified RNs from 09:10 to 09:20 and a callout leaves the replacement pending
+- **WHEN** OrangeHRM Starter returns a pair of raw punches for the float from 09:12 to 09:20
+- **THEN** the raw clock feed shows the punches and the roster gap stays open, with approved attendance unavailable
+- **WHEN** the scheduler confirms the qualified float and the approval provider reports the approved worked intervals
+- **THEN** the original published roster stays frozen, the revised roster meets demand, and the approved attendance leaves two RN-minutes short
+
+#### Scenario: A mapped employee has punches at multiple sites
+
+- **GIVEN** a mapped employee has a punch confirmed for the requested site, a punch confirmed for another site, and a punch of unknown site
+- **WHEN** the adapter reads clock evidence for the requested site
+- **THEN** only the punch confirmed for that site appears in the clock feed
+
+#### Scenario: Starter reports more records than it returns
+
+- **GIVEN** an employee attendance response reports a total greater than its returned record count
+- **WHEN** the adapter reads the collection
+- **THEN** it reports the feed as unavailable without returning partial evidence or reading a subsequent offset page

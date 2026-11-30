@@ -133,6 +133,44 @@ from schedules, so source configuration matters.
 [Gusto authentication](https://docs.gusto.com/app-integrations/docs/authentication) ·
 [Gusto Time tracking](https://support.gusto.com/article/112700542100000/set-up-and-manage-gusto-time-tracking-for-admins)
 
+### OrangeHRM Starter clock evidence adapter
+
+Starter v5.9.1 exposes employee punches at
+`GET /api/v2/attendance/employees/{empNumber}/records`. The list returns
+local punch dates, minute-precision times, and numeric UTC offsets.
+Starter work shifts define fixed daily hours and employee assignments.
+The Time module supports submitting and approving project timesheets
+whose entries record durations by project, activity, and date. No
+Starter REST route publishes a dated roster or approves exact punch
+intervals. Advanced Attendance Sheets documents manager approval in the
+commercial product UI. API access to those approvals and Rostero
+publication is unverified.
+[Attendance API](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmAttendancePlugin/Api/EmployeeAttendanceRecordAPI.php#L73-L206) ·
+[Work shift model](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmAdminPlugin/Api/Model/WorkShiftModel.php#L25-L35) ·
+[Project timesheet API](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmTimePlugin/Api/EmployeeTimesheetItemAPI.php) ·
+[Rostero publication](https://help.orangehrm.com/hc/en-us/articles/63025785685913-How-to-Create-and-Publish-a-Roster-Shift-Group-Rostero) ·
+[Advanced attendance sheets](https://help.orangehrm.com/hc/en-us/articles/4402283610649-Approve-Attendance-Sheets)
+
+Connect one Starter instance and map its employee numbers to staff IDs.
+The Starter response has no per-punch site. Require trusted attribution
+for each punch, such as an independently verified site-restricted clock
+source. Exclude punches whose site is unknown or outside the requested
+site. An employee's home site or planned assignment alone cannot establish
+where a punch occurred.
+
+Read the employee's full date range in one bounded request and verify
+that the returned row count matches `meta.total`. Starter has no snapshot
+cursor for offset paging. A collection that exceeds the row or byte
+limit, is truncated, or exceeds the feed deadline is unavailable. There
+is no transaction snapshot across different employees. Because the
+upstream date filter selects by local punch-in date, read from the
+configured attendance history start to capture punch-outs from older
+records. Emit site-confirmed clock facts within the exact UTC window.
+The scheduling provider owns publication and coverage confirmation. A
+provider with approval authority supplies as-built staffing.
+[Attendance list model](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmAttendancePlugin/Api/Model/AttendanceRecordListModel.php#L69-L99) ·
+[Attendance query](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmAttendancePlugin/Dao/AttendanceDao.php#L528-L547)
+
 ## 6. Companion forks: openHR and openBooks
 
 License findings (verified from upstream repositories 2026-11-26):
