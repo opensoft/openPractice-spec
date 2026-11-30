@@ -115,11 +115,12 @@ The Gusto adapter SHALL read approved, closed employee timesheets scoped to one 
 
 ### Requirement: OrangeHRM Starter contributes site-scoped raw clock evidence
 
-The Starter adapter SHALL use the employee attendance API for mapped
-employees at the configured site and return canonical clock events with
-their reported offsets resolved to UTC. Starter punches SHALL remain raw
-clock evidence. Roster publication, coverage confirmation, and approved
-worked intervals SHALL come from providers that own those records.
+The Starter adapter SHALL return raw clock events in UTC only for punches
+with trusted evidence of the requested site. The adapter SHALL treat a
+truncated or over-limit employee collection as unavailable and SHALL
+read each employee's collection in one bounded request. Roster
+publication, coverage confirmation, and approved worked intervals SHALL
+come from providers that own those records.
 
 #### Scenario: A closed Starter punch arrives while the float is pending
 
@@ -128,3 +129,15 @@ worked intervals SHALL come from providers that own those records.
 - **THEN** the raw clock feed shows the punches and the roster gap stays open, with approved attendance unavailable
 - **WHEN** the scheduler confirms the qualified float and the approval provider reports the approved worked intervals
 - **THEN** the original published roster stays frozen, the revised roster meets demand, and the approved attendance leaves two RN-minutes short
+
+#### Scenario: A mapped employee has punches at multiple sites
+
+- **GIVEN** a mapped employee has a punch confirmed for the requested site, a punch confirmed for another site, and a punch of unknown site
+- **WHEN** the adapter reads clock evidence for the requested site
+- **THEN** only the punch confirmed for that site appears in the clock feed
+
+#### Scenario: Starter reports more records than it returns
+
+- **GIVEN** an employee attendance response reports a total greater than its returned record count
+- **WHEN** the adapter reads the collection
+- **THEN** it reports the feed as unavailable without returning partial evidence or reading a subsequent offset page

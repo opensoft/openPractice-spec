@@ -117,7 +117,7 @@ confirmation. [Gusto timesheet API](https://docs.gusto.com/app-integrations/refe
 
 ### T-15 OrangeHRM Starter validation evidence
 
-Five local cases passed against loopback responses modeled on Starter
+Twelve local cases passed against loopback responses modeled on Starter
 v5.9.1. RN-01 and RN-02 covered the published roster and RN-03 was the
 float. The two procedures needed two qualified RNs from 09:10 to 09:20,
 totaling 20 RN-minutes. RN-02's callout left a ten-minute gap. The
@@ -126,7 +126,10 @@ coverage stayed pending. The synthetic scheduler published RN-03 and
 closed the planned gap while preserving the original roster. As-built
 variance became available after separate synthetic manager approval
 and showed one RN short from 09:10 to 09:12, totaling two RN-minutes.
-The full local suite reported 55 passed and three live integration tests
+The regressions cover complete single-response reads, truncation,
+duplicate IDs, mixed and unknown punch sites, numeric offsets, response
+size, and the deadline for slow streams and multi-employee reads.
+The full local suite reported 62 passed and three live integration tests
 skipped. [Starter attendance response fixtures](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmAttendancePlugin/test/fixtures/testcases/EmployeeAttendanceRecordAPITestCases.yaml#L574)
 
 **Live OrangeHRM Starter clock validation remains pending.** Validate
