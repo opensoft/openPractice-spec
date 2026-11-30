@@ -6,16 +6,16 @@ This record collects acceptance evidence for OpenSpec change `define-mvp-practic
 
 ## Governance Evidence
 
-- Owner ratification reference: `owner-ratification.md` — _pending completion_
-- Handoff shape ratified (A or B) and the resulting feature or change list: _pending_
-- Constitution version and per-feature Constitution Check evidence: _pending_
-- Per-feature security review records and risk-analysis updates: _pending_
-- Speckit feature identifiers and paths (patient registry; EHR patient link; accounting contract and ERPNext adapter; clinical-fact consumption): _pending_
+- Exact-revision owner approval: [Shape A ratification record](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md). Governing revision adoption is tracked at landing.
+- Shape A governs the ordered feature handoff. Feature 1 is `002-patient-registry` and is planned for alpha.2.
+- Feature 1 Constitution Check against v1.0.0: [implementation plan](../../../specs/002-patient-registry/plan.md#constitution-check). Other features: _pending_.
+- Feature 1 planning-stage [security review](../../../specs/002-patient-registry/security-review.md) and [living risk-analysis entries](../../../security/risk-analysis.md). Implementation review and merge sign-off: _pending_.
+- Spec Kit feature identifier and path for Patient Registry: [002-patient-registry](../../../specs/002-patient-registry/spec.md). Other feature paths: _pending_.
 - Evidence that the Thread contract (FD-7) and reason taxonomy were versioned before the accounting feature started: _pending_
 
 ## Product Acceptance Evidence
 
-- Requirement and scenario traceability for `patient-registry`: _pending_
+- Patient Registry [planned requirement and scenario traceability](../../../specs/002-patient-registry/traceability.md). Observed implementation and QA results: _pending_.
 - Requirement and scenario traceability for `ehr-boundary`: _pending_
 - Requirement and scenario traceability for `billing-accounting-boundary`: _pending_
 - Requirement and scenario traceability for `accounting-integration`: _pending_
