@@ -35,3 +35,13 @@ GitHub Actions passed the feature-branch run on code `7cb47fbdb5791d27d1425720c6
 - The same run passed 26 portable tests. To repeat the bench independently on Linux with Docker, run `bash deploy/registry/run-bench-tests.sh` from the code leg. The runner provisions synthetic services and cleans them up at the end.
 
 This records authorization-foundation evidence. The patient API, audit, the remaining secure bench configuration and the integrated alpha.1-to-alpha.2 smoke still have their own acceptance tasks.
+
+## Audited v1 patient API increment
+
+The pinned Frappe bench passed for code `d5a1eba184f8eb968ac8ad4c71ce4810bfde1369`. Frappe 15.128.0, Python 3.11.18 and Bench 5.31.1 ran with the MariaDB and Redis images from the runtime lock. A fresh installation and migration, 49 portable tests, and the actual HTTP and audit acceptance all passed. [Passing run](https://github.com/opensoft/openPractice-code/actions/runs/46335591469/job/141575084157) · [Missing-API RED](https://github.com/opensoft/openPractice-code/actions/runs/46334358865) · [Replay privacy RED](https://github.com/opensoft/openPractice-code/actions/runs/46335238881)
+
+- `search_candidates` returns exact current patient matches in the caller's scope and uses encrypted, short-lived, session-bound handles. Creation requires practice-wide search authority and the registration grant for the target office. The API holds an unreviewed matching nonpatient party for later identity review. Scoped staff can still search their authorized offices.
+- `register_patient`, `read_patient` and `update_patient` enforce current authorization, closed administrative fields, revision checks, and safe command replay. A retry returns only the opaque patient identifier and revision. The bench exercised the self-guarantor default, absent coverage, wrong-scope and raw-access denial, stale revisions and conflicting retries.
+- The audit chain attributes protected reads and writes to the named actor. It seals prior and new values separately and verifies each published checkpoint against the owner-local anchor. The bench detected altered events, deleted audit values and truncation. Missing anchor tests withheld read results and rolled back the update. Portable tests also covered indeterminate outcomes after a possible commit and anchor reconciliation.
+
+The verified API scope is current demographics and new-party registration. Related-role discovery and reuse, dated contacts and coverage, protected identity and lifecycle actions, and sanctioned audit redaction and restore retain their own acceptance tasks. The bench used synthetic fixtures. The alpha.1 upgrade and signup-to-registry acceptance are still release gates.
