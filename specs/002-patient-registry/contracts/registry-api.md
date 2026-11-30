@@ -50,6 +50,20 @@ The `fact_kind` union is `phone`, `email`, `postal_address`, `communication_inst
 - Coverage identifies payer and member identifier, optional group number, subscriber, relationship, effective period, and priority `primary`, `secondary` or `tertiary`. A non-patient subscriber has legal name, DOB and administrative sex in its scoped projection. Refuse overlapping periods at the same priority and identify the conflict only within the caller's scope. Emit a durable dated coverage-changed event in the protected transaction, naming the patient through its opaque reference and affected dates. A previously used version stays immutable.
 - A proposed own-record coverage or guarantor change routes to its authorized deciding path. To apply an approved command, recheck roster, ownership, scope and relevant revisions at commitment. A role-specific or already reviewed change cannot be replayed into another target, practice, acting capacity or grant.
 
+### Dated contact and coverage wire fields
+
+A `change_patient_fact` request supplies `practice_id`, `patient_id`, `expected_revision`, `fact_kind`, `action` and `effective_on`. `effective_through` is an optional inclusive end. `deactivate` takes effect on the first inactive date. `create` and `revise` take a complete `values` object. `revise`, `deactivate` and `reactivate` identify the lineage with its stable `fact_id`. Reactivation reuses the latest stored values and checks the new period. The coverage revision retains the previous end when a new end is omitted.
+
+| Kind | Values |
+|---|---|
+| `phone` | `use` of `home`, `work`, `mobile` or `other`, a `number`, and a Boolean `preferred`. |
+| `email` | `address`. |
+| `postal_address` | `use` of `home`, `mailing`, `work` or `other`, `lines`, `city`, two-letter `country`, Boolean `preferred`, and optional `region` and `postal_code`. |
+| `coverage` | `payer_party_id` identifying a same-practice organization, `member_id`, optional `group_number`, `priority` of `primary`, `secondary` or `tertiary`, and `subscriber` and `relationship` both `self` for the first increment. |
+
+Writes require `patient.contact.update` or `patient.coverage.update` within the patient’s office scope. Coverage changes for the actor’s own patient party and non-self subscribers require governed review. A same-priority overlap returns `coverage_overlap` with the opaque `conflict_fact_id` of the conflicting lineage on that authorized patient. A successful response contains `patient_id`, `revision` and `fact`. The fact includes a stable lineage ID and unique `version_id`. An identical authorized retry returns only the opaque patient ID and revision.
+
+`read_patient` returns `facts_as_of`, active `contacts` grouped by `phones`, `emails` and `postal_addresses`, and dated `coverages`. The date defaults to the practice time zone and accepts an explicit `as_of`. With `include_history: true`, the response includes `contacts.history` and `coverage_history`. Historic reads apply the requested date to contacts and coverage. Demographic fields use their current values. Coverage history identifies the recorded end separately from the derived end after a later correction. A change appends immutable versions, and a coverage change also commits one local `coverage_changed` event with the affected dates. Audited reads identify the disclosed versions.
 ## Protected decisions
 
 | Decision | Conditions and effect |

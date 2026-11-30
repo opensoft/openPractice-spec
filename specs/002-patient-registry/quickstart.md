@@ -45,3 +45,13 @@ The pinned Frappe bench passed for code `d5a1eba184f8eb968ac8ad4c71ce4810bfde136
 - The audit chain attributes protected reads and writes to the named actor. It seals prior and new values separately and verifies each published checkpoint against the owner-local anchor. The bench detected altered events, deleted audit values and truncation. Missing anchor tests withheld read results and rolled back the update. Portable tests also covered indeterminate outcomes after a possible commit and anchor reconciliation.
 
 The verified API scope is current demographics and new-party registration. Related-role discovery and reuse, dated contacts and coverage, protected identity and lifecycle actions, and sanctioned audit redaction and restore retain their own acceptance tasks. The bench used synthetic fixtures. The alpha.1 upgrade and signup-to-registry acceptance are still release gates.
+
+## Dated contacts and coverage evidence
+
+The pinned bench passed at code `52b6b765a14bd1717714f9831a607e91a5be0bc9`. The run verified Frappe 15.128.0, Python 3.11.18, the pinned database and cache, fresh installation and migration, and 69 portable tests. The test-only commit first reproduced the missing `change_patient_fact` RPC after the prior acceptance passed. [Hosted RED](https://github.com/opensoft/openPractice-code/actions/runs/46339710953) · [Passing hosted run](https://github.com/opensoft/openPractice-code/actions/runs/46340100086/job/141589481665)
+
+- Through real staff sessions, dated phone, email and postal changes preserved earlier values. Dated reads verified the old and new postal address, an email deactivation and reactivation, and the old and new preferred phone. The encrypted audit values captured both the promoted and demoted phone preferences.
+- Coverage corrections kept the original version ID, member data and recorded dates. The API refused an inclusive same-priority overlap and identified its opaque conflicting fact ID within the patient's scope. A committed change appended one local event with the affected dates. Retrying did not append a second version or event.
+- Historical reads recorded the disclosed version IDs in the audit chain. The bench verified encrypted before and after values, scoped denials, revision fences, safe replay and rollback when the audit checkpoint was missing.
+
+The initial coverage API supports self subscribers. Governed non-self subscriber relationships, guarantor changes and confidential communication instructions remain tracked separately.
