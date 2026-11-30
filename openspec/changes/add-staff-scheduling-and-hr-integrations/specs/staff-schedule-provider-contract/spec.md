@@ -107,6 +107,22 @@ The Gusto adapter SHALL read approved, closed employee timesheets scoped to one 
 - **WHEN** the scheduler confirms the float and Gusto returns an approved, closed 09:12 to 09:20 timesheet
 - **THEN** the revised plan covers the demand and approved attendance leaves two RN-minutes short
 
+### Requirement: OrangeHRM Starter contributes site-scoped raw clock evidence
+
+The Starter adapter SHALL use the employee attendance API for mapped
+employees at the configured site and return canonical clock events with
+their reported offsets resolved to UTC. Starter punches SHALL remain raw
+clock evidence. Roster publication, coverage confirmation, and approved
+worked intervals SHALL come from providers that own those records.
+
+#### Scenario: A closed Starter punch arrives while the float is pending
+
+- **GIVEN** two procedures require two qualified RNs from 09:10 to 09:20 and a callout leaves the replacement pending
+- **WHEN** OrangeHRM Starter returns a pair of raw punches for the float from 09:12 to 09:20
+- **THEN** the raw clock feed shows the punches and the roster gap stays open, with approved attendance unavailable
+- **WHEN** the scheduler confirms the qualified float and the approval provider reports the approved worked intervals
+- **THEN** the original published roster stays frozen, the revised roster meets demand, and the approved attendance leaves two RN-minutes short
+
 #### Scenario: Another employer has an overlapping timesheet
 
 - **GIVEN** two clinic entities have separate Gusto company grants

@@ -27,7 +27,8 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [x] T-12 QuickBooks Time API adapter (share auth/plumbing design with LedgerLinc).
 - [x] T-13 Microsoft Graph Shifts adapter and live QA acceptance (Schedule.Read.All / Schedule.ReadWrite.All, draft and shared shift mapping, and copied shifts without a user ID). [Validation evidence](#t-13-microsoft-teams-shifts-validation-evidence)
 - [x] T-14 Gusto approved-attendance adapter, local conformance and MedxMSO multi-EIN handling. [Validation evidence](#t-14-gusto-validation-evidence)
-- [ ] T-15 OrangeHRM REST adapter; T-16 Horilla adapter; T-17 ADP; T-18 BambooHR; T-19 Odoo; T-20 TimeTrex - built on adoption demand, in build order from design.md section 5.
+- [x] T-15 OrangeHRM Starter REST clock evidence adapter and local conformance. [Validation evidence](#t-15-orangehrm-starter-validation-evidence)
+- [ ] T-16 Horilla, T-17 ADP, T-18 BambooHR, T-19 Odoo, and T-20 TimeTrex adapters, built on adoption demand in the order in design.md section 5.
 
 ### T-12 QuickBooks Time validation evidence
 
@@ -113,6 +114,25 @@ responses.
 timesheet source is visible with a company-scoped demo grant. The local
 test uses a separate scheduler for roster publication and open-shift
 confirmation. [Gusto timesheet API](https://docs.gusto.com/app-integrations/reference/get-companies-company_uuid-time_tracking-time_sheets)
+
+### T-15 OrangeHRM Starter validation evidence
+
+Five local cases passed against loopback responses modeled on Starter
+v5.9.1. RN-01 and RN-02 covered the published roster and RN-03 was the
+float. The two procedures needed two qualified RNs from 09:10 to 09:20,
+totaling 20 RN-minutes. RN-02's callout left a ten-minute gap. The
+float's closed 09:12–09:20 punch pair appeared as raw clock events and
+coverage stayed pending. The synthetic scheduler published RN-03 and
+closed the planned gap while preserving the original roster. As-built
+variance became available after separate synthetic manager approval
+and showed one RN short from 09:10 to 09:12, totaling two RN-minutes.
+The full local suite reported 55 passed and three live integration tests
+skipped. [Starter attendance response fixtures](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmAttendancePlugin/test/fixtures/testcases/EmployeeAttendanceRecordAPITestCases.yaml#L574)
+
+**Live OrangeHRM Starter clock validation remains pending.** Validate
+authentication and punch readback against a Starter instance with
+synthetic workers. Rostero publication and Advanced Attendance Sheet
+approval APIs require separate verification.
 
 ## Companion forks
 
