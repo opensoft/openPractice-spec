@@ -31,7 +31,7 @@ The disposable browser test for revision `71ef8a5` used the same work-email and 
 - [x] 2.2 Test the existing administrator's explicit link and unchanged setup on a disposable site.
 - [x] 2.3 Test the approval requirement and matching invitation before new setup access on a disposable site.
 - [x] 2.4 Register the client in the shared QA realm, configure the hosted site, and repeat the three access cases with synthetic users.
-- [ ] 2.5 Confirm receipt of the hosted Keycloak invitation in the dedicated QA inbox.
+- [x] 2.5 Confirm receipt of the hosted Keycloak invitation in the dedicated QA inbox.
 
 ### Disposable acceptance
 
@@ -45,7 +45,9 @@ On 2026-11-30 (La Paz), [openPractice QA](https://openpractice.opensoft.dev/star
 - **Invited practice administrator.** The operator approved the verified request. The matching Keycloak user accepted the Frappe invitation and opened New Practice with a blank setup. Frappe consumed the invite and linked the new account to the Keycloak identity.
 - **Unapproved identity.** The user could submit an access request, which stayed pending. Practice setup and the invite review queue denied access. Frappe created neither a local account nor an identity link for that user.
 
-QA inbox receipt remains pending. The browser used the link from the exact Frappe mail queue entry, and Frappe marked the invitation Sent. The dedicated QA inbox read returned HTTP 403.
+The 2026-11-30 hosted browser check used the link from the exact Frappe mail queue entry. Frappe marked that invitation Sent. The SMTP sender identity returned HTTP 403 on the Graph inbox read.
+
+On 2026-12-01, a dedicated Exchange application with `Application Mail.ReadBasic` scoped to `openpractice-qa@opensoft.one` received HTTP 200 for the QA inbox and HTTP 403 for a control mailbox. Frappe sent a fresh synthetic Keycloak invite through its scheduled mail queue. The invite arrived in the dedicated QA inbox at 05:04:19 La Paz time. The inbox message and the Frappe queue entry marked Sent had the same Internet Message-ID (SHA-256 `d667729b82cd06965b3081950ca78a7c6ee2c549004a0ca0c461dd396c64ce77`).
 
 ## 3. Future scope
 
