@@ -1,0 +1,57 @@
+## 1. First QA slice
+
+- [x] 1.1 Add the signup requirements and validate the draft with strict OpenSpec.
+- [x] 1.2 Add Start now, email verification and a restricted queue for verified requests.
+- [x] 1.3 Issue the existing Frappe invitation from that queue and route first sign-in to New Practice.
+- [x] 1.4 Test verification, invitation, sign-in and authorization with a synthetic mailbox. Cover duplicate requests, expiry and reissue, replay, an existing User, and operator-only approval.
+- [x] 1.5 Validate on the dedicated QA host with its outgoing mail path, using a controlled mailbox, and record proof that the invited administrator lands on New Practice.
+- [x] 1.6 Verify the shared Next step for new and returning administrators and test native sign-in with the prefilled email.
+
+### Acceptance evidence
+
+On 2026-11-28, the disposable Frappe QA site used a synthetic mailbox and real SMTP to an isolated mail capture service. The browser completed verification, the operator sent a native Frappe invitation, and the invitee set a password, arrived signed in at New Practice, and saved a synthetic office. The run also checked duplicate requests, existing-account behavior, expiry and reissue, replay, operator-only approval, access denials, and the disabled feature flag.
+
+- [GitHub Actions signup acceptance for code revision 0158295](https://github.com/opensoft/openPractice-code/actions/runs/46140893501)
+
+The tested revision is staged in QA ACR as `apps/open-practice:signup-0158295` at digest `sha256:4749b39228ac51df45026b62fe01accd4ab34af2e1d77617b507d998a4a792fd`.
+
+On 2026-11-28, Spaceship DNS and verified HTTPS served `openpractice.opensoft.dev`. The QA edge and workloads applied tenant revision `ad46b15bf324e5d279ecbb161a5bd8cc4b43a09f` from [PR #484](https://github.com/opensoft/Opensoft-Tenant/pull/484). The five PracticeLab deployments ran the staged digest. The site backup and migration completed, including the Signup Request DocType.
+
+The hosted Edge run `05113f0314` verified receipt of both Frappe-generated messages in the dedicated Microsoft 365 QA inbox using a mailbox-scoped Graph handoff for this test. The invitee completed native password setup, landed signed in at `/new-practice`, and saved a synthetic office.
+
+In the assisted run, Exchange rejected Frappe's mailbox-scoped SMTP connection with `535 5.7.3`. Public signup was disabled after that run.
+
+Later on 2026-11-28, the mailbox-scoped Exchange OAuth SMTP retry succeeded. The site-level Frappe scheduler was disabled, so it was enabled on PracticeLab. In hosted run `5add85e14e`, the scheduled Frappe email worker sent both the verification and welcome invite emails as `openpractice-qa@opensoft.one`. Both were read back from the dedicated QA inbox, at 13:36:33 and 13:44:34 La Paz time respectively. Both queue entries showed Sent. The invitee set their password, landed signed in on `/new-practice`, and saved a synthetic office. Public signup remained enabled and `/start` returned HTTP 200. Temporary inbox-reader permissions and the test reader identity were removed.
+
+The disposable browser test for revision `71ef8a5` used the same work-email and Next step for returning and new users. It verified that both see the same instructions, that the native login form receives the entered address in the same tab, and that a returning administrator signs in and opens New Practice. The test also repeated the new-user verification and invitation path. [Shared entry browser test](https://github.com/opensoft/openPractice-code/actions/runs/46182910456)
+
+## 2. Keycloak QA slice
+
+- [x] 2.1 Implement Keycloak sign-in through the shared work email and Next entry.
+- [x] 2.2 Test the existing administrator's explicit link and unchanged setup on a disposable site.
+- [x] 2.3 Test the approval requirement and matching invitation before new setup access on a disposable site.
+- [x] 2.4 Register the client in the shared QA realm, configure the hosted site, and repeat the three access cases with synthetic users.
+- [x] 2.5 Confirm receipt of the hosted Keycloak invitation in the dedicated QA inbox.
+
+### Disposable acceptance
+
+On 2026-11-29, the Keycloak browser step passed against an isolated Frappe site and Keycloak 26.4.7 at code revision `a9c8fd0`. The existing administrator retained their saved setup. A signed-in identity without access could submit a request and was denied the protected APIs. The operator issued an invitation through the test mail queue. A different Keycloak identity was denied and the intended invitee opened New Practice. With public requests paused, the linked administrator still signed in through Keycloak and the legacy password route rejected the linked user. The exact image was staged in QA ACR. [Keycloak browser test](https://github.com/opensoft/openPractice-code/actions/runs/46317646127)
+
+### Hosted acceptance
+
+On 2026-11-30 (La Paz), [openPractice QA](https://openpractice.opensoft.dev/start) used the confidential client `openpractice-qa` in the shared QA `opensoft` realm with its credential from `kv-openpractice-qa`. The five PracticeLab deployments ran code revision `2370d01cd9884dcf37cea3451ef423b6cb301f87` at image digest `sha256:c2aa23d02ff8301447546a0873a8c73f7ff7cc6851c39aa467645668c5fca190`. All three hosted browser checks passed with synthetic users that had no Keycloak administration roles. [QA deployment PR](https://github.com/opensoft/Opensoft-Tenant/pull/497) and [disposable browser CI for the deployed revision](https://github.com/opensoft/openPractice-code/actions/runs/46536774726)
+
+- **Existing practice administrator.** The explicit Keycloak issuer and subject link resolved to the existing Frappe account. Signing in through Work email and Next opened New Practice with the saved office and legal entity unchanged.
+- **Invited practice administrator.** The operator approved the verified request. The matching Keycloak user accepted the Frappe invitation and opened New Practice with a blank setup. Frappe consumed the invite and linked the new account to the Keycloak identity.
+- **Unapproved identity.** The user could submit an access request, which stayed pending. Practice setup and the invite review queue denied access. Frappe created neither a local account nor an identity link for that user.
+
+The 2026-11-30 hosted browser check used the link from the exact Frappe mail queue entry. Frappe marked that invitation Sent. The SMTP sender identity returned HTTP 403 on the Graph inbox read.
+
+On 2026-12-01, a dedicated Exchange application with `Application Mail.ReadBasic` scoped to `openpractice-qa@opensoft.one` received HTTP 200 for the QA inbox and HTTP 403 for a control mailbox. Frappe sent a fresh synthetic Keycloak invite through its scheduled mail queue. The invite arrived in the dedicated QA inbox at 05:04:19 La Paz time. The inbox message and the Frappe queue entry marked Sent had the same Internet Message-ID (SHA-256 `d667729b82cd06965b3081950ca78a7c6ee2c549004a0ca0c461dd396c64ce77`).
+
+## 3. Future scope
+
+- [ ] 3.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
+- [ ] 3.2 Resolve and specify identity provider, MFA and recovery, staff invitation, lifecycle, and subscription ownership.
+- [ ] 3.3 Resolve and specify assisted claiming, transfer, revocation, audit, and practice-scoped activation gates alongside `add-practice-onboarding`.
+- [ ] 3.4 Record owner ratification for the exact agreed revision before creating a governed Speckit feature.
