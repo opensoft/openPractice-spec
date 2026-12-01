@@ -30,7 +30,8 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [x] T-15 OrangeHRM Starter REST clock evidence adapter and local conformance. [Validation evidence](#t-15-orangehrm-starter-validation-evidence)
 - [x] T-16 Horilla validated-attendance REST adapter and local conformance. [Validation evidence](#t-16-horilla-validation-evidence)
 - [x] T-17 ADP Workforce Now Team Time Cards adapter and local conformance. [Validation evidence](#t-17-adp-workforce-now-validation-evidence)
-- [ ] T-18 BambooHR, T-19 Odoo, and T-20 TimeTrex adapters, built on adoption demand in the order in design.md section 5.
+- [x] T-18 BambooHR scheduling and approved attendance adapter and local conformance. [Validation evidence](#t-18-bamboohr-validation-evidence)
+- [ ] T-19 Odoo and T-20 TimeTrex adapters, built on adoption demand in the order in design.md section 5.
 
 ### T-12 QuickBooks Time validation evidence
 
@@ -186,6 +187,32 @@ suite finished with 78 passed and three live integration tests skipped.
 organization-scoped Team Time Cards entitlement, mutual TLS, manager
 approval and site allocations with synthetic staff. RUN scheduling and
 approved-attendance readback remain unverified.
+
+### T-18 BambooHR validation evidence
+
+Nine local cases exercised BambooHR Scheduling and Time Tracking response
+schemas through the shared staffing conformance suite. RN-01 and RN-02
+covered the frozen published roster, and RN-03 was the float. The two
+procedures required two qualified RNs and 20 RN-minutes from 09:10 to 09:20.
+Pending claims and unpublished float assignments left one RN short for
+all ten minutes. An approved claim plus the qualified float's published
+assignment closed the planned gap and preserved the original roster.
+The float's unapproved timesheet supplied no worked time. After approval,
+the 09:12 arrival left one RN short through 09:12, totaling two RN-minutes.
+
+The suite also checked qualification, pagination, a lost create response,
+a rejected create followed by a retry, an approval change during readback,
+concurrent roster reads, and retention of approved work after roster
+removal. It withheld open, unlinked and conflicting clock entries from
+approved work. The full local suite finished with 127 passed and three
+live integration cases skipped.
+[BambooHR public OpenAPI](https://documentation.bamboohr.com/docs/postman-collection)
+
+**Live BambooHR validation remains pending.** Use a tenant with Scheduling,
+Open Shifts and Time Tracking enabled. Verify that a scheduling manager
+can approve the float claim, that the approval appears with the published
+assignee, and that a genuinely approved timesheet returns the 09:12 clock
+entry with its scheduling shift ID.
 
 ## Companion forks
 

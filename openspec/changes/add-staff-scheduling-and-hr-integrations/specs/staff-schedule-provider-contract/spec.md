@@ -196,3 +196,34 @@ Reconciliation SHALL preserve the scheduler's snapshots and coverage links.
 - **THEN** coverage stays pending and the float's timecard supplies no approved worked time
 - **WHEN** the scheduler publishes the float and ADP reports manager approval of the 09:12 to 09:20 work pair
 - **THEN** the original roster stays frozen, the revised roster covers demand, and approved attendance leaves two RN-minutes short
+
+### Requirement: BambooHR publication and approval govern staffing evidence
+
+The BambooHR adapter SHALL freeze the first published roster for the
+configured site and schedule and append revisions for published changes.
+Coverage SHALL stay pending until the published shift includes a qualified
+assignee with an approved claim who covers the request's full window.
+Approved work SHALL come from closed entries on approved timesheets and
+be attributed using the employee's assignment on the referenced shift.
+
+#### Scenario: BambooHR confirms the float and approves the late arrival
+
+- **GIVEN** two procedures require two qualified RNs from 09:10 to 09:20 and one of the two scheduled RNs calls out
+- **WHEN** an open shift is posted and the float's claim is pending or the float is absent from the published assignment
+- **THEN** coverage stays pending and the revised roster shows one qualified RN short for ten minutes
+- **WHEN** BambooHR returns the approved claim and the qualified float on the published assignment
+- **THEN** the revised roster covers demand and the frozen roster preserves the two original assignments
+- **WHEN** BambooHR returns approved attendance for the first RN and the float's closed 09:12 to 09:20 clock entry
+- **THEN** approved attendance shows one qualified RN short from 09:10 to 09:12, totaling two RN-minutes
+
+#### Scenario: An open-shift create response is lost
+
+- **GIVEN** a coverage request has reserved its correlation reference and BambooHR may already have created the shift
+- **WHEN** the caller retries the same request
+- **THEN** the adapter searches the scoped schedule for the matching shift and never creates a second shift for the uncertain request
+
+#### Scenario: Previously approved work outlasts an assignment
+
+- **GIVEN** a captured published shift is the source of a closed clock entry on an approved BambooHR timesheet
+- **WHEN** a published roster revision removes the employee from that shift
+- **THEN** approved attendance still credits the interval at its original site while the timesheet remains approved
