@@ -1,0 +1,22 @@
+# MVP Patient Portal Governance and Handoff
+
+The OpenSpec checklist records governance, acceptance, and the handoff.
+The single Speckit feature owns executable implementation tasks.
+
+## 1. Review and Ratification
+
+- [ ] 1.1 Confirm the registry list or search results and detail view contracts, invitation authority, permitted channels, identity verification and recovery. Record accepted requirements and evidence for PP-01 and PP-02.
+- [ ] 1.2 Confirm the owning scheduling actions and exceptions, the billing projection and document authority, processor checkout, and both guest-link contracts. Record the accepted source revisions, release dependencies, and handling of unavailable workflows for PP-03 through PP-08.
+- [x] 1.3 Run strict validation on the exact proposal revision and record the result and the owner's decision in [owner-ratification.md](owner-ratification.md).
+
+## 2. Speckit Handoff
+
+- [ ] 2.1 After ratification, create one Speckit feature covering PP-01 through PP-08. Carry forward the staff and patient journeys, the roadmap decision, and the dependency and acceptance evidence.
+- [ ] 2.2 At planning, verify the Constitution Check and complete the security review for staff invitations, record and practice scope, guest links, downloads, payment confirmation and log hygiene. Use synthetic patient and payment fixtures.
+
+## 3. MVP Acceptance
+
+- [ ] 3.1 Accept evidence that staff can invite from both entry points and that expiry, reissue, revocation, restricted channels and shared contacts preserve the correct patient scope.
+- [ ] 3.2 Accept signed-in evidence for the balance and confirmed payment, next appointment and all appointment actions, visit preparation and calendar download, issued statements and receipts, accessible practice help, and the HealthLinc link. Verify capacity races, retries, cancellation history, and billing scope using the integrated scheduler and payment workflows.
+- [ ] 3.3 Accept both account-free visit and payment journeys with signed-in portal access disabled and no HealthLinc account. Record the result alongside the signed-in MVP acceptance.
+- [ ] 3.4 Reconcile the approved spec with feature evidence and verify the merged leg revisions and assembly pins before archival.
