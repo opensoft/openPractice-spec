@@ -56,6 +56,66 @@ Value flows left to right (access feeds billing events, events reach payers); op
 - [Synthesis: Operations And Intelligence](openpractice-feature-list-synthesis-operations-and-intelligence.md) — worked queues whose SLAs feed versioned, open metric semantics.
 - [Synthesis: Platform And Trust](openpractice-feature-list-synthesis-platform-and-trust.md) — the portable trust plane amplifying every other cluster.
 
+## Patient Portal
+
+Provide a basic openPractice web portal for patients to manage their appointments
+and see what they owe. Include an **Open HealthLinc** link to the full patient
+app. Patients can use the web portal without installing HealthLinc. The
+signed-in portal is part of the MVP. See the
+[OpenSpec proposal](../../openspec/changes/add-mvp-patient-portal/proposal.md).
+
+Authorized staff can select **Invite to portal** from the patient list or
+search results and from the patient detail screen. Both entry points use the
+same invitation and identity verification process for the registry patient.
+
+### Signed-in web portal
+
+- **Account balance** — show the current patient-responsibility balance, a short
+  explanation of what is owed, and a **Pay now** action that uses the Patient
+  Money View payment flow.
+- **Next appointment** — show the date, time and time zone, practitioner,
+  location or visit modality, and current status.
+- **Manage appointments** — let verified patients book eligible slots, view their
+  appointments, reschedule, and cancel under the practice's scheduling rules.
+  Show whether a request is pending staff review or confirmed. Keep the existing
+  booking until a replacement is confirmed, and retain cancellation history for
+  the practice. Offer staff assistance when self-service is unavailable. Use the
+  [openPractice scheduling workflow](openpractice-feature-list-scheduling-and-access.md)
+  for availability, eligibility, appointment changes, and audit history.
+
+### Included in the MVP
+
+- **Visit instructions and tasks** — show where to go, when to arrive, and what
+  to bring. Link to the existing previsit task list when one is available. Let
+  patients add a confirmed appointment to their calendar.
+- **Statements and receipts** — let patients view or download their existing
+  statements and payment receipts.
+- **Practice help** — make the scheduling and billing contact options easy to
+  find. Keep the web experience mobile-friendly and accessible, with phone
+  assistance for patients who need it.
+
+### HealthLinc and the openPractice MVP gateway
+
+[HealthLinc](openpractice-feature-list-healthlinc-app-onboarding.md) is the full
+patient app. Its roadmap owns the richer experience, including messaging and
+clinical features supplied by openChart or another connected EHR. The proposed
+[openPractice MVP gateway](../../openspec/changes/define-patient-gateway-and-escalation/proposal.md)
+covers verified account linking, access checks, administrative inquiry routing,
+and clinical escalation to openChart. The portal uses openPractice scheduling
+and billing workflows directly. Appointment and payment operations through
+HealthLinc are deferred beyond
+[gateway 1.0](../../openspec/changes/define-patient-gateway-and-escalation/specs/patient-app-gateway/spec.md#requirement-pg-12-gateway-10-covers-the-mvp-set-and-appointments-and-payments-come-later).
+
+### Beta without an account
+
+- **Visit task list** — patients can use a visit-specific URL to see and complete
+  available tasks. Staff can help or complete the tasks on their behalf.
+  [Beta slice 1](openpractice-small-practice-beta-scope-and-sequencing.md#slice-1--the-door-phone-fax-the-pile-and-a-booked-billable-appointment)
+- **Patient Money View** — patients can follow a texted link to see what they
+  owe, why they owe it, and pay. This flow works independently of the signed-in
+  portal and the HealthLinc gateway.
+  [Beta slice 2](openpractice-small-practice-beta-scope-and-sequencing.md#slice-2--money-at-the-desk-self-pay-the-good-faith-estimate-and-the-pay-link)
+
 ## How it fits
 
 openPractice's ratified constitution (.specify/memory/constitution.md v1.0.0) already mandates HIPAA-by-design, security review gates, test-first development, clinical-boundary discipline, versioned integration contracts, and deployment portability — this feature list extends those principles into concrete competitive scope rather than inventing new governance. Enterprise patterns inform targets; no incumbent implementation code is consulted or copied. Frappe's DocType/workflow backbone supplies the extension path incumbents gatekeep, and the ideation lifecycle routes these packets toward OpenSpec proposals when staged.
