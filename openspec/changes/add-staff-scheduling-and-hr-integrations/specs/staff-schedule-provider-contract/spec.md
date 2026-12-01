@@ -179,3 +179,20 @@ unresolved references even when nothing qualifies for worked credit.
 - **GIVEN** a validated attendance row changes while the adapter is reading attendance
 - **WHEN** the second read observes the changed row at the same collection size
 - **THEN** the adapter reports an unavailable feed
+
+### Requirement: ADP Workforce Now credits manager-approved time pairs
+
+The ADP adapter SHALL reconcile complete Workforce Now Team Time Cards
+for one organization and pay period. It SHALL credit processed,
+manager-approved closed work time pairs within any approval cutoff and
+attribute them to an unambiguous entry allocation. Uncertain duration,
+breaks, exceptions and conflicting pairs SHALL remain unresolved.
+Reconciliation SHALL preserve the scheduler's snapshots and coverage links.
+
+#### Scenario: The manager approves the float's timecard after publication
+
+- **GIVEN** a callout leaves one qualified RN short from 09:10 to 09:20 and the float's ADP timecard has employee approval
+- **WHEN** openPractice reconciles without a published replacement
+- **THEN** coverage stays pending and the float's timecard supplies no approved worked time
+- **WHEN** the scheduler publishes the float and ADP reports manager approval of the 09:12 to 09:20 work pair
+- **THEN** the original roster stays frozen, the revised roster covers demand, and approved attendance leaves two RN-minutes short

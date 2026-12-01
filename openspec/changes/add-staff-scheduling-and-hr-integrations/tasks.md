@@ -29,7 +29,8 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [x] T-14 Gusto approved-attendance adapter, local conformance and MedxMSO multi-EIN handling. [Validation evidence](#t-14-gusto-validation-evidence)
 - [x] T-15 OrangeHRM Starter REST clock evidence adapter and local conformance. [Validation evidence](#t-15-orangehrm-starter-validation-evidence)
 - [x] T-16 Horilla validated-attendance REST adapter and local conformance. [Validation evidence](#t-16-horilla-validation-evidence)
-- [ ] T-17 ADP, T-18 BambooHR, T-19 Odoo, and T-20 TimeTrex adapters, built on adoption demand in the order in design.md section 5.
+- [x] T-17 ADP Workforce Now Team Time Cards adapter and local conformance. [Validation evidence](#t-17-adp-workforce-now-validation-evidence)
+- [ ] T-18 BambooHR, T-19 Odoo, and T-20 TimeTrex adapters, built on adoption demand in the order in design.md section 5.
 
 ### T-12 QuickBooks Time validation evidence
 
@@ -163,6 +164,28 @@ with synthetic workers.
 After the code and spec legs merge, promote their exact merge commits
 with a separate assembly PR that moves both gitlinks, commit and digest
 pins, and any workflow SHA references together.
+
+### T-17 ADP Workforce Now validation evidence
+
+Six local cases passed against Workforce Now Team Time Cards-shaped
+responses. RN-01 and RN-02 covered the original roster, and RN-03 was
+the float. Demand was two qualified RNs from 09:10 to 09:20, totaling
+20 RN-minutes. The callout left ten RN-minutes uncovered until the
+synthetic scheduler published the float, preserving the original roster.
+The float's employee-approved timecard supplied no worked time.
+The synthetic ADP manager-approved timecard for the 09:12 arrival
+left one RN short from 09:10 to 09:12, totaling two RN-minutes.
+
+Other cases covered partial approval, breaks and duration-only entries,
+exceptions, ambiguous sites, cross-site overlaps, zero local coverage,
+incomplete collections and authorization failures. The full local
+suite finished with 78 passed and three live integration tests skipped.
+[Team Time Cards API contract](https://api-library-marketplace.adp.com/hcm-offrg-wfn/time/team-time-cards/v2/team-time-cards-swagger_v2-merged.json)
+
+**Live ADP Workforce Now validation remains pending.** Verify the
+organization-scoped Team Time Cards entitlement, mutual TLS, manager
+approval and site allocations with synthetic staff. RUN scheduling and
+approved-attendance readback remain unverified.
 
 ## Companion forks
 
