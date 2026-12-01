@@ -68,7 +68,7 @@ Five open source and five commercial, selected for US medical-practice relevance
 |---|---|---|---|
 | 6 | Microsoft D365 HR + Shifts | Master, skills/certs, PTO, roster, clock | Enterprise anchor. Shifts: Graph API `/teams/{id}/schedule`, Schedule.Read.All / Schedule.ReadWrite.All, draft vs shared shift states (maps to as-designed vs as-revised), open shifts with cross-team sharing, time clock. D365 HR: multi-legal-entity worker master with skills and certifications; one deployment holds all MedxMSO clinics. |
 | 7 | QuickBooks Workforce/Time | Roster, clock, PTO, profiles (Elite) | Largest US small-business payroll footprint; scheduling rebuilt inside QBO (2026-08); GPS time clock; shares auth and plumbing with LedgerLinc. |
-| 8 | BambooHR | Master, PTO, onboarding, documents | HR-first pick for small practices; commonly paired with Gusto/ADP/QuickBooks payroll. |
+| 8 | BambooHR | Published shifts, open-shift claims, and approved timesheets | T-18 reads native Scheduling and Time Tracking for one site. |
 | 9 | Gusto | Master (payroll-centric), PTO, time | Most-used HR platform for 1-50-employee US businesses; multi-EIN support matches the multi-clinic MSO legal structure. |
 | 10 | ADP Workforce Now and RUN | Workforce Now team timecards and assigned schedules. RUN payroll import. | T-17 targets the documented Workforce Now attendance contract. RUN staffing API verification remains pending. |
 
@@ -246,6 +246,32 @@ allocation to a single site. Withhold entries with break data or
 exceptions, duration-only work and unknown allocations. Detect overlaps
 across mapped sites before selecting the requested site's work. Retain
 verified zero local work when the approved time belongs to another site.
+
+### BambooHR scheduling and attendance adapter
+
+Scope one BambooHR company, schedule, site, bounded period and configured
+employee mapping. Freeze the first observed published roster and record
+later published assignments as revisions. Open-shift posts create a
+claimable published shift with manager approval required. The shift name
+carries an opaque correlation ID. An uncertain create response is recovered
+by reading the same schedule for that ID before linking the provider shift.
+Coverage requires the approved claim and the eligible employee on that
+shift's current published assignment.
+[List Shifts](https://documentation.bamboohr.com/reference/scheduling-list-shifts) ·
+[Create Shift](https://documentation.bamboohr.com/reference/scheduling-create-shift) ·
+[Approve a Shift Claim](https://documentation.bamboohr.com/reference/scheduling-approve-shift-claim)
+
+Read closed clock entries for approved timesheets and verify the approval
+again after reading the clock rows. Attribute work only when the clock
+entry names a captured shift assigned to the same employee. Use only the
+overlap with that assignment and the reporting window. Keep unknown or
+conflicting clock intervals unresolved and retain approved work when a
+later roster revision removes the assignment. Worker qualifications are
+configured for the integration. BambooHR remains responsible for decisions
+on claims and timesheet approval.
+[List Timesheets](https://documentation.bamboohr.com/reference/list-timesheets) ·
+[Approve Timesheet](https://documentation.bamboohr.com/reference/approve-timesheet) ·
+[List Clock Entries](https://documentation.bamboohr.com/reference/list-clock-entries)
 
 ## 6. Companion forks: openHR and openBooks
 
