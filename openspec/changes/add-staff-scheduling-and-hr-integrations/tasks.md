@@ -31,7 +31,8 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [x] T-16 Horilla validated-attendance REST adapter and local conformance. [Validation evidence](#t-16-horilla-validation-evidence)
 - [x] T-17 ADP Workforce Now Team Time Cards adapter and local conformance. [Validation evidence](#t-17-adp-workforce-now-validation-evidence)
 - [x] T-18 BambooHR scheduling and approved attendance adapter and local conformance. [Validation evidence](#t-18-bamboohr-validation-evidence)
-- [ ] T-19 Odoo and T-20 TimeTrex adapters, built on adoption demand in the order in design.md section 5.
+- [x] T-19 Odoo Community HR attendance adapter and local conformance. [Validation evidence](#t-19-odoo-community-hr-validation-evidence)
+- [ ] T-20 TimeTrex adapter, built on adoption demand in the order in design.md section 5.
 
 ### T-12 QuickBooks Time validation evidence
 
@@ -213,6 +214,31 @@ Open Shifts and Time Tracking enabled. Verify that a scheduling manager
 can approve the float claim, that the approval appears with the published
 assignee, and that a genuinely approved timesheet returns the 09:12 clock
 entry with its scheduling shift ID.
+
+### T-19 Odoo Community HR validation evidence
+
+Nine local cases exercised Community 19.0 JSON-2 attendance response shapes
+through the shared staffing conformance suite. RN-01 and RN-02 covered the
+original published roster, and RN-03 was the float. The overlapping
+procedures required two qualified RNs from 09:10 to 09:20, totaling
+20 RN-minutes. The callout left one RN short for all ten minutes. Closed
+punches and native overtime approval supplied no approved work. The
+scheduler's confirmed float closed the planned gap and preserved the
+original roster. A separate HR approval of the float's 09:12 arrival left
+two RN-minutes short from 09:10 to 09:12.
+
+The suite also checked company isolation, breaks, cross-site conflicts,
+overnight clipping, technical and automatic check-outs, clock corrections,
+approval withdrawal, read limits, and provider failures. The full local
+suite finished with 137 passes and three live skips.
+[Odoo 19 JSON-2 API](https://www.odoo.com/documentation/19.0/developer/misc/api/odoo.html) ·
+[Community attendance model](https://github.com/odoo/odoo/blob/db70cb108c4f57f264867b6f90949df4470b6d6b/addons/hr_attendance/models/hr_attendance.py#L39-L85)
+
+**Live Odoo Community HR validation remains pending.** Verify a self-hosted
+Community 19.0 installation with the Attendances module, a read-authorized
+API key, the scheduler's published and revised evidence, and a complete
+export from the authorized HR approver. Use synthetic staff to check
+company isolation, the 09:12 approval, and approval withdrawal.
 
 ## Companion forks
 
