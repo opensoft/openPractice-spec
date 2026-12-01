@@ -70,7 +70,7 @@ Five open source and five commercial, selected for US medical-practice relevance
 | 7 | QuickBooks Workforce/Time | Roster, clock, PTO, profiles (Elite) | Largest US small-business payroll footprint; scheduling rebuilt inside QBO (2026-08); GPS time clock; shares auth and plumbing with LedgerLinc. |
 | 8 | BambooHR | Master, PTO, onboarding, documents | HR-first pick for small practices; commonly paired with Gusto/ADP/QuickBooks payroll. |
 | 9 | Gusto | Master (payroll-centric), PTO, time | Most-used HR platform for 1-50-employee US businesses; multi-EIN support matches the multi-clinic MSO legal structure. |
-| 10 | ADP RUN | Master, PTO, time, HR packages | Most entrenched payroll inside US medical practices. |
+| 10 | ADP Workforce Now and RUN | Workforce Now team timecards and assigned schedules. RUN payroll import. | T-17 targets the documented Workforce Now attendance contract. RUN staffing API verification remains pending. |
 
 Bench (swap candidates): Deputy, Homebase, Connecteam (scheduling-first, disproportionately healthcare); HR for Health / CEDR (healthcare credential tracking); Rippling; UKG Ready; Paychex.
 
@@ -216,6 +216,36 @@ references even if no worked segments qualify.
 [Attendance filters](https://github.com/horilla/horilla-hr/blob/2.4.0/attendance/filters.py#L657-L675) ·
 [Pagination limits](https://github.com/horilla/horilla-hr/blob/2.4.0/horilla_api/api_methods/base/pagination.py) ·
 [Attendance uniqueness](https://github.com/horilla/horilla-hr/blob/2.4.0/attendance/models.py#L437-L446)
+
+### ADP Workforce Now attendance adapter
+
+Workforce Now's Work Schedule Day API exposes assigned shifts and their
+date and time boundaries at `/time/v1/work-schedules` and
+`/time/v1/workers/{associateOID}/work-schedules`. The reviewed response
+does not establish a frozen publication history or an approved open-shift
+claim. T-17 accepts published and revised evidence from the scheduler.
+The RUN Pay Data Input API describes payroll import. A RUN API for reading
+assigned shifts and approved exact attendance remains unverified.
+[Workforce Now schedule guide](https://marketplace-cdn.adp.com/dev-portal/pdf/protected/Time_and_Labor_Management_%28TLM%29_Work_Schedule_Day_API_Guide_for_ADP_Workforce_Now_chapter_6#page=4) ·
+[RUN payroll data input guide](https://marketplace-cdn.adp.com/dev-portal/pdf/protected/Payroll_Data_Input_API_Guide_for_RUN_Powered_by_ADP#page=6)
+
+Read the manager's Workforce Now Team Time Cards with `$expand=dayEntries`
+and the configured pay-period start. Use the tenant team filter and a
+connection scoped to one organization, with the `timeSheet.read`
+entitlement, a bearer token and mutual TLS. Require a complete response
+for the selected period. The adapter treats truncated responses as
+unavailable. Map only known associate and position IDs.
+[Team Time Cards guide](https://marketplace-cdn.adp.com/dev-portal/pdf/protected/Team_Time_Cards_API_Guide_for_ADP_Workforce_Now#page=5) ·
+[ADP Team Time Cards API contract](https://api-library-marketplace.adp.com/hcm-offrg-wfn/time/team-time-cards/v2/team-time-cards-swagger_v2-merged.json)
+
+A processed card's `reviewStatusCode.codeValue` distinguishes
+`ManagerApproved` from `EmployeeApproved`. Credit a closed work
+time pair only within any stated partial-approval cutoff and when its
+reported duration equals its offset-aware span. Map the entry's labor
+allocation to a single site. Withhold entries with break data or
+exceptions, duration-only work and unknown allocations. Detect overlaps
+across mapped sites before selecting the requested site's work. Retain
+verified zero local work when the approved time belongs to another site.
 
 ## 6. Companion forks: openHR and openBooks
 
