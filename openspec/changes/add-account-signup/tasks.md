@@ -30,9 +30,22 @@ The disposable browser test for revision `71ef8a5` used the same work-email and 
 - [x] 2.1 Implement Keycloak sign-in through the shared work email and Next entry.
 - [x] 2.2 Test the existing administrator's explicit link and unchanged setup on a disposable site.
 - [x] 2.3 Test the approval requirement and matching invitation before new setup access on a disposable site.
-- [ ] 2.4 Register the client in the shared QA realm, configure the hosted site, and repeat the three access cases with synthetic users.
+- [x] 2.4 Register the client in the shared QA realm, configure the hosted site, and repeat the three access cases with synthetic users.
+- [ ] 2.5 Confirm receipt of the hosted Keycloak invitation in the dedicated QA inbox.
 
-On 2026-11-29, the Keycloak browser step passed against an isolated Frappe site and Keycloak 26.4.7 at code revision `a9c8fd0`. The existing administrator retained their saved setup. A signed-in identity without access could submit a request and was denied the protected APIs. The operator issued an invitation through the test mail queue. A different Keycloak identity was denied and the intended invitee opened New Practice. With public requests paused, the linked administrator still signed in through Keycloak and the legacy password route rejected the linked user. The exact image was staged in QA ACR. Hosted activation awaits the broker client and its authorized credential handoff. [Keycloak browser test](https://github.com/opensoft/openPractice-code/actions/runs/46317646127)
+### Disposable acceptance
+
+On 2026-11-29, the Keycloak browser step passed against an isolated Frappe site and Keycloak 26.4.7 at code revision `a9c8fd0`. The existing administrator retained their saved setup. A signed-in identity without access could submit a request and was denied the protected APIs. The operator issued an invitation through the test mail queue. A different Keycloak identity was denied and the intended invitee opened New Practice. With public requests paused, the linked administrator still signed in through Keycloak and the legacy password route rejected the linked user. The exact image was staged in QA ACR. [Keycloak browser test](https://github.com/opensoft/openPractice-code/actions/runs/46317646127)
+
+### Hosted acceptance
+
+On 2026-11-30 (La Paz), [openPractice QA](https://openpractice.opensoft.dev/start) used the confidential client `openpractice-qa` in the shared QA `opensoft` realm with its credential from `kv-openpractice-qa`. The five PracticeLab deployments ran code revision `2370d01cd9884dcf37cea3451ef423b6cb301f87` at image digest `sha256:c2aa23d02ff8301447546a0873a8c73f7ff7cc6851c39aa467645668c5fca190`. All three hosted browser checks passed with synthetic users that had no Keycloak administration roles. [QA deployment PR](https://github.com/opensoft/Opensoft-Tenant/pull/497) and [disposable browser CI for the deployed revision](https://github.com/opensoft/openPractice-code/actions/runs/46536774726)
+
+- **Existing practice administrator.** The explicit Keycloak issuer and subject link resolved to the existing Frappe account. Signing in through Work email and Next opened New Practice with the saved office and legal entity unchanged.
+- **Invited practice administrator.** The operator approved the verified request. The matching Keycloak user accepted the Frappe invitation and opened New Practice with a blank setup. Frappe consumed the invite and linked the new account to the Keycloak identity.
+- **Unapproved identity.** The user could submit an access request, which stayed pending. Practice setup and the invite review queue denied access. Frappe created neither a local account nor an identity link for that user.
+
+QA inbox receipt remains pending. The browser used the link from the exact Frappe mail queue entry, and Frappe marked the invitation Sent. The dedicated QA inbox read returned HTTP 403.
 
 ## 3. Future scope
 
