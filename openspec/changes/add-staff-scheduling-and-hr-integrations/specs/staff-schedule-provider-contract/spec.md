@@ -227,3 +227,27 @@ be attributed using the employee's assignment on the referenced shift.
 - **GIVEN** a captured published shift is the source of a closed clock entry on an approved BambooHR timesheet
 - **WHEN** a published roster revision removes the employee from that shift
 - **THEN** approved attendance still credits the interval at its original site while the timesheet remains approved
+
+### Requirement: Odoo Community work requires current attendance approval
+
+The Odoo Community adapter SHALL preserve externally published rosters
+and confirmed coverage links. It SHALL credit closed attendance only
+when approval matches the company, employee, attendance row, current
+version and clock span. Use explicit worked intervals for site and break
+attribution. Extra-hours approval alone SHALL supply no approved work.
+
+#### Scenario: The scheduler confirms the float and HR approves the late arrival
+
+- **GIVEN** one RN calls out from a frozen roster for two overlapping procedures from 09:10 to 09:20
+- **WHEN** Odoo returns the float's closed punch and overtime approval while the scheduler has yet to confirm a replacement
+- **THEN** coverage stays pending and the Odoo punch supplies no approved worked interval
+- **WHEN** the scheduler publishes the qualified float and an authorized HR approver signs off on the 09:12 to 09:20 work interval
+- **THEN** the revised roster meets planned demand, the frozen roster stays intact, and approved attendance leaves two RN-minutes short
+
+#### Scenario: A clock correction or approval withdrawal changes the evidence
+
+- **GIVEN** an Odoo attendance row has a current approval with its exact clock timestamps and record version
+- **WHEN** the source row changes or the approval is withdrawn
+- **THEN** the adapter withholds the affected worked interval
+- **WHEN** the change occurs during reconciliation and is observed in only one of its two reads
+- **THEN** the adapter reports the reconciliation as unavailable

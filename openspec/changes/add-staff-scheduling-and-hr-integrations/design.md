@@ -59,7 +59,7 @@ Five open source and five commercial, selected for US medical-practice relevance
 | 1 | Frappe HRMS (openHR fork) | GPL-3.0 (verified `license.txt`) | Master, skills, PTO, roster, clock | Primary reference implementation. Shift Type/Assignment/Schedule/Location/Request doctypes, Roster grid with drag-and-drop and swap, mobile geolocation check-in -> auto-attendance, Employee Skill Map, staffing plans. v16.60.0 released 2026-11-17. |
 | 2 | OrangeHRM Starter | GPL-3.0 | Master, PTO, time tracking, attendance | Most-established open-source HR; REST API; largest installed base. No rostering in Starter (Rostero is a separate commercial product). |
 | 3 | Horilla | LGPL-2.1 | Master, PTO, payroll, training, validated attendance | T-16 reads validated attendance with separate approval and site evidence. Published rosters are available in the web UI. |
-| 4 | Odoo Community HR | LGPL-3.0 | Master, time off, attendance, recruitment | Huge ecosystem; payroll and GPS attendance are Enterprise-only. |
+| 4 | Odoo Community HR | LGPL-3.0 | Master, time off, attendance, recruitment | T-19 reads Community attendance and reconciles it with separate HR approval and published roster evidence. |
 | 5 | TimeTrex Community | Open source CE | Roster, clock, payroll (US/Canada) | Deepest open-source scheduling/time-clock engine; thin as HR master; adapter targets roster + attendance feeds. |
 
 ### Commercial
@@ -272,6 +272,39 @@ on claims and timesheet approval.
 [List Timesheets](https://documentation.bamboohr.com/reference/list-timesheets) ·
 [Approve Timesheet](https://documentation.bamboohr.com/reference/approve-timesheet) ·
 [List Clock Entries](https://documentation.bamboohr.com/reference/list-clock-entries)
+
+### Odoo Community HR attendance adapter
+
+Community 19.0 exposes recurring working hours, including weekday, time
+and week pattern, through its resource calendar. These describe expected
+availability. T-19 uses published rosters and confirmed replacements from
+a separate scheduler. Odoo's Planning app is outside the Community
+integration.
+[Community working-calendar model](https://github.com/odoo/odoo/blob/db70cb108c4f57f264867b6f90949df4470b6d6b/addons/resource/models/resource_calendar_attendance.py) ·
+[Odoo editions](https://www.odoo.com/page/editions)
+
+Use JSON-2 `search_read` with a read-authorized API key, a database, one
+company, and mapped employee IDs. Read the attendance ID, employee ID,
+UTC punch timestamps, computed worked hours, write timestamp, and punch
+modes. Odoo's native approval fields concern extra hours. Require a
+current `openpractice-odoo-approvals/1.0` export from an authorized HR
+approver for whole-attendance reconciliation. Scope it to the exact
+origin, database, and company. Match the employee, attendance ID, clock
+span and `write_date` to the source row. Each segment identifies its site
+and exact worked interval. Check that combined segment duration matches
+Odoo's `worked_hours`, which can account for calendar lunch breaks.
+Withhold open, technical, and automatic clock-outs from approved work.
+[JSON-2 API](https://www.odoo.com/documentation/19.0/developer/misc/api/odoo.html) ·
+[Community overtime fields](https://github.com/odoo/odoo/blob/db70cb108c4f57f264867b6f90949df4470b6d6b/addons/hr_attendance/models/hr_attendance.py#L50-L85) ·
+[Worked-hours calculation](https://github.com/odoo/odoo/blob/db70cb108c4f57f264867b6f90949df4470b6d6b/addons/hr_attendance/models/hr_attendance.py#L160-L198)
+
+Query by clock interval overlap so an earlier check-in stays visible.
+Use a bounded `search_read` collection and verify all mapped employees'
+company membership. Compare two reads of the attendance fields and HR
+approval export under one deadline. An observed change or incomplete
+result makes the feed unavailable. Check conflicts across approved sites
+before crediting the requested site's intervals. Keep scheduler snapshots
+and confirmed coverage links intact.
 
 ## 6. Companion forks: openHR and openBooks
 
