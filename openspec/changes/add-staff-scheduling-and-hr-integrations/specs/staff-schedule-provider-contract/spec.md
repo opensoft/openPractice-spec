@@ -251,3 +251,28 @@ attribution. Extra-hours approval alone SHALL supply no approved work.
 - **THEN** the adapter withholds the affected worked interval
 - **WHEN** the change occurs during reconciliation and is observed in only one of its two reads
 - **THEN** the adapter reports the reconciliation as unavailable
+
+### Requirement: TimeTrex staffing requires confirmed scheduling and supervisor authorization
+
+The TimeTrex adapter SHALL read scoped Working assignments and preserve
+the scheduler's published and revised evidence. It SHALL credit closed
+punch pairs that match the employee, branch and exact interval on a
+Worked row with current supervisor authorization.
+
+#### Scenario: The scheduler confirms the float and a supervisor authorizes attendance
+
+- **GIVEN** two procedures require two qualified RNs from 09:10 to 09:20 and an RN calls out
+- **WHEN** TimeTrex returns an open slot or a float assignment before scheduler confirmation
+- **THEN** coverage stays pending and the revised roster shows one qualified RN short for ten minutes
+- **WHEN** the scheduler confirms the qualified float from the TimeTrex assignment
+- **THEN** the revised roster covers demand and the published roster still has both original assignments
+- **WHEN** a supervisor authorizes the float's timesheet and the exact worked interval starts at 09:12
+- **THEN** approved attendance shows a two-RN-minute shortfall
+
+#### Scenario: The punch evidence is corrected or loses authorization
+
+- **GIVEN** a verified timesheet and supervisor decision support a closed punch pair
+- **WHEN** its authorization is withdrawn or the source punch or worked total changes after approval
+- **THEN** the adapter withholds the affected interval
+- **WHEN** two reads during reconciliation disagree or a provider collection is incomplete
+- **THEN** the adapter reports the feed as unavailable

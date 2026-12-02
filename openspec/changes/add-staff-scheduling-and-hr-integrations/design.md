@@ -60,7 +60,7 @@ Five open source and five commercial, selected for US medical-practice relevance
 | 2 | OrangeHRM Starter | GPL-3.0 | Master, PTO, time tracking, attendance | Most-established open-source HR; REST API; largest installed base. No rostering in Starter (Rostero is a separate commercial product). |
 | 3 | Horilla | LGPL-2.1 | Master, PTO, payroll, training, validated attendance | T-16 reads validated attendance with separate approval and site evidence. Published rosters are available in the web UI. |
 | 4 | Odoo Community HR | LGPL-3.0 | Master, time off, attendance, recruitment | T-19 reads Community attendance and reconciles it with separate HR approval and published roster evidence. |
-| 5 | TimeTrex Community | Open source CE | Roster, clock, payroll (US/Canada) | Deepest open-source scheduling/time-clock engine; thin as HR master; adapter targets roster + attendance feeds. |
+| 5 | TimeTrex Community | Open source CE | Roster, clock, payroll (US/Canada) | T-20 reads scheduled assignments and supervisor-authorized attendance. |
 
 ### Commercial
 
@@ -305,6 +305,33 @@ approval export under one deadline. An observed change or incomplete
 result makes the feed unavailable. Check conflicts across approved sites
 before crediting the requested site's intervals. Keep scheduler snapshots
 and confirmed coverage links intact.
+
+### TimeTrex Community schedule and attendance adapter
+
+TimeTrex Community v11.3.0 exposes scheduled assignments through
+`APISchedule.getSchedule`. Read Working assignments for mapped employees
+at the configured branch. The scheduler supplies the frozen published
+snapshot, subsequent confirmed revisions, and the coverage request links.
+An open slot or an assignment observed before confirmation supplies no
+confirmed coverage. T-20 uses read-only calls against TimeTrex.
+[TimeTrex JSON API guide](https://coreapi.timetrex.com/workforce-management-api) ·
+[TimeTrex Community source release](https://github.com/timetrex/TimeTrex/releases/tag/v11.3.0)
+
+Read punches and Worked rows from `APIPunch.getPunch` and
+`APIUserDateTotal.getUserDateTotal` for one configured company and pay
+period. Require a verified timesheet and a matching supervisor decision
+from `APIPayPeriodTimeSheetVerify` and `APIAuthorization`. A punch pair
+must agree with the exact boundaries and total seconds of a worked row
+for the same employee, punch control and branch. Respect explicit punch
+gaps for breaks. Withhold transfers, overridden or inconsistent totals,
+and rows edited at or after the approval timestamp. Leave overlaps,
+unknown site attribution, and missing pairs unresolved.
+
+Use a scoped API session cookie and read only the fields needed for
+staffing. Configure the API user's timestamps for UTC to the second.
+Validate the company of every mapped employee and refuse incomplete
+collections. Compare two reads of punch, total, and verification data
+under one deadline to detect changes observed during reconciliation.
 
 ## 6. Companion forks: openHR and openBooks
 

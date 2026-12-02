@@ -32,7 +32,7 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [x] T-17 ADP Workforce Now Team Time Cards adapter and local conformance. [Validation evidence](#t-17-adp-workforce-now-validation-evidence)
 - [x] T-18 BambooHR scheduling and approved attendance adapter and local conformance. [Validation evidence](#t-18-bamboohr-validation-evidence)
 - [x] T-19 Odoo Community HR attendance adapter and local conformance. [Validation evidence](#t-19-odoo-community-hr-validation-evidence)
-- [ ] T-20 TimeTrex adapter, built on adoption demand in the order in design.md section 5.
+- [x] T-20 TimeTrex Community roster readback, approved attendance adapter, and local conformance. [Validation evidence](#t-20-timetrex-community-validation-evidence)
 
 ### T-12 QuickBooks Time validation evidence
 
@@ -239,6 +239,28 @@ Community 19.0 installation with the Attendances module, a read-authorized
 API key, the scheduler's published and revised evidence, and a complete
 export from the authorized HR approver. Use synthetic staff to check
 company isolation, the 09:12 approval, and approval withdrawal.
+
+### T-20 TimeTrex Community validation evidence
+
+Six local cases passed against a loopback fixture based on the vendor's
+Community v11.3.0 JSON API source. RN-01 and RN-02 covered the published
+roster. Demand was two qualified RNs and 20 RN-minutes from 09:10 to 09:20.
+The callout left one RN short for ten minutes. An unassigned shift and
+the float's assignment before scheduler confirmation both left the request
+pending. The scheduler then confirmed RN-03 and preserved the published
+roster. Supervisor authorization of the 09:12 float arrival left two
+RN-minutes short from 09:10 to 09:12.
+
+Other cases covered self-verification, authorization withdrawal, stale or
+inconsistent worked totals, breaks, cross-site overlap, company scope,
+and unavailable or incomplete reads. The full local suite finished with
+143 passes and three live skips.
+[TimeTrex Community source release](https://github.com/timetrex/TimeTrex/releases/tag/v11.3.0)
+
+**Live TimeTrex Community validation remains pending.** Verify a target
+Community installation's JSON API version, company and branch mappings,
+UTC date settings, roster confirmation workflow, and exact worked totals
+against a supervisor-authorized synthetic pay period.
 
 ## Companion forks
 
