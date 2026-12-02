@@ -68,6 +68,14 @@ On 2026-12-02 (La Paz), Flux applied tenant revision `5b795bddbf4122cc4f8d4ac781
 - **Signed-in home.** A synthetic administrator signed in through Keycloak and retained their saved practice setup. Navigating directly to `/` showed the home with **My Practices** and **Practice setup**.
 - **Sign out from the user icon.** The user icon opened a menu with **Sign out** on Home and New Practice. Choosing **Sign out** from Home completed Keycloak sign-out and returned to the signed-out home. The practice setup API denied access after sign-out.
 
+##### Post-merge hosted smoke
+
+On 2026-12-02 at 12:12 La Paz time, after the assembly merged at `812d12f`, all five PracticeLab deployments were ready at the same image digest listed above for `47184f9`. The running container image IDs matched the Azure Container Registry build, and Flux reported the QA workloads ready at tenant revision `ade9a6449e30422d195d9d376afb10a0053b7df9`. All three Edge browser smoke checks passed at [openPractice QA](https://openpractice.opensoft.dev/). [Assembly PR #16](https://github.com/opensoft/openPractice/pull/16) · [QA image manifest at the reconciled revision](https://github.com/opensoft/Opensoft-Tenant/blob/ade9a6449e30422d195d9d376afb10a0053b7df9/gitops/azure/practicelab/overlays/qa/onboarding-image.yaml)
+
+- **Signed-out home.** Opening `/` in a fresh browser session showed Home. **Start now** opened `/start` with the **Work email** field.
+- **Signed-in home.** A synthetic Keycloak administrator retained their saved setup. Opening `/` directly showed Home with **My Practices** and **Practice setup**.
+- **Sign out from the user icon.** The user icon showed **Sign out** on Home and New Practice. Selecting it from Home completed Keycloak sign-out and returned to the signed-out home. The practice setup API denied access afterward.
+
 ## 3. Future scope
 
 - [ ] 3.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
