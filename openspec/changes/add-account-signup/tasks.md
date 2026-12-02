@@ -49,6 +49,17 @@ The 2026-11-30 hosted browser check used the link from the exact Frappe mail que
 
 On 2026-12-01, a dedicated Exchange application with `Application Mail.ReadBasic` scoped to `openpractice-qa@opensoft.one` received HTTP 200 for the QA inbox and HTTP 403 for a control mailbox. Frappe sent a fresh synthetic Keycloak invite through its scheduled mail queue. The invite arrived in the dedicated QA inbox at 05:04:19 La Paz time. The inbox message and the Frappe queue entry marked Sent had the same Internet Message-ID (SHA-256 `d667729b82cd06965b3081950ca78a7c6ee2c549004a0ca0c461dd396c64ce77`).
 
+#### Hosted regression at `103d500`
+
+On 2026-12-01, the five PracticeLab deployments at openpractice.opensoft.dev ran code revision `103d500663285d381146be6cb36d098ab5ca5a75` at image digest `sha256:f991d870a9c34a67f34900202f06ad32f02101cacc51ab0679ec8d0c2a8498fa`. Flux applied tenant revision `c55b4c219c9522df7a50445f1c9ea84a1a8c893a`, and the site migration completed before the synthetic browser checks. [Code revision](https://github.com/opensoft/openPractice-code/commit/103d500663285d381146be6cb36d098ab5ca5a75) · [QA deployment PR](https://github.com/opensoft/Opensoft-Tenant/pull/518)
+
+- **Existing administrator.** Work email and Next led through Keycloak to New Practice with the saved office and legal entity intact.
+- **Request access.** An unlinked Keycloak identity signed in through the shared entry without presenting an invitation. The user could request access, and the setup API and signup queue denied access. Frappe had no local user or identity link for that account at this step.
+- **Administrator invitation.** The same identity then accepted its previously delivered, unredeemed administrator invitation and opened a blank New Practice. Frappe linked the new administrator to its Keycloak identity and consumed the invitation.
+- **Provider invitation resumption.** The new administrator saved a synthetic practice and sent a fresh provider invitation to the existing linked administrator. In a signed-out browser session, the recipient opened the invitation, signed in through Keycloak, and returned to the same invitation. Accepting it opened My Practices for the invited practice and showed the Provider role. Frappe persisted the provider membership and consumed the invitation.
+
+The scoped QA inbox reader matched the provider invitation's Internet Message-ID to the Frappe queue entry marked Sent. The message arrived in `openpractice-qa@opensoft.one` at 09:56:08 La Paz time on 2026-12-01.
+
 ## 3. Future scope
 
 - [ ] 3.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
