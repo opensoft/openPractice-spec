@@ -60,6 +60,14 @@ On 2026-12-01, the five PracticeLab deployments at openpractice.opensoft.dev ran
 
 The scoped QA inbox reader matched the provider invitation's Internet Message-ID to the Frappe queue entry marked Sent. The message arrived in `openpractice-qa@opensoft.one` at 09:56:08 La Paz time on 2026-12-01.
 
+#### Hosted home and sign-out regression at `47184f9`
+
+On 2026-12-02 (La Paz), Flux applied tenant revision `5b795bddbf4122cc4f8d4ac781682ed6510bfdb0`. All five PracticeLab deployments were ready at image digest `sha256:e2b4297ca968b6a7af28f62c7cd34df97172ccf3cc8840fcb15e8bf6bea3271d`, built from the pinned code revision `47184f9f0a86c10808e27e744ff2d6087217c22a`. The hosted Edge browser checks passed at [openPractice QA](https://openpractice.opensoft.dev/). [Code revision](https://github.com/opensoft/openPractice-code/commit/47184f9f0a86c10808e27e744ff2d6087217c22a) · [QA deployment PR](https://github.com/opensoft/Opensoft-Tenant/pull/530)
+
+- **Signed-out home.** A fresh browser session opened `/` and saw the openPractice home. **Start now** opened `/start` with the **Work email** field.
+- **Signed-in home.** A synthetic administrator signed in through Keycloak and retained their saved practice setup. Navigating directly to `/` showed the home with **My Practices** and **Practice setup**.
+- **Sign out from the user icon.** The user icon opened a menu with **Sign out** on Home and New Practice. Choosing **Sign out** from Home completed Keycloak sign-out and returned to the signed-out home. The practice setup API denied access after sign-out.
+
 ## 3. Future scope
 
 - [ ] 3.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
