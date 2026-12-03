@@ -28,7 +28,7 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [x] T-13 Microsoft Graph Shifts adapter and live QA acceptance (Schedule.Read.All / Schedule.ReadWrite.All, draft and shared shift mapping, and copied shifts without a user ID). [Validation evidence](#t-13-microsoft-teams-shifts-validation-evidence)
 - [x] T-14 Gusto approved-attendance adapter, local conformance and MedxMSO multi-EIN handling. [Validation evidence](#t-14-gusto-validation-evidence)
 - [x] T-15 OrangeHRM Starter REST clock evidence adapter and local conformance. [Validation evidence](#t-15-orangehrm-starter-validation-evidence)
-- [x] T-16 Horilla validated-attendance REST adapter and local conformance. [Validation evidence](#t-16-horilla-validation-evidence)
+- [x] T-16 Horilla validated-attendance REST adapter, local conformance, and live QA validation. [Validation evidence](#t-16-horilla-validation-evidence)
 - [x] T-17 ADP Workforce Now Team Time Cards adapter and local conformance. [Validation evidence](#t-17-adp-workforce-now-validation-evidence)
 - [x] T-18 BambooHR scheduling and approved attendance adapter and local conformance. [Validation evidence](#t-18-bamboohr-validation-evidence)
 - [x] T-19 Odoo Community HR attendance adapter, local conformance, and live QA validation. [Validation evidence](#t-19-odoo-community-hr-validation-evidence)
@@ -159,9 +159,28 @@ overnight work, complete date ranges, changes during reconciliation,
 deadlines, and unresolved records alongside valid work. The full local
 suite finished with 72 passed and three live integration tests skipped.
 
-**Live Horilla validation remains pending.** Verify the scoped JWT,
-the installation's clock zone, and trusted approval and site evidence
-with synthetic workers.
+**Live Horilla T-16 passed on 2026-12-03.** A dedicated self-hosted
+Horilla HR 2.4.0 QA site ran with a local SQLite database and the
+`America/Denver` clock zone. The adapter read native attendance over
+REST using a read-only JWT. An unauthenticated read returned HTTP 401,
+the scoped JWT could not read the other synthetic company's attendance,
+and an approval attempt with the read-only JWT returned HTTP 403.
+The QA manager validated attendance through Horilla's native endpoint.
+The separate `openpractice-horilla-approvals/1.0` export bound the
+manager's approval to the attendance record, employee, exact closed
+clock span, and worked site. The openPractice test scheduler supplied
+the published roster and confirmed revision.
+[Tested adapter revision](https://github.com/opensoft/openPractice-code/blob/47184f9f0a86c10808e27e744ff2d6087217c22a/src/open_practice/horilla_adapter.py)
+
+| Step | Verified result (Denver time) |
+| --- | --- |
+| Published roster and RN-02 callout | RN-01 and RN-02 covered two procedures requiring two qualified RNs from 09:10 to 09:20, totaling 20 RN-minutes. The callout left one RN short for ten minutes and coverage stayed pending. |
+| Horilla validated RN-03's attendance | The validated row left coverage pending. The adapter withheld worked time until it received the separate approval and Denver site evidence. |
+| The scheduler confirmed RN-03 | The revised roster covered the full window. The original published roster still showed RN-01 and RN-02. |
+| The adapter read the manager's approval | The approved Denver interval ran from 09:12 to 09:20. Approved actuals left one RN short from 09:10 to 09:12, totaling two RN-minutes. |
+
+[Live T-16 run evidence](evidence/t-16-horilla-live-2026-12-03.jsonl)
+records the tested revisions, API access checks, and results.
 
 After the code and spec legs merge, promote their exact merge commits
 with a separate assembly PR that moves both gitlinks, commit and digest
