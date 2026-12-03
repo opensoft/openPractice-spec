@@ -99,9 +99,19 @@ On 2026-12-02 at 20:40 La Paz time, all five PracticeLab deployments ran the ima
 - **New prospect.** **Next** stayed on openPractice. The verification message arrived in the dedicated QA inbox at 20:40:06 La Paz time. Its Internet Message-ID matched the Frappe queue entry marked Sent, with SHA-256 `7b122ea8e75d7df4443e0a920d6a36be2b6ba11cc28379299f8350ad0a682270`.
 - **First sign-in.** Confirming the email in a fresh browser opened a blank **New Practice**. The request recorded no operator invite. The account held the setup role, and the signup review and claim APIs denied access. The used link could not open another session.
 
-## 4. Future scope
+## 4. Practice Home and first setup in QA
 
-- [ ] 4.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
-- [ ] 4.2 Resolve and specify identity provider, MFA and recovery, staff invitation, lifecycle, and subscription ownership.
-- [ ] 4.3 Resolve and specify assisted claiming, transfer, revocation, audit, and practice-scoped activation gates alongside `add-practice-onboarding`.
-- [ ] 4.4 Record owner ratification for the exact agreed revision before creating a governed Speckit feature.
+- [x] 4.1 Build Home, the Start setup state, and the three-step first practice flow.
+- [x] 4.2 Run browser regression tests for returning sign-in and invite-free practice creation.
+- [ ] 4.3 Deploy the exact candidate to QA and verify both Home states, Keycloak sign-in, and email receipt through practice creation.
+
+### Browser CI
+
+The browser suite covered signed-out entry, an existing Keycloak administrator on Home, a provider seeing their joined practice, and an email-verified prospect going from Start setup through Review & create. It confirmed that review alone did not save a record, edits were preserved through creation, Home showed the saved practice, and a used verification link could not start a new session. The full scheduling regression job also passed. [Browser and regression run](https://github.com/opensoft/openPractice-code/actions/runs/47175427918)
+
+## 5. Future scope
+
+- [ ] 5.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
+- [ ] 5.2 Resolve and specify identity provider, MFA and recovery, staff invitation, lifecycle, and subscription ownership.
+- [ ] 5.3 Resolve and specify assisted claiming, transfer, revocation, audit, and practice-scoped activation gates alongside `add-practice-onboarding`.
+- [ ] 5.4 Record owner ratification for the exact agreed revision before creating a governed Speckit feature.

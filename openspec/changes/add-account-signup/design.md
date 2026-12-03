@@ -35,6 +35,12 @@ For an unassociated domain, send a purpose-bound verification link to the work e
 
 The practice setup record carries the normalized signup domain in `signup_domain` after the email-link creator first saves the practice. Existing practices can have verified domain associations recorded explicitly. The uniqueness constraint prevents two concurrent first saves from claiming the same signup domain. Domain association routes signup and grants no existing practice access. The feature uses the QA-only `open_practice_domain_signup` flag, disabled by default. It changes neither the shared realm registration policy nor the existing invite routes.
 
+## Practice Home and first setup
+
+Home shows practice cards from ownership and provider membership. The cards show the office, practice type, and openHR connection status. A setup administrator with no practice sees Start setup. A signed-out visitor uses Start now to open the shared work-email form. Linked administrators with an owned practice land on Home after ordinary Keycloak sign-in.
+
+The first setup has three steps: Verify email, Practice details, and Review & create. The verified prospect continues at Practice details. Review shows the values to be saved and lets the prospect go back and edit without writing a record. Create uses the existing authorized practice save. Home shows the saved practice after success. The administrator can connect openHR from practice setup afterward. Session Desk links retain their role gate. The session records need a practice scope before adding session totals to Home.
+
 ## Later account and workspace decisions
 
 | Topic | Decision to resolve before that work |

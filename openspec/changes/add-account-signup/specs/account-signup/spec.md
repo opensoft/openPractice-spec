@@ -63,7 +63,7 @@ When the synthetic QA Keycloak integration is enabled and domain-first signup is
 #### Scenario: A linked administrator signs in
 
 - **WHEN** a linked administrator selects Next and signs in through Keycloak
-- **THEN** openPractice opens New Practice with that administrator's existing setup and permissions
+- **THEN** openPractice opens Home with that administrator's existing practice and permissions, or New Practice if setup is still needed
 
 #### Scenario: An invited administrator accepts
 
@@ -104,3 +104,17 @@ With domain-first signup enabled on synthetic QA, openPractice SHALL check the n
 - **WHEN** the same still-eligible setup account returns
 - **THEN** the mailbox holder can request and confirm another link to reopen their setup
 - **AND** a Keycloak-linked, disabled or elevated existing account cannot sign in through the signup email link
+
+### Requirement: AS-07 Show Practice Home and complete first setup
+
+The QA home route SHALL show My Practice for a signed-in owner or member, using only their authorized practices. A signed-in setup administrator without an accessible practice SHALL see Start setup. A signed-out visitor SHALL be offered Start now. Other roles SHALL retain their existing access checks.
+
+#### Scenario: Returning owner or member opens Home
+- **WHEN** an existing user signs in and visits Home
+- **THEN** Home shows their authorized practice information and links to the tools they can access
+
+#### Scenario: New prospect creates the first practice
+- **WHEN** the prospect confirms the work-email link from an unassociated domain
+- **THEN** New Practice shows step one complete and opens step two for the office and legal entity details
+- **AND** step three lets the prospect review and edit those details before explicitly creating the practice
+- **AND** a successful save opens My Practice without an operator invitation or a required openHR connection
