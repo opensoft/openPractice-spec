@@ -76,9 +76,61 @@ On 2026-12-02 at 12:12 La Paz time, after the assembly merged at `812d12f`, all 
 - **Signed-in home.** A synthetic Keycloak administrator retained their saved setup. Opening `/` directly showed Home with **My Practices** and **Practice setup**.
 - **Sign out from the user icon.** The user icon showed **Sign out** on Home and New Practice. Selecting it from Home completed Keycloak sign-out and returned to the signed-out home. The practice setup API denied access afterward.
 
-## 3. Future scope
+## 3. Domain-first signup in synthetic QA
 
-- [ ] 3.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
-- [ ] 3.2 Resolve and specify identity provider, MFA and recovery, staff invitation, lifecycle, and subscription ownership.
-- [ ] 3.3 Resolve and specify assisted claiming, transfer, revocation, audit, and practice-scoped activation gates alongside `add-practice-onboarding`.
-- [ ] 3.4 Record owner ratification for the exact agreed revision before creating a governed Speckit feature.
+- [x] 3.1 Specify the domain lookup, existing-practice sign-in and invite-free email verification.
+- [x] 3.2 Implement domain routing and restricted email-link signup using the QA mail queue.
+- [x] 3.3 Run browser acceptance for a new prospect, existing sign-in and verification link replay.
+- [x] 3.4 Deploy to the QA site and verify inbox delivery and the New Practice handoff.
+
+### Disposable acceptance
+
+On 2026-12-02, an isolated Frappe site ran the immutable image built from code `8c52a76`. A new synthetic address on an unassociated domain received the verification message through Mailpit. Opening the link in a fresh browser and confirming the email started a setup-only session at a blank **New Practice**. The request had no operator invitation. Before confirmation, the setup API denied access. After confirmation, the setup API allowed access, and the signup review queue still denied access. Replaying the first link was rejected.
+
+Saving the practice registered its synthetic domain. A different address on that domain was sent to the configured Keycloak authorization endpoint. The verified setup account received a fresh link and returned to its saved practice. [Candidate code](https://github.com/opensoft/openPractice-code/commit/8c52a76cb2df915d3c6b6602e88476334f15cea0)
+
+The GitHub browser suite also passed its Keycloak signup step with the same runtime source. It exercised existing sign-in with the saved practice, the original invitation route, and the new email-link flow. [Browser CI](https://github.com/opensoft/openPractice-code/actions/runs/46998324150)
+
+### Hosted domain-first acceptance
+
+On 2026-12-02 at 20:40 La Paz time, all five PracticeLab deployments ran the image built from code `8c52a76cb2df915d3c6b6602e88476334f15cea0` at digest `sha256:a0ec1bece3de224f9d41c246dda6e28656b6b04ffcd32dc1c2ee671e195f88a5`. The QA migration completed and the domain-first flag was enabled. [QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/541)
+
+- **Existing practice.** Work email and **Next** led the linked administrator through Keycloak to their saved setup.
+- **New prospect.** **Next** stayed on openPractice. The verification message arrived in the dedicated QA inbox at 20:40:06 La Paz time. Its Internet Message-ID matched the Frappe queue entry marked Sent, with SHA-256 `7b122ea8e75d7df4443e0a920d6a36be2b6ba11cc28379299f8350ad0a682270`.
+- **First sign-in.** Confirming the email in a fresh browser opened a blank **New Practice**. The request recorded no operator invite. The account held the setup role, and the signup review and claim APIs denied access. The used link could not open another session.
+
+## 4. Practice Home and first setup in QA
+
+- [x] 4.1 Build Home, the Start setup state, and the three-step first practice flow.
+- [x] 4.2 Run browser regression tests for returning sign-in and invite-free practice creation.
+- [x] 4.3 Deploy the exact candidate to QA and verify both Home states, Keycloak sign-in, and email receipt through practice creation.
+- [x] 4.4 Verify the dashboard layout, authorized practice switching, and the first-setup regression on hosted QA.
+
+### Browser CI
+
+The browser suite covered signed-out entry, an existing Keycloak administrator on Home, a provider seeing their joined practice, and an email-verified prospect going from Start setup through Review & create. It confirmed that review alone did not save a record, edits were preserved through creation, Home showed the saved practice, and a used verification link could not start a new session. The full scheduling regression job also passed. [Browser and regression run](https://github.com/opensoft/openPractice-code/actions/runs/47175427918)
+
+### Hosted QA acceptance
+
+On 2026-12-03 La Paz time, Flux applied tenant revision `e8e97a6a1c19cc096b5474ac789337289df8f6ed`. All five live PracticeLab application pods ran their app and init containers at `sha256:4911928ee30e32279b5dc2388927542e38a2a4798cca66663c7910530621db5b`, built from code `8ef1fc86c303c2e576c79f69df408b4f476bb493`. [QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/557) · [Hosted QA](https://openpractice.opensoft.dev/)
+
+- **Home.** A signed-out browser saw Start now. The verified prospect with no practice saw Start setup. After creation and a browser reload the same user saw their saved practice under My Practice.
+- **Existing access.** The saved administrator signed in through the QA Keycloak realm and landed on My Practice. The same saved setup opened from the dashboard, and the account menu still exposed Sign out.
+- **Self-serve signup.** The QA mailbox received the verification message at 15:12:26 La Paz time. Its Internet Message-ID matched the Frappe queue entry marked Sent (SHA-256 `d091da61619462429809efb1d36cb451789827da50a16d1121e596992542864b`). Confirmation in a fresh browser opened Practice details with Verify email complete. Review let the prospect edit the address before saving. Create practice saved one record and returned to Home. A server readback confirmed the setup-only role and the absence of an operator invite. A replay of the link was denied. The test released its temporary association on the shared QA mailbox domain after readback.
+
+
+### Hosted dashboard layout follow-up
+
+On 2026-12-03 La Paz time, the QA site served code `6fcd35f9e4f3b51dacb04ca55c81915e852fe140` at image `sha256:dd9cdb1563c2ad89cc87c512589b057d1b4d252cb1256dfe96f5bd7c681b2d88` from tenant commit `87556ef211835db3343982d4d0980a05803b8648`. [QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/563) · [Browser and regression checks](https://github.com/opensoft/openPractice-code/actions/runs/47202104145)
+
+- **Dashboard.** Hosted Home showed the workspace sidebar, active-practice header, session panels, and practice overview. The existing administrator switched to an authorized provider practice and returned to the owned practice. A direct request for an unauthorized practice returned 403. Practice-level session values showed the unavailable state.
+- **Signup.** A fresh verification email reached the controlled inbox at 17:44:57 La Paz time. The verified prospect opened Start setup, edited a detail on Review & create, and saved a single synthetic practice without an operator invitation. The dashboard persisted after reload. Verification replay was denied.
+
+The web, worker, and scheduler deployments were ready on the expected image. The QA websocket was pending because the eligible node had insufficient unreserved memory. The hosted dashboard and signup passed using the web and mail services.
+
+## 5. Future scope
+
+- [ ] 5.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
+- [ ] 5.2 Resolve and specify identity provider, MFA and recovery, staff invitation, lifecycle, and subscription ownership.
+- [ ] 5.3 Resolve and specify assisted claiming, transfer, revocation, audit, and practice-scoped activation gates alongside `add-practice-onboarding`.
+- [ ] 5.4 Record owner ratification for the exact agreed revision before creating a governed Speckit feature.
