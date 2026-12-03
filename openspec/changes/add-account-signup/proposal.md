@@ -9,13 +9,14 @@ Practice onboarding starts when an authorized administrator reaches New Practice
 - Use one work-email field and a Next button at the QA front door. Returning administrators can continue to Frappe sign-in, and eligible new applicants receive a verification link.
 - Let a QA operator review verified requests and issue the existing Frappe invitation. Completing the invitation signs the administrator in and opens New Practice.
 - Connect the shared entry to the approved QA Keycloak realm. Bind existing accounts explicitly and retain operator approval before creating a new practice administrator.
+- Add a domain-first QA path that uses Keycloak for existing practices and a work-email link for first-time practice setup.
 - Limit this slice to an isolated synthetic QA site and the existing practice setup role. Onboarding, openHR connection, patient-data activation, and billing readiness remain governed by their owning capabilities.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `account-signup` (AS-01 through AS-05) covers the public request, email verification, operator-issued invite, sign-in handoff, and QA boundary.
+- `account-signup` (AS-01 through AS-06) covers the public request, email verification, operator-issued invite, sign-in handoff, and QA boundary.
 
 ### Modified Capabilities
 

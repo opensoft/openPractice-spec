@@ -58,7 +58,7 @@ The public signup and invitation endpoints SHALL be disabled by default. A site 
 
 ### Requirement: AS-05 Connect the shared QA entry to Keycloak
 
-When the synthetic QA Keycloak integration is enabled, Next SHALL send the browser to the configured QA issuer. The work email SHALL be a login hint. The callback SHALL validate the issuer, audience, signature, expiry, nonce, and single-use browser state and use PKCE. The local account SHALL be linked by issuer and subject through an explicit migration or invitation. A verified email alone SHALL grant no existing account access.
+When the synthetic QA Keycloak integration is enabled and domain-first signup is disabled, Next SHALL send the browser to the configured QA issuer. The work email SHALL be a login hint. The callback SHALL validate the issuer, audience, signature, expiry, nonce, and single-use browser state and use PKCE. The local account SHALL be linked by issuer and subject through an explicit migration or invitation. A verified email alone SHALL grant no existing account access.
 
 #### Scenario: A linked administrator signs in
 
@@ -81,3 +81,26 @@ When the synthetic QA Keycloak integration is enabled, Next SHALL send the brows
 - **WHEN** the QA operator disables signup and leaves Keycloak enabled
 - **THEN** linked administrators can still sign in through Keycloak
 - **AND** openPractice denies native password sign-in for linked users and pauses new requests and invitation acceptance
+
+### Requirement: AS-06 Route new QA signup by practice domain
+
+With domain-first signup enabled on synthetic QA, openPractice SHALL check the normalized work email domain for a practice association before initiating Keycloak. An existing account or associated domain SHALL use the existing Keycloak path, with an exception for a setup-only account explicitly enrolled in email-link sign-in. Domain association SHALL confer no practice membership.
+
+#### Scenario: Enter an email at an associated practice domain
+- **WHEN** a guest enters a work email whose domain is associated with an existing practice
+- **THEN** openPractice starts Keycloak for that email
+- **AND** access to the practice still requires membership or an invitation
+
+#### Scenario: Verify a work email from an unassociated domain
+- **WHEN** a new prospect enters a work email at an unassociated domain
+- **THEN** openPractice queues an expiring verification link before any Keycloak redirect
+- **AND** confirmation consumes the link, creates one setup-only account, and signs the prospect in at New Practice without an operator invitation
+
+#### Scenario: Replay a link or encounter a new domain association
+- **WHEN** someone confirms an expired, replaced or consumed link, or tries to create an account after the domain was associated
+- **THEN** no account or session is created through that link
+
+#### Scenario: Return to a practice created through the email link
+- **WHEN** the same still-eligible setup account returns
+- **THEN** the mailbox holder can request and confirm another link to reopen their setup
+- **AND** a Keycloak-linked, disabled or elevated existing account cannot sign in through the signup email link

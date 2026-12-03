@@ -76,9 +76,24 @@ On 2026-12-02 at 12:12 La Paz time, after the assembly merged at `812d12f`, all 
 - **Signed-in home.** A synthetic Keycloak administrator retained their saved setup. Opening `/` directly showed Home with **My Practices** and **Practice setup**.
 - **Sign out from the user icon.** The user icon showed **Sign out** on Home and New Practice. Selecting it from Home completed Keycloak sign-out and returned to the signed-out home. The practice setup API denied access afterward.
 
-## 3. Future scope
+## 3. Domain-first signup in synthetic QA
 
-- [ ] 3.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
-- [ ] 3.2 Resolve and specify identity provider, MFA and recovery, staff invitation, lifecycle, and subscription ownership.
-- [ ] 3.3 Resolve and specify assisted claiming, transfer, revocation, audit, and practice-scoped activation gates alongside `add-practice-onboarding`.
-- [ ] 3.4 Record owner ratification for the exact agreed revision before creating a governed Speckit feature.
+- [x] 3.1 Specify the domain lookup, existing-practice sign-in and invite-free email verification.
+- [x] 3.2 Implement domain routing and restricted email-link signup using the QA mail queue.
+- [x] 3.3 Run browser acceptance for a new prospect, existing sign-in and verification link replay.
+- [ ] 3.4 Deploy to the QA site and verify inbox delivery and the New Practice handoff.
+
+### Disposable acceptance
+
+On 2026-12-02, an isolated Frappe site ran the immutable image built from code `8c52a76`. A new synthetic address on an unassociated domain received the verification message through Mailpit. Opening the link in a fresh browser and confirming the email started a setup-only session at a blank **New Practice**. The request had no operator invitation. Before confirmation, the setup API denied access. After confirmation, the setup API allowed access, and the signup review queue still denied access. Replaying the first link was rejected.
+
+Saving the practice registered its synthetic domain. A different address on that domain was sent to the configured Keycloak authorization endpoint. The verified setup account received a fresh link and returned to its saved practice. [Candidate code](https://github.com/opensoft/openPractice-code/commit/8c52a76cb2df915d3c6b6602e88476334f15cea0)
+
+The GitHub browser suite also passed its Keycloak signup step with the same runtime source. It exercised existing sign-in with the saved practice, the original invitation route, and the new email-link flow. [Browser CI](https://github.com/opensoft/openPractice-code/actions/runs/46998324150)
+
+## 4. Future scope
+
+- [ ] 4.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
+- [ ] 4.2 Resolve and specify identity provider, MFA and recovery, staff invitation, lifecycle, and subscription ownership.
+- [ ] 4.3 Resolve and specify assisted claiming, transfer, revocation, audit, and practice-scoped activation gates alongside `add-practice-onboarding`.
+- [ ] 4.4 Record owner ratification for the exact agreed revision before creating a governed Speckit feature.

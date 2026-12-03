@@ -27,6 +27,14 @@ This release runs only on a dedicated site with synthetic practice and openHR da
 
 The future activation gates are scoped separately. A practice's approved intake and applicable countersigned BAA govern access to that practice's real patient data. An authorized user's MFA and practice membership are additional requirements before such access. Billing readiness and payer enrollment are evaluated for the billing entity and payer. One practice reaching intake or a billing milestone grants no access to other practices in the same workspace.
 
+## Domain-first QA entry
+
+When the domain-first option is enabled, openPractice normalizes the submitted email and checks the practice-domain registry before starting Keycloak. An associated domain routes to Keycloak. Practice ownership and membership still govern access. A previously registered identity also uses the established sign-in route.
+
+For an unassociated domain, send a purpose-bound verification link to the work email. The existing mail queue, resend limits, token expiry and explicit confirmation apply. Confirmation checks the current association again, consumes the link and signs in a new Website User with the practice setup role. This account is marked for QA email-link sign-in. The same mailbox can return by requesting another link while the account remains setup-only. Only accounts created by this flow get email-link sign-in. Existing Keycloak-linked or elevated accounts continue through Keycloak.
+
+The practice setup record carries the normalized signup domain in `signup_domain` after the email-link creator first saves the practice. Existing practices can have verified domain associations recorded explicitly. The uniqueness constraint prevents two concurrent first saves from claiming the same signup domain. Domain association routes signup and grants no existing practice access. The feature uses the QA-only `open_practice_domain_signup` flag, disabled by default. It changes neither the shared realm registration policy nor the existing invite routes.
+
 ## Later account and workspace decisions
 
 | Topic | Decision to resolve before that work |
