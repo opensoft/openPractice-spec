@@ -103,11 +103,19 @@ On 2026-12-02 at 20:40 La Paz time, all five PracticeLab deployments ran the ima
 
 - [x] 4.1 Build Home, the Start setup state, and the three-step first practice flow.
 - [x] 4.2 Run browser regression tests for returning sign-in and invite-free practice creation.
-- [ ] 4.3 Deploy the exact candidate to QA and verify both Home states, Keycloak sign-in, and email receipt through practice creation.
+- [x] 4.3 Deploy the exact candidate to QA and verify both Home states, Keycloak sign-in, and email receipt through practice creation.
 
 ### Browser CI
 
 The browser suite covered signed-out entry, an existing Keycloak administrator on Home, a provider seeing their joined practice, and an email-verified prospect going from Start setup through Review & create. It confirmed that review alone did not save a record, edits were preserved through creation, Home showed the saved practice, and a used verification link could not start a new session. The full scheduling regression job also passed. [Browser and regression run](https://github.com/opensoft/openPractice-code/actions/runs/47175427918)
+
+### Hosted QA acceptance
+
+On 2026-12-03 La Paz time, Flux applied tenant revision `e8e97a6a1c19cc096b5474ac789337289df8f6ed`. All five live PracticeLab application pods ran their app and init containers at `sha256:4911928ee30e32279b5dc2388927542e38a2a4798cca66663c7910530621db5b`, built from code `8ef1fc86c303c2e576c79f69df408b4f476bb493`. [QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/557) · [Hosted QA](https://openpractice.opensoft.dev/)
+
+- **Home.** A signed-out browser saw Start now. The verified prospect with no practice saw Start setup. After creation and a browser reload the same user saw their saved practice under My Practice.
+- **Existing access.** The saved administrator signed in through the QA Keycloak realm and landed on My Practice. The same saved setup opened from the dashboard, and the account menu still exposed Sign out.
+- **Self-serve signup.** The QA mailbox received the verification message at 15:12:26 La Paz time. Its Internet Message-ID matched the Frappe queue entry marked Sent (SHA-256 `d091da61619462429809efb1d36cb451789827da50a16d1121e596992542864b`). Confirmation in a fresh browser opened Practice details with Verify email complete. Review let the prospect edit the address before saving. Create practice saved one record and returned to Home. A server readback confirmed the setup-only role and the absence of an operator invite. A replay of the link was denied. The test released its temporary association on the shared QA mailbox domain after readback.
 
 ## 5. Future scope
 
