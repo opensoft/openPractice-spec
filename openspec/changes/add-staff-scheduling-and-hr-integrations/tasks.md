@@ -27,7 +27,7 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [x] T-12 QuickBooks Time API adapter (share auth/plumbing design with LedgerLinc).
 - [x] T-13 Microsoft Graph Shifts adapter and live QA acceptance (Schedule.Read.All / Schedule.ReadWrite.All, draft and shared shift mapping, and copied shifts without a user ID). [Validation evidence](#t-13-microsoft-teams-shifts-validation-evidence)
 - [x] T-14 Gusto approved-attendance adapter, local conformance and MedxMSO multi-EIN handling. [Validation evidence](#t-14-gusto-validation-evidence)
-- [x] T-15 OrangeHRM Starter REST clock evidence adapter and local conformance. [Validation evidence](#t-15-orangehrm-starter-validation-evidence)
+- [x] T-15 OrangeHRM Starter REST clock evidence adapter, local conformance, and live QA validation. [Validation evidence](#t-15-orangehrm-starter-validation-evidence)
 - [x] T-16 Horilla validated-attendance REST adapter, local conformance, and live QA validation. [Validation evidence](#t-16-horilla-validation-evidence)
 - [x] T-17 ADP Workforce Now Team Time Cards adapter and local conformance. [Validation evidence](#t-17-adp-workforce-now-validation-evidence)
 - [x] T-18 BambooHR scheduling and approved attendance adapter and local conformance. [Validation evidence](#t-18-bamboohr-validation-evidence)
@@ -136,10 +136,27 @@ size, and the deadline for slow streams and multi-employee reads.
 The full local suite reported 62 passed and three live integration tests
 skipped. [Starter attendance response fixtures](https://github.com/orangehrm/orangehrm/blob/v5.9.1/src/plugins/orangehrmAttendancePlugin/test/fixtures/testcases/EmployeeAttendanceRecordAPITestCases.yaml#L574)
 
-**Live OrangeHRM Starter clock validation remains pending.** Validate
-authentication and punch readback against a Starter instance with
-synthetic workers. Rostero publication and Advanced Attendance Sheet
-approval APIs require separate verification.
+**Live OrangeHRM Starter T-15 passed on 2026-12-03.** A dedicated
+local Starter 5.9.1 QA site ran on MariaDB 10.11.20 with three synthetic
+Denver RNs. The run verified the native OAuth authorization-code grant
+and token refresh. An unauthenticated attendance read returned HTTP 401.
+The adapter read closed native punch pairs through the per-employee
+attendance REST API with the punches bound to the synthetic Denver site.
+The openPractice test scheduler supplied coverage confirmation, and a
+separate QA manager approval fixture supplied the approved worked
+intervals. Rostero publication and Advanced Attendance Sheet approval
+APIs require separate verification.
+[Tested adapter revision](https://github.com/opensoft/openPractice-code/blob/ecb7a4c7f8b28654f5e83442f9a4106ceb0652b1/src/open_practice/orangehrm_adapter.py)
+
+| Step | Verified result (Denver time) |
+| --- | --- |
+| Published roster and RN-02 callout | RN-01 and RN-02 covered two procedures requiring two qualified RNs from 09:10 to 09:20, totaling 20 RN-minutes. The callout left one RN short for ten minutes. |
+| Starter returned RN-03's native punches | The 09:12 to 09:20 pair appeared as raw clock evidence. Coverage stayed pending and approved actuals were unavailable. |
+| The scheduler confirmed RN-03 | The revised roster covered the full window and preserved the published RN-01 and RN-02 assignments. |
+| Separate QA manager approval supplied the worked intervals | Approved actuals showed one RN short from 09:10 to 09:12, totaling two RN-minutes. |
+
+[Live T-15 run evidence](evidence/t-15-orangehrm-live-2026-12-03.jsonl)
+records the tested revisions, native clock events, and staffing outcomes.
 
 ### T-16 Horilla validation evidence
 
