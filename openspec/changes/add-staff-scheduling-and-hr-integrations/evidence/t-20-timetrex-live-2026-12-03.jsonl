@@ -1,0 +1,7 @@
+{"step": "published", "staff_ids": ["RN-01", "RN-02"], "peak_rns": 2, "demand_rn_minutes": 20}
+{"step": "open shift", "coverage": "pending", "start_denver": "09:10", "end_denver": "09:20", "gap_rn_minutes": 10, "native_schedule_id": "11f1ef11-84a2-f310-b24e-188a073133a3"}
+{"step": "native float assignment before scheduler confirmation", "staff_id": "RN-03", "coverage": "pending"}
+{"step": "scheduler confirmed float", "coverage": "confirmed", "revised_gap_rn_minutes": 0, "original_staff_ids": ["RN-01", "RN-02"]}
+{"step": "float punches before manager approval", "approved_staff_ids": ["RN-01"], "float_native_worked_seconds": 480}
+{"step": "manager approved actuals", "approved_staff_ids": ["RN-01", "RN-03"], "approved_float_arrival_denver": "09:12", "gap_start_denver": "09:10", "gap_end_denver": "09:12", "gap_rn_minutes": 2, "native_timesheet_id": "11f1ef11-be2d-fa50-b2fa-188a073133a3", "native_authorization_id": "11f1ef11-be2f-b480-88cc-188a073133a3", "punch_ids": ["11f1ef11-bcda-ff80-886e-188a073133a3", "11f1ef11-bcfe-38d0-8884-188a073133a3"], "native_worked_total_id": "11f1ef11-bcdf-c060-97d4-188a073133a3", "verified_at_utc": "2026-12-03T12:04:51.836811+00:00"}
+{"step":"result","status":"PASS","provider":"TimeTrex Community v11.3.0","adapter_commit":"9142d801cd1a5b191e5f1fc157d5f2929dac3a42","scenario":"T-20","scenario_time_zone":"America/Denver"}

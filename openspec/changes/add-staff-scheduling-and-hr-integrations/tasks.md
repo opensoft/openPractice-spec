@@ -31,8 +31,8 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [x] T-16 Horilla validated-attendance REST adapter and local conformance. [Validation evidence](#t-16-horilla-validation-evidence)
 - [x] T-17 ADP Workforce Now Team Time Cards adapter and local conformance. [Validation evidence](#t-17-adp-workforce-now-validation-evidence)
 - [x] T-18 BambooHR scheduling and approved attendance adapter and local conformance. [Validation evidence](#t-18-bamboohr-validation-evidence)
-- [x] T-19 Odoo Community HR attendance adapter and local conformance. [Validation evidence](#t-19-odoo-community-hr-validation-evidence)
-- [x] T-20 TimeTrex Community roster readback, approved attendance adapter, and local conformance. [Validation evidence](#t-20-timetrex-community-validation-evidence)
+- [x] T-19 Odoo Community HR attendance adapter, local conformance, and live QA validation. [Validation evidence](#t-19-odoo-community-hr-validation-evidence)
+- [x] T-20 TimeTrex Community roster readback, approved attendance adapter, local conformance, and live QA validation. [Validation evidence](#t-20-timetrex-community-validation-evidence)
 
 ### T-12 QuickBooks Time validation evidence
 
@@ -234,11 +234,27 @@ suite finished with 137 passes and three live skips.
 [Odoo 19 JSON-2 API](https://www.odoo.com/documentation/19.0/developer/misc/api/odoo.html) ·
 [Community attendance model](https://github.com/odoo/odoo/blob/db70cb108c4f57f264867b6f90949df4470b6d6b/addons/hr_attendance/models/hr_attendance.py#L39-L85)
 
-**Live Odoo Community HR validation remains pending.** Verify a self-hosted
-Community 19.0 installation with the Attendances module, a read-authorized
-API key, the scheduler's published and revised evidence, and a complete
-export from the authorized HR approver. Use synthetic staff to check
-company isolation, the 09:12 approval, and approval withdrawal.
+**Live Odoo Community HR T-19 passed on 2026-12-03.** The dedicated
+self-hosted Community 19.0 QA site (build `19.0-20261123`) ran Attendances
+with the same three synthetic Denver RNs. The adapter read employee and
+native punch records through JSON-2 with a read-only API key. A separate
+QA export translated authenticated HR manager notes into
+`openpractice-odoo-approvals/1.0` decisions bound to the attendance ID,
+employee, Odoo `write_date`, clock span, and worked segments. The
+openPractice scheduler supplied the published roster and confirmed
+coverage. The live readbacks passed the shared staffing conformance checks.
+[Tested adapter revision](https://github.com/opensoft/openPractice-code/blob/47184f9f0a86c10808e27e744ff2d6087217c22a/src/open_practice/odoo_adapter.py)
+
+| Step | Verified result (Denver time) |
+| --- | --- |
+| Published roster and callout | RN-01 and RN-02 covered two overlapping procedures from 09:10 to 09:20, totaling 20 RN-minutes of demand. RN-02's callout left one RN short for ten minutes. Coverage stayed pending after the float's Odoo punches were recorded. |
+| Scheduler confirmed RN-03 | The revised roster covered the full window. The published roster still showed RN-01 and RN-02. Approved attendance contained RN-01 only until HR signed off on RN-03. |
+| HR manager approved RN-03 | The 09:12 to 09:20 punch interval matched 480 worked seconds. Approved actuals showed a two-RN-minute shortage from 09:10 to 09:12. |
+| HR manager withdrew and restored the approval | Withdrawal removed RN-03 from approved attendance. Restoring the signoff reproduced the two-RN-minute shortage. |
+| Company isolation and API access | The read-only key could not edit a punch. Moving RN-02 to another synthetic company made reconciliation reject the company scope. Restoring RN-02 recovered the approved result. |
+
+[Live T-19 run evidence](evidence/t-19-odoo-live-2026-12-03.jsonl)
+records the tested revision, native attendance and HR note IDs, and verified outcomes.
 
 ### T-20 TimeTrex Community validation evidence
 
@@ -257,10 +273,24 @@ and unavailable or incomplete reads. The full local suite finished with
 143 passes and three live skips.
 [TimeTrex Community source release](https://github.com/timetrex/TimeTrex/releases/tag/v11.3.0)
 
-**Live TimeTrex Community validation remains pending.** Verify a target
-Community installation's JSON API version, company and branch mappings,
-UTC date settings, roster confirmation workflow, and exact worked totals
-against a supervisor-authorized synthetic pay period.
+**Live TimeTrex Community T-20 passed on 2026-12-03.** The dedicated
+self-hosted Community v11.3.0 QA site returned native schedule, punch,
+worked-total, timesheet verification, and supervisor authorization records
+through the JSON API. The API returned UTC timestamps for one synthetic
+company, its Denver branch, and the synthetic pay period. The adapter
+readbacks passed the shared provider conformance checks.
+[Tested adapter revision](https://github.com/opensoft/openPractice-code/blob/9142d801cd1a5b191e5f1fc157d5f2929dac3a42/src/open_practice/timetrex_adapter.py)
+
+| Step | Verified result (Denver time) |
+| --- | --- |
+| Published roster | RN-01 and RN-02 covered two overlapping procedures from 09:10 to 09:20, totaling 20 RN-minutes of demand. |
+| RN-02 callout | Coverage stayed pending with a 10 RN-minute shortage from 09:10 to 09:20. A native TimeTrex assignment to RN-03 also left it pending before scheduler confirmation. |
+| Scheduler confirmed RN-03 | The revised shortage fell to zero. The frozen published roster still showed RN-01 and RN-02. |
+| RN-03 recorded arrival and departure | TimeTrex calculated 480 worked seconds. The adapter returned approved attendance for RN-01 only until the manager approved RN-03. |
+| Manager approved RN-03 | The adapter read the native authorization and the 09:12 to 09:20 worked interval. Approved actuals showed a two-RN-minute shortage from 09:10 to 09:12. |
+
+[Live T-20 run evidence](evidence/t-20-timetrex-live-2026-12-03.jsonl)
+contains the checks and matching native record IDs from the synthetic site.
 
 ## Companion forks
 

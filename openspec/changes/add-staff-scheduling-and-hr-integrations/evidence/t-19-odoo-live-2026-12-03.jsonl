@@ -1,0 +1,9 @@
+{"demand_rn_minutes": 20, "end_denver": "09:20", "peak_rns": 2, "staff_ids": ["RN-01", "RN-02"], "start_denver": "09:10", "step": "published"}
+{"coverage": "pending", "end_denver": "09:20", "gap_rn_minutes": 10, "start_denver": "09:10", "step": "callout and open shift"}
+{"approved_attendance": false, "attendance_ids": [1, 2], "coverage": "pending", "read_only_key_enforced": true, "step": "native punches before float confirmation"}
+{"approved_staff_ids": ["RN-01"], "coverage": "confirmed", "original_staff_ids": ["RN-01", "RN-02"], "primary_hr_note_id": 77, "revised_gap_rn_minutes": 0, "step": "scheduler confirmed float"}
+{"approved_gap_rn_minutes": 2, "float_arrival_denver": "09:12", "gap_end_denver": "09:12", "gap_start_denver": "09:10", "hr_note_id": 78, "odoo_attendance_id": 2, "odoo_worked_seconds": 480, "odoo_write_date": "2026-12-03 16:47:55", "step": "HR manager approved the 09:12 arrival"}
+{"approved_staff_ids": ["RN-01"], "hr_note_id": 79, "step": "HR manager withdrew the float approval"}
+{"approved_gap_rn_minutes": 2, "float_arrival_denver": "09:12", "gap_end_denver": "09:12", "gap_start_denver": "09:10", "hr_note_id": 80, "odoo_attendance_id": 2, "odoo_worked_seconds": 480, "odoo_write_date": "2026-12-03 16:47:55", "step": "HR manager restored the float approval"}
+{"approved_gap_rn_minutes": 2, "float_arrival_denver": "09:12", "gap_end_denver": "09:12", "gap_start_denver": "09:10", "hr_note_id": 80, "odoo_attendance_id": 2, "odoo_worked_seconds": 480, "odoo_write_date": "2026-12-03 16:47:55", "step": "company isolation verified and workforce restored"}
+{"adapter_commit": "47184f9f0a86c10808e27e744ff2d6087217c22a", "image_digest": "sha256:3183c50b5b093d91920bc92bb5213f3cf2292ba3d7d37a53c591bc0f2ec2f260", "observed_at_utc": "2026-12-03T16:47:57.174601+00:00", "provider": "Odoo Community 19.0", "scenario": "T-19", "scenario_time_zone": "America/Denver", "status": "PASS", "step": "result"}
