@@ -81,7 +81,7 @@ On 2026-12-02 at 12:12 La Paz time, after the assembly merged at `812d12f`, all 
 - [x] 3.1 Specify the domain lookup, existing-practice sign-in and invite-free email verification.
 - [x] 3.2 Implement domain routing and restricted email-link signup using the QA mail queue.
 - [x] 3.3 Run browser acceptance for a new prospect, existing sign-in and verification link replay.
-- [ ] 3.4 Deploy to the QA site and verify inbox delivery and the New Practice handoff.
+- [x] 3.4 Deploy to the QA site and verify inbox delivery and the New Practice handoff.
 
 ### Disposable acceptance
 
@@ -90,6 +90,14 @@ On 2026-12-02, an isolated Frappe site ran the immutable image built from code `
 Saving the practice registered its synthetic domain. A different address on that domain was sent to the configured Keycloak authorization endpoint. The verified setup account received a fresh link and returned to its saved practice. [Candidate code](https://github.com/opensoft/openPractice-code/commit/8c52a76cb2df915d3c6b6602e88476334f15cea0)
 
 The GitHub browser suite also passed its Keycloak signup step with the same runtime source. It exercised existing sign-in with the saved practice, the original invitation route, and the new email-link flow. [Browser CI](https://github.com/opensoft/openPractice-code/actions/runs/46998324150)
+
+### Hosted domain-first acceptance
+
+On 2026-12-02 at 20:40 La Paz time, all five PracticeLab deployments ran the image built from code `8c52a76cb2df915d3c6b6602e88476334f15cea0` at digest `sha256:a0ec1bece3de224f9d41c246dda6e28656b6b04ffcd32dc1c2ee671e195f88a5`. The QA migration completed and the domain-first flag was enabled. [QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/541)
+
+- **Existing practice.** Work email and **Next** led the linked administrator through Keycloak to their saved setup.
+- **New prospect.** **Next** stayed on openPractice. The verification message arrived in the dedicated QA inbox at 20:40:06 La Paz time. Its Internet Message-ID matched the Frappe queue entry marked Sent, with SHA-256 `7b122ea8e75d7df4443e0a920d6a36be2b6ba11cc28379299f8350ad0a682270`.
+- **First sign-in.** Confirming the email in a fresh browser opened a blank **New Practice**. The request recorded no operator invite. The account held the setup role, and the signup review and claim APIs denied access. The used link could not open another session.
 
 ## 4. Future scope
 
