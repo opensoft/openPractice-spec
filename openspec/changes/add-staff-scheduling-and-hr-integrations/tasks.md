@@ -26,7 +26,7 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [ ] T-11 openHR (Frappe HRMS REST) adapter - reference implementation for MVP.
 - [x] T-12 QuickBooks Time API adapter (share auth/plumbing design with LedgerLinc).
 - [x] T-13 Microsoft Graph Shifts adapter and live QA acceptance (Schedule.Read.All / Schedule.ReadWrite.All, draft and shared shift mapping, and copied shifts without a user ID). [Validation evidence](#t-13-microsoft-teams-shifts-validation-evidence)
-- [x] T-14 Gusto approved-attendance adapter, local conformance and MedxMSO multi-EIN handling. [Validation evidence](#t-14-gusto-validation-evidence)
+- [x] T-14 Gusto approved-attendance adapter, local conformance, MedxMSO multi-EIN handling, and live demo validation. [Validation evidence](#t-14-gusto-validation-evidence)
 - [x] T-15 OrangeHRM Starter REST clock evidence adapter, local conformance, and live QA validation. [Validation evidence](#t-15-orangehrm-starter-validation-evidence)
 - [x] T-16 Horilla validated-attendance REST adapter, local conformance, and live QA validation. [Validation evidence](#t-16-horilla-validation-evidence)
 - [x] T-17 ADP Workforce Now Team Time Cards adapter and local conformance. [Validation evidence](#t-17-adp-workforce-now-validation-evidence)
@@ -114,10 +114,25 @@ shortfall. The other cases covered approval and interval checks, company
 and site mapping, overlapping timesheets, and unavailable or inconsistent
 responses.
 
-**Gusto demo validation remains pending.** Confirm the intended
-timesheet source is visible with a company-scoped demo grant. The local
-test uses a separate scheduler for roster publication and open-shift
-confirmation. [Gusto timesheet API](https://docs.gusto.com/app-integrations/reference/get-companies-company_uuid-time_tracking-time_sheets)
+**Live Gusto demo T-14 passed on 2026-12-03.** The dedicated
+OpenPractice T-14 QA company issued a company-scoped OAuth grant. The adapter
+read the synthetic employee timesheets using API version `2026-12-01`,
+which the registered demo app accepts. Gusto returned the imported, closed
+timesheets as `approved`. The openPractice test scheduler supplied roster
+publication and float confirmation. The shared staffing conformance checks
+passed, and the test left the entries unsynced to payroll.
+[Tested API version fix](https://github.com/opensoft/openPractice-code/blob/954764d73989926f9261901aa638235bce72e12c/src/open_practice/gusto_time_client.py) ·
+[Gusto timesheet API](https://docs.gusto.com/app-integrations/reference/get-companies-company_uuid-time_tracking-time_sheets)
+
+| Step | Verified result (Denver time) |
+| --- | --- |
+| Published roster and RN-02 callout | RN-01 and RN-02 were on the published roster. Two overlapping procedures required two qualified RNs from 09:10 to 09:20, totaling 20 RN-minutes. The callout left one RN short for the full ten minutes and coverage stayed pending. |
+| Gusto returned RN-03's approved timesheet | The float's approved attendance was available and coverage still showed pending. |
+| The scheduler confirmed RN-03 | The revised roster covered the full window. The published roster retained RN-01 and RN-02. |
+| The adapter reconciled approved attendance | Gusto returned RN-01's 09:10–09:20 and RN-03's 09:12–09:20 intervals as approved. Actual coverage was one RN short from 09:10 to 09:12, totaling two RN-minutes. |
+
+[Live T-14 run evidence](evidence/t-14-gusto-live-2026-12-03.jsonl)
+records the tested revisions, synthetic timesheet IDs and staffing results.
 
 ### T-15 OrangeHRM Starter validation evidence
 
