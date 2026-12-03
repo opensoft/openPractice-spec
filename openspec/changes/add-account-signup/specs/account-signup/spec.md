@@ -91,6 +91,11 @@ With domain-first signup enabled on synthetic QA, openPractice SHALL check the n
 - **THEN** openPractice starts Keycloak for that email
 - **AND** access to the practice still requires membership or an invitation
 
+#### Scenario: Register a verified domain for an existing practice
+- **WHEN** a QA operator confirms the existing practice’s right to use the domain and registers it
+- **THEN** openPractice records the domain for the practice if it matches the administrator’s work email and has no other association
+- **AND** a new address at that domain follows Keycloak sign-in
+
 #### Scenario: Verify a work email from an unassociated domain
 - **WHEN** a new prospect enters a work email at an unassociated domain
 - **THEN** openPractice queues an expiring verification link before any Keycloak redirect
@@ -111,7 +116,9 @@ The QA home route SHALL show My Practice for a signed-in owner or member, using 
 
 #### Scenario: Returning owner or member opens Home
 - **WHEN** an existing user signs in and visits Home
-- **THEN** Home shows their authorized practice information and links to the tools they can access
+- **THEN** Home shows the selected authorized practice in the practice dashboard and links to the tools they can access
+- **AND** users with multiple authorized practices can switch between them
+- **AND** practice Home does not show session records or totals from outside the selected practice
 
 #### Scenario: New prospect creates the first practice
 - **WHEN** the prospect confirms the work-email link from an unassociated domain

@@ -117,6 +117,8 @@ On 2026-12-03 La Paz time, Flux applied tenant revision `e8e97a6a1c19cc096b5474a
 - **Existing access.** The saved administrator signed in through the QA Keycloak realm and landed on My Practice. The same saved setup opened from the dashboard, and the account menu still exposed Sign out.
 - **Self-serve signup.** The QA mailbox received the verification message at 15:12:26 La Paz time. Its Internet Message-ID matched the Frappe queue entry marked Sent (SHA-256 `d091da61619462429809efb1d36cb451789827da50a16d1121e596992542864b`). Confirmation in a fresh browser opened Practice details with Verify email complete. Review let the prospect edit the address before saving. Create practice saved one record and returned to Home. A server readback confirmed the setup-only role and the absence of an operator invite. A replay of the link was denied. The test released its temporary association on the shared QA mailbox domain after readback.
 
+- [ ] 4.4 Verify the dashboard layout, authorized practice switching, and the first-setup regression on hosted QA.
+
 ## 5. Future scope
 
 - [ ] 5.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
