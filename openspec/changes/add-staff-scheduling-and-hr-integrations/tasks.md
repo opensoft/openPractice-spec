@@ -32,7 +32,7 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [x] T-17 ADP Workforce Now Team Time Cards adapter and local conformance. [Validation evidence](#t-17-adp-workforce-now-validation-evidence)
 - [x] T-18 BambooHR scheduling and approved attendance adapter and local conformance. [Validation evidence](#t-18-bamboohr-validation-evidence)
 - [x] T-19 Odoo Community HR attendance adapter and local conformance. [Validation evidence](#t-19-odoo-community-hr-validation-evidence)
-- [x] T-20 TimeTrex Community roster readback, approved attendance adapter, and local conformance. [Validation evidence](#t-20-timetrex-community-validation-evidence)
+- [x] T-20 TimeTrex Community roster readback, approved attendance adapter, local conformance, and live QA validation. [Validation evidence](#t-20-timetrex-community-validation-evidence)
 
 ### T-12 QuickBooks Time validation evidence
 
@@ -257,10 +257,24 @@ and unavailable or incomplete reads. The full local suite finished with
 143 passes and three live skips.
 [TimeTrex Community source release](https://github.com/timetrex/TimeTrex/releases/tag/v11.3.0)
 
-**Live TimeTrex Community validation remains pending.** Verify a target
-Community installation's JSON API version, company and branch mappings,
-UTC date settings, roster confirmation workflow, and exact worked totals
-against a supervisor-authorized synthetic pay period.
+**Live TimeTrex Community T-20 passed on 2026-12-03.** The dedicated
+self-hosted Community v11.3.0 QA site returned native schedule, punch,
+worked-total, timesheet verification, and supervisor authorization records
+through the JSON API. The API returned UTC timestamps for one synthetic
+company, its Denver branch, and the synthetic pay period. The adapter
+readbacks passed the shared provider conformance checks.
+[Tested adapter revision](https://github.com/opensoft/openPractice-code/blob/9142d801cd1a5b191e5f1fc157d5f2929dac3a42/src/open_practice/timetrex_adapter.py)
+
+| Step | Verified result (Denver time) |
+| --- | --- |
+| Published roster | RN-01 and RN-02 covered two overlapping procedures from 09:10 to 09:20, totaling 20 RN-minutes of demand. |
+| RN-02 callout | Coverage stayed pending with a 10 RN-minute shortage from 09:10 to 09:20. A native TimeTrex assignment to RN-03 also left it pending before scheduler confirmation. |
+| Scheduler confirmed RN-03 | The revised shortage fell to zero. The frozen published roster still showed RN-01 and RN-02. |
+| RN-03 recorded arrival and departure | TimeTrex calculated 480 worked seconds. The adapter returned approved attendance for RN-01 only until the manager approved RN-03. |
+| Manager approved RN-03 | The adapter read the native authorization and the 09:12 to 09:20 worked interval. Approved actuals showed a two-RN-minute shortage from 09:10 to 09:12. |
+
+[Live T-20 run evidence](evidence/t-20-timetrex-live-2026-12-03.jsonl)
+contains the checks and matching native record IDs from the synthetic site.
 
 ## Companion forks
 
