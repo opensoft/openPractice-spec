@@ -474,6 +474,26 @@ the saved T-26 and T-13 run evidence. The committed smoke receipt has SHA-256
 `53004433e88c01b64dd35c62594a17e80caf3f801789d4338a9a95c5fceb12a2`.
 [Smoke receipt](evidence/staffing-qa-pr33-reload-2026-12-04.jsonl) · [T-26 run evidence](evidence/t-26-practicelab-hosted-2026-12-04.jsonl) · [T-13 run evidence](evidence/t-13-practicelab-hosted-2026-12-04.jsonl)
 
+### Hosted Staffing QA reload after assembly PR #36
+
+**Passed on 2026-12-04.** The hosted Staffing QA script matched the source at
+code pin `c6f1d49329e07abde5f2bdb792739aaea2b58ce4` after line-ending
+normalization. Earlier reloads reset the booking pickers. A cache-bypassing
+reload fetched the verified script before the successful smoke check.
+[Assembly PR #36](https://github.com/opensoft/openPractice/pull/36) · [QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/586)
+
+A subsequent normal reload in the same signed-in tab restored the booking
+date, 2026-12-03, and kept both 09:10 Denver-time Demo clinic procedures
+selected in order, `8bb22788` and `7945a036`. The saved openHR T-26 and Teams
+Shifts T-13 cards both still showed **Passed** for those two bookings. Each
+card showed the approved 09:12 arrival and a shortfall of two RN-minutes from
+09:10 to 09:12. [Staffing QA](https://openpractice.opensoft.dev/staffing-qa)
+
+The smoke receipt records the hosted asset verification, picker values
+before and after reload, and attendance shown on both result cards. Its
+SHA-256 is `dfd783580178453810e807a8e7ea1871985fcc4bdec31a7c56fc1921eacf5f05`.
+[Smoke receipt](evidence/staffing-qa-pr36-reload-2026-12-04.jsonl) · [T-26 run evidence](evidence/t-26-practicelab-hosted-2026-12-04.jsonl) · [T-13 run evidence](evidence/t-13-practicelab-hosted-2026-12-04.jsonl)
+
 ## Seam and degraded operation
 
 - [ ] T-29 Define staff reference cache schema (worker id, role, skill level, certifications with expiry, home clinic) and snapshot policy: rolling 28 days roster, 90 days approved leave.
