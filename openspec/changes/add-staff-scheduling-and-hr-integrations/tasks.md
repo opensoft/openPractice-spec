@@ -379,6 +379,27 @@ contains the checks and matching native record IDs from the synthetic site.
 | HR Manager submitted the roster revision | The adapter read back the confirmed float and the planned gap closed. The published roster retained both original assignments. |
 | HR Manager approved the float's 09:12 arrival | The adapter read back the approved 09:12 to 09:20 interval. One qualified RN was short from 09:10 to 09:12, totaling two RN-minutes. |
 
+#### Denver Session Desk and native openHR callout
+
+**Passed on 2026-12-03.** An isolated Session Desk site mapped one synthetic
+Denver clinic and the 2026-11-26 work date to a native roster on a separate
+openHR QA site. The run used openPractice code `0f3ef54`, spec `70d18e8`,
+and openHR `0a54d2c` with `openhr_ext` 0.1.0. The scheduler booked both
+procedures through the authenticated Session Desk API. Session Desk read the
+roster and attendance through a dedicated read-only account. An HR Manager
+submitted the native Shift Assignments and Attendance.
+
+| Step | Verified result (Denver time) |
+| --- | --- |
+| Booked two overlapping procedures and published the roster | Session Desk showed demand for two procedure-qualified RNs from 09:10 to 09:20, totaling 20 RN-minutes. The published assignments for RN-01 and RN-02 covered the full window. |
+| Recorded RN-02's callout and posted a coverage request | Coverage stayed pending after the request was posted and while RN-03's Shift Assignment was a draft. Session Desk showed one RN short from 09:10 to 09:20, totaling 10 RN-minutes. |
+| HR Manager submitted RN-03's Shift Assignment | Coverage became confirmed, the revised roster covered the full window, and the published roster retained RN-01 and RN-02. |
+| HR Manager submitted native Attendance | openHR returned RN-01's approved 09:10–09:20 interval and RN-03's approved 09:12–09:20 interval. Session Desk showed one RN short from 09:10 to 09:12, totaling two RN-minutes. |
+
+[Live Denver Session Desk T-26 evidence](evidence/t-26-denver-session-desk-openhr-live-2026-12-03.jsonl)
+contains the authenticated readbacks and matching synthetic record IDs. Its
+SHA-256 is `a9eed59852a9321ec74bb4311932ac428f16cc5136c0305ac497553931a49aae`.
+
 ## Seam and degraded operation
 
 - [ ] T-29 Define staff reference cache schema (worker id, role, skill level, certifications with expiry, home clinic) and snapshot policy: rolling 28 days roster, 90 days approved leave.
