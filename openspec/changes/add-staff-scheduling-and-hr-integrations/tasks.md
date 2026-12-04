@@ -400,6 +400,29 @@ submitted the native Shift Assignments and Attendance.
 contains the authenticated readbacks and matching synthetic record IDs. Its
 SHA-256 is `a9eed59852a9321ec74bb4311932ac428f16cc5136c0305ac497553931a49aae`.
 
+#### Hosted PracticeLab T-26
+
+**Passed on hosted PracticeLab QA on 2026-12-04 (UTC).** The hosted Staffing
+QA worker completed run `1a17339a128d4f4f8ab7b602f5f1279a` with its built-in
+roster. A second hosted run used RN-01, RN-02 and RN-03 and verified their
+native openHR Shift Assignments and Attendance. Both runs used the same two synthetic procedure
+bookings saved for 2026-12-03 at 09:10 in Session Desk's Demo clinic
+(America/Denver). The [PracticeLab QA image rollout](https://github.com/opensoft/Opensoft-Tenant/pull/577)
+applied GitOps commit `747fd3f`. All five PracticeLab app deployments were
+ready on the new image, and the backend and worker both loaded native openHR
+at `0a54d2c` and its companion app.
+
+| Step | Verified result with the three synthetic RNs (Denver time) |
+| --- | --- |
+| Read saved Session Desk demand and the published roster | The two procedures required two procedure-qualified RNs from 09:10 to 09:20, totaling 20 RN-minutes. RN-01 and RN-02 covered the published roster. |
+| Record RN-02's callout and post the open shift | Coverage stayed pending with one qualified RN short from 09:10 to 09:20, totaling 10 RN-minutes. Drafting RN-03's replacement assignment kept that gap open. |
+| Submit RN-03's native Shift Assignment as HR Manager | Coverage became confirmed and the revised plan covered the full window. The published roster retained RN-01 and RN-02. |
+| Submit native Attendance as HR Manager | Approved attendance showed RN-03 arriving at 09:12. The two bookings were affected by a shortage of one qualified RN from 09:10 to 09:12, totaling two RN-minutes. |
+
+The [hosted T-26 evidence](evidence/t-26-practicelab-hosted-2026-12-04.jsonl) records the saved booking
+references, worker run ID, native roster and attendance IDs, and the QA image
+digest. The committed JSONL has SHA-256 `6248a3311df4356b20d32d7d23aa369e104f0ffdf19c89d59ebd045aaeba05c1`.
+
 ## Seam and degraded operation
 
 - [ ] T-29 Define staff reference cache schema (worker id, role, skill level, certifications with expiry, home clinic) and snapshot policy: rolling 28 days roster, 90 days approved leave.
