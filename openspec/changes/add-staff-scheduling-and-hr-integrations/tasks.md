@@ -171,6 +171,11 @@ from 09:10 to 09:12 Denver time. [Staffing QA](https://openpractice.opensoft.dev
 [Assembly PR #41](https://github.com/opensoft/openPractice/pull/41) ·
 [QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/586)
 
+- [Runtime receipt](evidence/staffing-qa-pr41-runtime-2026-12-04.json) has committed SHA-256
+  `4ee58eabc12704d1d803714ea75dce0227e6cb9db48e89b85e87b6d5cf820567`.
+- [Browser reload receipt](evidence/staffing-qa-pr41-reload-2026-12-04.json) has committed SHA-256
+  `26f34d58a72acfc44e6a293b9cceadba359af1c42169e6fe77898c526f06e56a`.
+
 ##### Hosted rerun with the November 21 Teams QA window
 
 **Passed on 2026-12-04.** Hosted Staffing QA run
