@@ -515,6 +515,29 @@ before and after reload, and attendance shown on both result cards. Its
 SHA-256 is `dfd783580178453810e807a8e7ea1871985fcc4bdec31a7c56fc1921eacf5f05`.
 [Smoke receipt](evidence/staffing-qa-pr36-reload-2026-12-04.jsonl) · [T-26 run evidence](evidence/t-26-practicelab-hosted-2026-12-04.jsonl) · [T-13 run evidence](evidence/t-13-practicelab-hosted-2026-12-04.jsonl)
 
+### Hosted Staffing QA reload after assembly PR #37
+
+**Passed on 2026-12-04 with the verified `c6f1d49` script.** The first
+reload in the already-open tab cleared the procedure pickers and reset the
+date. Both saved results still showed **Passed**. A cache-bypassing refresh
+in a fresh signed-in tab fetched the script that matched the pinned source
+after normalizing line endings. [Assembly PR #37](https://github.com/opensoft/openPractice/pull/37) · [Staffing QA](https://openpractice.opensoft.dev/staffing-qa)
+
+After selecting the two 09:10 Denver-time Demo clinic procedures, a normal
+reload in that same tab restored the 2026-12-03 booking date and both
+selections in order, `8bb22788` and `7945a036`. The saved openHR T-26 and
+Teams Shifts T-13 cards still showed **Passed** for those bookings. Each
+card showed the approved 09:12 arrival and a shortfall of two RN-minutes
+from 09:10 to 09:12.
+
+The Teams card displayed a QA date of 2026-11-20 before and after reload.
+The earlier smoke receipt records 2026-11-21 for the Teams QA date. Both
+cards still showed the Denver booking date of 2026-12-03. The reason for
+the Teams date discrepancy remains unverified. [Earlier smoke receipt](evidence/staffing-qa-pr33-reload-2026-12-04.jsonl#L4) · [November 21 Teams run evidence](evidence/t-13-practicelab-hosted-2026-12-04.jsonl#L2)
+
+The smoke receipt records the browser observations and has SHA-256
+`f5dd872869ea0a1c1e2cf5b10a1b6ce7a83db4e99db88820197070b326951915`. [Smoke receipt](evidence/staffing-qa-pr37-reload-2026-12-04.jsonl)
+
 ## Seam and degraded operation
 
 - [ ] T-29 Define staff reference cache schema (worker id, role, skill level, certifications with expiry, home clinic) and snapshot policy: rolling 28 days roster, 90 days approved leave.
