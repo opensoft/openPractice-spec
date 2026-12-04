@@ -113,6 +113,25 @@ The live receipt recorded a pass at 15:27:17 UTC under run
 
 Live run `84832a71f3884febbe68bf060ab6b3e2` used code `1cfa7fb1e358a55145763bbcd94ce51f8141d9ae` at image digest `sha256:85aa3911a78b9d84b64efb57ad3679f53c7f67b8dc3329208281358fd768f0ef`. The run receipt has SHA-256 `096521a618cd6cf1b38961b1d18b0d2f8b947297ee05e7c58dd1512520eadcaa`. [Corrected QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/577) · [Assembly code pin](https://github.com/opensoft/openPractice/pull/27)
 
+##### Hosted rerun with the November 21 Teams QA window
+
+**Passed on 2026-12-04.** Hosted Staffing QA run
+`f7dd374cca8f4363a4486b1ca42a7721` used the two synthetic Demo clinic bookings
+saved in Session Desk for 2026-12-03 at 09:10 Denver time. The Teams shifts
+and timecards used an available QA window on 2026-11-21 from 09:10 to 09:20
+in America/Denver. The run preserved both saved booking references.
+
+| Check | Verified result with the three synthetic RNs |
+| --- | --- |
+| Publish the original roster | RN-01 and RN-02 met demand for two procedure-qualified RNs from 09:10 to 09:20, totaling 20 RN-minutes. |
+| Post coverage after RN-02's callout | The callout left 10 RN-minutes short. Coverage stayed pending while the open shift was in draft and after RN-03 claimed it. |
+| Publish RN-03's replacement assignment | Coverage became confirmed and the planned gap closed. The published baseline retained RN-01 and RN-02. |
+| Confirm the Teams timecards as manager | RN-03's approved 09:12 arrival left one qualified RN short from 09:10 to 09:12, totaling two RN-minutes. |
+
+The [hosted T-13 receipt](evidence/t-13-practicelab-hosted-2026-12-04.jsonl) includes the full booking
+references and the worker readback. Its committed SHA-256 is
+`942f0c66e96ec6f459c2dc03a51df731fb265eb3e1e3890051345b94bfea5407`.
+
 ### T-14 Gusto validation evidence
 
 Five local cases passed against synthetic Gusto API responses. The
