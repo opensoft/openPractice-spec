@@ -21,5 +21,66 @@
     "src/open_practice/public/onboarding/staffing-qa.js",
     "src/open_practice/frappe_staffing_qa.py",
     "src/open_practice/qa_staffing_bookings.py"
-  ]
+  ],
+  "pod_image_readback": {
+    "observed_at": "2026-12-04T17:39:16.115468+00:00",
+    "namespace": "practicelab",
+    "expected_image": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52",
+    "workloads": {
+      "backend": {
+        "pod": "practicelab-backend-855d9f886d-xlkw2",
+        "image_ids": {
+          "application": {
+            "backend": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52"
+          },
+          "init": {
+            "seed-sites": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52",
+            "configurator": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52"
+          }
+        }
+      },
+      "frontend": {
+        "pod": "practicelab-frontend-567745dc68-lklbs",
+        "image_ids": {
+          "application": {
+            "frontend": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52"
+          },
+          "init": {}
+        }
+      },
+      "scheduler": {
+        "pod": "practicelab-scheduler-75dcd74999-mxmhr",
+        "image_ids": {
+          "application": {
+            "scheduler": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52"
+          },
+          "init": {
+            "seed-sites": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52"
+          }
+        }
+      },
+      "worker": {
+        "pod": "practicelab-worker-676b9b4695-2dzrd",
+        "image_ids": {
+          "application": {
+            "worker": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52"
+          },
+          "init": {
+            "seed-sites": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52"
+          }
+        }
+      },
+      "websocket": {
+        "pod": "practicelab-websocket-6cc4d9db66-gddxs",
+        "image_ids": {
+          "application": {
+            "websocket": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52"
+          },
+          "init": {
+            "seed-sites": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52"
+          }
+        }
+      }
+    }
+  }
 }

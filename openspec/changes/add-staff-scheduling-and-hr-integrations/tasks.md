@@ -204,7 +204,9 @@ from 09:10 to 09:12 Denver time. [Staffing QA](https://openpractice.opensoft.dev
 [QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/586)
 
 - [Runtime receipt](evidence/staffing-qa-pr45-runtime-2026-12-04.json) has committed SHA-256
-  `67e32cad560827d2f7cc665197bf2cd2844aa925acb8ab8e52bb9edbbdbc5384`.
+  `4a54d337d9995ff10fedb0cf00b43250346bb36d7240079cc20e17b7f622d4cc`. A follow-up readback at 13:39 La Paz time records
+  each observed application and init-container image ID and confirms
+  that all ten still matched the expected digest.
 - [Browser reload receipt](evidence/staffing-qa-pr45-reload-2026-12-04.json) has committed SHA-256
   `eaa066fd37e573651fde13c8eaab7b0d98741781f6e4bda535f4f9aaa514eabe`.
 
