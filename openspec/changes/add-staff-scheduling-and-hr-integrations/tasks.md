@@ -227,6 +227,23 @@ with the approved 09:12 arrival leaving two RN-minutes short from 09:10 to
 - [Browser reload receipt](evidence/staffing-qa-pr46-reload-2026-12-04.json) has committed SHA-256
   `97e4d5f9878a9cdc8955cbe93f4f3d959122556ddc92f63e77541694cf1685eb`.
 
+On 2026-12-04 at 17:25 La Paz time, a hosted smoke check after assembly PR #47
+confirmed that all ten application and init container image IDs across five
+PracticeLab QA pods matched the `c6f1d49` image. The runtime receipt lists the
+observed image IDs by pod and container. Flux reported Tenant revision
+`ac484e04149465314ffdc8a91586fd2fc41d6639`. A full browser reload restored
+the December 3 booking date and both selected procedures. The same saved
+Teams T-13 run `84832a71f3884febbe68bf060ab6b3e2` stayed visible as **Passed**,
+with the approved 09:12 arrival leaving two RN-minutes short from 09:10 to
+09:12 Denver time. [Staffing QA](https://openpractice.opensoft.dev/staffing-qa) ·
+[Assembly PR #47](https://github.com/opensoft/openPractice/pull/47) ·
+[QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/586)
+
+- [Runtime receipt](evidence/staffing-qa-pr47-runtime-2026-12-04.json) has committed SHA-256
+  `da698594f614d919e7409e56dc796ffc5152028d4f208d8212613851b9018d1f`.
+- [Browser reload receipt](evidence/staffing-qa-pr47-reload-2026-12-04.json) has committed SHA-256
+  `52b8ca0c09c7ccde0456fc6172ed4745f28e2c25dd815175a21c2a02024485ed`.
+
 ##### Hosted rerun with the November 21 Teams QA window
 
 **Passed on 2026-12-04.** Hosted Staffing QA run
