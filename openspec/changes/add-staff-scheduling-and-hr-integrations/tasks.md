@@ -239,6 +239,13 @@ with the approved 09:12 arrival leaving two RN-minutes short from 09:10 to
 [Assembly PR #47](https://github.com/opensoft/openPractice/pull/47) ·
 [QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/586)
 
+The original corrected-image run recorded the Teams QA fixture date as
+`2026-11-22` for run `84832a71f3884febbe68bf060ab6b3e2`. The browser reload
+receipt preserves that run ID and fixture date. The `2026-11-21` Teams QA
+fixture date belongs to run `f7dd374cca8f4363a4486b1ca42a7721`.
+[Corrected-image run record](#hosted-practicelab-t-13-at-1cfa7fb) ·
+[November 21 run receipt](evidence/t-13-practicelab-hosted-2026-12-04.jsonl#L2)
+
 - [Runtime receipt](evidence/staffing-qa-pr47-runtime-2026-12-04.json) has committed SHA-256
   `da698594f614d919e7409e56dc796ffc5152028d4f208d8212613851b9018d1f`.
 - [Browser reload receipt](evidence/staffing-qa-pr47-reload-2026-12-04.json) has committed SHA-256
