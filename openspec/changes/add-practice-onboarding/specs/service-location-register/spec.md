@@ -1,0 +1,33 @@
+# Service location register
+
+## Purpose
+
+Define organization NPI lookup and synthetic practice identifiers for New Practice.
+
+## ADDED Requirements
+
+### Requirement: SL-11 Distinguish CMS organization NPIs from synthetic practice identifiers
+
+New Practice SHALL send a ten-digit organization NPI only to the CMS NPPES Registry. QA SHALL accept synthetic practice identifiers consisting of an uppercase S and ten digits, resolve them only in the QA fixture catalog, and preserve the prefix when saving. Synthetic identifiers SHALL remain outside real NPI lookup and billing.
+
+#### Scenario: Look up the real organization
+- **WHEN** a QA practice administrator enters `1992677330`
+- **THEN** New Practice reports MEDS RX INC from CMS, including when the form already contains practice details
+
+**Hosted QA pass on 2026-12-04.** On the deployed `87a819b` build, entering `1992677330` in New Practice returned **MEDS RX INC** from the live CMS NPPES Registry. The form displayed the match and kept the practice details that the administrator had already entered. [QA deployment PR #605](https://github.com/opensoft/Opensoft-Tenant/pull/605) · [CMS registry result](https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1992677330)
+
+#### Scenario: Save and reload the synthetic practice
+- **WHEN** a QA practice administrator enters `S1992677330` and saves the resulting synthetic practice setup
+- **THEN** New Practice loads only the registered synthetic fixture and makes no CMS lookup for that identifier
+- **AND** reopening New Practice displays the saved `S1992677330`
+
+**Hosted QA pass on 2026-12-04.** On the same build, `S1992677330` loaded only the **Synthetic Brett PracticeLab T13 LLC** fixture. New Practice displayed the full `S1992677330` after save and reload. A direct database read confirmed the saved value retained the `S` prefix. [QA deployment PR #605](https://github.com/opensoft/Opensoft-Tenant/pull/605)
+
+#### Scenario: Look up an unregistered synthetic identifier
+- **WHEN** a QA practice administrator enters a well-formed synthetic identifier absent from the fixture catalog
+- **THEN** New Practice reports no synthetic match and makes no CMS lookup
+
+#### Scenario: Keep manual practice details
+- **WHEN** a practice administrator has entered practice details manually
+- **THEN** they can save with the organization NPI blank
+- **AND** any subsequent lookup requires explicit confirmation before replacing existing details

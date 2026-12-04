@@ -26,7 +26,7 @@ This change is **practice onboarding**, not facility onboarding: the practice is
 ### New Capabilities
 - `practice-register` (P.O-01 to P.O-08): KYB record, ownership, contacts, agreements, lifecycle, vault pumps, audit.
 - `billing-entity-register` (BE-01 to BE-09): entity identity, addresses, clearinghouse route and decision record, banking reference, lifecycle, audit.
-- `service-location-register` (SL-01 to SL-07): site identity, place-of-service, site licenses, activity gating, audit.
+- `service-location-register` (SL-01 to SL-07 and SL-11): site identity, place-of-service, site licenses, activity gating, audit, and QA synthetic practice lookup.
 - `provider-roster` (PV-01 to PV-10): credential packet, documents, expiry alerts, payer linkage, supervising relationships, audit.
 - `enrollment-tracker` (EN-01 to EN-08): enrollment matrix, per-resolver ownership, evidence, re-enrollment events, audit.
 
