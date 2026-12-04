@@ -139,6 +139,17 @@ On 2026-12-03 La Paz time, PracticeLab QA served the assembly-pinned code `ecb7a
 - **Step 2 — Practice details.** The verified prospect opened a blank **New Practice** form, entered a synthetic office and legal entity, and advanced to review.
 - **Step 3 — Review & create.** The prospect edited the address during review. Readback confirmed that the practice was still unsaved before **Create practice**. Creation saved one practice, and the new dashboard persisted after reload. The signup record confirmed a setup-only account with no operator invitation. The test released the shared QA mailbox domain association after verification.
 
+### Hosted QA acceptance at assembly-pinned `0f3ef54`
+
+On 2026-12-03 La Paz time, PracticeLab QA served code `0f3ef5449cc383ccad3fd31388d51a44f5d6d695` after Flux applied Tenant commit `7a4bd22d40a798b6700e6a54cc21a916bf1a4150`. The QA backup passed. All five live application pods ran their ten application and init containers at `sha256:29ff6a80fb686133be97f492512bb7a1809ea87fb890676a8ff45e5f736043f2`. The deployed Gusto client matched the pinned source, and the existing Visit type column was present. [Assembly pin](https://github.com/opensoft/openPractice/pull/24) · [QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/571) · [Exact-source CI](https://github.com/opensoft/openPractice-code/actions/runs/47245695519)
+
+- **Dashboard.** Signed-out Home showed **Start now**. The existing admin saw **My Practice**, workspace navigation, the active practice, and the practice overview. The verified prospect saw **Start setup** and later saw the saved practice on Home after reload.
+- **Practice switching.** The existing admin switched from the owned practice to an authorized provider practice and back. A direct request for an unauthorized practice returned HTTP 403.
+- **Keycloak sign-in.** The linked admin signed in through QA Keycloak, landed on **My Practice**, and opened the saved setup from the dashboard.
+- **Step 1 — Verify email.** The fresh synthetic prospect received the verification email in the controlled QA inbox at 22:32:30 La Paz time and confirmed it in a fresh browser. The Internet Message-ID matched the Frappe queue entry marked Sent (SHA-256 `8ba07789e3aad626cbeccd7287693438a3e1d1a6159a16785813a986a30aff24`). A replay of the used link was denied.
+- **Step 2 — Practice details.** The verified prospect opened a blank **New Practice** form, entered synthetic practice details, and advanced to review.
+- **Step 3 — Review & create.** The prospect edited the address during review. Readback confirmed that review had saved no practice. **Create practice** saved one practice with the edited address, and the dashboard persisted after reload. The signup record confirmed a setup-only account and no operator invitation. The test released its temporary association on the shared QA mailbox domain.
+
 ## 5. Future scope
 
 - [ ] 5.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
