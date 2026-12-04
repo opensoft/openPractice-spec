@@ -48,8 +48,9 @@ and closed the planned gap. Approving the closed 09:12 timecard left two
 RN-minutes short. The full 23-test regression passed, including both live
 openHR cases.
 
-**Live QuickBooks Time v1 T-12 remains pending.** Run it on an authenticated
-Time v1 test tenant with synthetic staff. Verify that coverage stays pending
+**Live QuickBooks Time v1 T-12 remains pending until a client approves testing
+in their QuickBooks Time account.** Run T-12 in the approved account with the
+same three synthetic RNs. Verify that coverage stays pending
 until the provider publishes the qualified float, the published baseline
 retains the original assignments, and the approved 09:12 arrival leaves
 two RN-minutes short.
