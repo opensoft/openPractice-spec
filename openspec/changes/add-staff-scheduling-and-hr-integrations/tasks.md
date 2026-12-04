@@ -456,6 +456,22 @@ digest. The committed JSONL has SHA-256 `6248a3311df4356b20d32d7d23aa369e104f0ff
 
 The first QA image could not complete T-26 because the worker lacked the native openHR package. The saved-booking browser rerun passed on 2026-12-04 La Paz time for code `1cfa7fb1e358a55145763bbcd94ce51f8141d9ae`, using the same two clinic bookings. Run `fb37dd6205f346aebf67fd658f7de68a` recorded the 10 RN-minute callout gap, pending coverage until openHR confirmed the float, zero planned shortfall after confirmation, and two RN-minutes short after the approved 09:12 arrival. The corrected image was `sha256:85aa3911a78b9d84b64efb57ad3679f53c7f67b8dc3329208281358fd768f0ef`. The pass remained visible after reloading Staffing QA. [Assembly code pin](https://github.com/opensoft/openPractice/pull/27) · [Corrected QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/577)
 
+### Hosted Staffing QA reload after assembly PR #33
+
+**Passed on 2026-12-04.** After assembly PR #33 merged at `581455f`,
+the signed-in Staffing QA page showed **Passed** for both openHR T-26 and
+Teams Shifts T-13 before and after a browser reload. Both cards showed bookings
+`8bb22788` and `7945a036`, saved in Session Desk's Demo clinic for
+2026-12-03 at 09:10 Denver time. Both still showed the approved 09:12 arrival
+and two RN-minutes short from 09:10 to 09:12. The Teams card retained the
+2026-11-21 QA date. [Assembly PR #33](https://github.com/opensoft/openPractice/pull/33) · [Staffing QA](https://openpractice.opensoft.dev/staffing-qa)
+
+The smoke receipt captures the full booking references, the hosted result
+readback, and the card values before and after reload. The readback matches
+the saved T-26 and T-13 run evidence. The committed smoke receipt has SHA-256
+`53004433e88c01b64dd35c62594a17e80caf3f801789d4338a9a95c5fceb12a2`.
+[Smoke receipt](evidence/staffing-qa-pr33-reload-2026-12-04.jsonl) · [T-26 run evidence](evidence/t-26-practicelab-hosted-2026-12-04.jsonl) · [T-13 run evidence](evidence/t-13-practicelab-hosted-2026-12-04.jsonl)
+
 ## Seam and degraded operation
 
 - [ ] T-29 Define staff reference cache schema (worker id, role, skill level, certifications with expiry, home clinic) and snapshot policy: rolling 28 days roster, 90 days approved leave.
