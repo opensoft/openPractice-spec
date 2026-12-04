@@ -560,6 +560,24 @@ the Teams date discrepancy remains unverified. [Earlier smoke receipt](evidence/
 The smoke receipt records the browser observations and has SHA-256
 `f5dd872869ea0a1c1e2cf5b10a1b6ce7a83db4e99db88820197070b326951915`. [Smoke receipt](evidence/staffing-qa-pr37-reload-2026-12-04.jsonl)
 
+### Hosted Staffing QA reload after assembly PR #39
+
+**Passed on 2026-12-04.** The hosted Staffing QA script matched the
+`c6f1d49` source after normalizing line endings. The first normal reload
+in the same signed-in tab restored the booking date, 2026-12-03, and both
+09:10 Denver-time Demo clinic selections in order, `8bb22788` and
+`7945a036`. [Assembly PR #39](https://github.com/opensoft/openPractice/pull/39) · [Staffing QA](https://openpractice.opensoft.dev/staffing-qa)
+
+The saved openHR T-26 and Teams Shifts T-13 cards still showed **Passed**
+for those bookings after reload. Both cards showed the approved 09:12 arrival
+leaving two RN-minutes short from 09:10 to 09:12. The T-13 card displayed
+the Teams QA date of 2026-11-20 before and after reload, matching the
+post-PR #37 observation. [Post-PR #37 receipt](evidence/staffing-qa-pr37-reload-2026-12-04.jsonl#L6)
+
+The smoke receipt records both picker selections and both saved results
+before and after reload. Its SHA-256 is
+`909bc43439997503a8c2b2e27788266d1ed460fcbabf0d64847ea660c94d706f`. [Smoke receipt](evidence/staffing-qa-pr39-reload-2026-12-04.jsonl)
+
 ## Seam and degraded operation
 
 - [ ] T-29 Define staff reference cache schema (worker id, role, skill level, certifications with expiry, home clinic) and snapshot policy: rolling 28 days roster, 90 days approved leave.
