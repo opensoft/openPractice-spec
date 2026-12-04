@@ -128,6 +128,17 @@ On 2026-12-03 La Paz time, the QA site served code `6fcd35f9e4f3b51dacb04ca55c81
 
 The web, worker, and scheduler deployments were ready on the expected image. The QA websocket was pending because the eligible node had insufficient unreserved memory. The hosted dashboard and signup passed using the web and mail services.
 
+### Hosted QA acceptance at assembly-pinned `ecb7a4c`
+
+On 2026-12-03 La Paz time, PracticeLab QA served the assembly-pinned code `ecb7a4c7f8b28654f5e83442f9a4106ceb0652b1` from Tenant revision `4a5109fa43aaf1b0593a24e9077328265e7ecb0c`. The QA backup and migration passed, and readback confirmed the Visit type column. All five live application pods matched the pinned digest for all ten application and init containers at `sha256:93fe240a15f8bd53fc50fbc8639cabc233953493e194c103fe6a470a32d9af3e`. [Assembly pin](https://github.com/opensoft/openPractice/pull/20) · [QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/566) · [Exact-source CI](https://github.com/opensoft/openPractice-code/actions/runs/47212207045)
+
+- **Dashboard.** Signed-out Home showed **Start now**. The signed-in dashboard showed **My Practice**, workspace navigation, the active practice, the session panels, and the practice overview. The verified prospect saw **Start setup** before creating a practice and saw the saved practice after reloading Home.
+- **Practice switching.** The existing administrator switched from the owned practice to an authorized provider practice and back. A direct request for an unauthorized practice returned 403.
+- **Keycloak sign-in.** The linked administrator signed in through QA Keycloak, landed on **My Practice**, and opened the saved setup from the dashboard.
+- **Step 1 — Verify email.** The fresh synthetic prospect received the verification email in the controlled QA inbox at 18:40:12 La Paz time and confirmed it in a fresh browser. The Internet Message-ID matched the Frappe queue entry marked Sent (SHA-256 `c080c3ef355bffb2b2a2ef7cee90b94b4cf77abc8147935e996561e55025fc60`). The used link was rejected on replay.
+- **Step 2 — Practice details.** The verified prospect opened a blank **New Practice** form, entered a synthetic office and legal entity, and advanced to review.
+- **Step 3 — Review & create.** The prospect edited the address during review. Readback confirmed that the practice was still unsaved before **Create practice**. Creation saved one practice, and the new dashboard persisted after reload. The signup record confirmed a setup-only account with no operator invitation. The test released the shared QA mailbox domain association after verification.
+
 ## 5. Future scope
 
 - [ ] 5.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
