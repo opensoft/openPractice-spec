@@ -103,6 +103,12 @@ The live receipt recorded a pass at 15:27:17 UTC under run
 `aa7db68b773042ca900ccff2499d4286`. Its SHA-256 digest is
 `5282c171ee59a0f848c485cd6778265ff8de7132f4bd293940af8595ceb5a149`.
 
+#### Hosted PracticeLab T-13 at `1cfa7fb`
+
+**Passed on the first QA image on 2026-12-03 La Paz time.** The hosted Staffing QA screen used the two synthetic Demo clinic procedures saved in Session Desk for 2026-12-03 at 09:10 Denver time. Teams used a separate QA calendar date, 2026-11-24, and preserved the selected booking references and the 09:10–09:20 Denver-time window. The saved pair required two procedure-qualified RNs and 20 RN-minutes. The callout left 10 RN-minutes short. The float's claim stayed pending until Teams published the assignment, which closed the planned gap. The manager-approved 09:12 arrival left two RN-minutes short from 09:10 to 09:12. Run `6565fa2c496745b392be37377cc34d01` used image `sha256:9228c90bedd43b4e4219254440967ef18ec46a90603fa61f3fa79408b34919ad`, built from the same Git tree as assembly-pinned `1cfa7fb`. [First QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/575) · [Assembly code pin](https://github.com/opensoft/openPractice/pull/27)
+
+- [ ] Rerun hosted Teams Shifts T-13 from the saved booking pair on the corrected QA image. The fresh attempts timed out at 1Password CLI authorization before starting a Teams run. After reload, the corrected deployment displayed the first image's passing Teams result. [Corrected QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/577)
+
 ### T-14 Gusto validation evidence
 
 Five local cases passed against synthetic Gusto API responses. The
@@ -422,6 +428,8 @@ at `0a54d2c` and its companion app.
 The [hosted T-26 evidence](evidence/t-26-practicelab-hosted-2026-12-04.jsonl) records the saved booking
 references, worker run ID, native roster and attendance IDs, and the QA image
 digest. The committed JSONL has SHA-256 `6248a3311df4356b20d32d7d23aa369e104f0ffdf19c89d59ebd045aaeba05c1`.
+
+The first QA image could not complete T-26 because the worker lacked the native openHR package. The saved-booking browser rerun passed on 2026-12-04 La Paz time for code `1cfa7fb1e358a55145763bbcd94ce51f8141d9ae`, using the same two clinic bookings. Run `fb37dd6205f346aebf67fd658f7de68a` recorded the 10 RN-minute callout gap, pending coverage until openHR confirmed the float, zero planned shortfall after confirmation, and two RN-minutes short after the approved 09:12 arrival. The corrected image was `sha256:85aa3911a78b9d84b64efb57ad3679f53c7f67b8dc3329208281358fd768f0ef`. The pass remained visible after reloading Staffing QA. [Assembly code pin](https://github.com/opensoft/openPractice/pull/27) · [Corrected QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/577)
 
 ## Seam and degraded operation
 

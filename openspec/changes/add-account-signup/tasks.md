@@ -150,6 +150,19 @@ On 2026-12-03 La Paz time, PracticeLab QA served code `0f3ef5449cc383ccad3fd3138
 - **Step 2 — Practice details.** The verified prospect opened a blank **New Practice** form, entered synthetic practice details, and advanced to review.
 - **Step 3 — Review & create.** The prospect edited the address during review. Readback confirmed that review had saved no practice. **Create practice** saved one practice with the edited address, and the dashboard persisted after reload. The signup record confirmed a setup-only account and no operator invitation. The test released its temporary association on the shared QA mailbox domain.
 
+### Hosted QA acceptance at assembly-pinned `1cfa7fb`
+
+On 2026-12-04 La Paz time, PracticeLab QA served code `1cfa7fb1e358a55145763bbcd94ce51f8141d9ae` after Flux applied Tenant commit `747fd3f7415d6297a2c491cd46428acb87b52f09`. All five application pods matched the corrected image across ten application and init container image IDs at `sha256:85aa3911a78b9d84b64efb57ad3679f53c7f67b8dc3329208281358fd768f0ef`. [Assembly code pin](https://github.com/opensoft/openPractice/pull/27) · [Corrected QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/577)
+
+- **Dashboard.** Signed-out Home showed **Start now**. The linked admin saw **My Practice**, and the verified prospect saw **Start setup** before creating a practice.
+- **Practice switching.** The admin switched to an authorized provider practice and back to the owned practice. A direct request for an unauthorized practice returned HTTP 403.
+- **Keycloak sign-in.** The linked admin signed in through QA Keycloak, landed on **My Practice**, and opened the saved setup.
+- **Step 1 — Verify email.** A fresh synthetic prospect received the verification email in the controlled QA inbox at 00:24:06 La Paz time and opened setup in a fresh browser. The Internet Message-ID matched the Frappe queue entry marked Sent (SHA-256 `67555d89ee5311f6a041b740d8a8b0837c8226ab0f64b8ff3c76692e544d70de`). A replay of the used link was denied.
+- **Step 2 — Practice details.** The prospect entered synthetic details in the blank **New Practice** form and advanced to review.
+- **Step 3 — Review & create.** The prospect edited the address during review. The review saved no record. **Create practice** saved one practice with the edited address, and Home showed it after reload. Readback confirmed a setup-only account and no operator invite. The test released the temporary association on the shared QA mailbox domain.
+
+An earlier signup attempt on the corrected image stopped at a review-stage assertion. A fresh run passed the same checks on that image.
+
 ## 5. Future scope
 
 - [ ] 5.1 Resolve and specify workspace provisioning, practice membership, MSO tenancy, and cross-practice authorization.
