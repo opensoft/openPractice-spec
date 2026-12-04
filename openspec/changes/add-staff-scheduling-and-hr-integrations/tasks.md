@@ -117,6 +117,27 @@ On 2026-12-04 at 07:53 La Paz time, a hosted smoke check after assembly PR #32 c
 
 Live run `84832a71f3884febbe68bf060ab6b3e2` used code `1cfa7fb1e358a55145763bbcd94ce51f8141d9ae` at image digest `sha256:85aa3911a78b9d84b64efb57ad3679f53c7f67b8dc3329208281358fd768f0ef`. The run receipt has SHA-256 `096521a618cd6cf1b38961b1d18b0d2f8b947297ee05e7c58dd1512520eadcaa`. [Corrected QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/577) · [Assembly code pin](https://github.com/opensoft/openPractice/pull/27)
 
+##### Hosted procedure selection reload on c6f1d49
+
+**Passed on 2026-12-04 at 08:30 La Paz time.** PracticeLab QA ran code
+`c6f1d49329e07abde5f2bdb792739aaea2b58ce4` on image
+`sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52`.
+All ten application and init container image IDs across the five QA pods
+matched the digest. Flux reported Tenant revision
+`c74079fa14894283b96ab7540b49a62cc3f6306c`. The JavaScript served to
+the browser matched the pinned picker source after line-ending normalization.
+
+The browser selected the two synthetic Demo clinic procedures saved in
+Session Desk for 2026-12-03. A full reload restored the booking date and both
+procedure selections automatically. The same saved Teams T-13 run
+`84832a71f3884febbe68bf060ab6b3e2`, originally recorded on `1cfa7fb`,
+still showed **Passed**. The saved result showed that the float claim stayed
+pending until Teams published the replacement and closed the planned gap.
+The approved 09:12 arrival left two RN-minutes short from 09:10 to 09:12
+Denver time. [Staffing QA](https://openpractice.opensoft.dev/staffing-qa) ·
+[QA deployment](https://github.com/opensoft/Opensoft-Tenant/pull/586) ·
+[Assembly code pin](https://github.com/opensoft/openPractice/pull/34)
+
 ##### Hosted rerun with the November 21 Teams QA window
 
 **Passed on 2026-12-04.** Hosted Staffing QA run
