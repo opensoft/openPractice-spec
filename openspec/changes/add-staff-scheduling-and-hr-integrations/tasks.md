@@ -278,6 +278,34 @@ fixture and the approved 09:12 arrival leaving two RN-minutes short from
 - [Browser reload receipt](evidence/staffing-qa-606466c-reload-2026-12-04.json) has committed SHA-256
   `cf5434a8b2722bf7f995a6e3a3fa8b663c028a6a900d4d493ec1651a1796e0a3`.
 
+##### Hosted reload after assembly PR #50 at `606466c`
+
+**Passed on 2026-12-04 at 22:53 La Paz time.** After assembly PR #50, all ten
+application and init container image IDs across five PracticeLab QA pods
+still matched the corrected `606466c` image. Flux reported Tenant revision
+`1312c61b8447834fc44601223bd539a311359f1f`. Assembly main was at `ee72633`
+by the time of the runtime readback, following the spec pin update in PR #51.
+[Assembly PR #50](https://github.com/opensoft/openPractice/pull/50) ·
+[Assembly PR #51](https://github.com/opensoft/openPractice/pull/51) ·
+[QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/610)
+
+A full browser reload restored the December 3 booking date and both selected
+procedures. The same Teams T-13 run `84832a71f3884febbe68bf060ab6b3e2`
+stayed visible as **Passed** before and after reload. Its approved 09:12
+arrival still left two RN-minutes short from 09:10 to 09:12 Denver time.
+[Staffing QA](https://openpractice.opensoft.dev/staffing-qa)
+
+The Staffing QA API read the same result from Frappe at both checks, with
+the Redis result key for that run absent each time. The before- and
+after-reload database responses matched byte for byte. Their contents
+matched the previously committed receipt after line-ending normalization.
+[Database readback receipt](evidence/staffing-qa-606466c-database-readback-2026-12-04.json)
+
+- [Runtime receipt](evidence/staffing-qa-pr50-runtime-2026-12-04.json) has committed SHA-256
+  `b46bbff2531e04cf1acf52210977ef690a5f5d55622f8f71e440121febbac2f0`.
+- [Browser reload receipt](evidence/staffing-qa-pr50-reload-2026-12-04.json) has committed SHA-256
+  `289a76caac75fa04371e6446a53252749605e5111ceda91cde1bbda0a37e4657`.
+
 ##### Hosted rerun with the November 21 Teams QA window
 
 **Passed on 2026-12-04.** Hosted Staffing QA run
