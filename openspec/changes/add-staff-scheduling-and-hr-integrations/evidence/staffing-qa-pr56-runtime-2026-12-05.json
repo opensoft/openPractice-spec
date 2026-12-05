@@ -1,0 +1,97 @@
+{
+  "source": "606466c36947509fe1b96d357788ad969f83a2f3",
+  "image": "sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c",
+  "gitops_merge": "1312c61b8447834fc44601223bd539a311359f1f",
+  "assembly_main": "9d5046b1bfe167c6d7cd499935b215bb60f63644",
+  "assembly_code_pin": "c6f1d49329e07abde5f2bdb792739aaea2b58ce4",
+  "flux_revision": "main@sha1:a60a2bbb6706ddff036d50ff3d575512c041dfc9",
+  "verified_at": "2026-12-05T16:20:13.985378+00:00",
+  "application_pods": 5,
+  "application_and_init_image_ids": 10,
+  "pod_image_readback": {
+    "observed_at": "2026-12-05T16:19:53.600482+00:00",
+    "namespace": "practicelab",
+    "expected_image": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c",
+    "workloads": {
+      "backend": {
+        "pod": "practicelab-backend-6fb648bb69-4z95s",
+        "image_ids": {
+          "application": {
+            "backend": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c"
+          },
+          "init": {
+            "seed-sites": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c",
+            "configurator": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c"
+          }
+        }
+      },
+      "frontend": {
+        "pod": "practicelab-frontend-7cd45fc985-lzplv",
+        "image_ids": {
+          "application": {
+            "frontend": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c"
+          },
+          "init": {}
+        }
+      },
+      "scheduler": {
+        "pod": "practicelab-scheduler-64f64c5b85-bm47v",
+        "image_ids": {
+          "application": {
+            "scheduler": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c"
+          },
+          "init": {
+            "seed-sites": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c"
+          }
+        }
+      },
+      "worker": {
+        "pod": "practicelab-worker-68d794955-2xc92",
+        "image_ids": {
+          "application": {
+            "worker": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c"
+          },
+          "init": {
+            "seed-sites": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c"
+          }
+        }
+      },
+      "websocket": {
+        "pod": "practicelab-websocket-584fdbc55b-bb8lt",
+        "image_ids": {
+          "application": {
+            "websocket": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c"
+          },
+          "init": {
+            "seed-sites": "acropensoftxfactoryqa.azurecr.io/apps/open-practice@sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c"
+          }
+        }
+      }
+    }
+  },
+  "deployed_file_sha256": {
+    "src/open_practice/public/onboarding/staffing-qa.js": "5ea0cd223b74fccb2c9026f06d107b278cc79ee8cadcc04f00f5d8ad285454ad",
+    "src/open_practice/frappe_staffing_qa.py": "7aef8f564c2e1ec61e531f388e6816683afd058b623dd0ca97a99511fa9c2df8",
+    "src/open_practice/qa_staffing_bookings.py": "4518f4dbda5ae93c0cd248d413bf8d6a3dcb8682b5386f2dc52e67f11afcd738",
+    "src/open_practice/qa_staffing_results.py": "a6a7653ecfa6a82e843680be52d939cc1fa9ef2439080232264ea0f3bcef9247",
+    "src/open_practice/open_practice/doctype/openpractice_staffing_qa_result/openpractice_staffing_qa_result.json": "3c5e83870d1e20741c06e70cc2f220ac8ec4c1b63688763970de9daea5cab337"
+  },
+  "source_lf_sha256": {
+    "src/open_practice/public/onboarding/staffing-qa.js": "9efb8662b51a3c4ee883d97367d5246ce4f8011be02115df44b45c944829116a",
+    "src/open_practice/frappe_staffing_qa.py": "fee03313d977881b216039699c41d00b599cf7945bbcaf97efc4564fe52327f5",
+    "src/open_practice/qa_staffing_bookings.py": "992a709319c7cff0c64ccba18391edb359ba54d33b1e3b35ecbc76d550277de1",
+    "src/open_practice/qa_staffing_results.py": "72e544ca85dae2878dee411dc6a1e1f009c0619f7ce372ac352b367202f296f0",
+    "src/open_practice/open_practice/doctype/openpractice_staffing_qa_result/openpractice_staffing_qa_result.json": "bb8aa352bbcb0599316975f94d7eeb827028926274edd5d5fafe444084788ddf"
+  },
+  "source_line_ending_differences": [
+    "src/open_practice/public/onboarding/staffing-qa.js",
+    "src/open_practice/frappe_staffing_qa.py",
+    "src/open_practice/qa_staffing_bookings.py",
+    "src/open_practice/qa_staffing_results.py",
+    "src/open_practice/open_practice/doctype/openpractice_staffing_qa_result/openpractice_staffing_qa_result.json"
+  ],
+  "assembly_pr56_merge": "9d5046b1bfe167c6d7cd499935b215bb60f63644",
+  "assembly_pr56_merged_at": "2026-12-05T16:12:25Z",
+  "assembly_spec_pin": "685e0ece967cadf3ec07010089c2efb81eae8f30",
+  "runtime_readback_method": "private Kubernetes API"
+}
