@@ -16,12 +16,16 @@ New Practice SHALL send a ten-digit organization NPI only to the CMS NPPES Regis
 
 **Hosted QA pass on 2026-12-04.** On the deployed `87a819b` build, entering `1992677330` in New Practice returned **MEDS RX INC** from the live CMS NPPES Registry. The form displayed the match and kept the practice details that the administrator had already entered. [QA deployment PR #605](https://github.com/opensoft/Opensoft-Tenant/pull/605) · [CMS registry result](https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1992677330)
 
+**Hosted QA rerun after assembly PR #49.** All five PracticeLab workloads were running the deployed `606466c` image. Entering `1992677330` in New Practice returned **MEDS RX INC** from the live CMS NPPES Registry and preserved the details already entered in the form. [Assembly PR #49](https://github.com/opensoft/openPractice/pull/49) · [QA deployment PR #610](https://github.com/opensoft/Opensoft-Tenant/pull/610)
+
 #### Scenario: Save and reload the synthetic practice
 - **WHEN** a QA practice administrator enters `S1992677330` and saves the resulting synthetic practice setup
 - **THEN** New Practice loads only the registered synthetic fixture and makes no CMS lookup for that identifier
 - **AND** reopening New Practice displays the saved `S1992677330`
 
 **Hosted QA pass on 2026-12-04.** On the same build, `S1992677330` loaded only the **Synthetic Brett PracticeLab T13 LLC** fixture. New Practice displayed the full `S1992677330` after save and reload. A direct database read confirmed the saved value retained the `S` prefix. [QA deployment PR #605](https://github.com/opensoft/Opensoft-Tenant/pull/605)
+
+**Hosted QA rerun after assembly PR #49.** On `606466c`, `S1992677330` loaded only the **Synthetic Brett PracticeLab T13 LLC** fixture. The form showed the full `S1992677330` after save and browser reload, and a direct database read confirmed the stored identifier retained the `S` prefix. [Assembly PR #49](https://github.com/opensoft/openPractice/pull/49) · [QA deployment PR #610](https://github.com/opensoft/Opensoft-Tenant/pull/610)
 
 #### Scenario: Look up an unregistered synthetic identifier
 - **WHEN** a QA practice administrator enters a well-formed synthetic identifier absent from the fixture catalog
