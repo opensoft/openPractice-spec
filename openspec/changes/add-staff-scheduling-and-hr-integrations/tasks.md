@@ -251,6 +251,33 @@ fixture date belongs to run `f7dd374cca8f4363a4486b1ca42a7721`.
 - [Browser reload receipt](evidence/staffing-qa-pr47-reload-2026-12-04.json) has committed SHA-256
   `52b8ca0c09c7ccde0456fc6172ed4745f28e2c25dd815175a21c2a02024485ed`.
 
+##### Hosted result persistence at `606466c`
+
+**Passed on 2026-12-04 at 21:34 La Paz time.** After the corrected PracticeLab
+QA rollout, Flux reported Tenant revision
+`1312c61b8447834fc44601223bd539a311359f1f`. All ten application and init
+container image IDs across five QA pods matched the `606466c` image built
+with the PracticeLab Dockerfile.
+
+The original Teams T-13 pass was restored to Frappe from its verified receipt
+before the rollout. After the rollout, the Staffing QA API returned run
+`84832a71f3884febbe68bf060ab6b3e2` as **Passed** from the site database
+while Redis had no result key for that run. A full browser reload restored
+the December 3 booking date and both selected procedures. The same run
+remained **Passed** before and after reload, with the November 22 Teams
+fixture and the approved 09:12 arrival leaving two RN-minutes short from
+09:10 to 09:12 Denver time.
+[Staffing QA](https://openpractice.opensoft.dev/staffing-qa) ·
+[Persistence fix](https://github.com/opensoft/openPractice-code/pull/29) ·
+[QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/610)
+
+- [Runtime receipt](evidence/staffing-qa-606466c-runtime-2026-12-04.json) has committed SHA-256
+  `f4e9146a71acf114f9cac398a7acb7664d6c60cf7f07545db149de2cc1e0292d`.
+- [Database readback receipt](evidence/staffing-qa-606466c-database-readback-2026-12-04.json) has committed SHA-256
+  `4a1daa7280a56894585613fc93baaf4691baad263d45a2d96855a6b087f6fc63`.
+- [Browser reload receipt](evidence/staffing-qa-606466c-reload-2026-12-04.json) has committed SHA-256
+  `cf5434a8b2722bf7f995a6e3a3fa8b663c028a6a900d4d493ec1651a1796e0a3`.
+
 ##### Hosted rerun with the November 21 Teams QA window
 
 **Passed on 2026-12-04.** Hosted Staffing QA run
