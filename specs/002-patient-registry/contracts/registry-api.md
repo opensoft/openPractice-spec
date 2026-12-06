@@ -69,6 +69,14 @@ When requested with `include_staff_actions: true`, the read returns `staff_actio
 
 For the staff view, `coverage_payer_names` maps only the payer IDs referenced in the returned current coverage or requested coverage history to their organization names. A current read with the coverage edit grant also returns `coverage_payers`, listing IDs and names of the organizations that the coverage command can address in the patient's practice. The editor submits the selected ID and the contract's self-subscriber values. A same-priority overlap leaves the draft available for correcting the dates or priority.
 
+### Dated guarantor assignment
+
+The staff workspace uses `change_patient_fact` with `fact_kind: guarantor_assignment` and the office-scoped `patient.guarantor.update` grant. A first recorded assignment uses `create`. A replacement uses `revise` with the last recorded version ID as `fact_id`, the current patient revision, and a later effective date. The server derives the predecessor's inclusive end date from the successor. The current relationship always resolves to one entry, with self as the default where there is no explicit assignment.
+
+`values.relationship` is `self`, `parent`, `guardian`, `spouse`, `partner`, `adult_child` or `other`. For a new nonpatient guarantor, `values.new_guarantor` carries `legal_name`, optional `birth_date`, and one typed `contact` with `kind: email` and `address`, or `kind: phone` and `number`. Existing or ambiguous matches wait for a verified decision. The service keeps the contact on the guarantor's protected account. The command refuses changes to a patient's or guarantor's own record under that actor's grant.
+
+`read_patient` returns the effective guarantor and, on request, the dated `guarantor_history`. The staff projection includes permitted names but excludes account and contact details. The current staff view with the write grant receives the last assignment version to use for replacement.
+
 ### Verified guarantor registration
 
 An active guarantor assignment within an authorized search office can make a nonpatient party a candidate. The projection contains the legal name, birth date or a null marker, the held role kind and a short-lived candidate token. It excludes the linked patient, assignment and account references. Exact names can match a guarantor with no date of birth.

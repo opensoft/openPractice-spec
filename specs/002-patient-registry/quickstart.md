@@ -124,3 +124,13 @@ The pinned Frappe API and Chromium passed on code `021632a438779375983de071dca9b
 - In Chromium, the verifier issued the reference in the staff workspace and a registrar signed in separately to add the patient role. The browser confirmed the returned party ID matched the original guarantor.
 
 The verified reuse scenario passes with an existing synthetic assignment. T017, T019 and T021 still include broader relationship, candidate and identity-review scenarios. The hosted upgrade is a separate release gate.
+
+## Dated guarantor assignment and replacement
+
+The pinned Frappe and Chromium run passed on code `d0121925f14b3666ba647572886ffbbd741a6fa6`. It included 73 portable tests, eight Flutter tests, and the previous verified reuse regression. [Red run](https://github.com/opensoft/openPractice-code/actions/runs/47647830846) | [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47648186388/job/146077916797)
+
+- The registered synthetic patient started with self as guarantor. A named authorized registrar added a new parent effective January 1, 2025. The parent's email stayed on the protected guarantor account and a retry returned the same patient and revision.
+- The registrar replaced the parent with self effective March 1, 2025. The February 28 read showed the parent and the March 1 read showed self. The history response returned both assignment IDs. The database check verified that the original row was preserved, the new account belonged to the patient, and the anchored audit verified.
+- The API refused a read-only staff write and held an attempt to add another unverified same-name party. The completed parent assignment no longer made the parent an active guarantor registration candidate after the replacement. In Chromium, staff exercised the parent form, the replacement and the read-only historical view.
+
+This covers ordinary new-parent and self assignments with dated replacements. Using an existing party for a new assignment, administering non-self subscribers and the remaining governed relationship scenarios stay open.
