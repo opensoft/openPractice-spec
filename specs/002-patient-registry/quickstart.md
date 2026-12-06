@@ -281,4 +281,14 @@ The pinned Frappe run passed at [code 1230293](https://github.com/opensoft/openP
 - Two requests to record distinct owners contended for the practice lock. Both distinct owners were recorded, and exactly one request used the first-record exception. A factual owner without a grant could not use the management endpoints. Existing named roster roles received in-app notices with opaque references and dates.
 - A sole synthetic manager could record the first owner. Loss of the audit anchor rolled the attempt back without consuming the exception. The committed retry retained its receipt, named actor and evidence. A separate eligible manager then appended an ordinary ending. The original link stayed in history, and subsequent recording left the first-record marker on the original link.
 
-T024, T027 and T028 remain open for the separately reviewed endings and changes, affected-owner and undelivered notices, and staff workflow and escalation acceptance.
+The next acceptance covers the protected ending decisions and the preparation of affected-owner notices.
+
+## Protected owner endings and notice preparation
+
+The pinned Frappe bench passed at [code e677493](https://github.com/opensoft/openPractice-code/commit/e677493dc048d00ee5b945aa017d3530d7621aee). It passed 91 registry tests, 14 billing and X12 tests, fresh install, migration, authenticated HTTP, and database and audit readback. The existing staff browser regression also passed. The test-first run reached the missing review RPC. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47668072933) · [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47668837710/job/146142958703)
+
+- An owner's proposed ending stayed pending while the link remained active. A named independent manager approved it, and the approval appended one ending with the original proposal and decision attributed separately. An identical retry returned the saved decision.
+- With the other manager's grant disabled, the sole eligible manager could not approve until an independent outside accountant joined the roster. The allowed decision created an open practice-wide notice with contemporaneous roles. The named accountant acknowledged it, and it left the open queue.
+- A controller rejected a recorded-in-error proposal and the link stayed active. On a separate reviewed submission, the controller approved the correction. The registry prepared a notice for the named party and another owner still in force. The contact policy selected permitted alternate mail and the owner without a usable destination produced open work assigned to the deciding controller. The outside accountant saw that work without the destination or mistake text. The protected audit and decision receipts verified.
+
+T024, T027 and T028 remain open for substantive owner-link changes, notice delivery and escalation, and the dedicated staff screens. Same-person and unresolved-split authority checks depend on the registry identity-link phase.
