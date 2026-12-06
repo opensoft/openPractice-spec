@@ -96,4 +96,14 @@ The pinned Frappe bench and PracticeLab regression workflows passed at code `6d0
 - A named staff member with read and search grants saw the record without editing controls. The setup-only account had no registry search access. The browser used same-origin POST requests and no-store responses. The widget tests checked the revision passed to each write, distinct idempotency keys, and the required reload after a stale edit was rejected.
 - The record view supports administrative demographic fields, dated phone, email and postal changes, and read-only coverage history. Browser write acceptance exercised the preferred name and email. The portable and API evidence remains the underlying coverage for the other supported contact types.
 
-T021 remains open for staff coverage editing and the outstanding US1 identity and relationship scenarios. The qualified hosted upgrade and registrar provisioning remain release gates.
+The remaining T021 work is tracked below. The qualified hosted upgrade and registrar provisioning remain release gates.
+
+## Staff coverage editing evidence
+
+The pinned Frappe bench and Chromium passed at code `dc2bffb508e0e1bf89bdf212a0b16d9e52cc379d`, including the 73 portable and seven Flutter tests. The PracticeLab browser and scheduling regressions passed at application commit `8465d576642f62e6f33cbf97272402828afbd284`. The later commit changes the browser test's error locator. [Pinned coverage run](https://github.com/opensoft/openPractice-code/actions/runs/47611223905/job/145961118490) · [PracticeLab regressions](https://github.com/opensoft/openPractice-code/actions/runs/47610833605)
+
+- The named synthetic registrar selected a same-practice organization and added self-subscriber coverage effective 2025-01-01. The correction effective 2025-03-01 kept the lineage and produced a new version. The as-of view for 2025-02-01 showed the original member value, effective through 2025-02-28.
+- The attempted primary overlap returned HTTP 409 with `coverage_overlap` and the scoped conflicting lineage. The browser kept the draft, and the follow-up read verified that the patient revision and both recorded versions were intact.
+- Ending coverage effective 2025-04-01 appended an inactive version. Reactivating it effective 2025-05-01 reused the same lineage and the corrected member value. Read-only staff received the name referenced by the patient's record. The organization picker and write actions required the coverage edit grant.
+
+T021 remains open for verified reuse of existing nonpatient parties and the remaining guarantor and subscriber relationship scenarios. The controlled Frappe and browser acceptance used synthetic data.
