@@ -47,7 +47,7 @@ Independent test. Compare staff, protected patient, guarantor and owner projecti
 - [ ] T025 [US2] Implement minimum-necessary projections and privacy/contact policy, audit each visible protected row including other-role access, and hold impossible delivery in `code/src/open_practice/registry/projections.py` and `code/src/open_practice/registry/privacy.py` (FR-002, FR-004, FR-012).
 - [ ] T026 [US2] Implement capability and own-record policy, independent-review evidence, approved exception and independent open-notice and accountant acknowledgement rules, and attributable review ownership in `code/src/open_practice/registry/authority.py` and `code/src/open_practice/registry/reviews.py` (FR-004, FR-011).
 - [ ] T027 [US2] Implement tier-2 dated ownership records and notice dispositions, verified end reasons and first-ever latch in `code/src/open_practice/registry/owner_links.py` and `code/src/open_practice/registry/api/v1.py` (FR-011).
-- [ ] T028 [US2] Exercise distinct approved/denied review and owner workflows, masked evidence and scoped escalation in `code/apps/registry_staff/lib/reviews/` and `code/apps/registry_staff/test/reviews_test.dart`. Write and confirm the widget RED cases before the corresponding views (FR-004, FR-011, SC-002).
+- [x] T028 [US2] Exercise distinct approved/denied review and owner workflows, masked evidence and scoped escalation in `code/apps/registry_staff/lib/reviews/` and `code/apps/registry_staff/test/reviews_test.dart`. Write and confirm the widget RED cases before the corresponding views (FR-004, FR-011, SC-002).
 
 ## Phase 5 · US3 · Link, split and retire proven duplicates
 

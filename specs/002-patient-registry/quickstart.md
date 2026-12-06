@@ -123,7 +123,7 @@ The pinned Frappe API and Chromium passed on code `021632a438779375983de071dca9b
 - The protected audit trail identified the named verifier and the registrar separately, linked both events to the same evidence record, and preserved the source reference. The independent audit anchor verified the trail. A forged actor field, a token from another login, an ungranted verifier and an unverified evidence reference were refused.
 - In Chromium, the verifier issued the reference in the staff workspace and a registrar signed in separately to add the patient role. The browser confirmed the returned party ID matched the original guarantor.
 
-The current registry branch passed the same synthetic API, database, anchored audit, and Chromium checks at `1230293ed2378963481e713a69ffd092f79f26c9`. [Pinned bench rerun](https://github.com/opensoft/openPractice-code/actions/runs/47667034049/job/146137269824)
+The registry branch passed the same synthetic API, database, anchored audit, and Chromium checks at `1230293ed2378963481e713a69ffd092f79f26c9` and again at `8c1f82d753fc4db7bf60d936c140dbc78a8495da`. The latest run confirmed exactly one patient role on the original party, the original parent assignment and account, and the named verifier in the linked identity evidence and audit. [Earlier pinned rerun](https://github.com/opensoft/openPractice-code/actions/runs/47667034049/job/146137269824) · [Latest pinned run](https://github.com/opensoft/openPractice-code/actions/runs/47675792403/job/146165164536)
 
 The verified reuse scenario passes with an existing synthetic assignment. T017, T019 and T021 still include broader relationship, candidate and identity-review scenarios. The hosted upgrade is a separate release gate.
 
@@ -320,4 +320,12 @@ The pinned Frappe and Chromium run passed at [code c3cf9ed](https://github.com/o
 - The proposing manager requested a recorded-in-error ending for a different synthetic owner. The assigned reviewer approved it through the scoped queue. The queue omitted the proposal, and the approval applied the exact reviewed command.
 - The outside accountant opened the selected practice's undelivered work view. Each notice had its own accessible work reference. The view had no contact values, patient search, or owner write and decision controls.
 
-This covers the staff ownership and scoped oversight journeys under T028. Overdue work escalation, live transport and later same-person safeguards retain separate acceptance.
+This covers the staff ownership and scoped oversight journeys under T028. The following run verifies overdue work escalation. Live transport and same-person safeguards retain separate acceptance.
+
+## Scoped overdue ownership work
+
+The pinned Frappe bench and Chromium passed on code `8c1f82d753fc4db7bf60d936c140dbc78a8495da`. The run passed 92 registry and 14 billing and X12 tests, fresh install, migration and authenticated HTTP. Flutter analysis and all 16 widget tests passed. The test-first widget failed at the missing **Overdue owner work** control. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47675625367) · [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47675792403/job/146165164536)
+
+- Overdue reviews, undelivered notices and open owner acknowledgements appeared in due-time order to the practice manager and authorized controller. The queue masked contact values and proposals. Staff from another practice and the outside accountant were refused this oversight view.
+- The original item, hold and assigned decider were preserved. The proposer and read-only controller could not approve. A named reviewer disposition, the designated accountant's acknowledgement, or a verified delivery receipt removed the corresponding item.
+- Chromium opened the queue from the selected practice and displayed the overdue work reference with no decision controls. Together with the prior staff browser run, this completes the standalone T028 acceptance. Live transport and shared work-inbox reminders and named-cover routing retain separate acceptance.
