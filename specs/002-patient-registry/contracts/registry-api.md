@@ -16,7 +16,7 @@ Fields in the tables are in addition to `practice_id`. Commands use `Idempotency
 | Operation | Request | Successful result |
 |---|---|---|
 | `search_candidates` | `legal_name`, `birth_date`. For continuation use only the returned `cursor`. | `items` of scoped exact candidates, `next_cursor` when more remain, `match_check` on completion. |
-| `read_patient` | `patient_id`, optional `as_of` and `include_history`. | Allowed patient projection and `revision`; authorized users can read inactive patient history. |
+| `read_patient` | `patient_id`, optional `as_of`, `include_history` and `include_staff_actions`. | Allowed patient projection and `revision`. Authorized users can read inactive patient history. |
 | `read_role_party` | `party_id` and `role_kind`, with the specific `relationship_id` for relationship-scoped reads. | Authorized projection for the selected role and relationship with applicable restrictions. A patient-role holder triggers patient-read audit. |
 | `register_patient` | `match_check`, selected `office_id`, legal name, birth date, administrative sex, optional preferences and self-reported fields. Supply exactly one `registration_mode` and the evidence fields below. | New patient identifier, patient revision and allowed projection. Default guarantor is self and zero coverages is valid. |
 | `update_patient` | `patient_id`, `expected_revision`, a closed `changes` object for demographic and preferences fields and `reason_code` where required. | New patient revision and allowed updated projection. A DOB correction records a coded reason with before and after values. |
@@ -64,6 +64,8 @@ A `change_patient_fact` request supplies `practice_id`, `patient_id`, `expected_
 Writes require `patient.contact.update` or `patient.coverage.update` within the patient’s office scope. Coverage changes for the actor’s own patient party and non-self subscribers require governed review. A same-priority overlap returns `coverage_overlap` with the opaque `conflict_fact_id` of the conflicting lineage on that authorized patient. A successful response contains `patient_id`, `revision` and `fact`. The fact includes a stable lineage ID and unique `version_id`. An identical authorized retry returns only the opaque patient ID and revision.
 
 `read_patient` returns `facts_as_of`, active `contacts` grouped by `phones`, `emails` and `postal_addresses`, and dated `coverages`. The date defaults to the practice time zone and accepts an explicit `as_of`. With `include_history: true`, the response includes `contacts.history` and `coverage_history`. Historic reads apply the requested date to contacts and coverage. Demographic fields use their current values. Coverage history identifies the recorded end separately from the derived end after a later correction. A change appends immutable versions, and a coverage change also commits one local `coverage_changed` event with the affected dates. Audited reads identify the disclosed versions.
+When requested with `include_staff_actions: true`, the read returns `staff_actions` with `update` for a current demographic editing grant and `contact_update` for a current contact editing grant. These flags apply to the patient office after the read grant has been checked. The staff editor uses them to show controls. The write APIs independently check the grants and revision on every submission.
+
 ## Protected decisions
 
 | Decision | Conditions and effect |

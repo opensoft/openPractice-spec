@@ -86,3 +86,14 @@ The pinned Frappe 15.128.0 bench and Chromium browser passed at code `37321b1501
 - The PracticeLab scheduling regressions and synthetic browser workflows passed on `72f44d531b9d0cceaea9850ae4d8f7075e563621`. The subsequent commit changed only the registry browser test's input timing. [PracticeLab regression run](https://github.com/opensoft/openPractice-code/actions/runs/47608811339)
 
 This closes T014. The T021 editing and history views and full US1 acceptance are open. The exact hosted alpha.1 upgrade and separately granted registrar journey remain release gates.
+
+## Administrative editing and dated record evidence
+
+The pinned Frappe bench and PracticeLab regression workflows passed at code `6d06ab86a308669bcd811be10707f4fc38a1dea5`. The pinned run passed 73 portable registry tests, the six Flutter tests, static analysis, and the release web build. [Pinned registry and browser](https://github.com/opensoft/openPractice-code/actions/runs/47610097564/job/145957566926) · [PracticeLab regressions](https://github.com/opensoft/openPractice-code/actions/runs/47610097219)
+
+- The named synthetic registrar opened the patient record after completing and reloading the same ALF telemedicine appointment. The registrar changed the preferred name. The update produced a new patient revision.
+- The registrar created an email effective 2025-01-01 and revised it effective 2025-03-01. The saved versions share one lineage and have distinct version IDs. Reading 2025-02-01 returned the earlier address with an inclusive end of 2025-02-28. The current view showed the revised address and the history view showed both versions.
+- A named staff member with read and search grants saw the record without editing controls. The setup-only account had no registry search access. The browser used same-origin POST requests and no-store responses. The widget tests checked the revision passed to each write, distinct idempotency keys, and the required reload after a stale edit was rejected.
+- The record view supports administrative demographic fields, dated phone, email and postal changes, and read-only coverage history. Browser write acceptance exercised the preferred name and email. The portable and API evidence remains the underlying coverage for the other supported contact types.
+
+T021 remains open for staff coverage editing and the outstanding US1 identity and relationship scenarios. The qualified hosted upgrade and registrar provisioning remain release gates.
