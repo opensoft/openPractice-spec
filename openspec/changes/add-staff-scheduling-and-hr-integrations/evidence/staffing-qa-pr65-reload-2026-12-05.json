@@ -1,0 +1,78 @@
+{
+  "status": "Passed",
+  "checked_at": "2026-12-06T00:31:39.569665+00:00",
+  "source": "606466c36947509fe1b96d357788ad969f83a2f3",
+  "image": "sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c",
+  "gitops_merge": "1312c61b8447834fc44601223bd539a311359f1f",
+  "assembly_main": "4c1b2990c3036e36c4e7e59afaf585ead27ff398",
+  "page": "https://openpractice.opensoft.dev/staffing-qa",
+  "saved_booking_date_restored": "2026-12-03",
+  "selected_procedures_restored": [
+    "visit-21d9b1259262193027cd51def041dfc718b56a45cd0b58d7b7ab55a38bb22788",
+    "visit-ef594f35b4d82fc535c58704fedf5a43b32f648d3b800aec96e855457945a036"
+  ],
+  "matched_run_before_and_after_reload": true,
+  "matched_original_result": true,
+  "initial_run_id": "84832a71f3884febbe68bf060ab6b3e2",
+  "expected_run_id": "84832a71f3884febbe68bf060ab6b3e2",
+  "initial_status": "Passed",
+  "booking_selections_restored": true,
+  "original_run_image": "sha256:85aa3911a78b9d84b64efb57ad3679f53c7f67b8dc3329208281358fd768f0ef",
+  "hosted_picker_js_lf_sha256": "9efb8662b51a3c4ee883d97367d5246ce4f8011be02115df44b45c944829116a",
+  "teams": {
+    "status": "Passed",
+    "run_id": "84832a71f3884febbe68bf060ab6b3e2",
+    "events": [
+      {
+        "stage": "live_preflight",
+        "fixture_date": "2026-11-22"
+      },
+      {
+        "stage": "fixture_shift_created"
+      },
+      {
+        "stage": "fixture_shift_created"
+      },
+      {
+        "stage": "published_baseline",
+        "simultaneous_rns": 2,
+        "rn_minutes": 20
+      },
+      {
+        "stage": "callout_gap",
+        "rn_minutes": 10.0,
+        "start": "09:10",
+        "end": "09:20"
+      },
+      {
+        "stage": "pending_draft"
+      },
+      {
+        "stage": "pending_float_claim"
+      },
+      {
+        "stage": "confirmed_published_float",
+        "planned_shortfall_rn_minutes": 0
+      },
+      {
+        "stage": "fixture_timecard_created"
+      },
+      {
+        "stage": "fixture_timecard_created"
+      }
+    ],
+    "outcome": {
+      "stage": "PASS",
+      "fixture_date": "2026-11-22",
+      "arrival": "09:12",
+      "actual_gap_start": "09:10",
+      "actual_gap_end": "09:12",
+      "actual_rn_minutes_short": 2.0
+    }
+  },
+  "assembly_pr65_merge": "4c1b2990c3036e36c4e7e59afaf585ead27ff398",
+  "assembly_pr65_merged_at": "2026-12-06T00:28:50Z",
+  "assembly_spec_pin": "7b29fa6f2f3e7703d7d57b1ed53354095ada802c",
+  "redis_result_absent_before_and_after_reload": true,
+  "database_readback_sha256_before_and_after_reload": "c1ddb228bc8d434da8f6620cd01c2943728427e40ff51be10e936673f6c89a0b"
+}
