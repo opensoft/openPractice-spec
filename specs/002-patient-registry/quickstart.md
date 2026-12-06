@@ -251,3 +251,13 @@ The pinned Frappe and Chromium run at [code 649c877](https://github.com/opensoft
 - The API refused a stale instruction version and recorded protected reads under the communication grant with the related party and version references. The guarantor and held-contact regression passed on the same bench.
 
 This covers staff entry from both roles and same-party delivery decisions under T022 and T025. Those tasks retain the remaining linked-party and downstream acceptance. The next registry slice is T023 and T026 for own-record decisions and the outside-accountant alternative.
+
+## Own coverage review and outside-accountant acknowledgement
+
+The pinned registry bench passed at [code 1e0c5ba](https://github.com/opensoft/openPractice-code/commit/1e0c5ba2c26542279e5b44ca31516096b89db525). It ran 87 registry tests and 14 billing and X12 tests, with both fresh install and migration. The own-coverage scenarios exercised the real API, MariaDB and anchored audit. The existing staff browser suite also passed. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47662909219) · [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47664057267/job/146127933056)
+
+- A staff member's direct change to their own self-subscriber coverage was held. The submitted review kept an authenticated copy of the exact command. A second named staff member with the office's coverage grant approved it and the registry committed one coverage version. The proposer could not approve while that person held the grant. A substitute command was refused, and replaying the decision did not add another coverage version.
+- After the second grant ended, a correction waited without an eligible outside accountant. The bench verified that an accountant with another practice role could neither qualify the one-person alternative nor acknowledge its notice. Once the outside accountant was eligible, the sole coverage grant holder approved the exact correction and the registry opened a notice naming the roles in use and the other roster entries without patient or coverage fields.
+- The notice remained open until the eligible outside accountant acknowledged it. The audit verified the named coverage reviewer, the staff member acting on their own patient record and the named accountant. Portable cases also cover the same party under a second binding and an agent with the proposer's sponsorship or with independent or unknown sponsorship.
+
+This provides the own self-subscriber coverage API and acknowledgement evidence for T023 and T026. Staff review screens, the shared work-inbox escalation, additional owner and representative decisions, linked-party safeguards, and production accountant qualification retain separate acceptance.
