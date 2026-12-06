@@ -433,3 +433,17 @@ The first pinned run found that an office reader with a practice retirement gran
 - The registrar could compare the two roles. The separate signer saw the labeled comparison, confirmed it, and recorded the retirement. The API readback kept the surviving role active and preserved both party references. The protected audit verified the named proposer and signer.
 
 The staff approval portion of T037 passed on the isolated registry bench. T032 and T036 cover the remaining dependency effects and acceptance.
+
+## Identity link EHR conflict work and snapshot refresh
+
+The ratified PR-15 requires a linked patient's EHR snapshot to refresh when staff record a link or when split review changes the restrictions it carries. Joining records with different EHR targets requires owned review work. The registry preserves both records and their EHR links. [Ratified registry requirements](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L223)
+
+The first portable run failed because the conflict policy was absent. The test-first bench at `793ff49` reached signed link approval and found zero owned EHR conflict items where it expected one. With the projection policy in place, portable tests pass for known conflicts, absent or equal targets, and dated role exceptions in a flags-only projection. [Test-first pinned run](https://github.com/opensoft/openPractice-code/actions/runs/47695634438/job/146227834052)
+
+The initial implementation run created the conflict work and both protected refresh intents. The subsequent retirement test used the left record's revision from before its communication instruction changed. The fixture now uses current revisions. The pinned run at `65edcf978c80916562e52200c996ad66f1ba9898` passed 106 registry tests, 14 billing and X12 tests, 22 Flutter tests, fresh install, migration, scoped HTTP and database checks, and the staff Chromium suite. [Initial implementation run](https://github.com/opensoft/openPractice-code/actions/runs/47695779144/job/146228300324) · [Passing pinned suite](https://github.com/opensoft/openPractice-code/actions/runs/47696389145/job/146230228353)
+
+- Linking the synthetic pair created one EHR conflict item assigned to the named signer. The practice manager saw it after its deadline. Later duplicate retirement was held against the same item. Both patient roles and both EHR links stayed active.
+- The link created two refresh intents, one per active EHR link. Protected readback verified the closed flags-only payload. The signed ending kept both restrictions in place and created zero new refreshes.
+- Independent release changed the restriction for only the receiving record and created one refresh for that record. The pair's charge protection stayed held. Exact retries of the link, ending and release kept the same effects. Generic record reads of the intents were refused, and the audit anchor verified.
+
+This is the link/split projection and EHR conflict portion of T032 and T036. Same-date charge reconciliation, filing-threshold escalation and duplicate gateway handoff still need local acceptance. The EHR integration owns the live source and delivery.

@@ -24,6 +24,7 @@ Every row is site-local and scoped by an opaque practice ID. Use ordinary Frappe
 | Registry Activity Guard and Hold | Scoped local state inputs, known/unknown status, authority source and revision/fence. Capture historical EHR and identity links, appointment/clinical-work boundary state, money activity, insurance use and legal/audit holds. Fixtures exercise those states while live integrations are disabled. |
 | Registry Audit Event and Audit Value | Monotonic practice sequence, previous digest, signer/actor, used role, time/source, coded reason and opaque scoped subjects and value commitments in the event. Encrypted prior/new values and per-value keys reside in separate scoped rows. Redaction references the exact value commitments and removes only selected values and keys. PHI-free tombstone holds opaque role ID, actor, time and reason. |
 | Registry Command Receipt and Outbox | Practice/actor/action-scoped idempotency key hash, safe result reference, intent digest and audit sequence. Keep replay safe after redaction. Outbox commits review, boundary and restore intents atomically and publishes in recorded order behind verification. |
+| Registry Boundary Intent | Append-only local work for a later peer effect. The row identifies the patient role, signed source event and ordered protected audit event. The EHR refresh uses a versioned flags-only payload. Sinks and live delivery belong to the owning integration. |
 
 ## State transitions and invariants
 
