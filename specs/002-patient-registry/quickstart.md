@@ -486,3 +486,12 @@ The test-first pinned run reached the missing deactivation command. The passing 
 - An ungranted direct command, a generic duplicate request, and a direct document update attempting duplicate retirement were refused. An independent grant holder approved the exact own-record deactivation. A modified effective date was refused. Where the approved one-person alternative applied to reactivation, the outside accountant received and acknowledged a notice with the roster evidence. The patient’s existing coverages stayed intact.
 
 This is the isolated backend acceptance for T038 and T041. T043 tracks the staff lifecycle and hard-delete views. Live peer handling and hosted upgrade acceptance remain open.
+
+## Patient audit redaction and tombstone
+
+The first portable run failed because audit values had no explicit ownership field and the redaction command was missing. The pinned run at code `99310609c157004bf0b19d00d9a248922eac04c5` passed the new audit tests, all 124 registry tests, 14 billing and X12 tests, the existing Flutter and Chromium regressions, and the synthetic MariaDB removal fixture. [Passing pinned run](https://github.com/opensoft/openPractice-code/actions/runs/47705494727/job/146258973520)
+
+- In the synthetic fixture, MariaDB rolled back a staged removal of the patient role, encrypted value, key, and signed audit pair together. The committed removal left the original event and commitment intact while removing the role, ciphertext, and key. The independent anchor verified the redaction and paired PHI-free tombstone. The tombstone recorded the actor, coded reason and backup-aging boundary.
+- The separate guarantor account and its decryptable audit value survived. The verifier rejected a mismatched commitment even when signed, a redaction without its tombstone, and a restored role, ciphertext or key. An independently authorized value stayed outside the patient removal scope, and an ambiguous legacy value held the operation.
+
+This covers the audit and atomic database portions of T040. The full lifetime activity gate, legacy ownership reconciliation, scoped staff confirmation and independent restore replay remain open under T039–T043.
