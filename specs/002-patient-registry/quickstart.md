@@ -194,3 +194,16 @@ The pinned Frappe and Chromium suite passed at [code 0c91587](https://github.com
 - Reconstruction returned the same file after changing the live registry value and removing the synthetic binding. The reconstructed file matched the original SHA-256 digest.
 
 This closes T015 alongside the standalone administrative-model and language-tag tests. This run uses a local synthetic roster and mock chart handoff. The registry-session handoff, Novitasphere upload and matching 999 and 277CA remain separately tracked.
+
+## US1 registry acceptance reconciliation
+
+The portable tests and pinned Frappe and Chromium run at [code 0c91587](https://github.com/opensoft/openPractice-code/commit/0c9158703147b003460b7b1b552129cccc2c8aa1) cover the remaining US1 implementation items. [Pinned acceptance run](https://github.com/opensoft/openPractice-code/actions/runs/47655039777/job/146099416510)
+
+| Item | Verified coverage |
+| --- | --- |
+| T016 | Portable contact and coverage tests exercise preference changes, dated history, self-pay, overlapping priorities, preservation of used versions and dated events. The Frappe scenarios verify self, new parent and existing-party guarantor assignments, along with verified non-self subscriber coverage. |
+| T018 | The migrated registry installs required and indexed patient-role and dated-fact DocTypes. The patient role has a unique party field. The guarantor and coverage histories retain original versions, and effective dates are enforced through the registry commands. |
+| T020 | Named API sessions read and update scoped patient records and typed facts. The acceptance checks stale revisions, duplicate coverage intents, closed projections, authorized history and protected audit. |
+| T021 | Chromium covers search, registration, dated edits and history, distinct registration, guarantor assignment and role promotion, coverage changes and the saved session desk workflow. The Flutter suite covers client transport, stale edits and overlap feedback. |
+
+The qualified hosted alpha.1 to alpha.2 upgrade, separately granted registrar journey, US2 authority and confidentiality, and release checks remain on their own acceptance items.
