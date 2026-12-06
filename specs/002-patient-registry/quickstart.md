@@ -133,7 +133,7 @@ The pinned Frappe and Chromium run passed on code `d0121925f14b3666ba647572886ff
 - The registrar replaced the parent with self effective March 1, 2025. The February 28 read showed the parent and the March 1 read showed self. The history response returned both assignment IDs. The database check verified that the original row was preserved, the new account belonged to the patient, and the anchored audit verified.
 - The API refused a read-only staff write and held an attempt to add another unverified same-name party. The completed parent assignment no longer made the parent an active guarantor registration candidate after the replacement. In Chromium, staff exercised the parent form, the replacement and the read-only historical view.
 
-This covers ordinary new-parent and self assignments with dated replacements. Using an existing party for a new assignment, administering non-self subscribers and the remaining governed relationship scenarios stay open.
+This run covers ordinary new-parent and self assignments with dated replacements. Later runs below cover verified use of an existing person and coverage for another person's subscription.
 
 ## Verified coverage for a nonpatient subscriber
 
@@ -144,3 +144,15 @@ The pinned Frappe and Chromium run passed on code `36875c63fc952aa52d2e93087b8c6
 - The server refused a cross-practice party, ungranted verification, a forged reference, birth-date tampering and a cross-practice read. The coverage returned the subscriber snapshot without the evidence reference. In Chromium, a verifier issued the reference, a registrar added secondary coverage using it, and the staff view showed the subscriber and relationship.
 
 This verifies the nonpatient-subscriber path for new coverage and a correction using the same subscriber. The matching existing-party positive case, reactivation of ended non-self coverage and the remaining governed identity scenarios stay open.
+
+## Verified use of an existing person for a new guarantor assignment
+
+The test-first run reached the new verification request and received HTTP 417 from the missing operation. On code [bf2a044](https://github.com/opensoft/openPractice-code/commit/bf2a0440718c8a34cb2c91857add14a01b41724d), the pinned Frappe database and HTTP checks passed. The first browser run then timed out looking for the displayed verification reference. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47649820709) · [Server acceptance log](https://github.com/opensoft/openPractice-code/actions/runs/47650312098/job/146084596370)
+
+- The verifier selected an existing synthetic parent for a second dependent. The assignment kept the party and protected guarantor account, along with the account’s original contact and the first dependent’s dated history.
+- The service refused an incorrect legal name, an ungranted verifier and attempts to reuse the verification for another patient, date or contact. Retrying the accepted write returned the saved revision without adding an assignment.
+- The protected audit linked the assignment to the verification record and identified the registrar, verifier and evidence source. The stored audit anchor verified.
+
+The corrected run passed at code [a245212](https://github.com/opensoft/openPractice-code/commit/a24521204627c3cd3b76c956c50aebb52aa6c287). Chromium checked the accessible verification reference in the verifier’s session, then a separately signed-in registrar used it to assign the same party. The portable suite and the pinned Frappe install, migration, authorization and protected audit checks also passed. [Passing acceptance run](https://github.com/opensoft/openPractice-code/actions/runs/47651095698/job/146087089347)
+
+This adds evidence for the existing-person assignment under T016 and its staff workflow under T021. The existing-subscriber and ended non-self coverage workflows remain on the registry checklist.
