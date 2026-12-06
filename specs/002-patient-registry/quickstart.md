@@ -356,4 +356,14 @@ The pinned Frappe run passed at `3dc9b9066ec669d9b4b724cad02e0158dec7b605`. It p
 - The registrar recorded and reviewed a dated alternate on the patient party. Only then did the resolver allow the patient's own alternate. The guarantor's email work stayed open. The patient record displayed its own instructions.
 - The linked staff member could submit a coverage review but could neither write coverage directly nor decide the review. The patient-party roster member was also excluded, and the independent reviewer approved. A direct change to the child's guarantor assignment was refused. The linked owner-date correction required a separate manager's decision. Database and anchored audit checks verified the resulting holds, role records and attributed decisions.
 
-This verifies the local delivery and own-record portions of PR-15 in T029, T032 and T033. Safe unlink, split disposition, grouped staff search, the Flutter identity review, and effects for ledger and EHR workflows remain on the acceptance checklist.
+This verifies the local delivery and own-record portions of PR-15 in T029, T032 and T033. The next run exercises link ending and the split hold. Grouped staff search, the Flutter identity review, and effects for ledger and EHR workflows remain on the acceptance checklist.
+
+## Signed link ending and retained pair protections
+
+The pinned Frappe bench passed on code `2877c95b9a2f77f56ab0cdff4c5975a3e9b48901`. It passed 98 registry tests, 14 billing and X12 tests, 16 Flutter tests, fresh install, migration and the existing Chromium regression suite. The test-first run failed at the missing split graph operation. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47682860449) · [Pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47683211574/job/146188794650)
+
+- A synthetic staff member proposed ending a link that involved their own party. The assigned independent reviewer compared both parties and signed the ending. An exact retry returned the same receipt. The active alternate path preserved the group and its contact restriction, and the ending created no split case.
+- The reviewer then signed an ending that separated the patient from the other two parties. The active groups changed. Both crossing pairs remained protected under one due review. The registry still held a newly requested email, a direct own-coverage change and the attempt to add a patient role to the separated guarantor. The original roles, assignment, and signed link history remained traceable.
+- Database and anchored audit readback verified the ending reason and signer, the two protected pairs, and references to the affected contact work and instruction versions. The practice manager's overdue queue showed the pending case and pair count without disclosing the parties.
+
+This covers the end and hold behavior under T030, T033 and T034. Independent per-pair disposition and release, grouped staff review screens, and EHR and ledger effects retain their own acceptance.
