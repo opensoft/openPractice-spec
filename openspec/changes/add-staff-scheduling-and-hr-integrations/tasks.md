@@ -578,6 +578,33 @@ after line-ending normalization.
 - [Browser reload receipt](evidence/staffing-qa-pr63-reload-2026-12-05.json) has committed SHA-256
   `f41195b999a96397ed46503015384c44be25c6682c879827411f40bd4f79e130`.
 
+##### Hosted reload after assembly PR #64 at `606466c`
+
+**Passed on 2026-12-05 at 19:28 La Paz time.** After assembly PR #64 merged
+at `69d1daa`, the private Kubernetes API confirmed that all ten application
+and init container image IDs across five PracticeLab QA pods still matched
+the corrected `606466c` image. Flux reported Tenant revision
+`aa83b18bb0d53c6b03a315c26324b9055df310ec`, which includes the QA rollout.
+[Assembly PR #64](https://github.com/opensoft/openPractice/pull/64) ·
+[QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/640)
+
+A full browser reload restored the December 3 booking date and both selected
+procedures. The original Teams T-13 run `84832a71f3884febbe68bf060ab6b3e2`
+stayed visible as **Passed** before and after reload. The approved 09:12
+arrival still left two RN-minutes short from 09:10 to 09:12 Denver time.
+[Staffing QA](https://openpractice.opensoft.dev/staffing-qa)
+
+Frappe returned the same saved result before and after reload. Redis reported
+that the exact result key was absent at both checks. The two database
+responses matched byte for byte and matched the committed database receipt
+after line-ending normalization.
+[Database readback receipt](evidence/staffing-qa-606466c-database-readback-2026-12-04.json)
+
+- [Runtime receipt](evidence/staffing-qa-pr64-runtime-2026-12-05.json) has committed SHA-256
+  `e6738dfee74c29c031fa776cddc5b7e1a872b3974fcc09d0769a616f8616bd44`.
+- [Browser reload receipt](evidence/staffing-qa-pr64-reload-2026-12-05.json) has committed SHA-256
+  `dffedb7e90e4db03e4f687370abdc0b3355fb17dcaebe98f22e3f78e70176f44`.
+
 ##### Hosted rerun with the November 21 Teams QA window
 
 **Passed on 2026-12-04.** Hosted Staffing QA run
