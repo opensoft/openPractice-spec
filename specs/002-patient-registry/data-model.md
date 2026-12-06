@@ -25,6 +25,7 @@ Every row is site-local and scoped by an opaque practice ID. Use ordinary Frappe
 | Registry Audit Event and Audit Value | Monotonic practice sequence, previous digest, signer/actor, used role, time/source, coded reason and opaque scoped subjects and value commitments in the event. Encrypted prior/new values and per-value keys reside in separate scoped rows. Redaction references the exact value commitments and removes only selected values and keys. PHI-free tombstone holds opaque role ID, actor, time and reason. |
 | Registry Command Receipt and Outbox | Practice/actor/action-scoped idempotency key hash, safe result reference, intent digest and audit sequence. Keep replay safe after redaction. Outbox commits review, boundary and restore intents atomically and publishes in recorded order behind verification. |
 | Registry Boundary Intent | Append-only local work for a later peer effect. The row identifies the patient role, signed source event and ordered protected audit event. The EHR refresh uses a versioned flags-only payload. Sinks and live delivery belong to the owning integration. |
+| Registry Charge Reconciliation | One held work item per affected pair, date, reason and optional source fact. It records the accountable roster entry, filing threshold, escalation, current disposition, and an ordered protected audit event. An independent distinct-identity decision can return specified same-date work to finalization. Void-and-rebill work follows the original charge and encounter. |
 
 ## State transitions and invariants
 
