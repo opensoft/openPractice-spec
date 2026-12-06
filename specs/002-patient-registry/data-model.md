@@ -27,6 +27,8 @@ Every row is site-local and scoped by an opaque practice ID. Use ordinary Frappe
 | Registry Boundary Intent | Append-only local work for a later peer effect. The row identifies the patient role, signed source event and ordered protected audit event. The EHR refresh uses a versioned flags-only payload. Sinks and live delivery belong to the owning integration. |
 | Registry Charge Reconciliation | One held work item per affected pair, date, reason and optional source fact. It records the accountable roster entry, filing threshold, escalation, current disposition, and an ordered protected audit event. An independent distinct-identity decision can return specified same-date work to finalization. Void-and-rebill work follows the original charge and encounter. |
 | Registry Gateway Handoff | Owned work that binds the approved duplicate retirement to the exact prior gateway link in protected audit. Each named decision records a stable local intent reference. The gateway owns live link and notice state. |
+| Registry Lifecycle Event | Append-only dated deactivation and reactivation for one patient role. The row binds command intent and the protected audit receipt. Reactivation keeps the prior cutoff so eligibility can be evaluated for a service date inside an earlier inactive period. |
+| Registry Role Review Work | Owned review of a specific surviving role or link observed when a patient role is deactivated for death. Records the source lifecycle event and due time. The underlying association stays with its original owner. |
 
 ## State transitions and invariants
 
