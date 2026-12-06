@@ -407,3 +407,16 @@ The pinned run at `2afb32285b3b9fa8e7f5c7ecba89142ff1c9ed01` passed 98 registry 
 - The protected audit and independent anchor verified the proposer, link signer, ending signer, and split signer, plus the disclosed patient role on the active-link read and the evidence reference on the disposition. The original patient role and guarantor assignment retained their parties.
 
 This covers the link, ending and split-decision screens under T037. Duplicate-retirement approval and the broader dependency-boundary and hosted upgrade acceptance remain open.
+
+## Protected duplicate retirement
+
+PR-11 and PR-15 require the staying and retiring roles to belong to one active identity group. The authorized signer reviews the two roles and the relationship review before committing the dated decision. [Ratified registry spec](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L239)
+
+The test-first Frappe run passed the setup-only refusal, then failed when the old API returned HTTP 400 instead of the expected 409 for two roles in different groups. The passing pinned suite at code `adb4d45e31fff353fb81ebe8ce83946293e398b1` ran 104 registry tests, 14 billing and X12 tests, 20 Flutter tests, fresh install, migration, scoped database and authenticated HTTP checks, and Chromium staff regression tests. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47691271331) · [Passing pinned suite](https://github.com/opensoft/openPractice-code/actions/runs/47692533303/job/146218053963)
+
+- The bench refused a retirement that would discard the active EHR link, held unavailable or expired evidence, required withdrawal of a pending same-target request, and assigned conflicting-target work for EHR identity review. The owner overdue queue displayed scoped references.
+- Native future bookings, controlled uncharged visits and unbilled charges blocked retirement. An in-flight claim and an open balance stayed associated with the duplicate. A future booking inserted after comparison and a signer grant revoked after comparison each prevented the signature from taking effect.
+- The eligible staff signer recorded the dated decision after relationship review. Existing history and ownership stayed on their original records, activity after cutoff was refused, an exact retry returned the original receipt, and the audit anchor verified.
+- The sole eligible link signer could proceed only with scoped outside-accountant oversight. The alternative recorded a notice without patient details, and the accountant acknowledged it without a patient-read grant.
+
+This is T031 and T035 API acceptance on the isolated pinned bench. T037 covers the staff approval screen. Trusted production EHR and revenue-cycle evidence, peer effects, and hosted acceptance each need their own verification.
