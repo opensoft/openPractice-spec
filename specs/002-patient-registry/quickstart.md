@@ -123,6 +123,8 @@ The pinned Frappe API and Chromium passed on code `021632a438779375983de071dca9b
 - The protected audit trail identified the named verifier and the registrar separately, linked both events to the same evidence record, and preserved the source reference. The independent audit anchor verified the trail. A forged actor field, a token from another login, an ungranted verifier and an unverified evidence reference were refused.
 - In Chromium, the verifier issued the reference in the staff workspace and a registrar signed in separately to add the patient role. The browser confirmed the returned party ID matched the original guarantor.
 
+The current registry branch passed the same synthetic API, database, anchored audit, and Chromium checks at `1230293ed2378963481e713a69ffd092f79f26c9`. [Pinned bench rerun](https://github.com/opensoft/openPractice-code/actions/runs/47667034049/job/146137269824)
+
 The verified reuse scenario passes with an existing synthetic assignment. T017, T019 and T021 still include broader relationship, candidate and identity-review scenarios. The hosted upgrade is a separate release gate.
 
 ## Dated guarantor assignment and replacement
@@ -271,3 +273,12 @@ The pinned Frappe and Chromium run passed at [code 026edc6](https://github.com/o
 - An outside accountant entered the office's notice view, saw the roster-role evidence, and acknowledged the open notice. The browser confirmed that the acknowledged notice left the open list. Patient search and coverage decisions were unavailable from that accountant scope.
 
 The staff own-coverage and accountant-notice journeys are covered under T028. Owner-link workflows, escalation in the shared work inbox, and the production accountant qualification path remain open.
+
+## Factual owner recording and ordinary endings
+
+The pinned Frappe run passed at [code 1230293](https://github.com/opensoft/openPractice-code/commit/1230293ed2378963481e713a69ffd092f79f26c9). It passed 91 registry tests, 14 billing and X12 tests, fresh install, migration, scoped database checks, authenticated HTTP, and the existing staff browser suite. [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47667034049/job/146137269824)
+
+- Two requests to record distinct owners contended for the practice lock. Both distinct owners were recorded, and exactly one request used the first-record exception. A factual owner without a grant could not use the management endpoints. Existing named roster roles received in-app notices with opaque references and dates.
+- A sole synthetic manager could record the first owner. Loss of the audit anchor rolled the attempt back without consuming the exception. The committed retry retained its receipt, named actor and evidence. A separate eligible manager then appended an ordinary ending. The original link stayed in history, and subsequent recording left the first-record marker on the original link.
+
+T024, T027 and T028 remain open for the separately reviewed endings and changes, affected-owner and undelivered notices, and staff workflow and escalation acceptance.

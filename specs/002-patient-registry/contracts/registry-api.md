@@ -39,6 +39,8 @@ Fields in the tables are in addition to `practice_id`. Commands use `Idempotency
 | `retire_duplicate` | `duplicate_patient_id`, `staying_patient_id`, expected revisions of both, `effective_on`, `review_id`, `review_revision`, and fresh `comparison` for the approving human. | Only the duplicate role deactivates with reason `duplicate`; returns revised states and authorized work references. |
 | `hard_delete_patient` | `patient_id`, `expected_revision`, `review_id`, `review_revision`, a coded recorded-in-error reason and explicit confirmation of the reviewed scope. | PHI-free receipt with tombstone reference, scope removed, categories retained and reasons, and the applicable backup retention boundary. |
 | `change_owner_link` | `action` of `record`, `change` or `end`; scoped owner party and when applicable `owner_link_id`, `expected_revision`, effective date and review. Ending supplies a coded reason and a mistake description for `recorded_in_error`. | Dated owner-link receipt, recorded role and permitted notice or work references. The link confers no access or authority. |
+| `list_owner_links` | Optional `after` for the previous cursor. | Dated factual ownership records, lineage revision, recorded role, evidence reference, and any ending. Practice-manager scope. |
+| `list_owner_link_notices` | Optional `after` for the previous cursor. | Notifications for the current named roster member, with opaque event/link references, effective date and event code. |
 
 `open_review` supports `same_person_link`, `same_person_end`, `duplicate_retirement`, `hard_delete`, `own_record` and `owner_link`. An edge end opens the dependent `split_scope` review where a split occurred and keeps affected safeguards pending independent disposition. Inputs at a later stage cannot silently replace a prior proposal. Reopen an updated proposal for review when an action, revision or evidence changes materially.
 
@@ -139,6 +141,14 @@ Use `read_review` with `review_id` to open the case, and `decide_review` with `r
 The staff workspace reuses the coverage editor for permitted own-record proposals. It opens the assigned review queue for the selected office and offers the decision only to the current reviewer. An accountant can access their notices for the office without a patient search grant.
 
 The one-person alternative creates an open notice owned by the named outside accountant. The demonstration requires a separate active `registry.review.accountant` office grant in the `outside_accountant` recipe without another role in that practice. The notice carries roster references and their roles without patient facts or the proposed values. The same eligible accountant acknowledges it through `acknowledge_review_notice`. Review and notice responses include a 24-hour target and overdue status. Work-inbox escalation and the readiness records for production accountant eligibility remain separate acceptance items.
+
+### Factual owner recording and ordinary endings
+
+A named actor with the practice-wide `practice.owner.update` grant uses the `practice_manager` role. A `record` command takes `owner_party_id`, `effective_on`, the opaque evidence `source_ref` and an idempotency key. The server derives the practice organization from its authoritative setup binding and requires an owner party in that practice. The response includes `first_record`, the recording role and the audit reference. A repeated request returns the original receipt. A concurrent record for a different eligible owner is an ordinary recording once the first link commits. Overlapping records of the same owner are held.
+
+The first recording stores a permanent practice marker under the practice lock. Both the first record and ordinary records create in-app notices for the named practice managers, controller or office manager and outside accountant where present. The notice body has an event code, effective date and opaque link reference. It contains no party name, clinical data or ownership evidence. Current assignment to a notified role and ownership of the notice control access to the notice list.
+
+An ordinary third-party `end` command takes `owner_link_id`, `expected_revision`, `effective_on` as the first inactive date, `source_ref` and a reason of `ownership_ended` or `deceased`. The effective date follows the start of the link. Closing the interval appends the ending, preserves the original link and first-record marker, and creates notices for the same roster roles. An own-record ending and a `recorded_in_error` ending wait for their applicable approval. Substantive changes and the separate notices and undelivered work for error endings retain their own acceptance.
 
 ## Protected decisions
 
