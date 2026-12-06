@@ -220,4 +220,14 @@ The pinned Frappe and Chromium suite passed at [code da29210](https://github.com
 - The API denied a missing grant, another practice, a setup-only user, another office, a mismatched party and an expired assignment. The successful scoped read produced one protected patient-read audit entry with the named actor, acting role, exact relationship and the guarantor's patient-role ID. The audit anchor verified.
 - An ordinary staff read of the dependent also recorded the related patient role when it disclosed the guarantor name. Chromium opened the scoped details from the current staff patient record.
 
-This covers the first T022 cross-role read scenario. Dated confidentiality instructions, role exceptions and held-delivery work remain in T022.
+This covers the first T022 cross-role read scenario. The later bench below adds the delivery-policy checks.
+
+## Dated confidentiality and held contact work
+
+On the test-first run, the existing command returned `action_held` for communication instructions. The pinned Frappe and Chromium suite passed at [code 2ed6191](https://github.com/opensoft/openPractice-code/commit/2ed61913a927ed2c479bf266e3c7afb7975c9a28). The run also passed 81 registry tests and 14 billing and X12 tests. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47658195255) · [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47658536620/job/146110503453)
+
+- After adding a synthetic parent's patient role, a named registrar recorded `no_home_mail` and an alternate address. The resolver selected that address when preparing a postal statement to the same party as the child's guarantor. The parent's home address remained excluded. The ordinary staff search and patient read omit the instructions unless the actor explicitly requests them under the appropriate grant.
+- Two conflicting alternate addresses or the absence of an authorized alternate held the contact. Repeating a held intent returned its existing work reference, including after a conflicting instruction was ended. The list returned the open work for the named requester without a destination. The database and audit fixtures verified ownership, protected history, and patient-read audit for the related party.
+- A dated exception for the recipient's patient role allowed their own mail during the authorized dates. The child's statement was still held. Portable tests cover the inclusive exception dates, resumed restrictions, the stricter result when another instruction applies, voicemail, text and email prohibitions, alternate-only handling and a home address relabeled as an alternate.
+
+This is the same-party registry decision and held-work acceptance under T022 and T025. Remaining scope includes recording instructions from a nonpatient role, staff workflow and hold disposition, coverage across separate linked parties, and downstream statement and reminder acceptance.
