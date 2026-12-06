@@ -31,6 +31,7 @@ Fields in the tables are in addition to `practice_id`. Commands use `Idempotency
 | `deactivate_patient` | `patient_id`, `expected_revision`, `effective_on`, coded `reason_code`, and `review_id` with `review_revision` for a bound approval. | Dated deactivation, revision and references to owned death reviews where applicable. Prior activity stays attributable to this record. |
 | `reactivate_patient` | `patient_id`, `expected_revision`, `effective_on`, optional `reason_code`, and `review_id` with `review_revision` for a bound approval. | Dated restoration and revision, with the earlier inactive period kept in history. |
 | `list_death_reviews` | `office_id`, optional `after` cursor. | Open work owned by this roster entry, with the patient reference, role or link kind, due time and next cursor where applicable. |
+| `list_patient_lifecycle_reviews` | `office_id`, optional `after` cursor. | Pending dated lifecycle and hard-delete reviews sent by or currently assigned to the named roster member under that office's read and action grants. The queue returns review references, kind, route and timing. |
 | `open_review` | Closed `kind`, scoped target identifiers, expected target revisions, proposed action and applicable coded reason or verified evidence references. | `review_id`, `review_revision` and initial status. An owned review has an accountable roster entry and due time. |
 | `read_review` | `review_id`, optional continuation cursor. | Scoped case projection, review and target revisions, due/status and server-issued `comparison` when the action requires comparison. |
 | `decide_review` | `review_id`, `review_revision`, `decision`, coded reason, applicable evidence, per-scope dispositions and any required `comparison`. | Decision receipt and projections allowed by updated scope. Same-person link, edge end and split-scope decisions apply in the same guarded transaction. Decisions for separately executed operations bind to the reviewed action. |
@@ -264,6 +265,14 @@ Use `kind: same_person_link` on `open_review`, `read_review`, and `decide_review
 - Read the review with the same kind and its `review_id`. The assigned confirmer gets a session-bound comparison tied to the review, patient revision and report. Recheck current authority, the matching reviewed request, and the lifetime state while holding the practice lock. Open a new review when the source revision changes, even when the replacement report is clear.
 - The controlled report is a synthetic acceptance input. The comparison binds the exact deletion inventory, retained categories and audit-value identities. A change in that scope requires a fresh comparison while the review evidence is current.
 - Commit the checked removal, audit redaction, tombstone, and scoped receipt in one database transaction. Publish its signed restore evidence to the independent audit anchor before returning success. An exact retry rechecks the confirmer’s office grant and returns the same PHI-free receipt. The applicable schedule governs when backup copies age out.
+
+### Staff lifecycle and removal review
+
+The patient record uses the current server-projected `deactivate`, `reactivate` and `propose_hard_delete` actions. The dated form requires an effective date and a coded deactivation reason. Own-record changes use `open_review` with kind `patient_lifecycle` and the exact dated operation. The selected reviewer uses `read_review` and `decide_review` with that kind.
+
+The office queue exposes no patient name, birth date, proposal, or comparison. After opening a selected review, the audited detail gives the named proposer or current reviewer the legal name and birth date of the affected patient. A hard-delete detail includes the exact removed categories, retained categories and their reasons, and the backup-aging notice before confirmation. The server sends the signed comparison and the scope only to the eligible confirmer.
+
+A stale comparison requires a new read and explicit confirmation. When the result is indeterminate, the review view retries the same request and idempotency key. The confirmed receipt shows the tombstone reference, actual categories and backup-aging notice. Linked activity presents dated deactivation on the patient record.
 
 ## Protected decisions
 

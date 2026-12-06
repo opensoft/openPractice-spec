@@ -517,3 +517,13 @@ The test-first bench reached the reviewed case and failed because the API did no
 - The independent audit anchor retained the signed removal inventory, redaction and tombstone without the removed field values or keys. The restore regression read this record after restoring an earlier database snapshot and detected the stale state.
 
 This completes the controlled eligibility, removal, audit and receipt checks in T039, T040 and T042. T043 tracks the staff views, and T047 tracks applying the independent records during recovery. Ambiguous legacy audit ownership still holds removal pending resolution. Live lifetime evidence and the hosted upgrade remain open.
+
+## Staff lifecycle and reviewed removal
+
+The four lifecycle widget cases first failed at the missing staff controls and queue. The pinned Frappe and Chromium run at `e162d266388677c19fcd856b438d247c63e2f909` passed the staff workflow and all 27 Flutter tests. It also passed 130 registry tests, 14 billing and X12 tests, fresh install, migration, and the scoped HTTP and MariaDB suites. [Pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47713287980/job/146283732508)
+
+- The registrar opened a synthetic patient with a historical EHR link. The removal request was refused and the patient record offered dated deactivation. Deactivation set the chosen date, and the desk reflected the inactive role. Reactivation recorded the later date and restored the role's active status.
+- A second synthetic role had clear lifetime evidence. The proposer could view the pending case. The assigned reviewer alone received the signed scope and confirmation control. An unrelated office role could not list the queue.
+- An independent guarantor relationship added after the first comparison made the original confirmation stale. The reviewer obtained a fresh scope, saw the retained guarantor account and contact, and explicitly confirmed again. The receipt matched the scope, showed the tombstone reference and stated the backup-aging boundary. The dependent's original party relationship and the independent audit value verified.
+
+Widget coverage also checks that a response with an indeterminate outcome can be retried with the same intent and idempotency key. This completes the isolated T043 staff flow. Recovery replay and the hosted alpha.2 upgrade remain open.
