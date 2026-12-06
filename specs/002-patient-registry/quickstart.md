@@ -380,7 +380,7 @@ The pinned Frappe run passed on code `3bb3007318125572e3a6bf5fcc302b168c4ec9d2`.
 - The API refused an out-of-office read, a decision from the ending signer or an actor with an own-record conflict, missing distinct-identity confirmation, an invalid reason, incomplete work references, and a stale comparison. Exact replay returned the original receipt after the case closed. The database and anchored audit verified the signer, evidence references and dispositions.
 - A second signed split recorded retention for one pair and release for the other. The case resolved when both decisions were recorded. The retained safeguard still held a new email request.
 
-The pinned rerun at code `e162d266388677c19fcd856b438d247c63e2f909` also passed the signed alternating-path and split checks, independent per-pair dispositions in the API, and the staff Chromium review. This completes the registry's T034 pair protections, overdue review and scoped release acceptance. The EHR, ledger and hosted upgrade have separate acceptance. [Pinned rerun](https://github.com/opensoft/openPractice-code/actions/runs/47713287980/job/146283732508)
+The pinned rerun at code `e162d266388677c19fcd856b438d247c63e2f909` also passed the signed link-ending and alternate-path checks, independent per-pair dispositions in the API, and the staff Chromium review. This completes the registry's T034 pair protections, overdue review and scoped release acceptance. The EHR, ledger and hosted upgrade have separate acceptance. [Pinned rerun](https://github.com/opensoft/openPractice-code/actions/runs/47713287980/job/146283732508)
 
 ## Staff-only grouped search and record display
 
@@ -527,3 +527,13 @@ The four lifecycle widget cases first failed at the missing staff controls and q
 - An independent guarantor relationship added after the first comparison made the original confirmation stale. The reviewer obtained a fresh scope, saw the retained guarantor account and contact, and explicitly confirmed again. The receipt matched the scope, showed the tombstone reference and stated the backup-aging boundary. The dependent's original party relationship and the independent audit value verified.
 
 Widget coverage also checks that a response with an indeterminate outcome can be retried with the same intent and idempotency key. This completes the isolated T043 staff flow. Recovery replay and the hosted alpha.2 upgrade remain open.
+
+## Quarantined replay of a patient removal
+
+The test-first run stopped at the missing recovery module. The pinned run at code `ae53a52795ea1207c1ebd5d57be698fdbf9c6ce2` passed 137 registry tests, 14 billing and X12 tests, and the existing Flutter and Chromium regression suite. The replay rehearsal used the pinned Frappe and MariaDB runtime and a dedicated synthetic restore site. [Pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47715593067/job/146290986489)
+
+- An encrypted database backup captured the reviewed patient role before its approved removal. The restored site contained that role and its old encrypted audit data. The independent journal and the trusted checkpoint came from the source after removal and stayed outside the database backup. The encrypted archive had the same SHA-256 before and after import.
+- Replay reapplied the original signed removal, erased the restored patient-only rows and their audit values and keys, and verified the resulting chain at the trusted checkpoint. The dependent's guarantor relationship and separate account survived. An exact retry had no additional changes to apply.
+- The recovery clone refused HTTP access before and after replay. An injected migration failure left it quarantined through the successful retry, and a Frappe background job never reached its synthetic outbound action. The portable tests also reject a truncated signed anchor, a journal gap and a mismatched inventory, and verify rollback when integrity checks fail after the writes are staged.
+
+This covers the pre-delete, migration, quarantine and journal-verification portions of T047/T048. Pre-revocation backups and all applicable held effects still need an independently recorded and verified replay before a restore can leave quarantine. Hosted rehearsal is a release gate.
