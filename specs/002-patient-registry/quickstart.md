@@ -107,3 +107,9 @@ The pinned Frappe bench and Chromium passed at code `dc2bffb508e0e1bf89bdf212a0b
 - Ending coverage effective 2025-04-01 appended an inactive version. Reactivating it effective 2025-05-01 reused the same lineage and the corrected member value. Read-only staff received the name referenced by the patient's record. The organization picker and write actions required the coverage edit grant.
 
 T021 remains open for verified reuse of existing nonpatient parties and the remaining guarantor and subscriber relationship scenarios. The controlled Frappe and browser acceptance used synthetic data.
+
+## Separate registration after an exact patient match
+
+The pinned Frappe bench and Chromium passed at code `0046c88a794217a57995e1ae0514a8abfe41ffd7`. The browser used a named synthetic registrar to search for an existing patient. It verified that canceling the separate registration dialog created no patient. Confirming `verified_distinct` sent the current match handle, coded reason and idempotency key. The patient received a different ID and the next exact search returned both records. A read-only account had no separate registration control. The Flutter test also exercised an inactive exact match and passed with the seven existing tests. [Pinned browser evidence](https://github.com/opensoft/openPractice-code/actions/runs/47642843896/job/146060924632)
+
+This verifies the separate-patient path in T017, T019 and T021. Verified reuse of an existing nonpatient party remains open along with the associated guarantor and subscriber acceptance.
