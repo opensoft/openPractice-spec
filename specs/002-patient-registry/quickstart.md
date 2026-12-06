@@ -380,7 +380,7 @@ The pinned Frappe run passed on code `3bb3007318125572e3a6bf5fcc302b168c4ec9d2`.
 - The API refused an out-of-office read, a decision from the ending signer or an actor with an own-record conflict, missing distinct-identity confirmation, an invalid reason, incomplete work references, and a stale comparison. Exact replay returned the original receipt after the case closed. The database and anchored audit verified the signer, evidence references and dispositions.
 - A second signed split recorded retention for one pair and release for the other. The case resolved when both decisions were recorded. The retained safeguard still held a new email request.
 
-This verifies the registry's scoped release and retention under T030 and T034. Grouped staff views, reconciliation of EHR charges and ledger effects remain open.
+The pinned rerun at code `e162d266388677c19fcd856b438d247c63e2f909` also passed the signed alternating-path and split checks, independent per-pair dispositions in the API, and the staff Chromium review. This completes the registry's T034 pair protections, overdue review and scoped release acceptance. The EHR, ledger and hosted upgrade have separate acceptance. [Pinned rerun](https://github.com/opensoft/openPractice-code/actions/runs/47713287980/job/146283732508)
 
 ## Staff-only grouped search and record display
 
