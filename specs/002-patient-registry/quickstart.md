@@ -65,3 +65,13 @@ The pinned Frappe 15.128.0 bench passed on code `15bdc4efdc1d47179b270888b311662
 - The bench granted a named registrar access separately. Real versioned HTTP calls searched, registered and read a synthetic patient in the bound practice. The setup-only account and an account scoped to another practice were both denied.
 
 The fixture exercised the patch in a disposable combined application. The release checklist still requires the exact qualified alpha.1 upgrade, approved registrar provisioning and a browser run from signup through registry registration.
+
+## Registered patient through the Session Desk
+
+The pinned Frappe 15.128.0 bench passed the scoped scheduling test at code `146553e02a8731646abbf79be8591f8141eb1f8c`. The bench registered a synthetic patient in the primary office linked to a completed practice setup. It then used the same patient ID for an in-person and a telemedicine session at both the clinic and a registered assisted-living facility. [Code candidate](https://github.com/opensoft/openPractice-code/commit/146553e02a8731646abbf79be8591f8141eb1f8c) Â· [Pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47606986798/job/145947732002)
+
+Each session progressed through scheduled, available, ready, started, ended and wrapped. The bench verified one appointment per identical booking, required chart completion at wrap-up, and read back the original registry patient ID with the final billing-ready status.
+
+The test covered setup-only and desk-only accounts, a named scheduler operating under a different practice and office, a foreign practice patient, and a facility without a registration for the selected office. Native resource access and the legacy Session Desk could not expose or change the scoped appointment. The response carries the opaque registry reference while patient identity details remain behind the registry read API.
+
+This is disposable Frappe HTTP evidence. Staff-facing selection and the hosted synthetic patient journey still require browser acceptance.

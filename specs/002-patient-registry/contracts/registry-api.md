@@ -95,3 +95,17 @@ A completed application success uses HTTP 200 and a Frappe `message` object with
 - Protected read audit records actor, grant, source, time, authorized scope and protected resources disclosed, including results on each search page. Mutations record prior and new values in the owner-local protected trail. Replay after hard delete cannot reconstruct patient-only values; it may return the permitted tombstone receipt only. Frappe resource data, exports, raw errors, replay records and backup restoration are part of the redaction and disclosure acceptance boundary.
 
 Additive response fields within v1 are safe for clients to ignore. Introduce a new version and migration path for breaking semantics. Keep the staff interface distinct from later EHR and other system interchange contracts, which have their own stable identifiers and version admission. [Spec traceability](../traceability.md)
+
+## PracticeLab Session Desk calls
+
+PracticeLab uses the versioned staff transport for registry-linked appointments. The named actor must hold a current `session.schedule` grant for the requested practice and office. A location must be active in the facility directory and registered for that office. A new appointment requires an active registry patient in the same practice and office. The server stores the patient's opaque registry ID on the appointment.
+
+All three calls include `practice_id` and `office_id` in the request body.
+
+| Operation | Additional request fields | Result |
+| --- | --- | --- |
+| `list_sessions` | `day` as YYYY-MM-DD | Clinic and remote facilities registered for the office, plus its scoped appointments on that day. |
+| `book_session` | `patient_id`, `location_id`, `mode`, `day`, and `time` as HH:MM | One appointment for the selected patient, site, mode, date and time. Supported modes are `in-person` and `telemedicine`. An identical booking returns the same appointment. |
+| `advance_session` | `appointment_id`, current `stage`, and `chart_complete: true` when wrapping up | The same appointment in the next stage. An out-of-date stage gets `session_conflict`. Missing chart confirmation at wrap-up gets `chart_confirmation_required`. |
+
+Responses contain the opaque patient and appointment IDs and scheduling details. Authorized staff use `read_patient` for protected demographics. `ready_for_billing` becomes true only at wrap-up. Listing, booking and advancing go through the registry audit boundary. Wrong-practice grants receive `permission_denied`, while an out-of-scope appointment or location receives `not_found`.
