@@ -495,3 +495,13 @@ The first portable run failed because audit values had no explicit ownership fie
 - The separate guarantor account and its decryptable audit value survived. The verifier rejected a mismatched commitment even when signed, a redaction without its tombstone, and a restored role, ciphertext or key. An independently authorized value stayed outside the patient removal scope, and an ambiguous legacy value held the operation.
 
 This covers the audit and atomic database portions of T040. The full lifetime activity gate, legacy ownership reconciliation, scoped staff confirmation and independent restore replay remain open under T039–T043.
+
+## Hard-delete eligibility and the concurrent hold
+
+The first portable run failed because the eligibility policy was missing. Portable tests now cover every PR-12 lifetime source, incomplete and expired evidence, and a changed report version. Code `b95b3a96f5bc5053999c0ae7225a9bde662f3f60` passed 129 registry tests, 14 billing and X12 tests, fresh install, migration, the authenticated HTTP and MariaDB checks, and the Flutter and Chromium staff regressions. [Pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47707963672/job/146266747612)
+
+- Prior registry appointments, an ended same-person edge, a historical EHR link, and an open identity review stopped eligibility. Missing, unknown or expired source reports also stopped it. An existing in-flight claim stopped eligibility when the controlled lifetime report indicated absence.
+- The independent reviewer could confirm the inspected case. The proposer and an ungranted staff member were refused, as were an altered reason and a missing confirmation. A replacement report required a new review, even when the replacement was clear.
+- The confirmation waited on the MariaDB practice lock while a legal hold committed. It then refused the reviewed action, preserved the original role and revision, and recorded the refusal under the confirming staff member. The audit chain and original values verified.
+
+This covers the eligibility and recheck portions of T039. The guarded removal and staff receipt under T042 will exercise the eligible deletion end to end. Legacy audit ownership and independent restore replay remain open.

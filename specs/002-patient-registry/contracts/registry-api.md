@@ -257,6 +257,13 @@ Use `kind: same_person_link` on `open_review`, `read_review`, and `decide_review
 - A direct own-record command is held for approval. Open a review using `kind: patient_lifecycle` and the complete `proposed_action`, including its `operation`. Pass the same kind to `read_review` and `decide_review`. An independent reviewer may approve the current revision or submit the matching lifecycle command with that review reference and revision. If the approved one-person alternative applies, the decision records the roster and opens an accountant notice.
 - Death review work preserves the identified roles, links, and accounts. Staff can read their own opaque work references. Peer link work uses the registry’s controlled evidence in this acceptance environment. Delivery and peer decisions require the owning integration.
 
+## Hard-delete eligibility review
+
+- Open an eligibility review with `kind: hard_delete` and a `proposed_action` containing `patient_id`, `expected_revision` and `reason_code: recorded_in_error`. The human signer needs `patient.identity.delete` and patient read access in the patient’s office.
+- Under the practice lock, check registry appointments, recorded charges, current and ended same-person edges, and open identity or duplicate work. A trusted lifetime report accounts for the remaining PR-12 sources, including prior EHR links, coverage use, financial activity, and holds. Missing, unknown, malformed or expired evidence leaves eligibility held. Reviewers receive the scoped result and an opaque reason where applicable.
+- Read the review with the same kind and its `review_id`. The assigned confirmer gets a session-bound comparison tied to the review, patient revision and report. Recheck current authority, the matching reviewed request, and the lifetime state while holding the practice lock. Open a new review when the source revision changes, even when the replacement report is clear.
+- The controlled report is a synthetic acceptance input. The evidence recheck is a prerequisite to the guarded removal and receipt under T042.
+
 ## Protected decisions
 
 | Decision | Conditions and effect |
