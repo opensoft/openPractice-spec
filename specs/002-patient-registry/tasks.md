@@ -29,7 +29,7 @@ Paths starting with `code/` belong to the paired code leg. Paths starting with `
 
 Independent test. A named registrar finds existing or inactive patients and eligible other-role parties, registers one authorized match or a reasoned distinct patient, then changes dated facts and verifies historical values.
 
-- [ ] T015 [P] [US1] Write RED administrative-model tests for standalone operation, clinical-field refusals, single legal names, optional identity, administrative-sex-only synthetic payer projection and BCP 47 in `code/tests/registry/test_patient.py` (FR-001, FR-012).
+- [x] T015 [P] [US1] Write RED administrative-model tests for standalone operation, clinical-field refusals, single legal names, optional identity, administrative-sex-only synthetic payer projection and BCP 47 in `code/tests/registry/test_patient.py` (FR-001, FR-012).
 - [ ] T016 [P] [US1] Write RED tests for contact preference/history, self and nonpatient guarantor, self-pay, coverage overlaps, immutable used versions and dated event creation in `code/tests/registry/test_facts.py` (FR-002).
 - [x] T017 [P] [US1] Write RED search and promotion cases for inactive exact match, no scored near match, no DOB, limited candidate views, concurrent create and verified party reuse in `code/tests/registry/test_registration.py` and `code/apps/registry_staff/test/registration_test.dart` (FR-003, FR-004, SC-001).
 - [ ] T018 [US1] Add patient-role and append-only facts, guarantor and coverage DocTypes, indexes, required fields and date invariants in `code/src/open_practice/open_practice/doctype/` (FR-001, FR-002).

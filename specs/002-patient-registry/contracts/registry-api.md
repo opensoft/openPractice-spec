@@ -79,6 +79,14 @@ The coverage command supplies those same subscriber details and the `evidence_re
 
 Authorized coverage views include only the recorded subscriber name, birth date, administrative sex and relationship. They omit the verification reference and source evidence. The audit links the named verifier to the coverage version and the evidence record. A correction preserves the original version and emits its own dated change event.
 
+### Registry identity in a synthetic payer export
+
+The configured Novitas test site can bind approved synthetic roster references to registry patient IDs within one practice. Set `open_practice_novitas_registry` in the test site's server configuration to an object containing `practice_id` and a `subscribers` mapping from each selected synthetic roster reference to its registry patient ID. The linked patient is resolved server-side. The existing billing roles and the named actor's `patient.read` grant in the patient's office are both required for case approval and release.
+
+Approval records the binding digest on the case. Release checks the binding and roster digest again. The linked registry record must agree with the synthetic roster on legal name, birth date and administrative sex. In this test route, `female` and `male` map to `F` and `M` in the 837P demographic segment. A missing or changed binding, an unsupported sex code, or inconsistent identity holds release. The administrative projection reads only the fields needed for that check. Self-reported gender identity and pronouns stay on the staff registry record.
+
+The normal frozen-batch and restricted-snapshot path stores the exact released 837P elements and their file digest. Reconstruction uses the frozen pair and still works after the live registry record or its synthetic mapping changes.
+
 ### Dated guarantor assignment
 
 The staff workspace uses `change_patient_fact` with `fact_kind: guarantor_assignment` and the office-scoped `patient.guarantor.update` grant. A first recorded assignment uses `create`. A replacement uses `revise` with the last recorded version ID as `fact_id`, the current patient revision, and a later effective date. The server derives the predecessor's inclusive end date from the successor. The current relationship always resolves to one entry, with self as the default where there is no explicit assignment.

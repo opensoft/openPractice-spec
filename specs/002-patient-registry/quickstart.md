@@ -180,3 +180,17 @@ The pinned Frappe and Chromium suite passed at [code 1d2c9ed](https://github.com
 - The same suite reran exact normalization, meaningful-accent refusal, reasoned distinct registration, and verified promotion of a guarantor whose birth date had been absent. The verified promotion kept the guarantor’s party, relationship and account and recorded the named verifier.
 
 This closes T017 and T019 for exact search and verified role promotion. The acceptance runs in the existing Frappe and Chromium suites. The later same-person group, privacy, hosted upgrade and deployment checks remain in their assigned tasks.
+
+## Registry identity in the frozen synthetic Colorado 837P
+
+The test-first run created a named staff registry record with independent administrative sex, self-reported identity, pronouns and a Spanish language preference. It then attempted the normal billing-case approval with an explicit synthetic roster link. The starting exporter ignored that link and a biller from another practice could approve the case. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47654897102/job/146098948274)
+
+The linked test route resolves registry demographics within the biller's grant, checks their agreement with the synthetic roster, and freezes the claim through the existing billing case and claim batch workflow. The fixture uses the mock openChart diagnosis Z23 and one G0008 administration line with the synthetic Meds Rx profile.
+
+The pinned Frappe and Chromium suite passed at [code 0c91587](https://github.com/opensoft/openPractice-code/commit/0c9158703147b003460b7b1b552129cccc2c8aa1), with 74 registry tests and 14 billing and X12 tests passing. [Passing CI run](https://github.com/opensoft/openPractice-code/actions/runs/47655039777/job/146099416510)
+
+- Case approval refused the biller from another practice and accepted the named biller with the registry office grant. Removing the link or changing the registry administrative sex so it disagreed with the roster held release before a snapshot was written.
+- The frozen 837P included the registry administrative sex code F in the subscriber demographic segment. Both self-reported markers remained available in the staff record and were absent from the redacted billing record, protected snapshot and 837P.
+- Reconstruction returned the same file after changing the live registry value and removing the synthetic binding. The reconstructed file matched the original SHA-256 digest.
+
+This closes T015 alongside the standalone administrative-model and language-tag tests. This run uses a local synthetic roster and mock chart handoff. The registry-session handoff, Novitasphere upload and matching 999 and 277CA remain separately tracked.
