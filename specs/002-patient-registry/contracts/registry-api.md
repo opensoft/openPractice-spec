@@ -15,7 +15,8 @@ Fields in the tables are in addition to `practice_id`. Commands use `Idempotency
 
 | Operation | Request | Successful result |
 |---|---|---|
-| `search_candidates` | `legal_name`, `birth_date`. For continuation use only the returned `cursor`. | `items` of scoped exact candidates, `next_cursor` when more remain, `match_check` on completion. |
+| `search_candidates` | `legal_name`, `birth_date`. For continuation use only the returned `cursor`. | `items` of scoped exact patient candidates, `guarantors` when scoped nonpatient guarantors match, `next_cursor` when more remain, and `match_check` on completion. |
+| `verify_guarantor_match` | Selected registration `office_id`, session-bound `candidate_token`, `method` of `identity_document_and_prior_record`, and opaque `source_ref` identifying the evidence the verifier reviewed. Requires `patient.identity.verify` for the office, authorized candidate search and an idempotency key. | Opaque `evidence_ref` for the attested identity, party revision, practice and registration office. |
 | `read_patient` | `patient_id`, optional `as_of`, `include_history` and `include_staff_actions`. | Allowed patient projection and `revision`. Authorized users can read inactive patient history. |
 | `read_role_party` | `party_id` and `role_kind`, with the specific `relationship_id` for relationship-scoped reads. | Authorized projection for the selected role and relationship with applicable restrictions. A patient-role holder triggers patient-read audit. |
 | `register_patient` | `match_check`, selected `office_id`, legal name, birth date, administrative sex, optional preferences and self-reported fields. Supply exactly one `registration_mode` and the evidence fields below. | New patient identifier, patient revision and allowed projection. Default guarantor is self and zero coverages is valid. |
@@ -67,6 +68,12 @@ Writes require `patient.contact.update` or `patient.coverage.update` within the 
 When requested with `include_staff_actions: true`, the read returns `staff_actions` with `update` for demographic editing, `contact_update` for contact editing and `coverage_update` for coverage editing when the acting party is different from the patient party. These flags apply to the patient office after the read grant has been checked. The write APIs independently check the grants, own-record rules and revision on every submission.
 
 For the staff view, `coverage_payer_names` maps only the payer IDs referenced in the returned current coverage or requested coverage history to their organization names. A current read with the coverage edit grant also returns `coverage_payers`, listing IDs and names of the organizations that the coverage command can address in the patient's practice. The editor submits the selected ID and the contract's self-subscriber values. A same-priority overlap leaves the draft available for correcting the dates or priority.
+
+### Verified guarantor registration
+
+An active guarantor assignment within an authorized search office can make a nonpatient party a candidate. The projection contains the legal name, birth date or a null marker, the held role kind and a short-lived candidate token. It excludes the linked patient, assignment and account references. Exact names can match a guarantor with no date of birth.
+
+A named verifier compares an identity document with the prior verified record and attests using an opaque external evidence reference. The service records the verifying roster entry and role from the authenticated session and retains the evidence provenance in protected audit. It binds the attestation to the submitted identity and current party revision. The registrar uses an independently obtained search token, the verified evidence reference and the normal office registration grant. The server rechecks the stored verification and adds the role to the original party. If the existing date of birth was absent, the verified value completes that party record. The guarantor assignment and account stay with the original party. A successful replay returns the existing patient ID.
 
 ## Protected decisions
 

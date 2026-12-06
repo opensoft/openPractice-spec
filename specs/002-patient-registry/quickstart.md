@@ -113,3 +113,14 @@ T021 remains open for verified reuse of existing nonpatient parties and the rema
 The pinned Frappe bench and Chromium passed at code `0046c88a794217a57995e1ae0514a8abfe41ffd7`. The browser used a named synthetic registrar to search for an existing patient. It verified that canceling the separate registration dialog created no patient. Confirming `verified_distinct` sent the current match handle, coded reason and idempotency key. The patient received a different ID and the next exact search returned both records. A read-only account had no separate registration control. The Flutter test also exercised an inactive exact match and passed with the seven existing tests. [Pinned browser evidence](https://github.com/opensoft/openPractice-code/actions/runs/47642843896/job/146060924632)
 
 This verifies the separate-patient path in T017, T019 and T021. Verified reuse of an existing nonpatient party remains open along with the associated guarantor and subscriber acceptance.
+
+## Verified reuse of an existing guarantor
+
+The pinned Frappe API and Chromium passed on code `021632a438779375983de071dca9be9efc5ac3cf`. The first test commit failed because the starting registry lacked the guarantor assignment model. The passing run included 73 portable tests, eight Flutter tests, and the staff browser suite. [Initial test run](https://github.com/opensoft/openPractice-code/actions/runs/47646461934) | [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47647282800/job/146075006899)
+
+- The existing synthetic guarantor had no date of birth on file. The authorized search returned the legal name, missing birth date, guarantor role and short-lived token. It disclosed no dependent, assignment or account references.
+- A verifier with the office grant attested to matching identity evidence. The registrar used the resulting reference to add one patient role to that same party and fill the verified birth date. The original parent relationship, guarantor account and effective date stayed intact. Retrying the registration returned the existing patient ID.
+- The protected audit trail identified the named verifier and the registrar separately, linked both events to the same evidence record, and preserved the source reference. The independent audit anchor verified the trail. A forged actor field, a token from another login, an ungranted verifier and an unverified evidence reference were refused.
+- In Chromium, the verifier issued the reference in the staff workspace and a registrar signed in separately to add the patient role. The browser confirmed the returned party ID matched the original guarantor.
+
+The verified reuse scenario passes with an existing synthetic assignment. T017, T019 and T021 still include broader relationship, candidate and identity-review scenarios. The hosted upgrade is a separate release gate.
