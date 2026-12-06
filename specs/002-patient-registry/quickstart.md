@@ -134,3 +134,13 @@ The pinned Frappe and Chromium run passed on code `d0121925f14b3666ba647572886ff
 - The API refused a read-only staff write and held an attempt to add another unverified same-name party. The completed parent assignment no longer made the parent an active guarantor registration candidate after the replacement. In Chromium, staff exercised the parent form, the replacement and the read-only historical view.
 
 This covers ordinary new-parent and self assignments with dated replacements. Using an existing party for a new assignment, administering non-self subscribers and the remaining governed relationship scenarios stay open.
+
+## Verified coverage for a nonpatient subscriber
+
+The pinned Frappe and Chromium run passed on code `36875c63fc952aa52d2e93087b8c65fed296881f`. The first acceptance run failed because the starting registry lacked the subscriber-verification operation. The passing run included 73 portable tests, eight Flutter tests, and the prior registry browser scenarios. [Red run](https://github.com/opensoft/openPractice-code/actions/runs/47648849920) | [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47649128439/job/146080883136)
+
+- The named verifier recorded a synthetic parent as subscriber for a dependent. The registrar used the resulting reference to create primary coverage with the child's relationship and the parent's legal name, birth date and administrative sex. The subscriber became a party without a patient role.
+- A subsequent member-ID correction kept the verified identity and created a distinct version on the original lineage. The February 28 read still returned the original membership value. The March 1 read and the coverage history returned the corrected current value and both original and corrected versions. The database check confirmed both dated events, the preserved subscriber snapshot and the anchored verification audit.
+- The server refused a cross-practice party, ungranted verification, a forged reference, birth-date tampering and a cross-practice read. The coverage returned the subscriber snapshot without the evidence reference. In Chromium, a verifier issued the reference, a registrar added secondary coverage using it, and the staff view showed the subscriber and relationship.
+
+This verifies the nonpatient-subscriber path for new coverage and a correction using the same subscriber. The matching existing-party positive case, reactivation of ended non-self coverage and the remaining governed identity scenarios stay open.
