@@ -537,3 +537,9 @@ The test-first run stopped at the missing recovery module. The pinned run at cod
 - The recovery clone refused HTTP access before and after replay. An injected migration failure left it quarantined through the successful retry, and a Frappe background job never reached its synthetic outbound action. The portable tests also reject a truncated signed anchor, a journal gap and a mismatched inventory, and verify rollback when integrity checks fail after the writes are staged.
 
 This covers the pre-delete, migration, quarantine and journal-verification portions of T047/T048. Pre-revocation backups and all applicable held effects still need an independently recorded and verified replay before a restore can leave quarantine. Hosted rehearsal is a release gate.
+
+## Standalone registry runtime and staff smoke
+
+Code `ae53a52795ea1207c1ebd5d57be698fdbf9c6ce2` passed T002 and T046 in an isolated synthetic bench. The runner checked Frappe 15.128.0, Python 3.11.18, Bench 5.31.1, the pinned MariaDB and Redis image digests, and the Flutter SDK commit. The fresh site installed and migrated with only Frappe and openPractice. No live downstream services were configured. [Runtime lock](https://github.com/opensoft/openPractice-code/blob/ae53a52795ea1207c1ebd5d57be698fdbf9c6ce2/deploy/registry/runtime-lock.yml) · [Passing run](https://github.com/opensoft/openPractice-code/actions/runs/47716890611/job/146295169284)
+
+The API and Chromium verified synthetic staff access, registration, administrative session booking and wrap-up, dated contacts and coverage, lifecycle decisions, and protected record access. The standalone checks are complete. T049 tracks the exact hosted upgrade from the qualified alpha.1 build.
