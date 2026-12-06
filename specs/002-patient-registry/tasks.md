@@ -76,7 +76,7 @@ Independent test. Deactivation preserves owned history and service-date rules. R
 
 ## Phase 7 · Integration, security and release
 
-- [ ] T044 Write RED tests of the approved alpha.1 setup mapping with synthetic sources, idempotent binding and separately authorized grants in `code/tests/registry/test_practice_binding.py` (FR-013, SC-005).
+- [x] T044 Write RED tests of the approved alpha.1 setup mapping with synthetic sources, idempotent binding and separately authorized grants in `code/tests/registry/test_practice_binding.py` (FR-013, SC-005).
 - [ ] T045 Implement registry-owned adapter, scope verification, explicit grant provisioning and migration in `code/src/open_practice/registry/practice_binding.py` and `code/src/open_practice/patches/`. Reconcile with exact qualified alpha.1 at integration (FR-013, SC-005).
 - [ ] T046 Run and retain the standalone install, app-list, API, migration, no-live-integration and complete Flutter smoke in `code/.github/workflows/registry-qa.yml` and `spec/specs/002-patient-registry/quickstart.md` (FR-007, FR-012, SC-001, SC-004).
 - [ ] T047 Write RED recovery and restore tests covering failed migration, pre-delete/pre-revoke backups, anchor truncation, journal gap, resealing and prohibited outbound effects in `code/tests/registry/test_recovery.py` (FR-004, FR-006, SC-002, SC-004).

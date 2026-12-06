@@ -55,3 +55,13 @@ The pinned bench passed at code `52b6b765a14bd1717714f9831a607e91a5be0bc9`. The 
 - Historical reads recorded the disclosed version IDs in the audit chain. The bench verified encrypted before and after values, scoped denials, revision fences, safe replay and rollback when the audit checkpoint was missing.
 
 The initial coverage API supports self subscribers. Governed non-self subscriber relationships, guarantor changes and confidential communication instructions remain tracked separately.
+
+## Practice setup binding evidence
+
+The pinned Frappe 15.128.0 bench passed on code `15bdc4efdc1d47179b270888b311662a5c384703`. The four binding tests reproduced the missing adapter before implementation and passed as part of the 73-test registry suite. [Binding commit](https://github.com/opensoft/openPractice-code/commit/15bdc4efdc1d47179b270888b311662a5c384703) Â· [Pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47606163053/job/145945099828)
+
+- The bench seeded a synthetic pre-registry practice setup with an existing fictional openHR Company link. The registry upgrade patch created one opaque practice, organization party and primary office. A subsequent migration and two replays preserved the same identifiers and the original office, legal entity and Company connection.
+- Saving a second synthetic setup as connected through the normal Frappe document hook created a separate practice and office. Neither the migration nor the save hook created any roster entry or staff grant.
+- The bench granted a named registrar access separately. Real versioned HTTP calls searched, registered and read a synthetic patient in the bound practice. The setup-only account and an account scoped to another practice were both denied.
+
+The fixture exercised the patch in a disposable combined application. The release checklist still requires the exact qualified alpha.1 upgrade, approved registrar provisioning and a browser run from signup through registry registration.
