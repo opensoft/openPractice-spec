@@ -391,3 +391,19 @@ PR-15 groups linked parties for staff within the access granted for each role. S
 Code `9d280c4c53dd3e37ef18a80fec9e4fdb793bed57` passed the pinned Frappe and Chromium suite. The browser found the group through the guarantor, selected the linked patient, and opened the original record with the other role labeled. Fresh install, migration, 98 registry tests, 14 billing and X12 tests, and 17 Flutter tests passed. The bench also reran the signed link and registration race, verified guarantor reuse, and independent split disposition. [Passing pinned suite](https://github.com/opensoft/openPractice-code/actions/runs/47687609163/job/146202601988)
 
 T029 and T033 are verified for the registry. Staff review and disposition screens, duplicate retirement, EHR and ledger effects, and hosted upgrade keep their own acceptance.
+
+## Staff link and split decisions
+
+The T037 workflow starts from two authorized exact search results, or from a selected patient's active link. It uses the named staff comparison, evidence and approval rules in PR-15. Staff reopen cases from their scoped queue. A split comparison records a decision for one pair at a time and preserves held charge protection.
+
+The test-first Frappe run reached the missing review queue and received HTTP 417. The three Flutter tests first failed at the absent staff review routes. They passed with the new screens. The tests exercise a proposer who can view the comparison, a named reviewer whose stale signature is refused until they reload, and a split reviewer who confirms evidence while preserving current work references. [Test-first Frappe run](https://github.com/opensoft/openPractice-code/actions/runs/47688716258)
+
+The first implementation run passed fresh install, migration and authenticated API acceptance. Chromium found that the nearby record and link buttons could activate the wrong page. The staff page now separates the two actions. Both actions passed a local Chromium check with a mocked registry before the pinned rerun. [First implementation run](https://github.com/opensoft/openPractice-code/actions/runs/47689269983/job/146207764715)
+
+The pinned run at `2afb32285b3b9fa8e7f5c7ecba89142ff1c9ed01` passed 98 registry tests, 14 billing and X12 tests, 20 Flutter tests, fresh install, migration, the authenticated API and the full staff Chromium suite. The bench refused a selection token copied into a different staff session. Queue responses were limited to the proposer and current authorized reviewer and used references and timing without the identity details or source evidence. [Pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47690031311/job/146210141780)
+
+- A named registrar selected the synthetic patient and guarantor from exact search and proposed their link. The registrar saw both identities in a comparison. Approval was available to the assigned staff reviewer, who confirmed the evidence and approved the link in a separate session.
+- The registrar loaded that patient's active links and proposed ending the exact edge with a coded reason. The same assigned reviewer approved the ending. A third named staff member opened the resulting split case, confirmed distinct-identity evidence, and released the selected pair's registry protections. The case resolved with charge protection held.
+- The protected audit and independent anchor verified the proposer, link signer, ending signer, and split signer, plus the disclosed patient role on the active-link read and the evidence reference on the disposition. The original patient role and guarantor assignment retained their parties.
+
+This covers the link, ending and split-decision screens under T037. Duplicate-retirement approval and the broader dependency-boundary and hosted upgrade acceptance remain open.
