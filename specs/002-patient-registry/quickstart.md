@@ -127,6 +127,8 @@ The registry branch passed the same synthetic API, database, anchored audit, and
 
 The pinned Frappe and Chromium run at `3bb3007318125572e3a6bf5fcc302b168c4ec9d2` confirmed exactly one patient role on the original party. The existing parent assignment, billing account and effective date stayed intact. The protected audit linked both operations to the same evidence reference and identified the verifier and the registrar separately. The same registration retry returned the original patient ID. [Pinned run](https://github.com/opensoft/openPractice-code/actions/runs/47684566292/job/146193086865)
 
+The pinned rerun at code `a235d81a4f4d0aef4066f820477def980c3c7be9` passed the synthetic API, MariaDB, protected audit, and Chromium checks. One new patient role used the existing party, and its original parent assignment, effective date and guarantor account survived. The audit linked the authenticated verifier and registrar to the same evidence reference. [Pinned rerun](https://github.com/opensoft/openPractice-code/actions/runs/47710486869/job/146274776335)
+
 The verified reuse scenario passes with an existing synthetic assignment. T017, T019 and T021 still include broader relationship, candidate and identity-review scenarios. The hosted upgrade is a separate release gate.
 
 ## Dated guarantor assignment and replacement
@@ -494,7 +496,7 @@ The first portable run failed because audit values had no explicit ownership fie
 - In the synthetic fixture, MariaDB rolled back a staged removal of the patient role, encrypted value, key, and signed audit pair together. The committed removal left the original event and commitment intact while removing the role, ciphertext, and key. The independent anchor verified the redaction and paired PHI-free tombstone. The tombstone recorded the actor, coded reason and backup-aging boundary.
 - The separate guarantor account and its decryptable audit value survived. The verifier rejected a mismatched commitment even when signed, a redaction without its tombstone, and a restored role, ciphertext or key. An independently authorized value stayed outside the patient removal scope, and an ambiguous legacy value held the operation.
 
-This covers the audit and atomic database portions of T040. The full lifetime activity gate, legacy ownership reconciliation, scoped staff confirmation and independent restore replay remain open under T039–T043.
+This covers the audit and atomic database portions of T040. The guarded removal results below verify the scoped API confirmation and receipt. Recovery replay remains open.
 
 ## Hard-delete eligibility and the concurrent hold
 
@@ -504,4 +506,14 @@ The first portable run failed because the eligibility policy was missing. Portab
 - The independent reviewer could confirm the inspected case. The proposer and an ungranted staff member were refused, as were an altered reason and a missing confirmation. A replacement report required a new review, even when the replacement was clear.
 - The confirmation waited on the MariaDB practice lock while a legal hold committed. It then refused the reviewed action, preserved the original role and revision, and recorded the refusal under the confirming staff member. The audit chain and original values verified.
 
-This covers the eligibility and recheck portions of T039. The guarded removal and staff receipt under T042 will exercise the eligible deletion end to end. Legacy audit ownership and independent restore replay remain open.
+This covers the eligibility and recheck portions of T039. See the guarded removal results below for the eligible deletion and receipt.
+
+## Guarded patient-role removal and restore record
+
+The test-first bench reached the reviewed case and failed because the API did not return a removal scope. The pinned run at code `a235d81a4f4d0aef4066f820477def980c3c7be9` passed 130 registry and 14 billing and X12 tests, the synthetic Frappe API and MariaDB checks, and the Flutter and Chromium regressions. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47709228771/job/146270765745) · [Passing pinned run](https://github.com/opensoft/openPractice-code/actions/runs/47710486869/job/146274776335)
+
+- A named reviewer inspected and confirmed the eligible removal. The role, patient contact, unused coverage and self-guarantor assignment were removed. The standalone party was also removed. The PHI-free receipt matched the reviewed categories, carried the backup-aging boundary, and was identical on retry. An altered replay was refused.
+- When an independent guarantor assignment was added after the first review, the API required a fresh comparison. The confirmed removal preserved that party, its separate account and contact, the dependent’s parent assignment, and the independently owned audit value.
+- The independent audit anchor retained the signed removal inventory, redaction and tombstone without the removed field values or keys. The restore regression read this record after restoring an earlier database snapshot and detected the stale state.
+
+This completes the controlled eligibility, removal, audit and receipt checks in T039, T040 and T042. T043 tracks the staff views, and T047 tracks applying the independent records during recovery. Ambiguous legacy audit ownership still holds removal pending resolution. Live lifetime evidence and the hosted upgrade remain open.
