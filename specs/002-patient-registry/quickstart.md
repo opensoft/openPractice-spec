@@ -74,4 +74,15 @@ Each session progressed through scheduled, available, ready, started, ended and 
 
 The test covered setup-only and desk-only accounts, a named scheduler operating under a different practice and office, a foreign practice patient, and a facility without a registration for the selected office. Native resource access and the legacy Session Desk could not expose or change the scoped appointment. The response carries the opaque registry reference while patient identity details remain behind the registry read API.
 
-This is disposable Frappe HTTP evidence. Staff-facing selection and the hosted synthetic patient journey still require browser acceptance.
+This is disposable Frappe HTTP evidence. The staff-facing browser evidence is recorded below.
+
+## Staff registry browser and Session Desk evidence
+
+The pinned Frappe 15.128.0 bench and Chromium browser passed at code `37321b1501b2fd79cff9e883342c849d380fcb18`. The same run verified 73 portable registry tests, four Flutter transport tests, static analysis and the release web build at the pinned Flutter revision. [Pinned bench and browser run](https://github.com/opensoft/openPractice-code/actions/runs/47609227694/job/145954817446)
+
+- A named synthetic registrar opened **Patient Registry** from PracticeLab Home, searched by legal name and birth date, and registered the patient after the scoped search returned no exact match.
+- That patient's ID was carried into an ALF telemedicine booking. The registrar advanced it through availability, patient readiness, start, end, and chart completion confirmation. The page displayed **Ready for billing**. After reload, the registrar found the same patient and the API and browser read back the original appointment and billing-ready stage.
+- The authenticated Flutter client used same-origin POST requests with the Frappe CSRF token and no patient identifiers in URLs. The registry page and protected responses used no-store headers. The browser recorded no local or session storage writes or service worker registration. The setup-only account had no registry search controls.
+- The PracticeLab scheduling regressions and synthetic browser workflows passed on `72f44d531b9d0cceaea9850ae4d8f7075e563621`. The subsequent commit changed only the registry browser test's input timing. [PracticeLab regression run](https://github.com/opensoft/openPractice-code/actions/runs/47608811339)
+
+This closes T014. The T021 editing and history views and full US1 acceptance are open. The exact hosted alpha.1 upgrade and separately granted registrar journey remain release gates.

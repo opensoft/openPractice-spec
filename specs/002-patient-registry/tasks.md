@@ -23,7 +23,7 @@ Paths starting with `code/` belong to the paired code leg. Paths starting with `
 - [ ] T011 Implement guarded transactions, lock order, revision fences, command receipts, and unknown dependency outcomes in `code/src/open_practice/registry/transactions.py` and `code/src/open_practice/registry/dependencies.py` (FR-003, FR-004, FR-006, FR-010, FR-012).
 - [ ] T012 Implement keyed audit commitments, scoped encrypted values/keys, independent anchoring and verification, and strict redaction and replay rules in `code/src/open_practice/registry/audit.py` and `code/src/open_practice/registry/outbox.py` (FR-004, FR-006, SC-002).
 - [ ] T013 Apply Frappe permissions and guarded entry points across registry DocTypes, raw routes, administrative views and imports. Verify T006–T008 GREEN in `code/src/open_practice/hooks.py` and `code/tests/registry/test_api_security.py` (FR-004, SC-002).
-- [ ] T014 Implement shared Flutter API client, CSRF, timeout and cache guards and same-origin serving with no protected data persistence in `code/apps/registry_staff/lib/registry_api.dart`, `code/apps/registry_staff/web/` and `code/deploy/registry/README.md` (FR-004, FR-007).
+- [x] T014 Implement shared Flutter API client, CSRF, timeout and cache guards and same-origin serving with no protected data persistence in `code/apps/registry_staff/lib/registry_api.dart`, `code/apps/registry_staff/web/` and `code/deploy/registry/README.md` (FR-004, FR-007).
 
 ## Phase 3 · US1 · Register and maintain the correct patient
 
