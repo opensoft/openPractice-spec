@@ -63,7 +63,8 @@ Independent test. Link three parties, end a redundant edge, split, and release o
 - [ ] T036 [US3] Implement local effect policies and controlled intent/work outputs for EHR and gateway flags, reconciliation and filing escalation with no live peer call in `code/src/open_practice/registry/effects.py` and `code/src/open_practice/registry/dependencies.py` (FR-008, FR-009, FR-012).
 - [ ] T037 [US3] Add side-by-side review, scoped dispositions and duplicate approval Flutter views in `code/apps/registry_staff/lib/reviews/`. Confirm first-failing widget test cases before new views and finish GREEN on T029–T032 and `code/apps/registry_staff/test/identity_reviews_test.dart` (FR-008, FR-009, FR-010, SC-003).
   - [x] Link and ending comparisons and independent split dispositions in the staff workspace. [Acceptance](quickstart.md#staff-link-and-split-decisions)
-  - [ ] Duplicate-retirement approval and remaining dependency acceptance after T031, T032, T035 and T036.
+  - [x] Staff duplicate-retirement proposal, comparison and approval after T031 and T035. [Acceptance](quickstart.md#staff-duplicate-retirement)
+  - [ ] Remaining dependency acceptance after T032 and T036.
 
 ## Phase 6 · US4 · Deactivate, reactivate or remove safely
 

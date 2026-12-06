@@ -410,7 +410,7 @@ This covers the link, ending and split-decision screens under T037. Duplicate-re
 
 ## Protected duplicate retirement
 
-PR-11 and PR-15 require the staying and retiring roles to belong to one active identity group. The authorized signer reviews the two roles and the relationship review before committing the dated decision. [Ratified registry spec](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L239)
+PR-11 and PR-15 require the staying and retiring roles to belong to one active identity group. The authorized signer compares the two roles. The registry verifies that relationship review work exists before committing the dated decision. [Ratified registry spec](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L239)
 
 The test-first Frappe run passed the setup-only refusal, then failed when the old API returned HTTP 400 instead of the expected 409 for two roles in different groups. The passing pinned suite at code `adb4d45e31fff353fb81ebe8ce83946293e398b1` ran 104 registry tests, 14 billing and X12 tests, 20 Flutter tests, fresh install, migration, scoped database and authenticated HTTP checks, and Chromium staff regression tests. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47691271331) · [Passing pinned suite](https://github.com/opensoft/openPractice-code/actions/runs/47692533303/job/146218053963)
 
@@ -420,3 +420,16 @@ The test-first Frappe run passed the setup-only refusal, then failed when the ol
 - The sole eligible link signer could proceed only with scoped outside-accountant oversight. The alternative recorded a notice without patient details, and the accountant acknowledged it without a patient-read grant.
 
 This is T031 and T035 API acceptance on the isolated pinned bench. T037 covers the staff approval screen. Trusted production EHR and revenue-cycle evidence, peer effects, and hosted acceptance each need their own verification.
+
+## Staff duplicate retirement
+
+A staff member with the practice retirement grant starts from the current patient record and selects an active patient role from the same visible group as the record to keep. The proposal includes the date and both record revisions. A held proposal shows the reason and the work reference. The proposer can open the scoped comparison, and the authorized signer must confirm the roles side by side before approving.
+
+The two test-first Flutter cases reached the missing retirement review route and failed. They passed once the route was implemented. The tests check signer eligibility, wait for explicit confirmation, verify the guarded command and its idempotency key, and clear the previous comparison after a new booking blocks the command. Flutter analysis and the full local suite passed with 22 widget tests. A Chromium run against mock RPCs exercised choosing the staying record, a held proposal, retry after the condition cleared, and the dated approval receipt.
+
+The first pinned run found that an office reader with a practice retirement grant received the proposal action on an unlinked record. The action now requires a current patient record and a visible active patient role in its group. The corrected pinned run at code `60678444988baa2b7db326cec0f6691649f0bf6d` passed 104 registry tests, 14 billing and X12 tests, 22 Flutter tests, fresh install, migration, authenticated HTTP and the staff browser suite. [First pinned run](https://github.com/opensoft/openPractice-code/actions/runs/47693936933/job/146222495883) · [Passing pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47694495990/job/146224270380)
+
+- Chromium confirmed that an unlinked patient record had no proposal action. Once both synthetic roles were linked, the registrar selected the staying record, entered the date, saw the held work reference while evidence was unavailable, and submitted the proposal after controlled evidence became available.
+- The registrar could compare the two roles. The separate signer saw the labeled comparison, confirmed it, and recorded the retirement. The API readback kept the surviving role active and preserved both party references. The protected audit verified the named proposer and signer.
+
+The staff approval portion of T037 passed on the isolated registry bench. T032 and T036 cover the remaining dependency effects and acceptance.
