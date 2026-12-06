@@ -301,4 +301,13 @@ The pinned Frappe run passed at [code e365ffe](https://github.com/opensoft/openP
 - The first-ever link kept its original record and permanent marker through a historical date correction. Its existing ending and reason stayed intact. A start date on or after the ending and an interval crossing another link for the same party were refused.
 - A manager's own-link correction stayed pending until another named manager approved the saved proposal. The audit tied the resulting revision to that proposer, reviewer and evidence. An ending using the old revision was refused, and the updated revision allowed an ending that preserved the corrected start.
 
-Owner notice delivery, work escalation and the dedicated staff screens remain open under T024, T027 and T028. The later registry identity-link phase supplies same-person and unresolved-split authority checks.
+The next acceptance covers notice execution through the standalone synthetic transport.
+
+## Owner notice handoff and receipt reconciliation
+
+The pinned Frappe bench passed at [code f1ad678](https://github.com/opensoft/openPractice-code/commit/f1ad678a2a5932f5c7cbe94f259094ae107fb82b). It passed 92 registry tests, 14 billing and X12 tests, fresh install, migration, authenticated HTTP, database and independently anchored audit checks, and the existing Chromium regression. The test-first bench failed when it reached the missing delivery port. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47670975451) · [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47671427150/job/146151208412)
+
+- Only the assigned decider could hand off the notice. A missing audit anchor prevented a transport call and left the notice ready. Changing the approved alternate address after reservation reopened the notice without using the stale destination. A fresh attempt used the current alternate address, saved the receipt, and replayed without retransmission.
+- A missing destination left open work. After a permitted destination became available, definite non-delivery could be tried again under a separate attempt. An uncertain outcome stayed visible to the decider and accountant. A missing lookup receipt left it unresolved. A verified receipt closed it without sending again, and the decision receipt remained linked to the original attempt in protected audit.
+
+The transport in this acceptance was synthetic. Live channel integration, work escalation and the dedicated staff screens remain open. Same-person and unresolved-split authority checks depend on the later identity-link phase.
