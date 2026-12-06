@@ -97,6 +97,14 @@ For an existing person, use `values.existing_guarantor` with `party_id` and `evi
 
 `read_patient` returns the effective guarantor and, on request, the dated `guarantor_history`. The staff projection includes permitted names but excludes account and contact details. The current staff view with the write grant receives the last assignment version to use for replacement.
 
+### Scoped guarantor role read
+
+`read_role_party` supports `role_kind: guarantor` with the party reference and the specific current non-self guarantor assignment as `relationship_id`. The assignment must be effective on the practice date. The actor needs `patient.guarantor.read` in the office of that assignment's patient. A current staff patient read returns `guarantor_relationship_id` when the grant is available, so the staff page can request the scoped details.
+
+The response contains the guarantor's legal name and party reference, the role and relationship, the effective start date and the assignment reference. The response omits patient demographics, the guarantor's patient-role ID, the dependent's patient ID, account information, balances and contact details. An inaccessible, expired or mismatched relationship has the same response as a missing relationship.
+
+If the guarantor also has a patient role, the event is recorded as a patient read with the acting staff grant, the guarantor relationship, and the protected patient-role reference in the audit subjects. Ordinary staff patient reads also add patient-role references to the audit when the response discloses a guarantor name or another person's verified subscriber identity. Those additional audit subjects are internal.
+
 ### Verified guarantor registration
 
 An active guarantor assignment within an authorized search office can make a nonpatient party a candidate. The projection contains the legal name, birth date or a null marker, the held role kind and a short-lived candidate token. It excludes the linked patient, assignment and account references. Exact names can match a guarantor with no date of birth.

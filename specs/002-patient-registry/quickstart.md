@@ -207,3 +207,17 @@ The portable tests and pinned Frappe and Chromium run at [code 0c91587](https://
 | T021 | Chromium covers search, registration, dated edits and history, distinct registration, guarantor assignment and role promotion, coverage changes and the saved session desk workflow. The Flutter suite covers client transport, stale edits and overlap feedback. |
 
 The qualified hosted alpha.1 to alpha.2 upgrade, separately granted registrar journey, US2 authority and confidentiality, and release checks remain on their own acceptance items.
+
+## Scoped guarantor read and patient audit
+
+The test-first run reached a current synthetic guarantor assignment after the named verification and patient-role promotion both passed. The starting API returned HTTP 417 because the scoped role-read operation was absent. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47655923594)
+
+The first implementation run reached the operation but received the generic unavailable response because the role view was missing its JSON import for the stored legal name. The correction retains the protected error response and adds the missing import. [First implementation run](https://github.com/opensoft/openPractice-code/actions/runs/47656122044)
+
+The pinned Frappe and Chromium suite passed at [code da29210](https://github.com/opensoft/openPractice-code/commit/da292108c61bf96d574254d1c884a9c3403544f7). [Passing CI run](https://github.com/opensoft/openPractice-code/actions/runs/47656584833/job/146104299829)
+
+- A role-only reader received the guarantor's legal name, current relationship and effective date with the scoped references. Patient demographics, the patient-role ID, dependent data and account or contact details were absent. The same reader could not open the full patient record.
+- The API denied a missing grant, another practice, a setup-only user, another office, a mismatched party and an expired assignment. The successful scoped read produced one protected patient-read audit entry with the named actor, acting role, exact relationship and the guarantor's patient-role ID. The audit anchor verified.
+- An ordinary staff read of the dependent also recorded the related patient role when it disclosed the guarantor name. Chromium opened the scoped details from the current staff patient record.
+
+This covers the first T022 cross-role read scenario. Dated confidentiality instructions, role exceptions and held-delivery work remain in T022.
