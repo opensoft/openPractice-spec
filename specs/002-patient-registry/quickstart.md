@@ -240,4 +240,14 @@ The pinned Frappe and Chromium run at [code 6d524ea](https://github.com/opensoft
 - A held postal contact stayed open until its named owner selected a permitted channel. The owner could approve the authorized email, and the delivery decision used only that approved destination. A direct destination override and the prohibited postal route were refused. After the alternate email changed, resolving the original contact reopened the work. The protected audit identified the reviewer and the relationship.
 - Chromium reopened the record and read back the new guarantor restriction before approving the reopened hold. The staff list then showed no open contact holds for that record.
 
-This is synthetic registry and staff-workspace acceptance under T022 and T025. Patient-role entry in the staff workspace, enforcement across separate linked parties and the live statement and reminder handoffs remain open.
+This is synthetic registry and staff-workspace acceptance under T022 and T025. The next acceptance below covers patient-role entry in the same workspace. Enforcement across separate linked parties and the live statement and reminder handoffs remain open.
+
+## Patient communication settings and history
+
+The pinned Frappe and Chromium run at [code 649c877](https://github.com/opensoft/openPractice-code/commit/649c877c7ae87ac6fdcdafe7bc52a2b204644840) passed 82 registry tests, 14 billing and X12 tests, fresh install, migration and browser acceptance. The earlier browser run could default to the secondary office, where the registrar correctly had no registration action. The passing harness selects the synthetic primary office explicitly. [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47662015087/job/146121457215)
+
+- A named registrar opened the protected settings, recorded a restriction and an authorized alternate phone, revised the phone and ended the instruction. January 31 returned the original version, and the version history retained both saved versions. The current view showed no active instruction after the end date.
+- Ordinary patient access stayed available to the staff reader without the communication grant. Their response contained no communication instructions, and the staff page offered no entry to the protected settings.
+- The API refused a stale instruction version and recorded protected reads under the communication grant with the related party and version references. The guarantor and held-contact regression passed on the same bench.
+
+This covers staff entry from both roles and same-party delivery decisions under T022 and T025. Those tasks retain the remaining linked-party and downstream acceptance. The next registry slice is T023 and T026 for own-record decisions and the outside-accountant alternative.
