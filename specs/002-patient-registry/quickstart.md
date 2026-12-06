@@ -123,7 +123,9 @@ The pinned Frappe API and Chromium passed on code `021632a438779375983de071dca9b
 - The protected audit trail identified the named verifier and the registrar separately, linked both events to the same evidence record, and preserved the source reference. The independent audit anchor verified the trail. A forged actor field, a token from another login, an ungranted verifier and an unverified evidence reference were refused.
 - In Chromium, the verifier issued the reference in the staff workspace and a registrar signed in separately to add the patient role. The browser confirmed the returned party ID matched the original guarantor.
 
-The registry branch passed the same synthetic API, database, anchored audit, and Chromium checks at `1230293ed2378963481e713a69ffd092f79f26c9` and again at `8c1f82d753fc4db7bf60d936c140dbc78a8495da`. The latest run confirmed exactly one patient role on the original party, the original parent assignment and account, and the named verifier in the linked identity evidence and audit. [Earlier pinned rerun](https://github.com/opensoft/openPractice-code/actions/runs/47667034049/job/146137269824) · [Latest pinned run](https://github.com/opensoft/openPractice-code/actions/runs/47675792403/job/146165164536)
+The registry branch passed the same synthetic API, database, anchored audit, and Chromium checks at `1230293ed2378963481e713a69ffd092f79f26c9` and again at `8c1f82d753fc4db7bf60d936c140dbc78a8495da`. [First pinned rerun](https://github.com/opensoft/openPractice-code/actions/runs/47667034049/job/146137269824) · [Second pinned rerun](https://github.com/opensoft/openPractice-code/actions/runs/47675792403/job/146165164536)
+
+The pinned Frappe and Chromium run at `3bb3007318125572e3a6bf5fcc302b168c4ec9d2` confirmed exactly one patient role on the original party. The existing parent assignment, billing account and effective date stayed intact. The protected audit linked both operations to the same evidence reference and identified the verifier and the registrar separately. The same registration retry returned the original patient ID. [Pinned run](https://github.com/opensoft/openPractice-code/actions/runs/47684566292/job/146193086865)
 
 The verified reuse scenario passes with an existing synthetic assignment. T017, T019 and T021 still include broader relationship, candidate and identity-review scenarios. The hosted upgrade is a separate release gate.
 
@@ -367,3 +369,13 @@ The pinned Frappe bench passed on code `2877c95b9a2f77f56ab0cdff4c5975a3e9b48901
 - Database and anchored audit readback verified the ending reason and signer, the two protected pairs, and references to the affected contact work and instruction versions. The practice manager's overdue queue showed the pending case and pair count without disclosing the parties.
 
 This covers the end and hold behavior under T030, T033 and T034. Independent per-pair disposition and release, grouped staff review screens, and EHR and ledger effects retain their own acceptance.
+
+## Independent disposition of separated pairs
+
+The pinned Frappe run passed on code `3bb3007318125572e3a6bf5fcc302b168c4ec9d2`. It passed 98 registry tests, 14 billing and X12 tests, 16 Flutter tests, fresh install, migration, authenticated HTTP, and the staff Chromium regression suite. The test-first run reached the split review and received HTTP 400 for the unimplemented review kind. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47684277193) · [Pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47684566292/job/146193086865)
+
+- The independent reviewer confirmed distinct identities for each of two protected pairs. After the first release, the remaining pair still held a new email request. After the second release, the registry allowed a new request to the patient's own email and restored access to the staff coverage action. The existing contact work stayed held for recheck. Both decisions kept charge protection held.
+- The API refused an out-of-office read, a decision from the ending signer or an actor with an own-record conflict, missing distinct-identity confirmation, an invalid reason, incomplete work references, and a stale comparison. Exact replay returned the original receipt after the case closed. The database and anchored audit verified the signer, evidence references and dispositions.
+- A second signed split recorded retention for one pair and release for the other. The case resolved when both decisions were recorded. The retained safeguard still held a new email request.
+
+This verifies the registry's scoped release and retention under T030 and T034. Grouped staff views, reconciliation of EHR charges and ledger effects remain open.
