@@ -156,3 +156,13 @@ The test-first run reached the new verification request and received HTTP 417 fr
 The corrected run passed at code [a245212](https://github.com/opensoft/openPractice-code/commit/a24521204627c3cd3b76c956c50aebb52aa6c287). Chromium checked the accessible verification reference in the verifier’s session, then a separately signed-in registrar used it to assign the same party. The portable suite and the pinned Frappe install, migration, authorization and protected audit checks also passed. [Passing acceptance run](https://github.com/opensoft/openPractice-code/actions/runs/47651095698/job/146087089347)
 
 This adds evidence for the existing-person assignment under T016 and its staff workflow under T021. The existing-subscriber and ended non-self coverage workflows remain on the registry checklist.
+
+## Restoring coverage for an existing verified subscriber
+
+The test-first run registered a synthetic dependent, verified an existing party as subscriber, created the coverage, and ended it. The existing API then rejected the restoration request with a verification payload as HTTP 400. It had no path to accept fresh subscriber evidence on reactivation. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47651754801)
+
+The pinned Frappe and Chromium run passed on [code b513c11](https://github.com/opensoft/openPractice-code/commit/b513c1113356087b94cff6f0f50ddae78972b97e). The first candidate passed the Frappe checks. Its browser test needed to scroll through the full fixture history before opening the form. The corrected version scrolls the record back to the form when a registrar starts restoration. [Passing acceptance run](https://github.com/opensoft/openPractice-code/actions/runs/47652532749/job/146091578322)
+
+- The initial synthetic policy reused the known subscriber’s party. Ending and restoring coverage retained that party, the plan, and the stable coverage ID. The database showed three immutable versions and three change events.
+- The original coverage was still active on February 28, 2025. Coverage was absent throughout March and active again from April 1. Missing verification, evidence from the earlier revision, and a request to reuse the previous snapshot without fresh evidence were refused.
+- The anchored audit tied the restored version to the fresh verification and identified the verifier, the registrar and the evidence source. Chromium exercised both staff sessions and confirmed the dated gap.
