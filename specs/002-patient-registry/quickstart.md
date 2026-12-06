@@ -166,3 +166,17 @@ The pinned Frappe and Chromium run passed on [code b513c11](https://github.com/o
 - The initial synthetic policy reused the known subscriber’s party. Ending and restoring coverage retained that party, the plan, and the stable coverage ID. The database showed three immutable versions and three change events.
 - The original coverage was still active on February 28, 2025. Coverage was absent throughout March and active again from April 1. Missing verification, evidence from the earlier revision, and a request to reuse the previous snapshot without fresh evidence were refused.
 - The anchored audit tied the restored version to the fresh verification and identified the verifier, the registrar and the evidence source. Chromium exercised both staff sessions and confirmed the dated gap.
+
+## Concurrent registration and scoped exact search
+
+This acceptance uses two named synthetic registrars with independently obtained match checks. A separate test database connection holds the practice row and observes both web requests waiting on distinct MariaDB connections before releasing the row. The fixture runs only on the disposable bench. The standalone runner uses two workers so it can exercise the same contention as the browser-enabled runner.
+
+The first CI attempts stopped before the race because the HTTP fixture was launched outside the Frappe sites directory. The test runner now starts the fixture in the same sites directory it uses for the other database checks. [First race run](https://github.com/opensoft/openPractice-code/actions/runs/47653355023) · [Expanded search fixture run](https://github.com/opensoft/openPractice-code/actions/runs/47653476450)
+
+The pinned Frappe and Chromium suite passed at [code 1d2c9ed](https://github.com/opensoft/openPractice-code/commit/1d2c9ed128770281a2bb6149bff9d3b53a079c2b). [Passing CI run](https://github.com/opensoft/openPractice-code/actions/runs/47654006281/job/146096164444)
+
+- MariaDB observed both registration requests waiting on the same practice lock. After release, one request succeeded and the other returned a stale-search conflict with no result. A new search in the losing session found the one patient. Retrying the winning request returned its original receipt. Database and anchored audit checks confirmed one party, one patient role, and one creation attributed to the winning registrar.
+- An office-scoped registrar received 25 exact matches on the first page and one inactive exact match on the last page. Each row exposed only the patient reference, legal name, birth date, and active status. A third-office match was outside the grant and excluded. A second session could not use the cursor. The per-page audit recorded only the returned patient and party subjects.
+- The same suite reran exact normalization, meaningful-accent refusal, reasoned distinct registration, and verified promotion of a guarantor whose birth date had been absent. The verified promotion kept the guarantor’s party, relationship and account and recorded the named verifier.
+
+This closes T017 and T019 for exact search and verified role promotion. The acceptance runs in the existing Frappe and Chromium suites. The later same-person group, privacy, hosted upgrade and deployment checks remain in their assigned tasks.

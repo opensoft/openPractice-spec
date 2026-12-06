@@ -31,9 +31,9 @@ Independent test. A named registrar finds existing or inactive patients and elig
 
 - [ ] T015 [P] [US1] Write RED administrative-model tests for standalone operation, clinical-field refusals, single legal names, optional identity, administrative-sex-only synthetic payer projection and BCP 47 in `code/tests/registry/test_patient.py` (FR-001, FR-012).
 - [ ] T016 [P] [US1] Write RED tests for contact preference/history, self and nonpatient guarantor, self-pay, coverage overlaps, immutable used versions and dated event creation in `code/tests/registry/test_facts.py` (FR-002).
-- [ ] T017 [P] [US1] Write RED search and promotion cases for inactive exact match, no scored near match, no DOB, limited candidate views, concurrent create and verified party reuse in `code/tests/registry/test_registration.py` and `code/apps/registry_staff/test/registration_test.dart` (FR-003, FR-004, SC-001).
+- [x] T017 [P] [US1] Write RED search and promotion cases for inactive exact match, no scored near match, no DOB, limited candidate views, concurrent create and verified party reuse in `code/tests/registry/test_registration.py` and `code/apps/registry_staff/test/registration_test.dart` (FR-003, FR-004, SC-001).
 - [ ] T018 [US1] Add patient-role and append-only facts, guarantor and coverage DocTypes, indexes, required fields and date invariants in `code/src/open_practice/open_practice/doctype/` (FR-001, FR-002).
-- [ ] T019 [US1] Implement exact search, bounded audited pagination, revision-bound candidate evidence, registration and protected role promotion under lock in `code/src/open_practice/registry/registration.py` (FR-003, FR-004).
+- [x] T019 [US1] Implement exact search, bounded audited pagination, revision-bound candidate evidence, registration and protected role promotion under lock in `code/src/open_practice/registry/registration.py` (FR-003, FR-004).
 - [ ] T020 [US1] Implement patient read/update and typed fact commands, histories, repeat-safe coverage intents and closed projections in `code/src/open_practice/registry/facts.py` and `code/src/open_practice/registry/api/v1.py` (FR-001, FR-002, FR-004).
 - [ ] T021 [US1] Deliver staff search, create, editing and history views and pass US1 browser and widget tests in `code/apps/registry_staff/lib/patients/` and `code/apps/registry_staff/test/registration_test.dart` (FR-001, FR-002, FR-003, SC-004).
 
