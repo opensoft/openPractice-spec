@@ -291,4 +291,14 @@ The pinned Frappe bench passed at [code e677493](https://github.com/opensoft/ope
 - With the other manager's grant disabled, the sole eligible manager could not approve until an independent outside accountant joined the roster. The allowed decision created an open practice-wide notice with contemporaneous roles. The named accountant acknowledged it, and it left the open queue.
 - A controller rejected a recorded-in-error proposal and the link stayed active. On a separate reviewed submission, the controller approved the correction. The registry prepared a notice for the named party and another owner still in force. The contact policy selected permitted alternate mail and the owner without a usable destination produced open work assigned to the deciding controller. The outside accountant saw that work without the destination or mistake text. The protected audit and decision receipts verified.
 
-T024, T027 and T028 remain open for substantive owner-link changes, notice delivery and escalation, and the dedicated staff screens. Same-person and unresolved-split authority checks depend on the registry identity-link phase.
+The following acceptance covers dated changes to the same ownership link.
+
+## Dated ownership corrections
+
+The pinned Frappe run passed at [code e365ffe](https://github.com/opensoft/openPractice-code/commit/e365ffe16136b16411533ec77f8e775263f3e5c9). It passed 92 registry tests, 14 billing and X12 tests, fresh install, migration, the real HTTP and MariaDB assertions, the anchored audit, and the existing Chromium regression. The test-first commit failed at the missing correction parser. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47669782304) · [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47669983522/job/146146607860)
+
+- A manager corrected a synthetic third party's ownership date twice on the same link. A replay kept the same result. The original date and each correction were readable, and separate notices reached the roster in the app. Active-owner readback showed the party become effective on the final corrected date.
+- The first-ever link kept its original record and permanent marker through a historical date correction. Its existing ending and reason stayed intact. A start date on or after the ending and an interval crossing another link for the same party were refused.
+- A manager's own-link correction stayed pending until another named manager approved the saved proposal. The audit tied the resulting revision to that proposer, reviewer and evidence. An ending using the old revision was refused, and the updated revision allowed an ending that preserved the corrected start.
+
+Owner notice delivery, work escalation and the dedicated staff screens remain open under T024, T027 and T028. The later registry identity-link phase supplies same-person and unresolved-split authority checks.
