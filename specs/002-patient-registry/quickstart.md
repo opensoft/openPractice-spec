@@ -311,3 +311,13 @@ The pinned Frappe bench passed at [code f1ad678](https://github.com/opensoft/ope
 - A missing destination left open work. After a permitted destination became available, definite non-delivery could be tried again under a separate attempt. An uncertain outcome stayed visible to the decider and accountant. A missing lookup receipt left it unresolved. A verified receipt closed it without sending again, and the decision receipt remained linked to the original attempt in protected audit.
 
 The transport in this acceptance was synthetic. Live channel integration, work escalation and the dedicated staff screens remain open. Same-person and unresolved-split authority checks depend on the later identity-link phase.
+
+## Staff owner records, review decisions and notice work
+
+The pinned Frappe and Chromium run passed at [code c3cf9ed](https://github.com/opensoft/openPractice-code/commit/c3cf9ed121b9381952673617d73bff57d19891d9). It passed 92 registry tests, 14 billing and X12 tests, fresh install, migration and authenticated HTTP. Analysis and all 15 Flutter tests passed. The four new widget cases first failed because the owner views were absent. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47672515014) · [Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47674546501/job/146161180580)
+
+- A manager used the selected practice to record an existing synthetic owner by party reference. The manager submitted a correction to their own record and reopened the pending case after browser reload. The case offered no decision controls to the proposer. The second named manager rejected it, and opening the original record confirmed its start date stayed intact.
+- The proposing manager requested a recorded-in-error ending for a different synthetic owner. The assigned reviewer approved it through the scoped queue. The queue omitted the proposal, and the approval applied the exact reviewed command.
+- The outside accountant opened the selected practice's undelivered work view. Each notice had its own accessible work reference. The view had no contact values, patient search, or owner write and decision controls.
+
+This covers the staff ownership and scoped oversight journeys under T028. Overdue work escalation, live transport and later same-person safeguards retain separate acceptance.
