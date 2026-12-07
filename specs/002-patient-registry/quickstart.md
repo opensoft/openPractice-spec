@@ -548,6 +548,14 @@ Code `e3b465e8ac199d9efb939c2eed6f3a79f00364d9` passed the pinned Frappe, MariaD
 
 This completes T047. T048 still requires recovery evidence for other applicable holds and a verified gate before normal access or downstream workers resume. The hosted rehearsal remains open.
 
+## Protected work and all-practice recovery verification
+
+Code `d59c398ccaeb6371651c4e09d5290ac141634095` passed 142 portable registry tests, the pinned Frappe and MariaDB rehearsal, and Chromium staff acceptance. Split decisions, charge holds, owner notice attempts, and local EHR and gateway work now publish keyed state commitments. Protected fields stay in the encrypted database. [Passing run](https://github.com/opensoft/openPractice-code/actions/runs/47720544445/job/146306957263)
+
+- The isolated restore still replayed the signed removal, revoked grant and held contact. The readiness verifier checked every practice against the independently captured source heads and refused a missing practice checkpoint.
+- The source accepted an additional charge hold after the earlier encrypted backup. The older restore could neither pass verification nor reconstruct that protected change from the journal. After import of a newer encrypted recovery point, the restored work stayed held and all practice heads verified. Changing the work to return for finalization caused verification to fail and the transaction to roll back. The independent journal omitted the synthetic service date and source fact reference.
+- Portable tests also reject an altered split charge state and a restored owner notice changed from an indeterminate attempt to ready for delivery. The isolated site remained quarantined throughout. This is verification of recorded work commitments. T048 also needs coverage for applicable legacy holds and the release rehearsal before normal access or dispatch is enabled.
+
 ## Standalone registry runtime and staff smoke
 
 Code `ae53a52795ea1207c1ebd5d57be698fdbf9c6ce2` passed T002 and T046 in an isolated synthetic bench. The runner checked Frappe 15.128.0, Python 3.11.18, Bench 5.31.1, the pinned MariaDB and Redis image digests, and the Flutter SDK commit. The fresh site installed and migrated with only Frappe and openPractice. No live downstream services were configured. [Runtime lock](https://github.com/opensoft/openPractice-code/blob/ae53a52795ea1207c1ebd5d57be698fdbf9c6ce2/deploy/registry/runtime-lock.yml) · [Passing run](https://github.com/opensoft/openPractice-code/actions/runs/47716890611/job/146295169284)
