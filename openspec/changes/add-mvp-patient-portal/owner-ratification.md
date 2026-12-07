@@ -29,4 +29,9 @@ workflow interfaces and integrated MVP acceptance.
 
 ## Handoff
 
-Speckit feature reference — pending.
+Speckit feature reference — [003-patient-portal](../../../specs/003-patient-portal/spec.md).
+
+The feature records handoff 2.1 in its [checklist](../../../specs/003-patient-portal/checklists/requirements.md).
+Owning-interface confirmation, the security review, and integrated acceptance
+remain open. The [dependency evidence](../../../specs/003-patient-portal/research.md)
+identifies the required decisions and release evidence.
