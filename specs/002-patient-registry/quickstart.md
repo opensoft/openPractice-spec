@@ -119,6 +119,18 @@ The pinned Frappe and Chromium suite at code `661a7cb8bea4aac4f7c1d71cde583d9635
 
 The same suite exercised the other T006 cases through the versioned boundary and Frappe session checks. It verified CSRF, active and revoked grants, idle expiry, cross-practice and setup-only refusals, unsupported fields, limited error responses and denied direct resource reads and writes. These are disposable-bench checks.
 
+## Recovery of a committed write with an unconfirmed audit anchor
+
+The pinned run at code `0ebd9b627fd9eadc23c2a89944af42afe1dc872d` interrupted audit checkpoint publication for one request through the real Frappe handler. It used a named synthetic registrar and a dedicated synthetic patient. The API returned HTTP 503 with `outcome_indeterminate`, a request ID and no protected values. A separate database connection found the committed preferred-name change, new revision, receipt and attributable encrypted before and after values. The independent file still matched its earlier state, and verification refused the unanchored tail.
+
+The same registrar signed in again over HTTPS and submitted the exact request with the original key. The retry returned the stored patient reference and committed revision. A changed request under that key returned `idempotency_conflict`. The final database readback confirmed the same receipt and one mutation. The independent verifier accepted that event and the separate replay event. Existing checks in the same run exercised protected read auditing, pre-commit rollback, unsupported fields, revoked grants and tamper detection. [Pinned audit recovery and staff browser suite](https://github.com/opensoft/openPractice-code/actions/runs/47744828776/job/146384125165)
+
+## Installed registry schema and practice migration
+
+The test-first MariaDB readback at code `19049a9082b4ab40bfd528271e312885a6fdd9b2` found four missing indexes. Code `058d842d812dded1c514b10c0d6d260608c782bb` added indexes for office practice, roster practice and user, and a staff grant's roster binding. The final schema readback verified these and the existing practice, party, audit, review and local intent indexes immediately after app install and again after migration. The check confirmed every installed registry DocType had empty direct permissions and disabled imports by default. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47744136085/job/146381932839) · [Passing schema and staff browser suite](https://github.com/opensoft/openPractice-code/actions/runs/47744828776/job/146384125165)
+
+The existing practice migration replays the legacy setup binding. It preserves the openHR Company reference, creates one practice and primary office, and leaves access dependent on a separately assigned staff grant. Local boundary intents supply the registry's outbox records. Live peers and the hosted alpha.2 upgrade have their own release checks. [Practice binding evidence](#practice-setup-binding-evidence)
+
 ## Administrative editing and dated record evidence
 
 The pinned Frappe bench and PracticeLab regression workflows passed at code `6d06ab86a308669bcd811be10707f4fc38a1dea5`. The pinned run passed 73 portable registry tests, the six Flutter tests, static analysis, and the release web build. [Pinned registry and browser](https://github.com/opensoft/openPractice-code/actions/runs/47610097564/job/145957566926) · [PracticeLab regressions](https://github.com/opensoft/openPractice-code/actions/runs/47610097219)
