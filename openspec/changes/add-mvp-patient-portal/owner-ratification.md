@@ -12,8 +12,9 @@ The visit task and payment links remain available without an account.
 ## Exact revision and validation
 
 The approved scope is the proposal, design, and requirements below, with the
-roadmap and handoff checklist carried alongside them. Git blob IDs identify
-the files on base `ec80b219da76fdb0a5d4e2c0b0a7821bba0759a3`.
+roadmap and handoff checklist carried alongside them. The recorded Git blobs
+are in portal revision `3bfda96ec2d7d86b8235873042b858a9f4f8d52b`, whose
+parent is `ec80b219da76fdb0a5d4e2c0b0a7821bba0759a3`.
 
 - `ideation/brainstorm/openpractice-feature-list-overview.md` — `bb34283a2647316cb19a2d5a4cbca9d89ed2f62a`
 - `openspec/changes/add-mvp-patient-portal/.openspec.yaml` — `785b150741e52e1a4e64caa341084998a650b089`
@@ -29,4 +30,9 @@ workflow interfaces and integrated MVP acceptance.
 
 ## Handoff
 
-Speckit feature reference — pending.
+Speckit feature reference — [003-patient-portal](../../../specs/003-patient-portal/spec.md).
+
+The feature records handoff 2.1 in its [checklist](../../../specs/003-patient-portal/checklists/requirements.md).
+Owning-interface confirmation, the security review, and integrated acceptance
+remain open. The [dependency evidence](../../../specs/003-patient-portal/research.md)
+identifies the required decisions and release evidence.
