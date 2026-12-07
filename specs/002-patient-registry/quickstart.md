@@ -95,7 +95,7 @@ Code `269f4fc79f971c7ea098075b849ef0a4765dd59a` passed the pinned Frappe and Chr
 
 Code `8080cc6a28cd217dc5d6cf81674d07b4921259e6` strengthened the expiry test by retaining the original cookies in the two expired clients. Both native Frappe session rows existed before the requests. Frappe denied the read and write and removed both rows. The patient record and audit sequence remained intact, and recent activity kept the control session usable. [Retained-cookie expiry evidence](https://github.com/opensoft/openPractice-code/actions/runs/47737039436/job/146359395562)
 
-This verifies the standalone T010 implementation and the idle-expiry cases in T003 and T006. Hosted qualification still needs readback of the hosted site's own policy. The transport and storage results follow below. T006 tracks the remaining alternate-entry checks.
+This verifies the standalone T010 implementation and the idle-expiry cases in T003 and T006. Hosted qualification still needs readback of the hosted site's own policy. The transport, storage and native access results follow below.
 
 ## Trusted HTTPS on the disposable registry bench
 
@@ -110,6 +110,14 @@ The test-first run at code `5b12e91521ec885915c9bbde93915e2142c07ef5` installed 
 The direct engine inventory at code `0aeefc596b44ed33c450f56871c8879cf117166e` identified three legacy tables. Frappe's site-level command converted `tabData Import Log`, `tabError Log` and `__global_search` to InnoDB. MariaDB read back 293 InnoDB base tables and 305 encrypted dictionary entries with active schemes and key versions. The server required InnoDB encryption and had encryption policies active for redo, temporary data and binary logs.
 
 The database service mounted its per-run key volume read-only. A separate unprivileged container user could not read the key, and Frappe had no key mount. The same run passed trusted HTTPS, native idle expiry, anchored audit, encrypted backup and recovery, and the Chromium staff workspace through session wrap-up and reload. This completes the disposable bench checks for T003. Hosted storage and key custody remain part of release qualification. [Passing pinned Frappe and Chromium suite](https://github.com/opensoft/openPractice-code/actions/runs/47739538586/job/146367310126)
+
+Code `611dc805b2967be878f6e09c5f76b0d6c3b56896` replaced the backup file-type assertion with a GnuPG decryption check for both snapshots used by recovery. It requires successful AES decryption with the source site's disposable key and discards the plaintext stream. The run passed encrypted backup restore and quarantined replay. [Pinned backup and recovery evidence](https://github.com/opensoft/openPractice-code/actions/runs/47742165385/job/146375610544)
+
+## Native Frappe entry points and scoped registry access
+
+The pinned Frappe and Chromium suite at code `661a7cb8bea4aac4f7c1d71cde583d9635e8b28d` verified the existing registry permissions through native Desk form loading, report queries and Data Import draft creation. The System Manager could perform the matching actions for an ordinary synthetic Contact. For the synthetic registry patient role and party, both the named registrar and System Manager were refused. Registry values, revision, import count and the verified practice audit sequence remained intact. [Pinned native access and browser acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47741181960/job/146372480956)
+
+The same suite exercised the other T006 cases through the versioned boundary and Frappe session checks. It verified CSRF, active and revoked grants, idle expiry, cross-practice and setup-only refusals, unsupported fields, limited error responses and denied direct resource reads and writes. These are disposable-bench checks.
 
 ## Administrative editing and dated record evidence
 
@@ -212,6 +220,12 @@ The pinned Frappe and Chromium suite passed at [code 1d2c9ed](https://github.com
 - The same suite reran exact normalization, meaningful-accent refusal, reasoned distinct registration, and verified promotion of a guarantor whose birth date had been absent. The verified promotion kept the guarantor’s party, relationship and account and recorded the named verifier.
 
 This closes T017 and T019 for exact search and verified role promotion. The acceptance runs in the existing Frappe and Chromium suites. The later same-person group, privacy, hosted upgrade and deployment checks remain in their assigned tasks.
+
+## Registry transaction isolation across practices
+
+Code `611dc805b2967be878f6e09c5f76b0d6c3b56896` held the first practice's MariaDB row and confirmed that its first registration was waiting. A second practice obtained a successful registration response for the same synthetic identity before release. The first practice's second registration then reached the same lock. After release, exactly one registration inside the first practice won and its original receipt replayed. Database readback confirmed separate parties and the second practice's own patient role. Both practice audit anchors verified. [Pinned transaction and browser suite](https://github.com/opensoft/openPractice-code/actions/runs/47742165385/job/146375610544)
+
+The same run verified stale revisions, refusal of a changed request with the same idempotency key, rollback of a coverage change during an audit outage, and MariaDB savepoint rollback of a staged patient removal and audit redaction. These results complete the standalone T007 checks.
 
 ## Registry identity in the frozen synthetic Colorado 837P
 
