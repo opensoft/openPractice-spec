@@ -85,7 +85,7 @@ The pinned Frappe 15.128.0 bench and Chromium browser passed at code `37321b1501
 - The authenticated Flutter client used same-origin POST requests with the Frappe CSRF token and no patient identifiers in URLs. The registry page and protected responses used no-store headers. The browser recorded no local or session storage writes or service worker registration. The setup-only account had no registry search controls.
 - The PracticeLab scheduling regressions and synthetic browser workflows passed on `72f44d531b9d0cceaea9850ae4d8f7075e563621`. The subsequent commit changed only the registry browser test's input timing. [PracticeLab regression run](https://github.com/opensoft/openPractice-code/actions/runs/47608811339)
 
-This closes T014. The T021 editing and history views and full US1 acceptance are open. The exact hosted alpha.1 upgrade and separately granted registrar journey remain release gates.
+This verifies the standalone Flutter scaffold and client checks for T005 and T014. The portable session cases exercise denied or expired responses and transport failure, and the browser checks protected data storage. Server-side idle expiry remains under T003 and T010. The exact hosted alpha.1 upgrade and separately granted registrar journey remain release gates.
 
 ## Administrative editing and dated record evidence
 
@@ -275,6 +275,14 @@ This provides the own self-subscriber coverage API and acknowledgement evidence 
 The pinned registry run at code `0a5cbb82efca7f7869d6a59fa8f51e4db9d9de4e` exercised a synthetic accountant notice after an identity link made the accountant a staff alias. The API denied both listing and acknowledging the notice. After the fixture removed the link, the same still-open notice was available to the eligible accountant. The named acknowledgement and protected audit verified. [Pinned Frappe and Chromium run](https://github.com/opensoft/openPractice-code/actions/runs/47727160383/job/146327982319)
 
 The same run refused refund, representative-authority and unrelated address commands through the coverage review API. A staff parent used the ordinary scheduling grant to book a dependent's session. The portable authority cases covered an affected representative and agent sponsorship alongside the named human decisions. This closes the T023 registry tests. The live financial and patient gateway actions retain their own acceptance.
+
+## Protected guarantor changes
+
+The test-first authority case reproduced the rejection of a guarantor proposal at code `e83c302`. With the implemented flow, a synthetic staff patient submitted a new dated guarantor assignment. The Frappe API held the direct write and kept the original assignment effective while the case was pending. An independent holder of the guarantor grant approved the stored command. A replay returned the original decision. A competing case became stale, could not be approved and could be rejected by the current reviewer. The proposal readback omitted the contact destination.
+
+The same synthetic bench exercised a staff guarantor changing a dependent's assignment. With the peer grant disabled and the outside accountant unavailable, the proposal waited. After the accountant became eligible, the recorded one-person alternative applied. The notice stayed open for acknowledgement and contained roster evidence. The historical parent assignment and account, the written change, and the named approval verified in the database and the protected audit. [Frappe API and audit evidence](https://github.com/opensoft/openPractice-code/actions/runs/47729921619/job/146336701944)
+
+Code `aaf6e136cb01ab39dee574b62239fc1f606e4263` passed the pinned Frappe and Chromium suite. The proposer submitted the dated assignment from the patient record and could view the request in the office queue. A separately signed-in guarantor reviewer opened that same request, read the effective date and proposed relationship, and approved it. The proposed change stayed pending until that decision. The queue cleared after approval. This completes the standalone review behavior under T026. [Passing API and staff browser run](https://github.com/opensoft/openPractice-code/actions/runs/47731342068/job/146341192051)
 
 ## Staff coverage review and accountant notice screens
 
