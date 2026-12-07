@@ -357,6 +357,8 @@ Code PR #50 merged at `7177b24de02a4deefb5d969d17ab9ddf5eee975e` after the pinne
 
 The Chromium Desk fixture imported a complete claim result where the provider loop carried no separate status, as in the CMS Part B example. It verified the 999 and 277CA on the original frozen submission after reload. The same run retained the mixed 25-claim result. [CMS Part B example](https://www.cms.gov/Regulations-and-Guidance/guidance/transmittals/downloads/r579otn.pdf#page=118) · [Pinned fresh install and browser](https://github.com/opensoft/openPractice-code/actions/runs/47895479744/job/146896748757)
 
+The automatic post-merge run at `7177b24` also passed the packaged upgrade from the PracticeLab source. Frappe retained both reports, refused the mismatched billing provider, and passed the mixed 25-claim batch. Chromium retained both matching synthetic acknowledgments after reload. [Exact post-merge run](https://github.com/opensoft/openPractice-code/actions/runs/47897800468/job/146904973523)
+
 This proves the local correlation and evidence path. Hosted acceptance still needs the approved Colorado roster and submitter profile, the enrolled test upload, and the original Novitas 999 and 277CA from that transmission. The integrated session handoff evidence follows below. [Novitas JH test instructions](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=15)
 
 ## Wrapped registry session to frozen Colorado submission
