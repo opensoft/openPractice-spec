@@ -4,7 +4,7 @@ The [feature specification](spec.md) carries the [owner-approved scope](../../op
 
 ## Setup and decisions
 
-- [ ] T001 Record the source revision, interface owner and acceptance evidence for each admitted dependency in `specs/003-patient-portal/research.md`. Keep the hosted registry, draft scheduling, financial and guest-task gates visible.
+- [x] T001 Record the source revision, interface owner and acceptance evidence for each admitted dependency in `specs/003-patient-portal/research.md`. Keep the hosted registry, draft scheduling, financial and guest-task gates visible. [Dependency admission and evidence](research.md#dependency-admission)
 - [ ] T002 Record who grants and revokes invitations, the allowed PR-05 delivery channels, patient authentication, independent identity proof and assisted recovery in `specs/003-patient-portal/research.md`, with product and deploying-practice approval. Covers PP-01 and PP-02.
 - [ ] T003 Confirm the patient-enabled scheduling actions, capacity and exception policies, visit-thread continuity and the owner of preparation content in `specs/003-patient-portal/research.md`. Covers PP-03 and integrated PP-06.
 - [ ] T004 Confirm the authorized patient balance and document projections, processor confirmation contract and Patient Money View eligibility in `specs/003-patient-portal/research.md`. Covers PP-04, PP-05 and the PP-08 payment link.
