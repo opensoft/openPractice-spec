@@ -114,7 +114,7 @@ The configured Novitas test site can bind approved synthetic roster references t
 
 Approval records the binding digest on the case. Release checks the binding and roster digest again. The linked registry record must agree with the synthetic roster on legal name, birth date and administrative sex. In this test route, `female` and `male` map to `F` and `M` in the 837P demographic segment. A missing or changed binding, an unsupported sex code, or inconsistent identity holds release. The administrative projection reads only the fields needed for that check. Self-reported gender identity and pronouns stay on the staff registry record.
 
-The normal frozen-batch and restricted-snapshot path stores the exact released 837P elements and their file digest. Reconstruction uses the frozen pair and still works after the live registry record or its synthetic mapping changes.
+The normal frozen-batch and restricted-snapshot path stores the exact released 837P elements and their file digest. Registry-backed releases also store the opaque practice and office scope used at release. Download, portal evidence updates and acknowledgment import require the biller's current `patient.read` grant in each frozen office, in addition to the applicable billing roles. Reconstruction uses the frozen pair and still works for an authorized biller after the live registry record or its synthetic mapping changes. A prior release without frozen scope uses the retained cases and bookings or the verified legacy binding. Hold access if the original registry scope cannot be established.
 
 ### Party communication instructions
 
