@@ -95,13 +95,21 @@ Code `269f4fc79f971c7ea098075b849ef0a4765dd59a` passed the pinned Frappe and Chr
 
 Code `8080cc6a28cd217dc5d6cf81674d07b4921259e6` strengthened the expiry test by retaining the original cookies in the two expired clients. Both native Frappe session rows existed before the requests. Frappe denied the read and write and removed both rows. The patient record and audit sequence remained intact, and recent activity kept the control session usable. [Retained-cookie expiry evidence](https://github.com/opensoft/openPractice-code/actions/runs/47737039436/job/146359395562)
 
-This verifies the standalone T010 implementation and the idle-expiry cases in T003 and T006. Hosted qualification still needs readback of the hosted site's own policy. The transport results follow below. Storage and alternate-entry checks retain their acceptance tasks.
+This verifies the standalone T010 implementation and the idle-expiry cases in T003 and T006. Hosted qualification still needs readback of the hosted site's own policy. The transport and storage results follow below. T006 tracks the remaining alternate-entry checks.
 
 ## Trusted HTTPS on the disposable registry bench
 
 The test-first run at code `8d504e7c7c1f6541147263e994aa820e0c216c01` refused the existing loopback HTTP origin after install and migration. The runner now uses a dedicated test root and a digest-pinned TLS proxy for the registry client paths. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47736060718/job/146356278609)
 
 Code `85a92206ee80d452da29e865365a6f11b1715249` passed the pinned API and Chromium suite through the same loopback proxy. Both clients verified the certificate against the temporary test CA and checked the session cookie's `Secure` and `HttpOnly` flags. The transport probes negotiated TLS 1.2 and 1.3 and refused TLS 1.1, a mismatched hostname and an untrusted root. Chromium exercised registration, the session desk through billing-ready wrap-up and reload, and the staff review flows over HTTPS. This covers the transport portion of T003. Database encryption and hosted acceptance have their own checks. [Passing proxy and browser suite](https://github.com/opensoft/openPractice-code/actions/runs/47736284685/job/146356977367)
+
+## Encrypted storage on the disposable registry bench
+
+The test-first run at code `5b12e91521ec885915c9bbde93915e2142c07ef5` installed and migrated the site and found zero encrypted InnoDB dictionary entries. The first encryption run at `d89835cc5d4ff32ad7482e96f5510617e94e3185` verified the key mount restrictions and read back 291 encrypted dictionary entries. The difference between the base-table and dictionary counts held acceptance. [Unencrypted baseline](https://github.com/opensoft/openPractice-code/actions/runs/47738763725/job/146364864475) · [Initial encryption run](https://github.com/opensoft/openPractice-code/actions/runs/47738880483/job/146365218830)
+
+The direct engine inventory at code `0aeefc596b44ed33c450f56871c8879cf117166e` identified three legacy tables. Frappe's site-level command converted `tabData Import Log`, `tabError Log` and `__global_search` to InnoDB. MariaDB read back 293 InnoDB base tables and 305 encrypted dictionary entries with active schemes and key versions. The server required InnoDB encryption and had encryption policies active for redo, temporary data and binary logs.
+
+The database service mounted its per-run key volume read-only. A separate unprivileged container user could not read the key, and Frappe had no key mount. The same run passed trusted HTTPS, native idle expiry, anchored audit, encrypted backup and recovery, and the Chromium staff workspace through session wrap-up and reload. This completes the disposable bench checks for T003. Hosted storage and key custody remain part of release qualification. [Passing pinned Frappe and Chromium suite](https://github.com/opensoft/openPractice-code/actions/runs/47739538586/job/146367310126)
 
 ## Administrative editing and dated record evidence
 
