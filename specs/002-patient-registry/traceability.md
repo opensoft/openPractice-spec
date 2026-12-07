@@ -91,5 +91,6 @@ The 76 cases below are the ratified acceptance inventory. Use the case ID to nam
 | FR-004, FR-011, FR-013, SC-002 | Setup-only, wrong-practice and revoked staff access, and raw API/Desk denial | T006, T049 |
 | FR-004, FR-006, SC-002, SC-004 | Protected read and replay evidence, anchoring, truncation, isolated recovery, post-snapshot redactions, revocations and held work | T008, T040, T047 and [T048 isolated release](quickstart.md#authorized-release-of-the-isolated-restore) |
 | FR-007, FR-012, SC-001, SC-004 | Visibly synthetic standalone install, migration and staff smoke without ERPNext, openHR or EHR installed | T004, T046 |
-| FR-013, SC-005 | Exact qualified alpha.1 upgrade and one durable registry binding, no grant from setup, named registrar on alpha.2 | T044, T049 |
+| FR-013, SC-005 | Durable setup binding, explicit named registrar, one verified grant receipt and denied setup-only or cross-practice access on the disposable bench | T044, [T045 locked bench](quickstart.md#offline-registrar-provisioning-on-the-migrated-setup) |
+| FR-013, SC-005 | Upgrade of the exact qualified alpha.1 source, registration on the deployed alpha.2 candidate and preserved binding across migration replay | [T045 source reconciliation](quickstart.md#hosted-setup-readback-before-the-registry-upgrade), T049 |
 | SC-001–SC-005 | Security sign-off, all observed acceptance, lockstep pins and exact deployed revision | T050, T051 |

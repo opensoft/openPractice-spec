@@ -64,7 +64,23 @@ The pinned Frappe 15.128.0 bench passed on code `15bdc4efdc1d47179b270888b311662
 - Saving a second synthetic setup as connected through the normal Frappe document hook created a separate practice and office. Neither the migration nor the save hook created any roster entry or staff grant.
 - The bench granted a named registrar access separately. Real versioned HTTP calls searched, registered and read a synthetic patient in the bound practice. The setup-only account and an account scoped to another practice were both denied.
 
-The fixture exercised the patch in a disposable combined application. The release checklist still requires the exact qualified alpha.1 upgrade, approved registrar provisioning and a browser run from signup through registry registration.
+The fixture exercised the patch in a disposable combined application. The later bench run below exercises the actual provisioning command. The release checklist still requires the exact qualified alpha.1 upgrade and a hosted browser run from signup through registry registration.
+
+## Offline registrar provisioning on the migrated setup
+
+The test-first run on code `b0b3e09` reached the migrated synthetic setup and stopped at the missing provisioning command. The pinned Frappe 15.128.0, MariaDB and Chromium suite passed on `11f956a`. [Test-first run](https://github.com/opensoft/openPractice-code/actions/runs/47750084332/job/146400668743) · [Passing suite](https://github.com/opensoft/openPractice-code/actions/runs/47750446326/job/146401809088)
+
+- Migration and replay preserved the practice, office, entity and Company link. The server resolved the primary office from the saved registry binding. Onboarding and migration issued zero registrar grants.
+- In the disposable synthetic site, the trusted offline operator applied an explicit approval for an existing named human registrar. The checkpoint advanced by exactly one event. Audit readback identified the approving roster, recipient roster and issued grant IDs, and verified the independent anchor. The same approval returned the same receipt. Reassigned or overlapping approvals, self-approval, cross-practice identities and use from an HTTP request were refused.
+- The authorized registrar searched for, registered, read, deactivated and reactivated synthetic patients through the versioned API using the issued grants. The registration grant held only for the primary office. Setup-only and second-practice sessions could not search or read the bound practice's patient. The staff Chromium suite passed.
+
+This completes the disposable-bench provisioning and binding implementation evidence for T045. Reconciliation to the exact qualified alpha.1 source remains open under T045, followed by the dedicated hosted rehearsal in T049.
+
+## Hosted setup readback before the registry upgrade
+
+On December 7 UTC, all five PracticeLab app deployments were ready on image `sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c`, which the QA overlay pins for code `606466c`. A read-only Frappe check found exactly one known synthetic setup with the office, legal entity and openHR Company fields required by the registry adapter. Its connection status was `Company connected`. The running site reported Frappe 15.128.0 and Python 3.11.18. The registry schema was absent. [QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/610) · [Persistence source](https://github.com/opensoft/openPractice-code/pull/29)
+
+The published PracticeLab Patch 1 records code `c6f1d49` and image `sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52`. The registry candidate includes the published Patch 1 source. It diverges from the live persistence branch after their common ancestor `d777162`. The readback proves the observed setup shape, and the exact alpha.1 source and dedicated upgrade rehearsal still need qualification. [Patch 1 release](https://github.com/opensoft/openPractice-code/releases/tag/practicelab-qa-2026.12.04-patch.1) · [Source comparison](https://github.com/opensoft/openPractice-code/compare/606466c36947509fe1b96d357788ad969f83a2f3...11f956a7bd1623454d4e4ff76072a1333ddb656d)
 
 ## Registered patient through the Session Desk
 
