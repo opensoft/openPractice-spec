@@ -5,10 +5,10 @@ The [feature specification](spec.md) carries the [owner-approved scope](../../op
 ## Setup and decisions
 
 - [ ] T001 Record the source revision, interface owner and acceptance evidence for each admitted dependency in `specs/003-patient-portal/research.md`. Keep the hosted registry, draft scheduling, financial and guest-task gates visible.
-- [ ] T002 [P] Record who grants and revokes invitations, the allowed PR-05 delivery channels, patient authentication, independent identity proof and assisted recovery in `specs/003-patient-portal/research.md`, with product and deploying-practice approval. Covers PP-01 and PP-02.
-- [ ] T003 [P] Confirm the patient-enabled scheduling actions, capacity and exception policies, visit-thread continuity and the owner of preparation content in `specs/003-patient-portal/research.md`. Covers PP-03 and integrated PP-06.
-- [ ] T004 [P] Confirm the authorized patient balance and document projections, processor confirmation contract and Patient Money View eligibility in `specs/003-patient-portal/research.md`. Covers PP-04, PP-05 and the PP-08 payment link.
-- [ ] T005 [P] Record the chosen visit-task service, identifier, completion authority, link issue and revocation authority, and assisted completion path in `specs/003-patient-portal/research.md`. Covers the PP-08 visit link.
+- [ ] T002 Record who grants and revokes invitations, the allowed PR-05 delivery channels, patient authentication, independent identity proof and assisted recovery in `specs/003-patient-portal/research.md`, with product and deploying-practice approval. Covers PP-01 and PP-02.
+- [ ] T003 Confirm the patient-enabled scheduling actions, capacity and exception policies, visit-thread continuity and the owner of preparation content in `specs/003-patient-portal/research.md`. Covers PP-03 and integrated PP-06.
+- [ ] T004 Confirm the authorized patient balance and document projections, processor confirmation contract and Patient Money View eligibility in `specs/003-patient-portal/research.md`. Covers PP-04, PP-05 and the PP-08 payment link.
+- [ ] T005 Record the chosen visit-task service, identifier, completion authority, link issue and revocation authority, and assisted completion path in `specs/003-patient-portal/research.md`. Covers the PP-08 visit link.
 
 ## Foundation
 
@@ -61,4 +61,4 @@ The configured HealthLinc fallback can proceed after T006 and its security desig
 
 ## Execution order
 
-T002–T005 can proceed with their respective owners in parallel. Start T006 and the independent PP-06 and PP-07 RED checks while those decisions are open. For example, calendar serialization, help accessibility and HealthLinc navigation use separate test files and fixtures. Start each protected or guest journey after its applicable authority, interface and security dependencies are accepted. Keep signed-in and guest acceptance in the same release checklist.
+Gather evidence for T002 through T005 with the respective owners in parallel, then record it in the shared research file. Start T006 and the independent PP-06 and PP-07 RED checks while those decisions are open. For example, calendar serialization, help accessibility and HealthLinc navigation use separate test files and fixtures. Start each protected or guest journey after its applicable authority, interface and security dependencies are accepted. Keep signed-in and guest acceptance in the same release checklist.
