@@ -1,6 +1,6 @@
 # MVP Patient Portal implementation tasks
 
-The [feature specification](spec.md) carries the [owner-approved scope](../../openspec/changes/add-mvp-patient-portal/owner-ratification.md). The [plan](plan.md) and [dependency evidence](research.md) determine when each affected task can start. The code paths below identify where to begin each change. Confirm the interface and security design before implementing work that depends on an owning system.
+The [feature specification](spec.md) carries the [owner-approved scope](../../openspec/changes/add-mvp-patient-portal/owner-ratification.md). The [plan](plan.md) and [dependency evidence](research.md) determine when each affected task can start. The independent checks are recorded in [synthetic acceptance](quickstart.md#synthetic-acceptance-evidence). The code paths below identify where to begin each change. Confirm the interface and security design before implementing work that depends on an owning system.
 
 ## Setup and decisions
 
@@ -12,7 +12,7 @@ The [feature specification](spec.md) carries the [owner-approved scope](../../op
 
 ## Foundation
 
-- [ ] T006 Record the independent synthetic appointment, practice-help and HealthLinc fallback contract and quickstart in `specs/003-patient-portal/contracts/visit-help.md` and `specs/003-patient-portal/quickstart.md`. Use an authorized synthetic appointment source, controlled contact details and a configured test destination.
+- [x] T006 Record the independent synthetic appointment, practice-help and HealthLinc fallback contract and quickstart in `specs/003-patient-portal/contracts/visit-help.md` and `specs/003-patient-portal/quickstart.md`. Use an authorized synthetic appointment source, controlled contact details and a configured test destination.
 - [ ] T007 After each affected decision is accepted, add the corresponding versioned interface, data model and failure behavior to `specs/003-patient-portal/contracts/` and `specs/003-patient-portal/data-model.md`. Keep the registry, appointment, billing, payment and visit-task owners explicit.
 - [ ] T008 Record the security reviewer, approved design, test evidence requirements and living risks in `specs/003-patient-portal/security-review.md` and `security/risk-analysis.md`. Review the independent checks before their merge and the dependent designs before their implementation acceptance.
 
@@ -29,9 +29,9 @@ Independent acceptance uses two practices, named staff and a shared mailbox. Run
 
 The synthetic calendar and help checks can proceed after T006 and their security design. Integrated appointment writes require T003, the accepted scheduling interface and the verified patient binding.
 
-- [ ] T013 [P] [US2] Write failing neutral calendar tests in `code/tests/patient_portal/test_calendar.py` for explicit download, time zone, applicable location, neutral title, and absence of identifiers, credentials and private portal links.
-- [ ] T014 [US2] Implement the neutral calendar download from an authorized appointment projection in `code/src/open_practice/patient_portal/calendar.py` and verify it with the synthetic fixture.
-- [ ] T015 [P] [US2] Verify findable practice help, mobile and keyboard operation, and accessible announcements in `code/tests/patient_portal/browser_visit_help.py`; implement the configured help and unavailable-state presentation in `code/apps/patient_portal/lib/visit_help.dart`. Covers the independent PP-06 behavior.
+- [x] T013 [P] [US2] Write failing neutral calendar tests in `code/tests/patient_portal/test_calendar.py` for explicit download, time zone, applicable location, neutral title, and absence of identifiers, credentials and private portal links.
+- [x] T014 [US2] Implement the neutral calendar download from an authorized appointment projection in `code/src/open_practice/patient_portal/calendar.py` and verify it with the synthetic fixture.
+- [x] T015 [P] [US2] Verify findable practice help, mobile and keyboard operation, and accessible announcements in `code/tests/patient_portal/browser_visit_help.py`; implement the configured help and unavailable-state presentation in `code/apps/patient_portal/lib/visit_help.dart`. Covers the independent PP-06 behavior.
 - [ ] T016 [US2] Write failing tests for the next confirmed visit, slot race and preserved original booking, one result on retry, pending cancellation, final history and owning financial disposition in `code/tests/patient_portal/test_appointments.py`.
 - [ ] T017 [US2] Connect the signed-in appointment and preparation views and allowed actions to the scoped appointment and task projections in `code/src/open_practice/patient_portal/appointments.py` and `code/apps/patient_portal/lib/appointments.dart`. Verify SC-002 and SC-004 with the owning scheduler and the supported assistance path.
 
@@ -47,8 +47,8 @@ Run after T004 and the accepted patient binding, document, billing and processor
 
 The configured HealthLinc fallback can proceed after T006 and its security design. The guest visit link depends on T005 and its accepted owner contract. The guest payment link depends on T004 and the approved processor contract. Both guest paths must pass when signed-in portal access is disabled.
 
-- [ ] T021 [P] [US4] Write failing external-navigation tests for a configured app destination, web fallback, absence of patient identifiers and credentials, and independent return to the portal in `code/tests/patient_portal/browser_healthlinc.py`.
-- [ ] T022 [US4] Connect configured HealthLinc navigation and its fallback in `code/apps/patient_portal/lib/healthlinc.dart`. Verify PP-07 on a device without the app and keep account linking and escalation with the gateway owners.
+- [x] T021 [P] [US4] Write failing external-navigation tests for a configured app destination, web fallback, absence of patient identifiers and credentials, and independent return to the portal in `code/tests/patient_portal/browser_healthlinc.py`.
+- [x] T022 [US4] Connect configured HealthLinc navigation and its fallback in `code/apps/patient_portal/lib/healthlinc.dart`. Verify the configured synthetic fallback on a browser without the app. Keep live app association and fallback under integrated acceptance, with account linking and escalation owned by the gateway.
 - [ ] T023 [P] [US4] Write failing signed-out, expired, revoked and wrong-task cases for both links and account-free staff assistance in `code/tests/patient_portal/test_guest_links.py`.
 - [ ] T024 [US4] Connect the visit-task owner’s scoped link and completion interface in `code/src/open_practice/patient_portal/guest_visits.py`. Verify staff can complete the same task through the assisted workflow.
 - [ ] T025 [US4] Connect Patient Money View to the owning authorized amount and verified checkout in `code/src/open_practice/patient_portal/guest_payment.py`. Run both account-free browser journeys with the portal disabled and no HealthLinc account. Verify neither link grants portal access. Covers SC-005.
