@@ -317,7 +317,7 @@ Additive response fields within v1 are safe for clients to ignore. Introduce a n
 
 ## PracticeLab Session Desk calls
 
-PracticeLab uses the versioned staff transport for registry-linked appointments. The named actor must hold a current `session.schedule` grant for the requested practice and office. A completed practice setup with a connected Company registers its active primary office as a clinic with a stable scheduling ID. Its display label comes from the saved setup. Other locations require an active facility-directory entry registered to that office. A new appointment requires an active registry patient in the same practice and office. The server stores the patient's opaque registry ID on the appointment.
+PracticeLab uses the versioned staff transport for registry-linked appointments. The named actor must hold a current `session.schedule` grant for the requested practice and office. A completed practice setup with a connected Company registers its active primary office as a clinic with a stable scheduling ID. Its display label comes from the saved setup. Other locations come from an active directory facility linked to that office or from an assisted living facility (ALF) registered through the staff workspace. A new appointment requires an active registry patient in the same practice and office. The server stores the patient's opaque registry ID on the appointment.
 
 All three calls include `practice_id` and `office_id` in the request body.
 
@@ -328,6 +328,18 @@ All three calls include `practice_id` and `office_id` in the request body.
 | `advance_session` | `appointment_id`, current `stage`, and `chart_complete: true` when wrapping up | The same appointment in the next stage. An out-of-date stage gets `session_conflict`. Missing chart confirmation at wrap-up gets `chart_confirmation_required`. |
 
 Responses contain the opaque patient and appointment IDs and scheduling details. Authorized staff use `read_patient` for protected demographics. `ready_for_billing` becomes true only at wrap-up. Listing, booking and advancing go through the registry audit boundary. Wrong-practice grants receive `permission_denied`, while an out-of-scope appointment or location receives `not_found`.
+
+### Register an assisted living facility
+
+These calls use the same office scheduling grant and include `practice_id` and `office_id`. The `contract_status` records the practice's agreement with the ALF. Its values are `unknown`, `no_contract`, and `contracted`. The billing handoff still leaves coverage and place of service for biller review.
+
+| Operation | Additional request fields | Result |
+| --- | --- | --- |
+| `list_alf_locations` | None | The ALFs registered through this workflow for the office, with `location_id`, `label`, `address`, `contract_status`, and `revision`. |
+| `register_alf_location` | `label`, `address`, `contract_status` | The office registration at revision 1. A retry with the same normalized name, address and status returns the original location. Use the agreement edit if the facility already exists with a different status (`location_exists`). |
+| `set_alf_agreement` | `location_id`, `expected_revision`, `contract_status` | Changes the agreement on the same location. An identical saved status returns the current revision. A conflicting edit with an old revision returns `stale_revision`. |
+
+The newly registered ALF can be booked in person or by telemedicine. Changing the agreement preserves its location ID and existing bookings. Listing, registration, and agreement edits are audited. Registration and edits record the named scheduler and the agreement values. Setup-only and legacy Desk access do not grant access to these calls.
 
 ### PracticeLab flu test billing handoff
 

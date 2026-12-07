@@ -111,6 +111,12 @@ The pinned Frappe and Chromium run at `c06913eb9c7b369074c24ca5ba66c2221e53cb3a`
 
 The bench used a disposable site. Hosted upgrade acceptance remains under T049.
 
+### Office-scoped assisted living facility registration
+
+Code `a02200a98f2869fa057992c9bce64b3fc5314ec6` passed the pinned Frappe 15.128.0 and Chromium suite. A named scheduler registered a synthetic ALF for the selected office. Retrying with the same normalized name, address and agreement reused the location ID. The scheduler recorded an agreement and the server refused a conflicting edit based on the earlier revision. The protected audit recorded the named scheduler and the previous and new agreement, and verified its independent anchor. Setup-only and legacy Desk accounts could not register the site. A different practice could neither list, change, nor book it. [Pinned Frappe and Chromium evidence](https://github.com/opensoft/openPractice-code/actions/runs/47780183641/job/146496975555)
+
+The API booked in-person and telemedicine appointments at the new ALF and returned the original booking on retry after the agreement edit. In Chromium, staff registered the ALF, changed its agreement, booked and wrapped a telemedicine session, then reloaded. The same facility agreement and billing-ready appointment were visible. Staff could still book the clinic created from the completed setup. [PracticeLab regression](https://github.com/opensoft/openPractice-code/actions/runs/47780192327) · [Code PR](https://github.com/opensoft/openPractice-code/pull/34)
+
 ## Staff registry browser and Session Desk evidence
 
 The pinned Frappe 15.128.0 bench and Chromium browser passed at code `37321b1501b2fd79cff9e883342c849d380fcb18`. The same run verified 73 portable registry tests, four Flutter transport tests, static analysis and the release web build at the pinned Flutter revision. [Pinned bench and browser run](https://github.com/opensoft/openPractice-code/actions/runs/47609227694/job/145954817446)
