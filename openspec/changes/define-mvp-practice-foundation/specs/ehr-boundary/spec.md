@@ -182,9 +182,16 @@ A corrected clinical fact SHALL arrive as a new version referencing the version 
 ### Requirement: EB-16 openPractice keeps references and submitted copies, not clinical truth
 openPractice SHALL store references to EHR clinical facts, and SHALL freeze only the copies that a third party will judge, namely the claim as submitted. The EHR SHALL remain the source of truth for every clinical fact. openPractice MUST NOT present a stored copy as the current clinical record.
 
+Before making an 837P file available for upload, openPractice SHALL freeze the redacted billing data and the PHI in separate, access-controlled records for that submission. The redacted submission record SHALL hold an opaque pointer to the exact frozen PHI snapshot. openPractice SHALL assemble the complete 837P from those records and retain the values and serialization details needed for byte-for-byte reconstruction, including the envelope control values, ordering and encoding. It SHALL record the SHA-256 digest of the outbound bytes and associate upload evidence with the same frozen submission. Authorized, audited reconstruction SHALL use the frozen records and verify the resulting file against the recorded digest.
+
 #### Scenario: A clinical fact changes after use
 - **WHEN** an EHR diagnosis is later corrected
 - **THEN** openPractice shows the original as submitted and the correction separately, and overwrites neither
+
+#### Scenario: A submitted 837P is reconstructed after changes
+- **GIVEN** an 837P was uploaded from frozen billing and PHI records and its outbound digest was recorded
+- **WHEN** an authorized biller reconstructs the submission after patient data has changed or the exporter has been upgraded
+- **THEN** the redacted record resolves to the original frozen PHI snapshot and the reconstructed file matches the uploaded bytes and recorded digest
 
 ### Requirement: EB-17 Manual charge entry is allowed without EHR facts and is marked manual
 openPractice SHALL let authorized staff enter a visit's billing codes manually in three cases:
