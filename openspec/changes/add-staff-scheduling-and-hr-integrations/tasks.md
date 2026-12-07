@@ -999,13 +999,26 @@ contains the checks and matching native record IDs from the synthetic site.
 
 - [x] T-21 Fork frappe/hrms -> opensoft/openHR: preserve LICENSE/notices, add FORK.md, license GPL-3.0. [Fork evidence](#t-21-openhr-fork-evidence)
 - [ ] T-22 Fork frappe/books -> opensoft/openBooks: preserve LICENSE/notices, add FORK.md, in-app source link (AGPL s13), license AGPL-3.0.
-- [ ] T-23 Name-collision and trademark check for openHR and openBooks before public use.
+- [ ] T-23 Name-collision and trademark check for openHR and openBooks before public use. [Name screening evidence](#t-23-openhr-and-openbooks-name-screening)
 - [ ] T-24 Scaffold companion apps openhr-ext and openbooks-ext (hooks/custom doctypes/fixtures) to keep forks thin.
 - [x] T-25 Set up upstream-merge CI cadence tracking frappe/hrms monthly releases. [Upstream CI evidence](#t-25-openhr-upstream-release-check)
 
 ### T-21 openHR fork evidence
 
 OpenHR PR #1 merged `FORK.md` into `develop` at `08daeb9e1abd8d7ff8c0491ae0278743b4bc9ec9`. The record identifies Frappe HR as upstream, credits its contributors, links the inherited GPL-3.0 license, and points to the separate `openhr_ext` app. The fork and upstream `v15.64.3` tags both resolve to the T-26 test commit `0a54d2c7b8b6043e2705b6f557b6ed65260670dd`. The license file at both tags and on the fork's merged branch has the same Git blob ID, `a238a97b060d8bf487880f88de6114e795f9fba4`. [Merged fork record](https://github.com/opensoft/openHR/blob/08daeb9e1abd8d7ff8c0491ae0278743b4bc9ec9/FORK.md) · [openHR PR #1](https://github.com/opensoft/openHR/pull/1) · [T-26 validation](#t-26-validation-evidence)
+
+### T-23 openHR and openBooks name screening
+
+The December 7, 2026 preliminary screen searched for `OpenHR`, `Open HR`, `OpenBooks`, and `Open Books` in HR, scheduling, bookkeeping, and accounting. It found exact names in both product categories.
+
+| Proposed name | Existing public use |
+| --- | --- |
+| openHR | OpenHR markets HR software with work shifts, scheduling, and time and attendance. Those features overlap with the staffing companion. [Shift scheduling](https://www.openhr.cloud/en/time-management) · [Time and attendance](https://www.openhr.cloud/en/software-control-schedule) |
+| openBooks | OpenBooks Software Ltd markets a double-entry bookkeeping package in the UK. The public OpenBooksAccounting/OpenBooks project also uses the same name for a small-business double-entry accounting platform. [Bookkeeping product](https://openbooks.uk/) · [Companies House record](https://find-and-update.company-information.service.gov.uk/company/SC853964) · [Open-source accounting project](https://github.com/OpenBooksAccounting/OpenBooks) |
+
+The Frappe HR fork already has a public GitHub URL under `opensoft/openHR`. Include that existing use in the naming decision. [Public fork](https://github.com/opensoft/openHR)
+
+T-23 stays open. Trademark registration status and clearance in the intended launch markets remain unverified. Record the owner's name selection and the clearance review before public product use. [USPTO clearance search guidance](https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks)
 
 ### T-25 openHR upstream release check
 
