@@ -312,6 +312,12 @@ Code `2738eb9` passed the pinned Frappe, MariaDB and Chromium suite using the sy
 
 The saved appointment supplied the service date and synthetic subscriber link. The mock openChart facts supplied Z23, and the draft proposed one G0008 line for staff review. Coverage and place of service were completed explicitly before the biller released the case. The bench preserved the frozen payload after a registry edit and imported matching synthetic 999 and 277CA reports against the recorded export digest. The Flutter widget test exercised **Prepare flu test claim** and opening the saved case. [Registry API](contracts/registry-api.md#practicelab-flu-test-billing-handoff)
 
+### Submitter-reserved interchange range
+
+On code `c1a803d0f9e530fd4fb28f6b5b6c4a8c3bf25e2f`, the disposable Frappe 15.128.0 bench exercised the optional inclusive last interchange control number through a registry-backed billing case. The original behavior allowed a batch above the reserved limit to release. The corrected run released the batch at the exact limit. It rejected the next draft before writing its restricted snapshot or export digest, and the rejected attempt left the billing case available for the permitted batch. Blank limits preserve the original sequence. [Prior behavior on the pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47761927138/job/146440697479) · [Corrected pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47762159090/job/146438912684)
+
+The same corrected run passed all 153 registry and 22 billing and X12 unit tests, Chromium staff acceptance, and synthetic 999 and 277CA import for the released file. PracticeLab browser and scheduling regressions and Codex review passed on that code. The code is tracked in [PR #30](https://github.com/opensoft/openPractice-code/pull/30).
+
 The enrolled Novitasphere upload and the original payer acknowledgments remain the external acceptance for Colorado.
 
 ## US1 registry acceptance reconciliation
