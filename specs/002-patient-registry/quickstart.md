@@ -131,6 +131,12 @@ The test-first MariaDB readback at code `19049a9082b4ab40bfd528271e312885a6fdd9b
 
 The existing practice migration replays the legacy setup binding. It preserves the openHR Company reference, creates one practice and primary office, and leaves access dependent on a separately assigned staff grant. Local boundary intents supply the registry's outbox records. Live peers and the hosted alpha.2 upgrade have their own release checks. [Practice binding evidence](#practice-setup-binding-evidence)
 
+## Synthetic fixture manifest and validation
+
+The standalone runner validates `tests/registry/fixtures/standalone.json` before building the bench. The same manifest supplies the two practice and office scopes, named registrar accounts and grants, synthetic dates, audit recovery values and local dependency inputs used by the disposable site. It keeps the existing fixture identifiers so the API and browser still exercise the same records.
+
+The portable fixture tests refuse external email domains, unmarked and repeated identifiers, unexpected or duplicate fields, invalid or out-of-order dates, unmarked audit values, an external openHR endpoint and a lifetime case that no longer exercises unknown evidence. Code `a92131d49655dfe548ae86f1bf23faab3ae2994e` passed the fixture preflight, 153 registry tests, the isolated Frappe seed, migration, audit and Chromium acceptance. [Passing pinned fixture and browser suite](https://github.com/opensoft/openPractice-code/actions/runs/47746338629/job/146388884747)
+
 ## Administrative editing and dated record evidence
 
 The pinned Frappe bench and PracticeLab regression workflows passed at code `6d06ab86a308669bcd811be10707f4fc38a1dea5`. The pinned run passed 73 portable registry tests, the six Flutter tests, static analysis, and the release web build. [Pinned registry and browser](https://github.com/opensoft/openPractice-code/actions/runs/47610097564/job/145957566926) · [PracticeLab regressions](https://github.com/opensoft/openPractice-code/actions/runs/47610097219)
@@ -238,6 +244,12 @@ This closes T017 and T019 for exact search and verified role promotion. The acce
 Code `611dc805b2967be878f6e09c5f76b0d6c3b56896` held the first practice's MariaDB row and confirmed that its first registration was waiting. A second practice obtained a successful registration response for the same synthetic identity before release. The first practice's second registration then reached the same lock. After release, exactly one registration inside the first practice won and its original receipt replayed. Database readback confirmed separate parties and the second practice's own patient role. Both practice audit anchors verified. [Pinned transaction and browser suite](https://github.com/opensoft/openPractice-code/actions/runs/47742165385/job/146375610544)
 
 The same run verified stale revisions, refusal of a changed request with the same idempotency key, rollback of a coverage change during an audit outage, and MariaDB savepoint rollback of a staged patient removal and audit redaction. These results complete the standalone T007 checks.
+
+## Guarded transactions and local outbox evidence
+
+The versioned registry boundary takes the active practice row lock before the command resolves current authority, record revisions, dependency evidence and scoped idempotency receipts. The pinned transaction tests showed same-practice contention, independent progress in a second practice, stale-write refusal and rollback. The removal scenarios blocked on missing, unknown, expired, conflicting or linked activity evidence. The audit recovery scenario confirmed that a retry of the exact committed command uses its existing receipt. These checks complete the standalone T011 implementation. [Pinned Frappe and MariaDB acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47744828776/job/146384125165)
+
+Code `7fab614b0a2f9fa3bb77d88e07b7bbb8dc9a5cc3` verified the local outbox by reading the signed journal and matching each held work commitment to its persisted boundary intent. The source decision preceded the flags-only queued event, which preceded the work commitment in the verified checkpoint. The initial link's work commitments preceded the later release decision and refresh. The same run verified encrypted audit values, scoped redaction and tombstones, and quarantine replay from encrypted backups. This completes T012 for the local registry. Delivery to a live system remains with the owning integration. [Pinned outbox, recovery and browser evidence](https://github.com/opensoft/openPractice-code/actions/runs/47746511396/job/146389433446)
 
 ## Registry identity in the frozen synthetic Colorado 837P
 
