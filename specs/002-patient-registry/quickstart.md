@@ -106,13 +106,13 @@ The pinned Frappe bench and Chromium passed at code `dc2bffb508e0e1bf89bdf212a0b
 - The attempted primary overlap returned HTTP 409 with `coverage_overlap` and the scoped conflicting lineage. The browser kept the draft, and the follow-up read verified that the patient revision and both recorded versions were intact.
 - Ending coverage effective 2025-04-01 appended an inactive version. Reactivating it effective 2025-05-01 reused the same lineage and the corrected member value. Read-only staff received the name referenced by the patient's record. The organization picker and write actions required the coverage edit grant.
 
-T021 remains open for verified reuse of existing nonpatient parties and the remaining guarantor and subscriber relationship scenarios. The controlled Frappe and browser acceptance used synthetic data.
+The controlled Frappe and browser acceptance used synthetic data. The guarantor and subscriber scenarios have their own results below.
 
 ## Separate registration after an exact patient match
 
 The pinned Frappe bench and Chromium passed at code `0046c88a794217a57995e1ae0514a8abfe41ffd7`. The browser used a named synthetic registrar to search for an existing patient. It verified that canceling the separate registration dialog created no patient. Confirming `verified_distinct` sent the current match handle, coded reason and idempotency key. The patient received a different ID and the next exact search returned both records. A read-only account had no separate registration control. The Flutter test also exercised an inactive exact match and passed with the seven existing tests. [Pinned browser evidence](https://github.com/opensoft/openPractice-code/actions/runs/47642843896/job/146060924632)
 
-This verifies the separate-patient path in T017, T019 and T021. Verified reuse of an existing nonpatient party remains open along with the associated guarantor and subscriber acceptance.
+This verifies the separate-patient path in T017, T019 and T021. The verified reuse case below exercises the existing-party path.
 
 ## Verified reuse of an existing guarantor
 
@@ -129,7 +129,9 @@ The pinned Frappe and Chromium run at `3bb3007318125572e3a6bf5fcc302b168c4ec9d2`
 
 The pinned rerun at code `a235d81a4f4d0aef4066f820477def980c3c7be9` passed the synthetic API, MariaDB, protected audit, and Chromium checks. One new patient role used the existing party, and its original parent assignment, effective date and guarantor account survived. The audit linked the authenticated verifier and registrar to the same evidence reference. [Pinned rerun](https://github.com/opensoft/openPractice-code/actions/runs/47710486869/job/146274776335)
 
-The verified reuse scenario passes with an existing synthetic assignment. T017, T019 and T021 still include broader relationship, candidate and identity-review scenarios. The hosted upgrade is a separate release gate.
+The pinned suite at code `0a5cbb82efca7f7869d6a59fa8f51e4db9d9de4e` reran the scenario through the Frappe API and staff browser. It confirmed one patient role on the original synthetic guarantor party and read back the original parent assignment, account and effective date. The protected audit and its verification record identified the named verifier separately from the registrar. The browser verified the match and added the patient role in separate staff sessions. [Pinned Frappe and Chromium evidence](https://github.com/opensoft/openPractice-code/actions/runs/47727160383/job/146327982319)
+
+This is the verified guarantor reuse acceptance for T017, T019 and T021. The hosted upgrade remains a separate release gate.
 
 ## Dated guarantor assignment and replacement
 
@@ -267,6 +269,12 @@ The pinned registry bench passed at [code 1e0c5ba](https://github.com/opensoft/o
 - The notice remained open until the eligible outside accountant acknowledged it. The audit verified the named coverage reviewer, the staff member acting on their own patient record and the named accountant. Portable cases also cover the same party under a second binding and an agent with the proposer's sponsorship or with independent or unknown sponsorship.
 
 This provides the own self-subscriber coverage API and acknowledgement evidence for T023 and T026. The next acceptance below covers the staff review screens. Shared work-inbox escalation, additional owner and representative decisions, linked-party safeguards, and production accountant qualification retain separate acceptance.
+
+## Outside-accountant independence after an identity link
+
+The pinned registry run at code `0a5cbb82efca7f7869d6a59fa8f51e4db9d9de4e` exercised a synthetic accountant notice after an identity link made the accountant a staff alias. The API denied both listing and acknowledging the notice. After the fixture removed the link, the same still-open notice was available to the eligible accountant. The named acknowledgement and protected audit verified. [Pinned Frappe and Chromium run](https://github.com/opensoft/openPractice-code/actions/runs/47727160383/job/146327982319)
+
+The same run refused refund, representative-authority and unrelated address commands through the coverage review API. A staff parent used the ordinary scheduling grant to book a dependent's session. The portable authority cases covered an affected representative and agent sponsorship alongside the named human decisions. This closes the T023 registry tests. The live financial and patient gateway actions retain their own acceptance.
 
 ## Staff coverage review and accountant notice screens
 
