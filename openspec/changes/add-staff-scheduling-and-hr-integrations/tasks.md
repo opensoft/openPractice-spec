@@ -46,7 +46,15 @@ Sixteen portable tests passed against code `ac4536517637c4ebbee93ccaa931ca30371b
 | T-09 | Backfill ranking rejects the wrong qualification, another site, insufficient availability, a conflicting roster assignment, and a matching certification that expires within the requested interval. The live T-26 record also shows the unqualified RN excluded. [Backfill tests](https://github.com/opensoft/openPractice-code/blob/ac4536517637c4ebbee93ccaa931ca30371bb4f7/src/open_practice/tests/test_staffing_variance.py#L90) · [T-26 run](evidence/t-26-denver-session-desk-openhr-live-2026-12-03.jsonl) |
 | T-11 | The MVP REST adapter posts a pending request and reads native openHR roster confirmation and approved attendance. The loopback suite confirms the same conformance and reports interrupted reads as provider unavailable. Live T-26 verifies the submitted Shift Assignment, approved Attendance, and their effect on the frozen baseline, planned coverage and actual shortfall. [Adapter tests](https://github.com/opensoft/openPractice-code/blob/ac4536517637c4ebbee93ccaa931ca30371bb4f7/src/open_practice/tests/test_openhr_adapter.py#L201) · [Native and hosted T-26](#t-26-validation-evidence) |
 
-The complete visit-type resource model, reserve model, resolution ladder, variance analytics, provider-outage workflows and owner ratification have their own open tasks. Live QuickBooks Time v1, ADP and BambooHR acceptance still require their tenant evidence. The upstream openHR fork and GPL-3.0 license are present. The `FORK.md` portion of T-21 remains open. [openHR fork](https://github.com/opensoft/openHR)
+The complete visit-type resource model, reserve model, resolution ladder, variance analytics, provider-outage workflows and owner ratification have their own open tasks. Live QuickBooks Time v1, ADP and BambooHR acceptance still require their tenant evidence.
+
+### T-05 demand during an openHR outage
+
+The disposable PracticeLab run at code `013fe5ca65b780883db8baa13c703ef1468e291b` configured an openHR fixture, saved two procedures, and read confirmed coverage. When the configured roster endpoint returned HTTP 503, openPractice kept the same saved bookings and demand of two procedure-qualified RNs from 09:10 to 09:20 and 20 RN-minutes in the 30-minute view. The browser showed roster coverage as unavailable and saved another appointment. After the provider recovered, the browser and API read confirmed coverage again. [PracticeLab acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47791817977/job/146535662128) · [Outage test PR](https://github.com/opensoft/openPractice-code/pull/33)
+
+The draft registry candidate repeated these checks after merge at `a30d70505f02efdc894299f84804e1f576b924be`. [Post-merge PracticeLab acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47792944357/job/146539492639)
+
+The [degraded operation tasks](#seam-and-degraded-operation) track cache freshness, queued writes, provisional attendance and reconnect reconciliation.
 
 ### T-12 QuickBooks Time validation evidence
 
@@ -989,11 +997,15 @@ contains the checks and matching native record IDs from the synthetic site.
 
 ## Companion forks
 
-- [ ] T-21 Fork frappe/hrms -> opensoft/openHR: preserve LICENSE/notices, add FORK.md, license GPL-3.0.
+- [x] T-21 Fork frappe/hrms -> opensoft/openHR: preserve LICENSE/notices, add FORK.md, license GPL-3.0. [Fork evidence](#t-21-openhr-fork-evidence)
 - [ ] T-22 Fork frappe/books -> opensoft/openBooks: preserve LICENSE/notices, add FORK.md, in-app source link (AGPL s13), license AGPL-3.0.
 - [ ] T-23 Name-collision and trademark check for openHR and openBooks before public use.
 - [ ] T-24 Scaffold companion apps openhr-ext and openbooks-ext (hooks/custom doctypes/fixtures) to keep forks thin.
 - [ ] T-25 Set up upstream-merge CI cadence tracking frappe/hrms monthly releases.
+
+### T-21 openHR fork evidence
+
+OpenHR PR #1 merged `FORK.md` into `develop` at `08daeb9e1abd8d7ff8c0491ae0278743b4bc9ec9`. The record identifies Frappe HR as upstream, credits its contributors, links the inherited GPL-3.0 license, and points to the separate `openhr_ext` app. The fork and upstream `v15.64.3` tags both resolve to the T-26 test commit `0a54d2c7b8b6043e2705b6f557b6ed65260670dd`. The license file at both tags and on the fork's merged branch has the same Git blob ID, `a238a97b060d8bf487880f88de6114e795f9fba4`. [Merged fork record](https://github.com/opensoft/openHR/blob/08daeb9e1abd8d7ff8c0491ae0278743b4bc9ec9/FORK.md) · [openHR PR #1](https://github.com/opensoft/openHR/pull/1) · [T-26 validation](#t-26-validation-evidence)
 
 ## Validation
 
