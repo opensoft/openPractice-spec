@@ -31,7 +31,7 @@ The synthetic calendar and help checks can proceed after T006 and their security
 
 - [x] T013 [P] [US2] Write failing neutral calendar tests in `code/tests/patient_portal/test_calendar.py` for explicit download, time zone, applicable location, neutral title, and absence of identifiers, credentials and private portal links.
 - [x] T014 [US2] Implement the neutral calendar download from an authorized appointment projection in `code/src/open_practice/patient_portal/calendar.py` and verify it with the synthetic fixture.
-- [x] T015 [P] [US2] Verify findable practice help, mobile and keyboard operation, and accessible announcements in `code/tests/patient_portal/browser_visit_help.py`; implement the configured help and unavailable-state presentation in `code/apps/patient_portal/lib/visit_help.dart`. Covers the independent PP-06 behavior.
+- [x] T015 [P] [US2] Verify findable practice help, mobile and keyboard operation, and accessible announcements in `code/tests/patient_portal/browser_visit_tools.py`; implement the configured help and unavailable-state presentation in `code/apps/patient_portal/lib/visit_help.dart`. Covers the independent PP-06 behavior.
 - [ ] T016 [US2] Write failing tests for the next confirmed visit, slot race and preserved original booking, one result on retry, pending cancellation, final history and owning financial disposition in `code/tests/patient_portal/test_appointments.py`.
 - [ ] T017 [US2] Connect the signed-in appointment and preparation views and allowed actions to the scoped appointment and task projections in `code/src/open_practice/patient_portal/appointments.py` and `code/apps/patient_portal/lib/appointments.dart`. Verify SC-002 and SC-004 with the owning scheduler and the supported assistance path.
 
@@ -47,7 +47,7 @@ Run after T004 and the accepted patient binding, document, billing and processor
 
 The configured HealthLinc fallback can proceed after T006 and its security design. The guest visit link depends on T005 and its accepted owner contract. The guest payment link depends on T004 and the approved processor contract. Both guest paths must pass when signed-in portal access is disabled.
 
-- [x] T021 [P] [US4] Write failing external-navigation tests for a configured app destination, web fallback, absence of patient identifiers and credentials, and independent return to the portal in `code/tests/patient_portal/browser_healthlinc.py`.
+- [x] T021 [P] [US4] Write failing external-navigation tests for a configured app destination, web fallback, absence of patient identifiers and credentials, and independent return to the portal in `code/tests/patient_portal/browser_visit_tools.py`.
 - [x] T022 [US4] Connect configured HealthLinc navigation and its fallback in `code/apps/patient_portal/lib/healthlinc.dart`. Verify the configured synthetic fallback on a browser without the app. Keep live app association and fallback under integrated acceptance, with account linking and escalation owned by the gateway.
 - [ ] T023 [P] [US4] Write failing signed-out, expired, revoked and wrong-task cases for both links and account-free staff assistance in `code/tests/patient_portal/test_guest_links.py`.
 - [ ] T024 [US4] Connect the visit-task owner’s scoped link and completion interface in `code/src/open_practice/patient_portal/guest_visits.py`. Verify staff can complete the same task through the assisted workflow.
@@ -61,4 +61,4 @@ The configured HealthLinc fallback can proceed after T006 and its security desig
 
 ## Execution order
 
-Gather evidence for T002 through T005 with the respective owners in parallel, then record it in the shared research file. Start T006 and the independent PP-06 and PP-07 RED checks while those decisions are open. For example, calendar serialization, help accessibility and HealthLinc navigation use separate test files and fixtures. Start each protected or guest journey after its applicable authority, interface and security dependencies are accepted. Keep signed-in and guest acceptance in the same release checklist.
+Gather evidence for T002 through T005 with the respective owners in parallel, then record it in the shared research file. Start T006 and the independent PP-06 and PP-07 RED checks while those decisions are open. Calendar serialization runs independently of the browser fixture for help and HealthLinc navigation. Start each protected or guest journey after its applicable authority, interface and security dependencies are accepted. Keep signed-in and guest acceptance in the same release checklist.
