@@ -45,6 +45,7 @@ The authoritative OpenSpec change and this feature live in the spec leg. Use the
 
 - [spec.md](spec.md) defines scenarios, requirements and success criteria.
 - [research.md](research.md) records exact source revisions, decisions still needed, and evidence required to close them.
+- [tasks.md](tasks.md) orders the executable checks and records which accepted decisions each integration requires.
 - [checklists/requirements.md](checklists/requirements.md) records specification quality and preserves the planning and acceptance gates.
 
 ## Phase 0. Owning decisions
