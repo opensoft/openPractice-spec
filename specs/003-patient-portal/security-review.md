@@ -2,7 +2,7 @@
 
 ## Independent visit tools
 
-The review scope is the calendar renderer, practice-contact controls and HealthLinc browser navigation. The synthetic Flutter fixture serves a fixed synthetic appointment projection and uses controlled phone numbers and a browser-intercepted HTTPS destination. The fixture has no production route. [Code at 5d4d5c8](https://github.com/opensoft/openPractice-code/commit/5d4d5c80a20ae2fc94d9ff3e70744c876b97049a) · [Visit-help contract](contracts/visit-help.md)
+The review scope is the calendar renderer, practice-contact controls and HealthLinc browser navigation. The synthetic Flutter fixture serves a fixed synthetic appointment projection and uses controlled phone numbers and a browser-intercepted HTTPS destination. The fixture has no production route. [Code at dd5c3b5](https://github.com/opensoft/openPractice-code/commit/dd5c3b55b7d25d5b4df66cc7ccf654d218872aef) · [Visit-help contract](contracts/visit-help.md)
 
 | Boundary | Control |
 | --- | --- |
@@ -12,6 +12,6 @@ The review scope is the calendar renderer, practice-contact controls and HealthL
 | Practice contact | The displayed practice contacts stay available with missing appointment or HealthLinc configuration. The phone action uses only a validated configured number. |
 | Staff, patient and guest acceptance | The identity and delivery profile, the real appointment and guest contracts, processor and document authorization, and diagnostics checks remain under integrated review. The deploying team must verify the actual HealthLinc app association and web fallback. |
 
-The independent browser and unit checks passed on code `5d4d5c8`. Integrated authorizations, the production portal route and the configured HealthLinc domain still need the owning security review. [Exact CI run](https://github.com/opensoft/openPractice-code/actions/runs/47771753711/job/146469604669)
+The independent browser and unit checks passed on code `dd5c3b5`. Integrated authorizations, the production portal route and the configured HealthLinc domain still need the owning security review. [Exact CI run](https://github.com/opensoft/openPractice-code/actions/runs/47772439107/job/146471774840)
 
 Record the implementation reviewer and their disposition before merging the independent controls. T008 and integrated acceptance remain open until the related workflows and release evidence have been reviewed. [Portal tasks](tasks.md)

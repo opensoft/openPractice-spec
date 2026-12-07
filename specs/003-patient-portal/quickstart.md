@@ -8,10 +8,10 @@ After the owning interfaces are accepted, repeat against a scoped patient sessio
 
 ## Synthetic acceptance evidence
 
-At code `5d4d5c80a20ae2fc94d9ff3e70744c876b97049a`, the Python calendar and Flutter widget tests first failed because the renderer and controls were missing. The passing suite ran five calendar tests and four Flutter widget tests, passed Flutter analysis, and built the browser fixture from the pinned Flutter 3.50.1 source. [Exact CI run](https://github.com/opensoft/openPractice-code/actions/runs/47771753711/job/146469604669)
+At code `dd5c3b55b7d25d5b4df66cc7ccf654d218872aef`, the Python calendar and Flutter widget tests first failed because the renderer and controls were missing. Review caught Python 3.10 compatibility, so the renderer now uses the standard `timezone.utc` API supported there. The passing suite ran five calendar tests on Python 3.10.22 and four Flutter widget tests, passed Flutter analysis, and built the browser fixture from the pinned Flutter 3.50.1 source. [Exact CI run](https://github.com/opensoft/openPractice-code/actions/runs/47772439107/job/146471774840)
 
 - Chromium at a 390-pixel viewport activated the download by keyboard and saved `appointment.ics` only after activation. The file contained a neutral appointment title, the exact instant, the appointment time zone and the fixture's public clinic label.
 - Both practice phone actions stayed visible when the appointment and HealthLinc configuration were absent. The widget tests also exercised separate phone actions and an announced download failure followed by a successful retry.
 - An app-free Chromium session opened the configured synthetic HTTPS fallback after action. The request had the exact destination and carried no referrer, cookies or authorization. The new page had no opener, and the original practice help stayed available.
 
-The hosted acceptance must run the real appointment authorization and the configured HealthLinc domain with and without the installed app. Use the [CI workflow](https://github.com/opensoft/openPractice-code/blob/5d4d5c80a20ae2fc94d9ff3e70744c876b97049a/.github/workflows/portal-visit-tools.yml) to rerun the synthetic checks.
+The hosted acceptance must run the real appointment authorization and the configured HealthLinc domain with and without the installed app. Use the [CI workflow](https://github.com/opensoft/openPractice-code/blob/dd5c3b55b7d25d5b4df66cc7ccf654d218872aef/.github/workflows/portal-visit-tools.yml) to rerun the synthetic checks.
