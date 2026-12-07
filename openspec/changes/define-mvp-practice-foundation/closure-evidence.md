@@ -19,6 +19,7 @@ This record collects acceptance evidence for OpenSpec change `define-mvp-practic
 - Requirement and scenario traceability for `ehr-boundary`: _pending_
 - Requirement and scenario traceability for `billing-accounting-boundary`: _pending_
 - Requirement and scenario traceability for `accounting-integration`: _pending_
+- Requirement and scenario traceability for `practice-onboarding`: [Feature 5 evidence](#feature-5--practice-onboarding).
 - Administrative sex, gender identity and pronoun independence, with no payer leakage: _pending_
 - Deactivation semantics, and hard-delete refusal on linked activity and active holds: _pending_
 - Every change and every PHI read audited, with no PHI in logs: _pending_
@@ -40,6 +41,30 @@ This record collects acceptance evidence for OpenSpec change `define-mvp-practic
 - Date-of-birth hold suspension, correction requests and single-resolver identity review: _pending_
 - Messages validated against canonical schemas at their recorded digests (`contracts/SHA256SUMS`): _pending_
 - Hard-delete removal scope (live data and audit values, PHI-free tombstone, tamper-evident redaction evidence), and verification flagging any audit value missing without a redaction event: _pending_
+
+### Feature 5 — Practice Onboarding
+
+**Hosted synthetic onboarding passed on 2026-11-27.** AKS browser job `practicelab-onboarding-browser-cc435355` passed on the public New Practice page using synthetic practices. The browser used normal TLS verification, and the page redirected signed-out users to sign-in. The hosted run used openPractice source `a114558fb97567079b56dc0f2f9452775d04638b`. [Public HTTPS rollout](https://github.com/opensoft/Opensoft-Tenant/pull/474) · [Onboarding rollout](https://github.com/opensoft/Opensoft-Tenant/pull/476)
+
+| Scenario | Requirement | Observed result |
+| --- | --- | --- |
+| Solo create | PO-01, PO-02 | Saved one office and one legal entity as Single practitioner, created its openHR Company, and showed the saved Company identifier after reload. |
+| Existing group link | PO-01, PO-02 | Saved one office and one legal entity as Group, linked the existing openHR Company, and showed the same identifier after reload. The native Company record remained unchanged. |
+| Lost-response retry | PO-03 | The test dropped the response after openHR committed the create. New Practice showed the unresolved connection. Retry recovered the original Company identifier and showed it as connected after reload. Independent native openHR readback found **exactly one Company** by legal entity name and exactly one by stable request ID. Both matched the recovered identifier. |
+
+**Overlapping create submissions passed (2026-11-27, PO-03).** Two authenticated requests for the same synthetic setup overlapped for 1.43 seconds over PracticeLab public HTTPS. Both original responses returned HTTP 200 and `Company connected` with Company ID `Synthetic Overlap 187bf62594c1 LLC`. The saved setup showed the same identifier. Independent native openHR readback found **exactly one Company** by legal entity name and exactly one by stable request ID. Both matched the identifier in the responses. The run used source `8cfd852c3a287557db18d6439f488e8d2e71b8a1` after Flux applied `27f305194781983c58acf77ec8ea5340fe8234c5` to the QA workloads. AKS command `fa76dd165fad422fbaf6f6fe3fca0b1a` captured the readback. [QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/479) · [Source commit](https://github.com/opensoft/openPractice-code/commit/8cfd852c3a287557db18d6439f488e8d2e71b8a1)
+
+The connector unit test `test_an_unresolved_retry_does_not_issue_another_create` passed at both deployed revisions. It verifies that a retry makes no second create when reconciliation finds no Company.
+
+#### Phase 1 handoff and current release evidence
+
+The owner-approved setup is one primary office and one legal entity for either practice type. PO-01 through PO-03 come from the [approved setup draft](https://github.com/opensoft/openPractice-spec/blob/6408bd64c6c9251d6aafa19374b6674d777f67f6/openspec/changes/define-mvp-practice-foundation/specs/practice-onboarding/spec.md). The [hosted signup checks](../add-account-signup/tasks.md#hosted-qa-acceptance-at-assembly-pinned-1cfa7fb) cover work-email verification, Keycloak, and saving a single practice without an operator invite. Company creation, linking, and retry were also exercised on the tree merged as `d0e1032`. [Disposable browser and openHR acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47801572980/job/146568697007)
+
+The [SL-11 hosted checks](../add-onboarding-npi-lookup/specs/service-location-register/spec.md#requirement-sl-11-distinguish-cms-organization-npis-from-synthetic-practice-identifiers) on `606466c` verified CMS lookup and the synthetic fixture's saved prefix. The [d0e1032 QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/645) still needs its required check and hosted rerun on the target digest.
+
+The staff Session Desk uses the saved primary office as a clinic. The disposable registry upgrade at `5e19073` preserved that clinic across migration replay. A named scheduler could register a remote assisted living facility, record the practice's agreement, and book in-person or telemedicine sessions. The browser reloaded the same agreement and booking. The setup and scheduling grants are separate. T049 still requires the hosted registry upgrade with explicitly approved staff access. [Registry acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47828044374/job/146659349791) · [Registry location contract](https://github.com/opensoft/openPractice-spec/blob/c0e459f1424329315c6f1fbda291e6036ffd5b63/specs/002-patient-registry/contracts/registry-api.md#register-an-assisted-living-facility)
+
+The [broader onboarding draft](https://github.com/opensoft/openPractice-spec/tree/9f07b1987e9f3b8387dc903d162db4eb193bbebf/openspec/changes/add-practice-onboarding) retains the business verification, credentialing, payer enrollment, and activation decisions for owner review. The foundation's exact-revision ratification remains pending.
 
 ## Boundary and Merge Evidence
 
