@@ -4,11 +4,11 @@
 - **Review prepared** 2026-12-07
 - **OpenSpec task** T-28 in [the staffing checklist](tasks.md#validation)
 
-This is the proposed staffing scope at `c4752e508e0116397cf92a8826097c471592a801`, the head of [spec PR #80](https://github.com/opensoft/openPractice-spec/pull/80). It includes the evidence reconciliation on top of `de65b80`. Brett Heap's signed decision and the dispositions below are pending.
+This is the proposed staffing scope at spec main `e54702f312c26209c2a00eedeb3ef1bc8cd1edc1`. It includes the reconciled acceptance checklist and the native two-company test. [Staffing reconciliation](https://github.com/opensoft/openPractice-spec/pull/80) and [native T-26 evidence](https://github.com/opensoft/openPractice-spec/pull/84) record their tested revisions. Brett Heap's signed decision and the dispositions below are pending.
 
 ## Exact review inputs
 
-OpenSpec 1.3.1 passed `openspec validate add-staff-scheduling-and-hr-integrations --strict --no-interactive` on 2026-12-07. The change reports 18 of 34 tasks complete. The Git blob IDs below tie the review to the actual proposal, design, requirements and contract.
+OpenSpec 1.3.1 passed `openspec validate add-staff-scheduling-and-hr-integrations --strict --no-interactive` on 2026-12-07. The change reports 19 of 34 tasks complete. The Git blob IDs below tie the review to the actual proposal, design, requirements and contract.
 
 | Review input | Git blob ID |
 | --- | --- |
@@ -16,7 +16,7 @@ OpenSpec 1.3.1 passed `openspec validate add-staff-scheduling-and-hr-integration
 | [Design](design.md) | `258edbe8da2fcaebe7d8fbb284ee82add45314ac` |
 | [Coverage requirements](specs/coverage-requirement-engine/spec.md) | `6dcd9e310a1b58de815be63f2b22fd17033e6489` |
 | [Staff schedule provider requirements](specs/staff-schedule-provider-contract/spec.md) | `32b0a5cd0ad59e5356517c40caa3c6b0989631c2` |
-| [Task and acceptance checklist](tasks.md) | `b667b545a86815a66e33a5cde40a3364e618a345` |
+| [Task and acceptance checklist](tasks.md) | `b14093cf2cf517d33e25e0b1f7c4116b482df5ab` |
 | [Contract README](../../../contracts/staff-schedule-provider/1.0/README.md) | `a3cb28766cb1f5d1ef2cbff585270f2270163bbf` |
 | [Contract schema](../../../contracts/staff-schedule-provider/1.0/schema.json) | `b033e1e2d8c191c216d38687c21a2e085ab0f642` |
 | [Small-practice beta sequence](../../../ideation/brainstorm/openpractice-small-practice-beta-scope-and-sequencing.md) | `e38cb06ebf1d3fd0f09bf1fa80635b124179651e` |
@@ -26,9 +26,9 @@ The proposal names the [AP-10 and AP-11 scheduler source](https://github.com/ope
 ## Evidence available for review
 
 - The exact demand, roster reconciliation and credential-expiry checks passed in the synthetic suite at code `ac45365`. The 09:10–09:20 overlap required two procedure-qualified RNs and 20 RN-minutes. [MVP evidence](tasks.md#mvp-contract-demand-variance-and-openhr-evidence)
-- Native openHR T-26 kept an open shift pending through the draft assignment, applied the confirmed float, preserved the published roster and reported a two-RN-minute actual shortfall after the approved 09:12 arrival. [Native and hosted T-26](tasks.md#t-26-validation-evidence)
+- Native openHR T-26 kept an open shift pending through the draft assignment, applied the confirmed float, and preserved the published roster. The disposable two-company case verified that Company B's confirmed roster and approved attendance left Company A's gap intact. Company A's approved 09:12 arrival left two RN-minutes short after its own float closed the planned gap. [Native T-26 evidence](tasks.md#t-26-validation-evidence)
 - The corrected PracticeLab Teams T-13 run has hosted evidence. QuickBooks Time v1, ADP and BambooHR have local conformance and still need live tenant acceptance. The other adapter evidence has its own recorded feed scope. [Teams evidence](tasks.md#t-13-microsoft-teams-shifts-validation-evidence) · [QuickBooks Time evidence](tasks.md#t-12-quickbooks-time-validation-evidence) · [ADP evidence](tasks.md#t-17-adp-workforce-now-validation-evidence) · [BambooHR evidence](tasks.md#t-18-bamboohr-validation-evidence)
-- The openHR fork record is in review. Publishing the fork record and verifying its review, release and companion references remain separate from runtime acceptance. [openHR PR #1](https://github.com/opensoft/openHR/pull/1)
+- The openHR fork record merged in PR #1. T-21 confirms the inherited GPL-3.0 license and tested upstream and fork tag. [T-21 fork evidence](tasks.md#t-21-openhr-fork-evidence) [openHR PR #1](https://github.com/opensoft/openHR/pull/1)
 
 ## Decisions for the owner
 
