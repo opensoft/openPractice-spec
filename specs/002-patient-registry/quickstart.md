@@ -564,6 +564,16 @@ A named operator committed the legacy inventory on the approved source against i
 
 The first run rejected a deliberately aged synthetic duplicate work item whose due-date change lacked a commitment. The passing fixture records that simulated change. The isolated site stayed quarantined. T048 still requires the approved release rehearsal and post-release authorization and outbound checks. [Initial run](https://github.com/opensoft/openPractice-code/actions/runs/47722123753/job/146311942563)
 
+## Authorized release of the isolated restore
+
+The pinned Frappe, MariaDB and Chromium suite passed at code `b96eadd5e3faa9011d5ce9d52cf7a19b2f9d22ca`. It reran the encrypted pre-delete and pre-revocation recovery, the protected work reconciliation, 144 portable registry tests, and 14 billing and X12 tests. [Passing run](https://github.com/opensoft/openPractice-code/actions/runs/47725609965/job/146323065837)
+
+- The offline release command refused a missing practice checkpoint and an altered charge hold. The restored site continued to return HTTP 503. With verified evidence for every practice and a synthetic approval reference, the command wrote a signed, site-bound receipt. Portable tests also refused a failed configuration write, a copied receipt on a different site, and an altered receipt.
+- After release, a named registrar read the surviving dependent with the original guarantor relationship. The deleted patient role returned HTTP 404, and the revoked reader received HTTP 403 after authenticating. Contact resolution returned the same held work reference without a destination. The legacy and post-snapshot charges stayed held.
+- The restored site ran one inert worker job and its independent audit head advanced after the authenticated requests. The harness addresses the restored Frappe app directly for the cookie-based requests and checks its audit head to prove which site served them. Earlier runs exposed missing worker context and requests routed to the source bench. [Worker fixture run](https://github.com/opensoft/openPractice-code/actions/runs/47724271741/job/146318786583) · [Site routing fixture run](https://github.com/opensoft/openPractice-code/actions/runs/47724888570/job/146320739599)
+
+This completes T048 for the isolated registry. T049–T051 track the hosted upgrade, security review and release qualification. Live integration recovery remains with its respective integration owner.
+
 ## Standalone registry runtime and staff smoke
 
 Code `ae53a52795ea1207c1ebd5d57be698fdbf9c6ce2` passed T002 and T046 in an isolated synthetic bench. The runner checked Frappe 15.128.0, Python 3.11.18, Bench 5.31.1, the pinned MariaDB and Redis image digests, and the Flutter SDK commit. The fresh site installed and migrated with only Frappe and openPractice. No live downstream services were configured. [Runtime lock](https://github.com/opensoft/openPractice-code/blob/ae53a52795ea1207c1ebd5d57be698fdbf9c6ce2/deploy/registry/runtime-lock.yml) · [Passing run](https://github.com/opensoft/openPractice-code/actions/runs/47716890611/job/146295169284)
