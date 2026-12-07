@@ -88,6 +88,15 @@ Combined code `ea63ef0ba5290fe084f3f03a746cb6b7d179f4c7` includes the registry a
 
 The existing acceptance includes fresh installation and the registry migration with synthetic fixtures. T049 still requires the signup-to-registry rehearsal on the approved dedicated site, with the exact alpha.1 artifact and the running target image digest recorded.
 
+### Two-version PracticeLab source rehearsal
+
+Run `47759289568` upgraded a disposable Frappe 15.128.0 site from exact PracticeLab app source `606466c36947509fe1b96d357788ad969f83a2f3` to registry code `ac4536517637c4ebbee93ccaa931ca30371bb4f7`. The old application used the synthetic NPI route and onboarding methods with a controlled openHR result. It persisted the setup, its Company link and a completed synthetic T-13 result before the registry schema existed. [Pinned upgrade run](https://github.com/opensoft/openPractice-code/actions/runs/47759289568/job/146429731383)
+
+- The first migration kept the exact setup record and Company link, bound it to one registry practice, primary office and organization party, and preserved the full original T-13 result. The setup-only operator had no registry roster grant and was denied patient read authority.
+- The second migration kept the same registry identifiers, setup revision and staffing result. The same job passed 153 registry unit tests, 22 billing and X12 tests, Frappe database and HTTPS acceptance, and Chromium staff registration, booking, wrap-up and access boundaries.
+
+This is a disposable source upgrade. T045 still requires integration against the qualified alpha.1 artifact. T049 requires an approved dedicated site, the complete hosted signup and setup journey, a named registrar and the negative access checks on the running candidate. Record the approved source and target image digests and apply the [hosted audit preflight](security-review.md#hosted-upgrade-preflight).
+
 ## Registered patient through the Session Desk
 
 The pinned Frappe 15.128.0 bench passed the scoped scheduling test at code `146553e02a8731646abbf79be8591f8141eb1f8c`. The bench registered a synthetic patient in the primary office linked to a completed practice setup. It then used the same patient ID for an in-person and a telemedicine session at both the clinic and a registered assisted-living facility. [Code candidate](https://github.com/opensoft/openPractice-code/commit/146553e02a8731646abbf79be8591f8141eb1f8c) Â· [Pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47606986798/job/145947732002)
