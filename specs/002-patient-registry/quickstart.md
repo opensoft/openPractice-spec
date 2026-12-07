@@ -536,7 +536,17 @@ The test-first run stopped at the missing recovery module. The pinned run at cod
 - Replay reapplied the original signed removal, erased the restored patient-only rows and their audit values and keys, and verified the resulting chain at the trusted checkpoint. The dependent's guarantor relationship and separate account survived. An exact retry had no additional changes to apply.
 - The recovery clone refused HTTP access before and after replay. An injected migration failure left it quarantined through the successful retry, and a Frappe background job never reached its synthetic outbound action. The portable tests also reject a truncated signed anchor, a journal gap and a mismatched inventory, and verify rollback when integrity checks fail after the writes are staged.
 
-This covers the pre-delete, migration, quarantine and journal-verification portions of T047/T048. Pre-revocation backups and all applicable held effects still need an independently recorded and verified replay before a restore can leave quarantine. Hosted rehearsal is a release gate.
+This covers the pre-delete, migration, quarantine and journal-verification scenarios. The next rehearsal verifies a grant revocation and a held contact.
+
+## Quarantined replay of a grant revocation and delivery hold
+
+Code `e3b465e8ac199d9efb939c2eed6f3a79f00364d9` passed the pinned Frappe, MariaDB and Chromium suite. The runner took a fresh encrypted backup while a dedicated synthetic reader's office-scoped grant was active. The contact work was absent at the snapshot. After the snapshot the source recorded a named grant revocation, opened a held contact, and completed a separate patient removal. The journal omitted the reader's sign-in address and the raw contact reference. [Passing run](https://github.com/opensoft/openPractice-code/actions/runs/47719026927/job/146302038147)
+
+- Before replay, the restored authorization resolver still granted the reader the old scope. After replay, it denied that scope and preserved the other registrar's office access. The restored audit event identified the named approver and the head matched the independent checkpoint.
+- The held contact returned the original work reference without a destination. The patient-only removal and separately authorized guarantor account verified in the same restored database. An identical retry applied no additional events. HTTP and background jobs remained quarantined through the failed-migration rehearsal and retry.
+- The portable recovery suite also exercised reopening formerly reviewed work, refusing a reinstated approval on replay retry, and rolling back the grant update when the restored contact scope conflicted. The first Frappe run exposed an overlapping grant in the test identity. The passing fixture used a dedicated reader with one grant. [Initial Frappe run](https://github.com/opensoft/openPractice-code/actions/runs/47718420257/job/146300089677)
+
+This completes T047. T048 still requires recovery evidence for other applicable holds and a verified gate before normal access or downstream workers resume. The hosted rehearsal remains open.
 
 ## Standalone registry runtime and staff smoke
 
