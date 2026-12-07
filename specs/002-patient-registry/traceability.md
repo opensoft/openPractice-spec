@@ -93,4 +93,5 @@ The 76 cases below are the ratified acceptance inventory. Use the case ID to nam
 | FR-007, FR-012, SC-001, SC-004 | Visibly synthetic standalone install, migration and staff smoke without ERPNext, openHR or EHR installed | T004, T046 |
 | FR-013, SC-005 | Durable setup binding, explicit named registrar, one verified grant receipt and denied setup-only or cross-practice access on the disposable bench | T044, [T045 locked bench](quickstart.md#offline-registrar-provisioning-on-the-migrated-setup) |
 | FR-013, SC-005 | Upgrade of the exact qualified alpha.1 source, registration on the deployed alpha.2 candidate and preserved binding across migration replay | [T045 source reconciliation](quickstart.md#hosted-setup-readback-before-the-registry-upgrade), T049 |
+| FR-004, SC-004 | Synthetic registration and record changes with diagnostic checks in Chromium, Frappe and the bench proxy | [T050 standalone diagnostics](security-review.md#synthetic-diagnostics) |
 | SC-001–SC-005 | Security sign-off, all observed acceptance, lockstep pins and exact deployed revision | T050, T051 |
