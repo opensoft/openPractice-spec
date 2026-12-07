@@ -281,6 +281,16 @@ The pinned Frappe and Chromium suite passed at [code 0c91587](https://github.com
 
 This closes T015 alongside the standalone administrative-model and language-tag tests. This run uses a local synthetic roster and mock chart handoff. The registry-session handoff, Novitasphere upload and matching 999 and 277CA remain separately tracked.
 
+## Correlating 999 and 277CA with the frozen Colorado 837P
+
+The pinned Frappe and MariaDB suite on `af57953` used the registry-linked synthetic Meds Rx claim generated from mock openChart. It imported locally constructed X12 reports through the biller operation and verified the evidence rows and the frozen export digest. The combined branch exercised the new acknowledgment path alongside the registrar, session desk and browser regression suite. [Pinned CI](https://github.com/opensoft/openPractice-code/actions/runs/47752558590/job/146408522247)
+
+- The 999 matched the outbound functional group and its transaction control when present. The 277CA checked the original batch trace and the complete set of claim traces. Portable negative cases rejected mismatched controls, wrong partners, a 277 claim inquiry response, incomplete claim results, and simulator JSON. The 277CA classified transaction, provider and claim outcomes only at their recorded scopes.
+- A biller recorded a synthetic portal reference. Manual choices could no longer establish an acknowledgment, and the migration preserved earlier manual values as legacy entries. The biller imported the 999 before the 277CA. Replaying the same report returned the same result. A changed report for the same acknowledgment and an account missing the billing evidence role were refused.
+- The two restricted evidence records retained the exact report bytes, their separate SHA-256 digests, the original export digest, the portal reference and the named biller. The protected records denied the biller's ordinary document read permission.
+
+This proves the local correlation and evidence path. Hosted acceptance still needs the approved Colorado roster and submitter profile, the enrolled test upload, and the original Novitas 999 and 277CA from that transmission. The administrative session handoff to the billing case retains its own acceptance. [Novitas JH test instructions](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=15)
+
 ## US1 registry acceptance reconciliation
 
 The portable tests and pinned Frappe and Chromium run at [code 0c91587](https://github.com/opensoft/openPractice-code/commit/0c9158703147b003460b7b1b552129cccc2c8aa1) cover the remaining US1 implementation items. [Pinned acceptance run](https://github.com/opensoft/openPractice-code/actions/runs/47655039777/job/146099416510)
