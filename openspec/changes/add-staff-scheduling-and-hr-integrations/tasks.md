@@ -1020,7 +1020,7 @@ The on-demand run on the merged default branch passed on December 7, 2026. It ch
   - Record one RN callout. Verify the exact ten-minute shortage, the affected procedures, and exclusion of an available RN who lacks the qualification. Post an open shift and verify the posting alone leaves coverage pending.
   - Confirm an eligible float RN in openHR for 09:10 to 09:20. Read the revised roster through the adapter. Verify the planned gap closes and the as-designed roster shows the original two assignments.
   - Reconcile the original RN's full interval and the replacement's 09:12 arrival in openHR. Read back the approved attendance through the adapter. Verify as-built records the replacement's 09:12 to 09:20 interval and the variance report shows one qualified RN short from 09:10 to 09:12, or two RN-minutes.
-- [ ] T-27 Microsoft Partner package evaluation (Core $925/yr) as Shifts/Graph integration testbed tenant.
+- [x] T-27 Microsoft Partner package evaluation (Core $925/yr) as Shifts/Graph integration testbed tenant. [QA tenant evaluation](#t-27-teams-shifts-qa-tenant-evaluation)
 - [ ] T-28 Owner ratification (`owner-ratification.md`) after strict validation.
 
 ### T-26 validation evidence
@@ -1183,6 +1183,20 @@ card displayed a QA date of 2026-11-20 before and after reload.
 The smoke receipt contains the selected booking references and both results
 before and after reload. Its SHA-256 is
 `9b22221a6d73f78d76c99eea2428008704050d6d80296d25f7fed7a3ddc32345`. [Smoke receipt](evidence/staffing-qa-pr42-reload-2026-12-04.jsonl)
+
+### T-27 Teams Shifts QA tenant evaluation
+
+The existing Teams QA tenant supported the live T-13 run on the corrected image. The float's claim stayed pending before publication, the published assignment closed the planned gap, and the manager-approved 09:12 arrival left two RN-minutes short. Use this tenant for repeat acceptance while the licensed synthetic team and its consented app remain available. [Live T-13 evidence](#t-13-microsoft-teams-shifts-validation-evidence)
+
+Microsoft offers these options for a separate synthetic test environment as of December 7, 2026.
+
+| Option | Relevance to T-13 |
+| --- | --- |
+| Partner Launch Benefits | Microsoft's US list price is $350 per year. The offer lists five Teams Enterprise seats, which cover three synthetic RNs and a manager with one seat available. Confirm availability for the Partner Global account and the intended tenant. [Launch offer](https://learn.microsoft.com/en-us/partner-center/membership/partner-launch-benefits) |
+| Partner Success Core Benefits | Microsoft's US list price is $925 per year. The offer lists 15 Teams Enterprise seats. That capacity is useful for a larger QA roster. The tested three-RN scenario and its manager fit within the Launch seat count. [Core offer](https://learn.microsoft.com/en-us/partner-center/membership/partner-success-core-benefits) |
+| Microsoft 365 E5 developer sandbox | Eligible members can request a development tenant with 25 licenses for up to 90 days. Microsoft lists eligible Launch and Core recipients among the ways to qualify. Setup requires a valid billing account, and Microsoft lists the sandbox subscription at no charge. Confirm eligibility and expiry in the Developer Program dashboard and keep reusable synthetic fixtures outside the temporary tenant. [Developer Program eligibility](https://learn.microsoft.com/en-us/office/developer-program/microsoft-365-developer-program-faq#who-qualifies-for-a-microsoft-365-e5-developer-subscription) · [Sandbox setup and billing](https://learn.microsoft.com/en-us/office/developer-program/microsoft-365-developer-program-get-started) |
+
+Our current T-13 evidence supports keeping the existing QA setup. For any replacement tenant, use licensed member accounts and a synthetic team with Shifts enabled. Verify tenant and team scope and consent for the Graph reads and writes actually used. Graph v1.0 lists `Schedule.Read.All` for reading shifts and `Schedule.ReadWrite.All` for creating shifts. Repeat T-13 in the replacement tenant before accepting it. [Shifts licensing and access](https://learn.microsoft.com/en-us/microsoftteams/expand-teams-across-your-org/shifts/manage-the-shifts-app-for-your-organization-in-teams#licensing) · [Graph list shifts](https://learn.microsoft.com/en-us/graph/api/schedule-list-shifts?view=graph-rest-1.0) · [Graph create shift](https://learn.microsoft.com/en-us/graph/api/schedule-post-shifts?view=graph-rest-1.0)
 
 ## Seam and degraded operation
 
