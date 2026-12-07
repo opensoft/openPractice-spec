@@ -82,6 +82,12 @@ On December 7 UTC, all five PracticeLab app deployments were ready on image `sha
 
 The published PracticeLab Patch 1 records code `c6f1d49` and image `sha256:dfdcdb6b3785d3ea61abbbbe0189b38382a5bbf3307d4dfaa4b23e3bf8fe2e52`. The registry candidate includes the published Patch 1 source. It diverges from the live persistence branch after their common ancestor `d777162`. The readback proves the observed setup shape, and the exact alpha.1 source and dedicated upgrade rehearsal still need qualification. [Patch 1 release](https://github.com/opensoft/openPractice-code/releases/tag/practicelab-qa-2026.12.04-patch.1) · [Source comparison](https://github.com/opensoft/openPractice-code/compare/606466c36947509fe1b96d357788ad969f83a2f3...11f956a7bd1623454d4e4ff76072a1333ddb656d)
 
+### PracticeLab QA source reconciliation
+
+Combined code `ea63ef0ba5290fe084f3f03a746cb6b7d179f4c7` includes the registry and frozen Colorado claim candidate at `2738eb9` and the deployed PracticeLab source at `606466c`. The pinned Frappe and Chromium run passed 153 registry tests, 22 billing and X12 tests, synthetic staff registration and role reuse, protected session-desk access, and the mock openChart handoff to a frozen 837P with correlated synthetic reports. The PracticeLab run on that same merge passed scheduling regressions, saved procedures and staffing results, self-service setup, Keycloak access, and openHR Company creation, linking and retry. [Registry acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47757846879/job/146425179944) · [PracticeLab acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47757846837)
+
+The existing acceptance includes fresh installation and the registry migration with synthetic fixtures. T049 still requires the signup-to-registry rehearsal on the approved dedicated site, with the exact alpha.1 artifact and the running target image digest recorded.
+
 ## Registered patient through the Session Desk
 
 The pinned Frappe 15.128.0 bench passed the scoped scheduling test at code `146553e02a8731646abbf79be8591f8141eb1f8c`. The bench registered a synthetic patient in the primary office linked to a completed practice setup. It then used the same patient ID for an in-person and a telemedicine session at both the clinic and a registered assisted-living facility. [Code candidate](https://github.com/opensoft/openPractice-code/commit/146553e02a8731646abbf79be8591f8141eb1f8c) Â· [Pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47606986798/job/145947732002)
