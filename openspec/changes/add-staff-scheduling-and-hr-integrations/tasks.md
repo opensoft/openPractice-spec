@@ -1001,11 +1001,17 @@ contains the checks and matching native record IDs from the synthetic site.
 - [ ] T-22 Fork frappe/books -> opensoft/openBooks: preserve LICENSE/notices, add FORK.md, in-app source link (AGPL s13), license AGPL-3.0.
 - [ ] T-23 Name-collision and trademark check for openHR and openBooks before public use.
 - [ ] T-24 Scaffold companion apps openhr-ext and openbooks-ext (hooks/custom doctypes/fixtures) to keep forks thin.
-- [ ] T-25 Set up upstream-merge CI cadence tracking frappe/hrms monthly releases.
+- [x] T-25 Set up upstream-merge CI cadence tracking frappe/hrms monthly releases. [Upstream CI evidence](#t-25-openhr-upstream-release-check)
 
 ### T-21 openHR fork evidence
 
 OpenHR PR #1 merged `FORK.md` into `develop` at `08daeb9e1abd8d7ff8c0491ae0278743b4bc9ec9`. The record identifies Frappe HR as upstream, credits its contributors, links the inherited GPL-3.0 license, and points to the separate `openhr_ext` app. The fork and upstream `v15.64.3` tags both resolve to the T-26 test commit `0a54d2c7b8b6043e2705b6f557b6ed65260670dd`. The license file at both tags and on the fork's merged branch has the same Git blob ID, `a238a97b060d8bf487880f88de6114e795f9fba4`. [Merged fork record](https://github.com/opensoft/openHR/blob/08daeb9e1abd8d7ff8c0491ae0278743b4bc9ec9/FORK.md) · [openHR PR #1](https://github.com/opensoft/openHR/pull/1) · [T-26 validation](#t-26-validation-evidence)
+
+### T-25 openHR upstream release check
+
+OpenHR PR #3 merged the monthly release check into `develop` at `6481214335ac042b0036579fc03151847ac95dcc`. It compares the newest published stable Frappe HR v15 release with the fork's `version-15` branch and records both commits for a reviewed maintenance PR. The exact reviewed tree passed the release comparison, three Frappe HR unit-test shards, patch tests, SonarCloud and Codex review. The inherited CI helper installs the locked Studio frontend dependencies with lifecycle scripts disabled before the Lending build. [Workflow](https://github.com/opensoft/openHR/blob/6481214335ac042b0036579fc03151847ac95dcc/.github/workflows/track-version-15-upstream.yml) · [OpenHR PR #3](https://github.com/opensoft/openHR/pull/3) · [Unit-test run](https://github.com/opensoft/openHR/actions/runs/47913156841) · [Patch run](https://github.com/opensoft/openHR/actions/runs/47913156810)
+
+The on-demand run on the merged default branch passed on December 7, 2026. It checked fork commit `46b389047bb12fb9c86c1300c3d7bfd5f897f171` against upstream `v15.64.11` at `befd764cb6145432af47124164cce2ee0b71ff2a`. A future release goes through a maintenance PR and inherited CI, followed by companion-app and native T-26 qualification before adopting it for OpenPractice. [Merged-branch workflow run](https://github.com/opensoft/openHR/actions/runs/47916352856/job/146967199423) · [Fork maintenance process](https://github.com/opensoft/openHR/blob/6481214335ac042b0036579fc03151847ac95dcc/FORK.md#version-15-maintenance)
 
 ## Validation
 
