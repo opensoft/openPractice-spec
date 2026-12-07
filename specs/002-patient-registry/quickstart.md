@@ -87,6 +87,14 @@ The pinned Frappe 15.128.0 bench and Chromium browser passed at code `37321b1501
 
 This verifies the standalone Flutter scaffold and client checks for T005 and T014. The portable session cases exercise denied or expired responses and transport failure, and the browser checks protected data storage. Server-side idle expiry remains under T003 and T010. The exact hosted alpha.1 upgrade and separately granted registrar journey remain release gates.
 
+## Server-side idle-session expiry
+
+The test-first bench on code `f2a1a4d126aa6772c0cbf806f767c985ae62d77c` found that the unconfigured Frappe site used a 170-hour idle period. The pinned registry fixture now sets and reads back its 15-minute policy through Frappe System Settings. [Test-first bench](https://github.com/opensoft/openPractice-code/actions/runs/47732808792/job/146345836080)
+
+Code `269f4fc79f971c7ea098075b849ef0a4765dd59a` passed the pinned Frappe and Chromium suite. The acceptance test uses a one-minute window on the disposable site and restores the pinned value before the staff browser suite. It starts three named staff sessions and confirms they can read the same synthetic patient. Two sessions idle past the deadline. Frappe denies the protected read and write, returns no patient values and preserves the anchored audit sequence, patient revision and original value. The third session makes a registry read partway through and can still read after the original deadline. [Pinned Frappe and browser acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47734414196/job/146350984304)
+
+This verifies the standalone T010 implementation and the idle-expiry cases in T003 and T006. Hosted qualification still needs readback of the hosted site's own policy. The remaining transport, storage and alternate-entry checks retain their acceptance tasks.
+
 ## Administrative editing and dated record evidence
 
 The pinned Frappe bench and PracticeLab regression workflows passed at code `6d06ab86a308669bcd811be10707f4fc38a1dea5`. The pinned run passed 73 portable registry tests, the six Flutter tests, static analysis, and the release web build. [Pinned registry and browser](https://github.com/opensoft/openPractice-code/actions/runs/47610097564/job/145957566926) · [PracticeLab regressions](https://github.com/opensoft/openPractice-code/actions/runs/47610097219)
