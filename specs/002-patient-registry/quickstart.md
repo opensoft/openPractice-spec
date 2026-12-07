@@ -403,6 +403,14 @@ On code `c1a803d0f9e530fd4fb28f6b5b6c4a8c3bf25e2f`, the disposable Frappe 15.128
 
 The same corrected run passed all 153 registry and 22 billing and X12 unit tests, Chromium staff acceptance, and synthetic 999 and 277CA import for the released file. PracticeLab browser and scheduling regressions and Codex review passed on that code. The code is tracked in [PR #30](https://github.com/opensoft/openPractice-code/pull/30).
 
+### Reserved interchange controls are assigned at release
+
+In the previous implementation, the batch draft sequence shifted the first reserved number. The isolated regression confirmed that a valid first release failed with an exhausted-range error after another draft existed. [Regression on the previous implementation](https://github.com/opensoft/openPractice-code/actions/runs/47923194238/job/146991477535)
+
+The pinned Frappe run on `ba5bec9cd70fa584521b0dced5c24cf477c1918f` reserved one synthetic control number and prepared two approved billing cases. An earlier draft stayed pending while the other batch released at the configured number. A release attempt for the remaining case left it in draft with no restricted snapshot or export digest. Extending the range by one let that same draft release at the next number. The original 837P reconstructed byte for byte and retained its matching fixture 999 and 277CA. A separate 25-claim batch used the first number in a new range and kept the mixed acknowledgment result. [Fresh Frappe and Chromium](https://github.com/opensoft/openPractice-code/actions/runs/47923418460/job/146992291116)
+
+The isolated upgrade from rebuilt PracticeLab source `606466c36947509fe1b96d357788ad969f83a2f3` repeated the reserved-range, reconstruction and acknowledgment cases. PracticeLab smoke and Codex review passed. Code PR #53 merged the identical tested tree at `7e84537bf7cd53ed89b8d3b93dd722c87c298855`. [Isolated upgrade](https://github.com/opensoft/openPractice-code/actions/runs/47923489004/job/146992560042) · [PracticeLab smoke](https://github.com/opensoft/openPractice-code/actions/runs/47923454503) · [Code PR #53](https://github.com/opensoft/openPractice-code/pull/53)
+
 The enrolled Novitasphere upload and the original payer acknowledgments remain the external acceptance for Colorado.
 
 ## US1 registry acceptance reconciliation
