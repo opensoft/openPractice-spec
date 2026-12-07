@@ -18,4 +18,14 @@ The refreshed review at code `b7b541cdd72ae85eaeaa7f5a22e75b1dbd6c6d2a` repeated
 
 The independent suite passed again after checkout of the merged registry candidate `cb27357c01b5bbe5dc0aa53c124b9b9645d7ff71`. Five Python 3.10.22 calendar tests, pinned Flutter analysis and widget tests, and the Chromium fixture passed. Chromium exercised keyboard activation of the neutral calendar download, practice help and the configured HealthLinc fallback without forwarding credentials. [Exact candidate run](https://github.com/opensoft/openPractice-code/actions/runs/47891729818/job/146883487651)
 
+### Keyboard retry and download announcements
+
+A Chromium run on the previous candidate reproduced a failed keyboard retry after the calendar endpoint returned HTTP 503. Code PR #54 keeps the download control focusable while the request runs and retains the existing guard against duplicate requests.
+
+At a 320-pixel viewport the corrected browser fixture navigates with Tab and Enter. It observes the preparing, failure, and success text in the browser's polite live region. Pressing Enter while the first request is pending leaves one request in progress. Pressing Enter again after the failure saves one neutral `appointment.ics`. Tab then reaches the scheduling and billing phone actions and the configured HealthLinc link. [Code PR #54](https://github.com/opensoft/openPractice-code/pull/54) · [Status message guidance](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+
+The pinned CI run passed seven calendar tests on Python 3.10.22, Flutter analysis and widget tests, and Chromium on code `3f0e29406d4a76c75d2da1aba27c991f3125e104`. The screen-reader evidence here covers the browser's roles, focus, and live-region output. Integrated acceptance still calls for testing with assistive technology. [Portal CI](https://github.com/opensoft/openPractice-code/actions/runs/47930593965/job/147017642447)
+
+Code PR #54 merged the identical tested tree into the registry candidate at `00912a3cee413626426757877d0ce92392f7dc3f`. The scheduling regression and disposable PracticeLab browser checks passed on the reviewed tree. [PracticeLab CI](https://github.com/opensoft/openPractice-code/actions/runs/47930593938)
+
 The hosted acceptance must run the real appointment authorization and the configured HealthLinc domain with and without the installed app. Use the [CI workflow](https://github.com/opensoft/openPractice-code/blob/dd5c3b55b7d25d5b4df66cc7ccf654d218872aef/.github/workflows/portal-visit-tools.yml) to rerun the synthetic checks.
