@@ -5,7 +5,7 @@ This register tracks security risks introduced by the openPractice features it l
 ## Feature 1 · Patient Registry
 
 - **Assessment** · Planning stage, 2026-11-29
-- **Context** · Feature 1 handles administrative and protected patient data. Alpha.2 targets synthetic QA with live registry integrations disabled. The hosted acceptance run uses a practice created through the alpha.1 setup workflow. See the [registry specification](../specs/002-patient-registry/spec.md) and [security review](../specs/002-patient-registry/security-review.md).
+- **Context** · Feature 1 handles administrative and protected patient data. Alpha.2 targets synthetic QA with live registry integrations disabled. The hosted acceptance run uses a practice created through the alpha.1 setup workflow. See the [registry specification](../specs/002-patient-registry/spec.md) and [security review](../specs/002-patient-registry/security-review.md). The [exact-candidate evidence](../specs/002-patient-registry/security-review.md#t050-evidence-on-the-merged-registry-candidate) traces the disposable Frappe results for R-PR-01 through R-PR-08 to code `fdbc592`.
 
 | ID | Exposure and impact | Priority | Control owner | Planned mitigation and closure evidence | Status |
 |---|---|---|---|---|---|
