@@ -1,0 +1,22 @@
+# Specification Quality Checklist — MVP Patient Portal
+
+**Created** 2026-12-07
+**Feature** [Specification](../spec.md)
+
+## Content and traceability
+
+- [x] The single feature covers all eight ratified requirements and links to their original text.
+- [x] User stories distinguish staff invitation, verified patient access, scheduling, billing, guest links and HealthLinc navigation.
+- [x] Requirements and success criteria describe observable outcomes and preserve the limits on proxy, clinical, bulk invitation and open signup scope.
+- [x] Acceptance criteria cover ordinary and failure paths, including shared channels, revocation, booking races, verified payment confirmation, direct document access, and signed-out links.
+- [x] Dependencies, unavailable states and practice assistance are recorded.
+
+## Planning and acceptance
+
+- [x] Feature specification and source trace complete for OpenSpec handoff 2.1.
+- [ ] Accept owning invitation/identity and scheduling/billing/guest interfaces with exact revisions for tasks 1.1 and 1.2.
+- [ ] Complete Constitution Check and reviewed security design for task 2.2, with synthetic evidence.
+- [ ] Verify running staff, patient, and signed-out guest journeys for tasks 3.1 through 3.3.
+- [ ] Verify accepted revisions and assembly pins for task 3.4.
+
+See the [plan](../plan.md), [dependency evidence](../research.md), and [OpenSpec checklist](../../../openspec/changes/add-mvp-patient-portal/tasks.md).
