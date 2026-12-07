@@ -1178,6 +1178,22 @@ The smoke receipt contains the selected booking references and both results
 before and after reload. Its SHA-256 is
 `9b22221a6d73f78d76c99eea2428008704050d6d80296d25f7fed7a3ddc32345`. [Smoke receipt](evidence/staffing-qa-pr42-reload-2026-12-04.jsonl)
 
+### Hosted Staffing QA reload after assembly PR #44
+
+**Passed on 2026-12-04.** The hosted Staffing QA script matched code pin
+`c6f1d49` after line-ending normalization. A normal reload in the same
+signed-in tab preserved the December 3, 2026 booking date and both 09:10
+Mountain time selections at the Denver Demo clinic, `8bb22788` and `7945a036`.
+[Assembly PR #44](https://github.com/opensoft/openPractice/pull/44) · [Staffing QA](https://openpractice.opensoft.dev/staffing-qa)
+
+The saved openHR T-26 and Teams Shifts T-13 cards both showed **Passed** for
+those bookings before and after reload. Each card showed the approved 09:12
+arrival leaving two RN-minutes short from 09:10 to 09:12. The T-13 card
+displayed the November 20, 2026 Teams QA date before and after reload.
+
+The smoke receipt records the selections and saved results before and after
+reload. Its SHA-256 is `949d6182ddc22a00cb09764f67cba77e8b9368bcde497b3b366ae3dbfd6bf49a`. [Smoke receipt](evidence/staffing-qa-pr44-reload-2026-12-04.jsonl)
+
 ## Seam and degraded operation
 
 - [ ] T-29 Define staff reference cache schema (worker id, role, skill level, certifications with expiry, home clinic) and snapshot policy: rolling 28 days roster, 90 days approved leave.
