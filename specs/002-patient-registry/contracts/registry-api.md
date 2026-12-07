@@ -317,7 +317,7 @@ Additive response fields within v1 are safe for clients to ignore. Introduce a n
 
 ## PracticeLab Session Desk calls
 
-PracticeLab uses the versioned staff transport for registry-linked appointments. The named actor must hold a current `session.schedule` grant for the requested practice and office. A location must be active in the facility directory and registered for that office. A new appointment requires an active registry patient in the same practice and office. The server stores the patient's opaque registry ID on the appointment.
+PracticeLab uses the versioned staff transport for registry-linked appointments. The named actor must hold a current `session.schedule` grant for the requested practice and office. A completed practice setup with a connected Company registers its active primary office as a clinic with a stable scheduling ID. Its display label comes from the saved setup. Other locations require an active facility-directory entry registered to that office. A new appointment requires an active registry patient in the same practice and office. The server stores the patient's opaque registry ID on the appointment.
 
 All three calls include `practice_id` and `office_id` in the request body.
 

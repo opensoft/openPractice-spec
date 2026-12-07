@@ -105,7 +105,9 @@ Each session progressed through scheduled, available, ready, started, ended and 
 
 The test covered setup-only and desk-only accounts, a named scheduler operating under a different practice and office, a foreign practice patient, and a facility without a registration for the selected office. Native resource access and the legacy Session Desk could not expose or change the scoped appointment. The response carries the opaque registry reference while patient identity details remain behind the registry read API.
 
-This is disposable Frappe HTTP evidence. The staff-facing browser evidence is recorded below.
+The pinned Frappe and Chromium run at `c06913eb9c7b369074c24ca5ba66c2221e53cb3a` verified booking from a completed setup without a separate clinic fixture. The regression tests first reproduced the missing registration for new and previously bound setups. The backfill kept one stable clinic ID on replay, and a newly completed setup received its own clinic. The clinic used the saved office label and stayed out of the legacy facility directory. A separately granted scheduler booked the clinic and an explicitly registered ALF in both modes and read back the same location and appointment after retries and reload. A scheduler from another practice could neither list nor book the clinic. In Chromium, the registrar selected the primary office and booked an in-person appointment after completing the ALF telemedicine flow. [Pinned bench and browser run](https://github.com/opensoft/openPractice-code/actions/runs/47766636335/job/146453209824) · [PracticeLab smoke](https://github.com/opensoft/openPractice-code/actions/runs/47766645675)
+
+The bench used a disposable site. Hosted upgrade acceptance remains under T049.
 
 ## Staff registry browser and Session Desk evidence
 
