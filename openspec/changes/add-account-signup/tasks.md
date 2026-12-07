@@ -89,6 +89,10 @@ On 2026-12-02, an isolated Frappe site ran the immutable image built from code `
 
 Saving the practice registered its synthetic domain. A different address on that domain was sent to the configured Keycloak authorization endpoint. The verified setup account received a fresh link and returned to its saved practice. [Candidate code](https://github.com/opensoft/openPractice-code/commit/8c52a76cb2df915d3c6b6602e88476334f15cea0)
 
+#### Verification link issued before domain association
+
+On December 7, 2026, the isolated Frappe, Mailpit and Keycloak run on test revision `713d4859b8240f3ee08bf1e6892c69f2bd781602` issued a verification email while a synthetic practice domain was unassociated. After the first prospect created the practice, confirming the earlier unused link left its recipient signed out. Entering the same work email initiated Keycloak without sending another verification email. The verified Keycloak identity could request access, and the protected setup endpoint denied the request. An administrator confirmed that the recipient had neither a local account nor a practice access record. The original administrator could still reopen their saved practice. [Exact disposable acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47940689986/job/147053119713) · [Test change](https://github.com/opensoft/openPractice-code/pull/56)
+
 The GitHub browser suite also passed its Keycloak signup step with the same runtime source. It exercised existing sign-in with the saved practice, the original invitation route, and the new email-link flow. [Browser CI](https://github.com/opensoft/openPractice-code/actions/runs/46998324150)
 
 ### Hosted domain-first acceptance
