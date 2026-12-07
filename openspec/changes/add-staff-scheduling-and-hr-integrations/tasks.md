@@ -1034,6 +1034,10 @@ OpenHR PR #1 merged `FORK.md` into `develop` at `08daeb9e1abd8d7ff8c0491ae027874
 | HR Manager submitted the roster revision | The adapter read back the confirmed float and the planned gap closed. The published roster retained both original assignments. |
 | HR Manager approved the float's 09:12 arrival | The adapter read back the approved 09:12 to 09:20 interval. One qualified RN was short from 09:10 to 09:12, totaling two RN-minutes. |
 
+#### Native openHR company-isolation regression
+
+Both native T-26 cases passed on December 7 in the disposable PracticeLab CI site with openHR `0a54d2c`, the companion app and code `e99d35a`. The two synthetic companies shared the native shift location, shift type and work date. Company B's two submitted procedure-qualified RN shifts and 20 approved RN-minutes from 09:10 to 09:20 left Company A's request pending with the same ten RN-minute planned gap. Company A's own float confirmation closed that gap while preserving the published roster. Approved arrival at 09:12 left two RN-minutes short from 09:10 to 09:12. The regular native case also passed its attendance withdrawal and correction checks. [Pinned openHR CI](https://github.com/opensoft/openPractice-code/actions/runs/47811257284/job/146601919807) · [Candidate code PR #39](https://github.com/opensoft/openPractice-code/pull/39)
+
 #### Denver Session Desk and native openHR callout
 
 **Passed on 2026-12-03.** An isolated Session Desk site mapped one synthetic
