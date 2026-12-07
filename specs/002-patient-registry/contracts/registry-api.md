@@ -328,3 +328,9 @@ All three calls include `practice_id` and `office_id` in the request body.
 | `advance_session` | `appointment_id`, current `stage`, and `chart_complete: true` when wrapping up | The same appointment in the next stage. An out-of-date stage gets `session_conflict`. Missing chart confirmation at wrap-up gets `chart_confirmation_required`. |
 
 Responses contain the opaque patient and appointment IDs and scheduling details. Authorized staff use `read_patient` for protected demographics. `ready_for_billing` becomes true only at wrap-up. Listing, booking and advancing go through the registry audit boundary. Wrong-practice grants receive `permission_denied`, while an out-of-scope appointment or location receives `not_found`.
+
+### PracticeLab flu test billing handoff
+
+`prepare_mock_billing` accepts `practice_id`, `office_id` and `appointment_id`. The caller needs the office scheduling and patient-read grants and the OpenPractice Test Biller role. This path runs on a PracticeLab Novitas test site with an approved-synthetic roster configuration. It requires a wrapped in-person appointment and exactly one configured synthetic subscriber link for its patient.
+
+The server resolves the booking and subscriber under the practice lock. The mock openChart encounter uses the saved booking identity and service date. It supplies one signed synthetic flu diagnosis to the new draft. The draft has one example G0008 line. A biller verifies coverage and selects the approved place of service before submission. The operation returns the opaque `billing_case_id`; retrying the same handoff returns that case. The registry audit records the named actor, booking and case. Authorized session-list responses expose the draft reference and the prepare action for the eligible session. The release and acknowledgment stages use the separate frozen submission and restricted evidence.

@@ -279,7 +279,7 @@ The pinned Frappe and Chromium suite passed at [code 0c91587](https://github.com
 - The frozen 837P included the registry administrative sex code F in the subscriber demographic segment. Both self-reported markers remained available in the staff record and were absent from the redacted billing record, protected snapshot and 837P.
 - Reconstruction returned the same file after changing the live registry value and removing the synthetic binding. The reconstructed file matched the original SHA-256 digest.
 
-This closes T015 alongside the standalone administrative-model and language-tag tests. This run uses a local synthetic roster and mock chart handoff. The registry-session handoff, Novitasphere upload and matching 999 and 277CA remain separately tracked.
+This closes T015 alongside the standalone administrative-model and language-tag tests. This run uses a local synthetic roster and mock chart handoff. The registry-session handoff and local acknowledgment results follow below. The live Novitasphere upload and payer acknowledgments remain separately tracked.
 
 ## Correlating 999 and 277CA with the frozen Colorado 837P
 
@@ -289,7 +289,15 @@ The pinned Frappe and MariaDB suite on `af57953` used the registry-linked synthe
 - A biller recorded a synthetic portal reference. Manual choices could no longer establish an acknowledgment, and the migration preserved earlier manual values as legacy entries. The biller imported the 999 before the 277CA. Replaying the same report returned the same result. A changed report for the same acknowledgment and an account missing the billing evidence role were refused.
 - The two restricted evidence records retained the exact report bytes, their separate SHA-256 digests, the original export digest, the portal reference and the named biller. The protected records denied the biller's ordinary document read permission.
 
-This proves the local correlation and evidence path. Hosted acceptance still needs the approved Colorado roster and submitter profile, the enrolled test upload, and the original Novitas 999 and 277CA from that transmission. The administrative session handoff to the billing case retains its own acceptance. [Novitas JH test instructions](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=15)
+This proves the local correlation and evidence path. Hosted acceptance still needs the approved Colorado roster and submitter profile, the enrolled test upload, and the original Novitas 999 and 277CA from that transmission. The integrated session handoff evidence follows below. [Novitas JH test instructions](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=15)
+
+## Wrapped registry session to frozen Colorado submission
+
+Code `2738eb9` passed the pinned Frappe, MariaDB and Chromium suite using the synthetic Meds Rx flu case. A named staff member with scheduling and billing access booked an in-person ALF session for a linked registry patient. The API held the handoff before wrap-up. After chart completion, the biller prepared one draft and an identical retry returned the same case. Session readback exposed that case only to eligible staff. The foreign biller and scheduler without the billing role were denied. [Pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47755262231/job/146417045435)
+
+The saved appointment supplied the service date and synthetic subscriber link. The mock openChart facts supplied Z23, and the draft proposed one G0008 line for staff review. Coverage and place of service were completed explicitly before the biller released the case. The bench preserved the frozen payload after a registry edit and imported matching synthetic 999 and 277CA reports against the recorded export digest. The Flutter widget test exercised **Prepare flu test claim** and opening the saved case. [Registry API](contracts/registry-api.md#practicelab-flu-test-billing-handoff)
+
+The enrolled Novitasphere upload and the original payer acknowledgments remain the external acceptance for Colorado.
 
 ## US1 registry acceptance reconciliation
 
