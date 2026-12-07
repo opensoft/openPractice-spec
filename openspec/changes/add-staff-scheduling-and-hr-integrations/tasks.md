@@ -4,26 +4,26 @@
 
 - [x] T-01 Author the `openpractice-staff-schedule-provider/1.0` contract and canonical schema in `contracts/` for workers and skills, leave, roster revisions, approved attendance, clock events and open shifts.
 - [x] T-02 Define conformance test suite with synthetic fixtures every adapter must pass.
-- [ ] T-03 Specify revision tracking for the published baseline and confirmed revised assignments. Define the readback for HR-approved worked intervals and unresolved attendance.
+- [x] T-03 Specify revision tracking for the published baseline and confirmed revised assignments. Define the readback for HR-approved worked intervals and unresolved attendance. [MVP acceptance evidence](#mvp-contract-demand-variance-and-openhr-evidence)
 
 The [provider contract and schema](../../../contracts/staff-schedule-provider/1.0/README.md) define the canonical workforce messages. The shared Python suite checks each feed's schema with synthetic examples. The T-26 loopback case uses the same conformance harness as the native openHR case.
 
 ## Coverage engine
 
 - [ ] T-04 Model visit-type resource requirements (duration per role, skill mix, equipment usage windows, room turnover, upfront work).
-- [ ] T-05 Compute precise overlaps from the visit calendar's staff requirement windows (AP-10). Preserve peak simultaneous staffing and staff-minutes in the 30-minute views.
+- [x] T-05 Compute precise overlaps from the visit calendar's staff requirement windows (AP-10). Preserve peak simultaneous staffing and staff-minutes in the 30-minute views. [MVP acceptance evidence](#mvp-contract-demand-variance-and-openhr-evidence)
 - [ ] T-06 Define baseline + flexible-reserve staffing model (float pool, per-diem tiers).
 
 ## Variance and gap resolution
 
-- [ ] T-07 Implement three-state roster comparison and deficit emission (role, skill, interval, minutes).
+- [x] T-07 Implement three-state roster comparison and deficit emission (role, skill, interval, minutes). [MVP acceptance evidence](#mvp-contract-demand-variance-and-openhr-evidence)
 - [ ] T-08 Implement resolution ladder: float -> open-shift cascade via postOpenShift -> overtime -> appointment triage (tiered sign-off required for triage).
-- [ ] T-09 Skill-aware backfill validation against certifications with expiration blocking.
+- [x] T-09 Skill-aware backfill validation against certifications with expiration blocking. [MVP acceptance evidence](#mvp-contract-demand-variance-and-openhr-evidence)
 - [ ] T-10 Variance analytics: hours variance %, recurring-gap detection, forecast accuracy feedback.
 
 ## Adapters
 
-- [ ] T-11 openHR (Frappe HRMS REST) adapter - reference implementation for MVP.
+- [x] T-11 openHR (Frappe HRMS REST) adapter - reference implementation for MVP. [MVP acceptance evidence](#mvp-contract-demand-variance-and-openhr-evidence)
 - [x] T-12 QuickBooks Time API adapter (share auth/plumbing design with LedgerLinc).
 - [x] T-13 Microsoft Graph Shifts adapter and live QA acceptance (Schedule.Read.All / Schedule.ReadWrite.All, draft and shared shift mapping, and copied shifts without a user ID). [Validation evidence](#t-13-microsoft-teams-shifts-validation-evidence)
 - [x] T-14 Gusto approved-attendance adapter, local conformance, MedxMSO multi-EIN handling, and live demo validation. [Validation evidence](#t-14-gusto-validation-evidence)
@@ -33,6 +33,28 @@ The [provider contract and schema](../../../contracts/staff-schedule-provider/1.
 - [x] T-18 BambooHR scheduling and approved attendance adapter and local conformance. [Validation evidence](#t-18-bamboohr-validation-evidence)
 - [x] T-19 Odoo Community HR attendance adapter, local conformance, and live QA validation. [Validation evidence](#t-19-odoo-community-hr-validation-evidence)
 - [x] T-20 TimeTrex Community roster readback, approved attendance adapter, local conformance, and live QA validation. [Validation evidence](#t-20-timetrex-community-validation-evidence)
+
+### MVP contract, demand, variance and openHR evidence
+
+Sixteen portable tests passed against code `ac4536517637c4ebbee93ccaa931ca30371bb4f7` and the provider schema at spec `de65b804297fc5875ca016a2aceab789e47a0412`. These checks used synthetic bookings and a loopback Frappe REST fixture. The native openHR and hosted T-26 results are already recorded below at their own tested revisions. [Provider schema](../../../contracts/staff-schedule-provider/1.0/schema.json) · [PracticeLab regression CI on the same staffing source](https://github.com/opensoft/openPractice-code/actions/runs/47757846837/job/146425185657)
+
+| Task | Acceptance evidence |
+| --- | --- |
+| T-03 | The canonical staffing contract defines one frozen published snapshot, ordered confirmed revisions, and reconciliation scoped to the current roster. Shared conformance verifies stable history and distinguishes approved worked intervals from unresolved attendance and raw clock events. [Provider contract](../../../contracts/staff-schedule-provider/1.0/README.md#rules-across-messages) · [Conformance code](https://github.com/opensoft/openPractice-code/blob/ac4536517637c4ebbee93ccaa931ca30371bb4f7/src/open_practice/tests/staff_provider_conformance.py#L67) |
+| T-05 | The demand tests retain the exact 09:10–09:20 overlap, with two simultaneous qualified RNs and 20 RN-minutes in the 09:00–09:30 reporting bucket. They also verify previsit and adjacent windows, report clipping, and separation by site, role and skill. The saved-booking test runs demand from the actual synthetic booking pair. [Demand tests](https://github.com/opensoft/openPractice-code/blob/ac4536517637c4ebbee93ccaa931ca30371bb4f7/src/open_practice/tests/test_staffing_demand.py#L32) · [Saved-booking tests](https://github.com/opensoft/openPractice-code/blob/ac4536517637c4ebbee93ccaa931ca30371bb4f7/src/open_practice/tests/test_staffing_qa_bookings.py) |
+| T-07 | The callout leaves the published roster intact and identifies both affected procedures and one qualified RN short from 09:10 to 09:20. A confirmed float clears the planned gap. Approved arrival at 09:12 gives two RN-minutes of actual shortfall. Reconciliation refuses a stale roster reference and retains unresolved exceptions. [Variance tests](https://github.com/opensoft/openPractice-code/blob/ac4536517637c4ebbee93ccaa931ca30371bb4f7/src/open_practice/tests/test_staffing_variance.py#L54) · [Native and hosted T-26](#t-26-validation-evidence) |
+| T-09 | Backfill ranking rejects the wrong qualification, another site, insufficient availability, a conflicting roster assignment, and a matching certification that expires within the requested interval. The live T-26 record also shows the unqualified RN excluded. [Backfill tests](https://github.com/opensoft/openPractice-code/blob/ac4536517637c4ebbee93ccaa931ca30371bb4f7/src/open_practice/tests/test_staffing_variance.py#L90) · [T-26 run](evidence/t-26-denver-session-desk-openhr-live-2026-12-03.jsonl) |
+| T-11 | The MVP REST adapter posts a pending request and reads native openHR roster confirmation and approved attendance. The loopback suite confirms the same conformance and reports interrupted reads as provider unavailable. Live T-26 verifies the submitted Shift Assignment, approved Attendance, and their effect on the frozen baseline, planned coverage and actual shortfall. [Adapter tests](https://github.com/opensoft/openPractice-code/blob/ac4536517637c4ebbee93ccaa931ca30371bb4f7/src/open_practice/tests/test_openhr_adapter.py#L201) · [Native and hosted T-26](#t-26-validation-evidence) |
+
+The complete visit-type resource model, reserve model, resolution ladder, variance analytics, provider-outage workflows and owner ratification have their own open tasks. Live QuickBooks Time v1, ADP and BambooHR acceptance still require their tenant evidence.
+
+### T-05 demand during an openHR outage
+
+The disposable PracticeLab run at code `013fe5ca65b780883db8baa13c703ef1468e291b` configured an openHR fixture, saved two procedures, and read confirmed coverage. When the configured roster endpoint returned HTTP 503, openPractice kept the same saved bookings and demand of two procedure-qualified RNs from 09:10 to 09:20 and 20 RN-minutes in the 30-minute view. The browser showed roster coverage as unavailable and saved another appointment. After the provider recovered, the browser and API read confirmed coverage again. [PracticeLab acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47791817977/job/146535662128) · [Outage test PR](https://github.com/opensoft/openPractice-code/pull/33)
+
+The draft registry candidate repeated these checks after merge at `a30d70505f02efdc894299f84804e1f576b924be`. [Post-merge PracticeLab acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47792944357/job/146539492639)
+
+The [degraded operation tasks](#seam-and-degraded-operation) track cache freshness, queued writes, provisional attendance and reconnect reconciliation.
 
 ### T-12 QuickBooks Time validation evidence
 
@@ -975,11 +997,15 @@ contains the checks and matching native record IDs from the synthetic site.
 
 ## Companion forks
 
-- [ ] T-21 Fork frappe/hrms -> opensoft/openHR: preserve LICENSE/notices, add FORK.md, license GPL-3.0.
+- [x] T-21 Fork frappe/hrms -> opensoft/openHR: preserve LICENSE/notices, add FORK.md, license GPL-3.0. [Fork evidence](#t-21-openhr-fork-evidence)
 - [ ] T-22 Fork frappe/books -> opensoft/openBooks: preserve LICENSE/notices, add FORK.md, in-app source link (AGPL s13), license AGPL-3.0.
 - [ ] T-23 Name-collision and trademark check for openHR and openBooks before public use.
 - [ ] T-24 Scaffold companion apps openhr-ext and openbooks-ext (hooks/custom doctypes/fixtures) to keep forks thin.
 - [ ] T-25 Set up upstream-merge CI cadence tracking frappe/hrms monthly releases.
+
+### T-21 openHR fork evidence
+
+OpenHR PR #1 merged `FORK.md` into `develop` at `08daeb9e1abd8d7ff8c0491ae0278743b4bc9ec9`. The record identifies Frappe HR as upstream, credits its contributors, links the inherited GPL-3.0 license, and points to the separate `openhr_ext` app. The fork and upstream `v15.64.3` tags both resolve to the T-26 test commit `0a54d2c7b8b6043e2705b6f557b6ed65260670dd`. The license file at both tags and on the fork's merged branch has the same Git blob ID, `a238a97b060d8bf487880f88de6114e795f9fba4`. [Merged fork record](https://github.com/opensoft/openHR/blob/08daeb9e1abd8d7ff8c0491ae0278743b4bc9ec9/FORK.md) · [openHR PR #1](https://github.com/opensoft/openHR/pull/1) · [T-26 validation](#t-26-validation-evidence)
 
 ## Validation
 
