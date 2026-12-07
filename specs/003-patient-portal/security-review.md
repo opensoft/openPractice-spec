@@ -14,4 +14,6 @@ The review scope is the calendar renderer, practice-contact controls and HealthL
 
 The independent browser and unit checks passed on code `dd5c3b5`. Integrated authorizations, the production portal route and the configured HealthLinc domain still need the owning security review. [Exact CI run](https://github.com/opensoft/openPractice-code/actions/runs/47772439107/job/146471774840)
 
-Record the implementation reviewer and their disposition before merging the independent controls. T008 and integrated acceptance remain open until the related workflows and release evidence have been reviewed. [Portal tasks](tasks.md)
+Codex reviewed the independent controls on December 7 at `b7b541cdd72ae85eaeaa7f5a22e75b1dbd6c6d2a` with no unresolved findings. The Python 3.10 import concern was corrected with `timezone.utc`. The two Dart findings described doubled escapes. The checked-in patterns already match the intended characters, and the focused widget tests verified formatted phone dialing, a valid HTTPS fallback and unsafe URL refusal. Chromium verified the exact fallback without sending a referrer, cookies or authorization. [Codex review](https://github.com/opensoft/openPractice-code/pull/32#issuecomment-7478463413) · [Exact CI run](https://github.com/opensoft/openPractice-code/actions/runs/47795646163/job/146548617757)
+
+T008 and integrated acceptance remain open for the owning workflows, security design and release evidence. [Portal tasks](tasks.md)
