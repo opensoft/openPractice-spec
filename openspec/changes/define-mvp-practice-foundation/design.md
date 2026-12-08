@@ -144,14 +144,14 @@ Hard delete (PR-12, PR-13) applies only to a record created in error with no lin
 
 ### 4. The patient-link contract: `openpractice-ehr-patient-link/1.0`
 
-The canonical schema is `contracts/openpractice-ehr-patient-link-1.0.schema.json`, SHA-256 `76f465e144893000de4bd2240adb9f547899e2e8100315f698c3cc6cb885b802`. Transport is versioned REST over TLS between integration identities scoped by subject, tenant, purpose and role. The snapshot is compatible with FHIR R4 Patient.
+The canonical schema is `contracts/openpractice-ehr-patient-link-1.0.schema.json`, SHA-256 `82d87592de7101a5aa0ac4a4c926a4c5ebced906f48508ca4961685905f600a3`. Transport is versioned REST over TLS between integration identities scoped by subject, tenant, purpose and role. The snapshot is compatible with FHIR R4 Patient.
 
 | Message | Direction | Purpose |
 |---|---|---|
 | `link.request` | openPractice → EHR | Mode `create_new` or `link_existing`, with snapshot and version. Mints the `link_id`. |
 | `link.result` | EHR → openPractice | `linked`, `identity_review` or `refused`, with a coded reason |
 | `demographics.updated` | openPractice → EHR | Full snapshot, `demographic_version`, changed fields, coded provenance |
-| `demographics.ack` | EHR → openPractice | `applied`, `duplicate` (same message, or same version with identical content), `stale`, `rejected` (content conflict, unsupported MAJOR, or revoked, superseded or unknown link) or `identity_review` |
+| `demographics.ack` | EHR → openPractice | `applied`, `duplicate` (same message, or same version with an identical snapshot), `stale`, `rejected` (snapshot conflict, EB-03/EB-10 admission or validation failure, or revoked, superseded or unknown link) or `identity_review` |
 | `demographics.hold_rejected` | EHR → openPractice | A held date-of-birth change was rejected. Lists the held versions. |
 | `demographics.correction_requested` | EHR → openPractice | A proposed change to legal name or date of birth, from EHR staff or intake (ruling 17) |
 | `correction.ack` | openPractice → EHR | `received` or `rejected` |
@@ -163,8 +163,8 @@ The canonical schema is `contracts/openpractice-ehr-patient-link-1.0.schema.json
 **Single resolver** (EB-05). The side that raised a review resolves it. Revocation wins over any confirmation. Case 2 (two active `openpractice` links on one EHR patient) can never resolve as `confirmed`, and neither can its mirror, which openPractice raises when an EHR reference returned to it is already linked to a different openPractice patient.
 
 **Date-of-birth hold** (EB-08 and openChart PL-08). The hold is a link-level suspension. The EHR compares each incoming snapshot's date of birth with its currently applied value, so a later full snapshot cannot bypass the hold. While a hold is open, every later version is held too, and openPractice suspends delivery on that link.
-- **Confirm:** the EHR applies the latest held snapshot.
-- **Reject:** the EHR sends `demographics.hold_rejected`. Delivery stays suspended until openPractice staff correct the date of birth or re-assert it. This cannot deadlock, because confirming applies the latest held snapshot and rejecting needs a human act on one side to resume.
+- **Confirm:** the current resolver confirms the matching open review for a nonterminal link. The EHR applies only the snapshot the reviewer actually compared and reports its `applied_version`. A later publication follows normal checks.
+- **Reject:** the EHR sends `demographics.hold_rejected`. Delivery stays suspended until openPractice staff correct the date of birth or re-assert it. A rejection needs the authorized correction or re-assertion to resume. A replay or a confirmation for a terminal link does not resume delivery or publish a snapshot.
 
 **Deterministic "agree"** (openChart PL-05). The structured legal name is projected to a single string: given names, then family name, then suffix, joined by single spaces. That string and `OC Patient.patient_name` are each normalized (Unicode NFKC, case-folded, trimmed, internal whitespace collapsed) and compared. Dates of birth must be equal. An empty `OC Patient.date_of_birth` sends the request to identity review.
 
@@ -172,12 +172,12 @@ The canonical schema is `contracts/openpractice-ehr-patient-link-1.0.schema.json
 
 ### 5. The clinical-facts contract: `openpractice-ehr-clinical-facts/1.0`
 
-The canonical schema is `contracts/openpractice-ehr-clinical-facts-1.0.schema.json`, SHA-256 `6b2071fe61693d144aa91f4fc68e51d0cd7563d66b5cd2086f281a959f7e69ec`. The contract has three parts:
+The canonical schema is `contracts/openpractice-ehr-clinical-facts-1.0.schema.json`, SHA-256 `9ae9648bd803f3bae6ee04fc0123409b741b8466a9a013f19d4dd91def07900d` (it was `6b2071fe61693d144aa91f4fc68e51d0cd7563d66b5cd2086f281a959f7e69ec` before the follow-up of 2026-11-15). The contract has three parts:
 - pointer-only notifications;
 - a `capability.result` stating whether the EHR supports billable facts;
 - `facts.result` reads limited to the billing subset.
 
-Codings carry a system and a code only, never descriptor text (FD-11). openChart has no clinician encounters yet. Until it does, it reports `billable_facts_supported: false`, and linked patients' charges are entered manually (EB-17, ruling 21).
+Codings carry a system and a code only, never descriptor text (FD-11). Only `confirmed` encounter diagnoses are published (ruling 87). The single retraction message, `clinical_fact.entered_in_error`, carries a `retraction_reason` (ruling 89): `entered_in_error` for one Condition or Procedure itself entered in error while its encounter stays published, and `withdrawn` for every other retraction, including every encounter-level one, so no code reveals a restricted act (EB-15). A retraction of a fact published under a link that has since ended is still delivered and accepted, as pointers only (ruling 88). openChart has no clinician encounters yet. Until it does, it reports `billable_facts_supported: false`, and linked patients' charges are entered manually (EB-17, ruling 21).
 
 **Deadline escape** (EB-18). If a link in identity review would stall billing past the filing threshold, the claim is released from that gate. Staff are notified. A staff member may then enter the charge manually only after attesting that the patient's identity was verified and that the documentation is final and signed; the attestation is recorded with provenance, and without it the entry is refused (EB-17). The claim proceeds at tier 3. The link is never auto-confirmed.
 
@@ -333,7 +333,7 @@ Agent signing is opt-in per action type and off by default. Every sign-off recor
 | M11 same-site acceptance | Ruling 8; AI-04; `tasks.md` §2.3 |
 | m1 coverage count | Zero or more (PR-07, `proposal.md`) |
 | m2 mode continuity | AI-09 |
-| m3 compatibility rule | Same MAJOR (EB-10, AI-01, PL-12) |
+| m3 compatibility rule | Exact admitted version and digest for EHR (EB-03, EB-10, PL-04, PL-12). Accounting compatibility remains governed by AI-01. |
 | m4 daily balanced day | No longer claimed (Decision 6, `proposal.md`) |
 | m5 acknowledgements; `link.revoked` | EB-07 acknowledgement set; PL-11 |
 | m6 free-text reasons | Coded reasons only (EB-06, schema) |
@@ -438,3 +438,17 @@ Every remaining question is routed in `tasks.md` §3.5 to the feature or gate it
 5. **Mode continuity procedure** (opening-AR true-up). Blocks any mode change after first release (AI-09). Not part of the MVP.
 6. **R-2** (tier 3 versus Principle II). Avoided here, because release is explicit. Blocks any future automatic batch release.
 7. **Two receivable routes in one destination** (rulings 24 and 26). How do medical-billing receivables and membership or retail receivables coexist in one destination? This covers customer namespace collisions, a person appearing both as a guarantor-account customer and as a commerce customer, and reconciliation across the two routes. It is owned by change `define-customer-financial-data-boundaries` (on branch `define-customer-financial-data-boundaries`, not yet on main), which routes those obligations and references this contract for posting. It blocks Feature 3's go-live in a destination that also carries membership or retail customers, or whose explained deposits fund their balances. Ratifying that change does not by itself lift the block. The block lifts only when that change is ratified and Feature 3 has accepted evidence for the single deposit poster with `other_route_share` (BAB-14) and the offering-route check before charge finalization (BAB-16).
+
+## Exact EHR version admission and gateway dependency
+
+EB-03 and EB-10 require both peers to admit the exact wire version and canonical
+schema digest. Version 1.0 is the initial version. Its schema closes the
+top-level message envelope while preserving EB-15's fallback for an undefined
+retraction reason.
+
+The patient gateway draft embeds the earlier patient-link checksum. The
+reviewed change leaves the nested demographic snapshot and its referenced
+definitions intact. Reconcile the gateway references and qualify the affected
+gateway contracts in the owning change before gateway activation. The openChart
+boundary candidate cites both reviewed digests. Its adoption requires the
+ruling-93 disposition and the exact schema pair on openPractice main.

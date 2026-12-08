@@ -99,6 +99,28 @@ Ten synthetic schema checks verified the compatibility differences. Both patient
 
 At ruling-93 PR #7 head `e746f5838b946d25efe7fc1359816fabd8037137`, the clinical-facts digest is the intermediate `3aac773e9e8a8a370e1a78c845e5837d059b60146e411d973e0c54464aad12db`, and the patient-link digest is still `76f465e1…`. OpenChart task 1.4 requires the ruling-93 follow-up and both exact paired schema bytes on openPractice main before adoption. OpenChart task 1.2 awaits its exact-revision ratification. The pinned openChart `7c762a0` public API serves the guarded intake workflow. CF-06 keeps billable publication gated on the separately governed clinician-authored encounter capability. [Ruling-93 follow-up](https://github.com/opensoft/openPractice-spec/pull/7) · [OpenChart checklist](https://github.com/opensoft/openChart-spec/blob/32ef1ede6854784bb4b29d414236a6fedf0f5b99/openspec/changes/define-openpractice-boundary/tasks.md#1-ratification-and-contract-alignment) · [Pinned OpenChart API](https://github.com/opensoft/openChart-code/blob/7c762a0230135a68756e735ab648b74434e4af5f/open_chart/api/v1.py)
 
+### Proposed landing of the reviewed EHR pair
+
+The two EHR schemas and the EHR-boundary requirements come from the owner-reviewed
+revision [748903b](https://github.com/opensoft/openPractice-spec/commit/748903bb7c7e9de4ca7edd5d827376daae8a0901).
+The landing candidate retains the later EB-16 amendment on main, including the
+frozen billing and restricted PHI records and audited reconstruction. It keeps
+the existing accounting schema and digest.
+
+On 2026-12-08, strict OpenSpec 1.3.1 validation and 11 synthetic wire fixtures
+passed. The gateway snapshot and all six referenced definitions matched the
+earlier schema. The 21 billing regression tests passed using the code tree
+published at [4e9f5ca](https://github.com/opensoft/openPractice-code/commit/4e9f5ca2fae9fb87fd81f24f953b7a2896f50724)
+and both the earlier and reviewed clinical-facts schemas.
+
+The exact pair matches [openChart spec PR #10](https://github.com/opensoft/openChart-spec/pull/10).
+Before openChart adoption, confirm the disposition of the EHR portion of
+[ruling-93 PR #7](https://github.com/opensoft/openPractice-spec/pull/7), land the
+paired artifacts, and complete the openChart owner gate. The gateway draft's
+earlier snapshot checksum remains tracked in its owning change. This candidate
+provides contract evidence for review. Hosted activation and clinician-authored
+billable publication remain pending.
+
 ## Final Validation and Archive Evidence
 
 - Final strict OpenSpec validation command, version, timestamp, revision, exit code and output: _pending_
