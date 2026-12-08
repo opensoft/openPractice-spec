@@ -134,6 +134,29 @@ opened the intercepted HealthLinc fallback once in a new tab with no opener
 and no referrer, authorization or cookie headers. Closing it returned to a
 page where practice help was still available.
 
+##### Calendar retry with no scheduling phone in Orca
+
+ACR run `cf72` rebuilt the portal from registry candidate
+`d1cbd125c452bfae4fa2c8acf8ca6b9650eb656e` using pinned Flutter 3.50.1 and ran
+Chromium 156.0.8078.129 with Orca and eSpeak at a 320-pixel viewport.
+The browser fixture tree was `8ec53dedf272a7ec67d4caa957fef31122c2ceae`.
+The test tree was `4e0f70227e325cd088958f296bf5ef2ab37c3de8`.
+[Exact portal code](https://github.com/opensoft/openPractice-code/tree/d1cbd125c452bfae4fa2c8acf8ca6b9650eb656e/apps/patient_portal)
+
+With the scheduling phone unavailable, Orca announced the calendar button,
+preparation and **Calendar download failed. Try again.** Focus stayed on the
+download control. Repeated Enter during preparation sent one request. The
+retry saved exactly one neutral calendar attachment, and the browser
+announced download completion. Tab reached **Call billing** and
+**Open HealthLinc**, and Orca spoke both labels. The configured synthetic
+fallback opened once without credential or referrer headers.
+
+The prior run `cf71` captured the correct spoken error but stopped when
+Flutter had already cleared the live-region DOM node. The completed run
+observed the live-region change as it happened and verified speech separately.
+Read the receipt with
+`az acr task logs --registry acropensoftxfactoryqa --run-id cf72`.
+
 T026 still needs the accepted owning appointment authorization, the configured
 HealthLinc site with and without the installed app, and the integrated staff,
 patient and guest paths.
