@@ -538,6 +538,24 @@ T049 remain pending.
 [PracticeLab acceptance](https://github.com/opensoft/openPractice-code/actions/runs/48165836660) ·
 [Exact-head Codex review](https://github.com/opensoft/openPractice-code/pull/82#issuecomment-7531852101)
 
+The second isolated upgrade attempt passed the registry recovery and claim
+checks on the reviewed code. It replayed the signed removal from the encrypted
+backup in quarantine and retained the matching synthetic 999 and 277CA after
+reloading Desk. [Passing isolated upgrade](https://github.com/opensoft/openPractice-code/actions/runs/48165929291/job/147835638008)
+
+ACR build `cf7d` published the private QA image for code `05632fa362deea6775ae1584b9a2ee7a4c1959d4`
+at `sha256:f83e23bdd6b67e14aa3565bcfa7fe1da4b5979bd2093f158c6ae157b1a873b63`. The build verified 366 packaged Git files, 35 staff browser
+assets, and all 19 acknowledgment tests in the image.
+
+ACR `cf7e` ran the Frappe claim-batch and protected recovery tests on that
+immutable image. The importer held both acknowledgments with a mismatched
+interchange partner and kept the original report and outbound digests on
+valid imports. The recovery test authenticated the AES backup, replayed the
+signed deletion under HTTP and worker quarantine, remained closed across a
+failed migration, and verified the retained revocation and held delivery after
+authorized isolated release. Hosted T049 and the enrolled Colorado upload and
+payer reports remain pending.
+
 ### Provider NPI preflight on the Colorado test release
 
 On code `07a27d313c33afc41bb80c453d34c1abc4d38060`, the portable regression reproduced acceptance of invalid billing and rendering NPI check digits before the fix. The fix applies the existing CMS check to both fields when preparing a new release. The fixture now uses a checksum-valid rendering identifier. The earlier synthetic 837P still reconstructs to its recorded SHA-256. All 33 portable billing, clinical-facts and X12 tests passed against the two exact clinical-facts schemas. [Code PR #64](https://github.com/opensoft/openPractice-code/pull/64) · [Novitas JH 837P rules](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=28) · [CMS check-digit rules](https://www.cms.gov/regulations-and-guidance/administrative-simplification/nationalprovidentstand/downloads/npicheckdigit.pdf)
