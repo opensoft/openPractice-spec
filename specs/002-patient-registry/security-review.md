@@ -539,6 +539,47 @@ The archived patch includes the matching Dockerfile base and all three image
 pins. Shared rollout still needs operator approval and qualification of
 approved copies of the five sites. Hosted T049 remains pending.
 
+### Published five-site registry candidate 982ea11
+
+On December 8, 2026, Azure Container Registry Task `cf75` published code
+`982ea1114ca33c4533ff00c5305bd883d92b78c1` at
+`apps/frappe-one-bench@sha256:71be77c864009301bc6037abe439ba479a53221c7a4be6bc40b938e6edcdf022`.
+It retained the 60 layers of the qualified five-site image
+`sha256:61558628138f38fde2f247b3a0ea752bb8aa3f0758bc2d37797e26f30d59f5c9`
+and verified 366 packaged Git files and all 35 staff browser assets.
+The rebuilt staff bundle contains the inactive-patient date message.
+Frappe 15.128.0 and all five sites' application imports passed.
+
+The isolated GitHub run on the same merged code verified synthetic
+signup and openHR Company setup, the 2/8 RN-minute split across local
+midnight at migration and replay, the original frozen 837P and its
+correlated synthetic 999 and 277CA, and the named registrar grant and
+scope denials. The bench recorded the refused arrival keeping its
+appointment and dated reactivation restoring availability.
+[Exact merged candidate bench](https://github.com/opensoft/openPractice-code/actions/runs/48154145617/job/147788858474)
+
+ACR task `cf76` restored and migrated synthetic PracticeLab, openHR,
+openChart, HealthLinc and Dartwing sites from published source
+`apps/frappe-one-bench@sha256:6b88e820d3c2d111231fc4528397dfd8813e119228ce2cbd6abd0027fbf0ba57`.
+The five site databases and both file markers per site matched. Every
+site refused the four other sites' credentials, totaling 20 denials.
+Migration replay retained the original T-13 receipt with the Redis key
+absent and the correlated synthetic 999 and 277CA. The exporter
+reconstructed the byte-identical 837P after a synthetic roster edit.
+Both migrations preserved the 2/8 RN-minute midnight split. The
+packaged application refused to record upload evidence when the frozen
+bytes had been altered.
+
+The dedicated T049 offline packet pairs the published PracticeLab
+source `sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806`
+with the new target. Schema and isolation validation passed on 16
+resources per phase. The phases differ in three bench image references
+and the phase annotation. ACR task `cf77` passed the disposable operator
+rehearsal on those exact digests, including encrypted backup, quarantined
+rollback, migration replay and the authorized registrar. Hosted T049,
+the named T050 risk dispositions
+and T051 remain pending.
+
 ### T050 review index for five-site candidate d1cbd12
 
 The post-merge bench tested code `d1cbd125c452bfae4fa2c8acf8ca6b9650eb656e`.
