@@ -561,6 +561,24 @@ The Desk regression repeated the download and both report imports after the auth
 
 At code `42acaa8095cc77b3728f50b72725d98c33f2c458`, CI validated the four synthetic encounter response shapes against the clinical-facts 1.0 schema at assembly spec pin `e54702f`. Its SHA-256 digest matches the digest cited by the openChart companion change at `afcca3b`. The billing reader refused a blank, oversized or non-string clinician reference and a malformed, impossible or zone-free signature timestamp. Valid UTC and offset signatures still produced Z23. The pinned Frappe suite also repeated the browser billing handoff, frozen reconstruction and synthetic acknowledgment correlation. PR #41 merged the exact tested tree at `5e190736589245ae39d7f152b3ba0e9929dfba8c`. These checks cover the mock billing path. [Contract regression](https://github.com/opensoft/openPractice-code/actions/runs/47826049914/job/146652540973) · [Pinned registry acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47826028015/job/146652463484) · [openChart companion digest](https://github.com/opensoft/openChart-spec/blob/afcca3be7f466b5e90ceaa491df991dc72752694/openspec/changes/define-openpractice-boundary/specs/openpractice-patient-linkage/spec.md)
 
+The mock handoff regression at `151d474de569a9811fd3812dc6344a5514dc59a7`
+requires a positive integer version on the encounter and on each diagnosis, plus
+a nonblank diagnosis reference. A Boolean diagnosis rank is refused. A separate
+comparison generated the office and Meds Rx G0008/Z23 files with the old and
+new readers. Each valid fixture kept its original review revision and exact
+837P bytes. All 39 portable billing and acknowledgment tests passed with the
+ratified and proposed clinical-facts schemas.
+[Code PR #74](https://github.com/opensoft/openPractice-code/pull/74)
+
+The pinned Frappe run with the rebuilt `606466c` source checked an approved
+Meds Rx case whose mock diagnosis returned a Boolean rank at release. The batch
+stayed in draft without a restricted snapshot, file digest or case association.
+Restoring the valid rank let the same draft release at its first eligible
+interchange control. The upgrade also reconstructed a historical 837P after a
+live roster edit and matched the original bytes and digest. Colorado acceptance
+still requires the enrolled upload and original payer acknowledgments.
+[Packaged Frappe upgrade](https://github.com/opensoft/openPractice-code/actions/runs/48092158638/job/147568421487)
+
 ### Submitter-reserved interchange range
 
 On code `c1a803d0f9e530fd4fb28f6b5b6c4a8c3bf25e2f`, the disposable Frappe 15.128.0 bench exercised the optional inclusive last interchange control number through a registry-backed billing case. The original behavior allowed a batch above the reserved limit to release. The corrected run released the batch at the exact limit. It rejected the next draft before writing its restricted snapshot or export digest, and the rejected attempt left the billing case available for the permitted batch. Blank limits preserve the original sequence. [Prior behavior on the pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/47761927138/job/146440697479) · [Corrected pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47762159090/job/146438912684)
