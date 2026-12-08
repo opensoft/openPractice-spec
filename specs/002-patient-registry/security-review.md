@@ -194,6 +194,41 @@ reviewer disposition, and the enrolled Novitas upload with original payer
 acknowledgments remain pending.
 [Staged Tenant PR](https://github.com/opensoft/Opensoft-Tenant/pull/672)
 
+### Staged proxy diagnostics on the published candidate
+
+On December 8, 2026, ACR run `cf5h` started the published `d7d4b29` image at
+`sha256:3e657500b9f44b599f5a1d5e267889b356b8cfd793974f3314b35b430717b2c3`.
+The image's own Nginx startup script rendered the shared QA template from
+Tenant PR #672 head `53fe041cfdb5bcb4141ba25f66407f1a9c3d5b57`.
+The Git blob of the input template was
+`d166f59848d19f3f92040c1c081e692e53b34c2d`.
+The test ran with a private local audit key and journal, synthetic site
+databases and loopback application services. The earlier fixture starts
+`cf5e`, `cf5f` and `cf5g` ended during setup. The final run corrected the
+Frappe working directory and supplied the journal path as a string.
+[Staged proxy template](https://github.com/opensoft/Opensoft-Tenant/blob/53fe041cfdb5bcb4141ba25f66407f1a9c3d5b57/gitops/azure/practicelab/overlays/qa/shared-nginx.conf.template)
+
+- Both openPractice hostnames reached the same PracticeLab site. The
+  openChart and HealthLinc hostnames reached separate synthetic Frappe sites.
+  Each hostname accepted its own site's token and denied both other sites'
+  tokens, for eight denials across the four hostnames. An unlisted hostname
+  received HTTP 421.
+- A named registrar authenticated and opened the staff workspace through the
+  openPractice alias. The response and registry API required `no-store`.
+  Nginx served the staff bootstrap JavaScript byte for byte from the packaged
+  app. A synthetic registration through the alias was readable through the
+  canonical hostname and denied in the other practice.
+- The proxy diagnostics contained the registration request path. The Nginx
+  and Frappe scans found no tested synthetic name, date of birth, patient ID,
+  password, audit key or site token. The Frappe Error Log was checked for the
+  patient and key markers as well.
+
+This is disposable evidence for the R-PR-01, R-PR-03 and R-PR-07 review.
+The harness simulated trusted HTTPS forwarding. The rollout still requires
+readback of the deployed ingress, storage and logs, verification on approved
+restored sites, and the named T050 reviewer's dispositions. Hosted T049 and
+release T051 remain pending.
+
 ### Dedicated site and artifacts
 
 Before the consolidation, a December 7 AKS readback confirmed all five PracticeLab app workloads were ready on `sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c`, matching the container registry tag for source `606466c`. Each workload mounted the bound `practicelab-sites-smb` claim. The bound Azure Files volume reports `dir_mode=0770` and `file_mode=0660`, and a read-only `stat` from the backend confirmed the mounted sites directory was `0770`. The standalone MariaDB StatefulSet had zero replicas. Tenant revision `578a479c40783b006b812ae58c250f59b43a1a42` routes the workload to the shared QA MariaDB service. The shared sites mount therefore fails the private audit journal permission check. [QA image pin](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/onboarding-image.yaml) · [QA database routing](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/kustomization.yaml) · [Sites storage mounts](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/sites-smb-mounts.yaml)
