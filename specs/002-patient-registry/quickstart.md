@@ -172,7 +172,7 @@ checks. [Hosted audit preflight](security-review.md#hosted-upgrade-preflight)
 #### Isolated operator rehearsal for the published 982ea11 candidate
 
 ACR task `cf77` passed on the exact source and target digests in the
-current offline T049 packet. The synthetic source verified email
+earlier offline T049 packet. The synthetic source verified email
 signup and linked the Company in isolated openHR. The original native
 AES-256 database backup authenticated. An independent quarantined
 database restored the original setup, Company linkage and both file
@@ -182,6 +182,32 @@ registered and read the synthetic record over HTTPS, the setup-only
 owner and a second-practice registrar were denied, and the independent
 audit journal verified. Hosted T049 remains pending.
 [Published image and exact digest pair](security-review.md#published-five-site-registry-candidate-982ea11)
+
+#### Isolated operator rehearsal for the published 05632fa candidate
+
+The offline T049 packet pairs the published PracticeLab source based on
+`606466c` with the private registry candidate `05632fa`. It passed Kubernetes
+schema and isolation checks on all 16 resources in each phase. The source
+render matches the previous verified packet. The target changes three bench
+image references to the new digest.
+
+| Phase | Published image digest |
+| --- | --- |
+| Source, `apps/practicelab-shared-qa` | `sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806` |
+| Target, `apps/frappe-one-bench` | `sha256:f83e23bdd6b67e14aa3565bcfa7fe1da4b5979bd2093f158c6ae157b1a873b63` |
+
+ACR `cf7g` passed the disposable rehearsal on both published digests. The
+source completed synthetic email verification and practice setup with its
+openHR Company. Its native AES-256 backup authenticated and restored the setup,
+Company link and both file markers in a separate quarantined database. The
+target authenticated the same bytes, replayed migration and stayed closed
+until explicit release. The named registrar registered and read the synthetic
+record in an HTTPS session. The setup-only owner and other-practice registrar
+were denied in separate sessions, and the independent audit journal verified.
+
+The hosted operator still needs to approve the dedicated resources and check
+running digests, admission, the independent journal and private key mount.
+[Exact candidate reviewer index](security-review.md#t050-review-index-for-published-candidate-05632fa)
 
 ### PracticeLab registry image
 

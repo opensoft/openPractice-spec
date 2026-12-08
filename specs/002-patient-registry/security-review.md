@@ -646,7 +646,7 @@ against the selected artifact, and all named T050 risk dispositions remain open.
 
 ### T050 review index for published candidate 982ea11
 
-The current candidate is code `982ea1114ca33c4533ff00c5305bd883d92b78c1`
+This review used code `982ea1114ca33c4533ff00c5305bd883d92b78c1`
 and published image
 `apps/frappe-one-bench@sha256:71be77c864009301bc6037abe439ba479a53221c7a4be6bc40b938e6edcdf022`.
 The isolated GitHub bench, published restore and disposable operator
@@ -679,6 +679,45 @@ image references and seven each on QA1 and QA2. The 25 substitutions account
 for every change in the complete rendered QA workload. Tenant PR #690
 stages the earlier digest and its two platform checks remain queued.
 [Tenant rollout draft](https://github.com/opensoft/Opensoft-Tenant/pull/690)
+
+### T050 review index for published candidate 05632fa
+
+The review candidate is code `05632fa362deea6775ae1584b9a2ee7a4c1959d4` and
+`apps/frappe-one-bench@sha256:f83e23bdd6b67e14aa3565bcfa7fe1da4b5979bd2093f158c6ae157b1a873b63`.
+The package changed the 999 and 277CA interchange-partner check and its tests.
+The exact post-merge bench verified the registry and browser controls. The
+packaged run verified the new report check and protected recovery on the same
+image. The named reviewer still owns the risk dispositions and needs the
+hosted observations.
+[Exact post-merge bench](https://github.com/opensoft/openPractice-code/actions/runs/48168730465/job/147840588250) ·
+[Packaged acknowledgment and recovery](quickstart.md#mismatched-interchange-partners-in-the-999-or-277ca)
+
+| Risk | Evidence for the review |
+| --- | --- |
+| R-PR-01 | Named Frappe sessions enforced CSRF and explicit scope, refused API-key access, and denied reads and writes after idle expiry. In `cf7g`, the named registrar registered and read a synthetic record while setup-only and other-practice users were denied in separate HTTPS sessions. |
+| R-PR-02 | Raw resource access was refused. An unconfirmed audit write returned 503, and the same-key HTTPS retry anchored the original mutation once. |
+| R-PR-03 | Guarantor reads exposed only the assigned role and audited the related patient record. Packaged proxy run `cf7h` verified the no-store staff page, exact browser asset and scoped registration. The staged Nginx and Frappe diagnostic scan found none of the tested synthetic patient fields, identifiers or credentials. |
+| R-PR-04 | A concurrent hold prevented hard deletion. Guarantor changes waited for the named reviewer or eligible accountant and preserved dependent history. |
+| R-PR-05 | Redaction and the tombstone committed together and detected restored patient-only data. The runtime resolved the audit key from a private file outside the bench sites directory. |
+| R-PR-06 | Packaged run `cf7e` authenticated the AES backup, refused plaintext, and preserved the signed deletion, revocation and held delivery after migration failure, retry and authorized isolated release. The `cf7g` source rollback restored the encrypted backup into an independent quarantined database. The target replay and registrar checks verified the separate audit journal. |
+| R-PR-07 | All 295 migrated tables were encrypted in InnoDB. Trusted registry TLS 1.2 and 1.3 worked. TLS 1.1, incorrect names and untrusted roots were refused. |
+| R-PR-08 | Local outbox commitments followed their source events. Corrections and retractions for an original duplicate encounter stayed held for reread and void or rebill. The frozen 837P and its synthetic acknowledgments survived migration replay. The new interchange check refused mismatched 999 and 277CA reports without adding evidence. The published five-site restore `cf7f` repeated those checks and refused upload evidence for altered frozen bytes. |
+
+The offline T049 preview validated 16 resources in each phase. The prepared
+target uses this exact digest with the published source image
+`apps/practicelab-shared-qa@sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806`.
+Against Tenant main `0fa94e1a7e045f265ae2ab1a8b876840a9c59d04`, the offline
+shared QA preview changes 11 shared-bench image references and seven each on
+QA1 and QA2. Those 25 substitutions account for every change in the rendered
+QA workloads. The platform validation jobs and the hosted rehearsal still
+await their operators.
+[Tenant rollout draft](https://github.com/opensoft/Opensoft-Tenant/pull/690)
+
+The `cf7f` rehearsal restored all five synthetic sites, verified each database and both file markers, and passed 20 cross-site denials. It read back the original T-13 receipt with its Redis key absent. The packaged proxy run on the exact Tenant configuration routed seven
+hostnames across four app sites and refused 21 wrong-site credential attempts
+and one unknown host. HealthLinc reached its separate backend. The Frappe
+directory served its pinned page and refused app API requests.
+[Exact Tenant Nginx configuration](https://github.com/opensoft/Opensoft-Tenant/blob/0fa94e1a7e045f265ae2ab1a8b876840a9c59d04/gitops/azure/practicelab/overlays/qa/shared-nginx.conf.template)
 
 ## Review and sign-off
 
