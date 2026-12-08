@@ -150,6 +150,46 @@ pending. A hosted rollout still requires qualification of approved copies of
 the four QA sites, and the Colorado filing acceptance requires the enrolled
 Novitas test upload and payer acknowledgments.
 
+### Shared image for registry candidate d7d4b29
+
+Azure Container Registry build `cf59` published code
+`d7d4b298e28d36037a431b32437b7ded487686a7` on December 8, 2026 as
+`apps/practicelab-shared-qa:candidate-d7d4b29-shared-3bf31da`, with digest
+`sha256:3e657500b9f44b599f5a1d5e267889b356b8cfd793974f3314b35b430717b2c3`.
+The build overlaid the two changed claim-batch files on the already qualified
+`4e9f5ca` image, verified all 365 packaged source files, and confirmed that
+the installed staff web assets and Frappe 15.128.0 imports were present. The
+registry readback returned the same tag digest and preserved all 35 parent
+layers in order. [Code change](https://github.com/opensoft/openPractice-code/pull/68) ·
+[Post-merge pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/48008132793)
+
+ACR task `cf5a` seeded PracticeLab, openHR, openChart and HealthLinc synthetic
+sites on the published rollback image
+`sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806`.
+The new digest restored and migrated all four sites onto a separate MariaDB
+service. It preserved each app list and both archive markers, and 12 cross-site
+token requests were denied. PracticeLab retained the setup, Company, primary
+clinic and original T-13 receipt with its Redis key absent. The named registrar
+could register a patient and both denial cases passed. Both NPI paths passed.
+The original frozen 837P reconstructed byte for byte after a synthetic roster
+edit and retained the correlated fixture 999 and 277CA.
+
+A separate disposable site running the new digest ran the packaged claim-batch
+test. After a synthetic name in the restricted snapshot changed, Desk refused
+the transmission reference and left the upload fields empty. Restoring the
+original bytes allowed the same reference to be recorded. The test also
+verified the roster digest requirement and rejected TA1 behavior.
+[Upload evidence regression](quickstart.md#verify-the-frozen-file-when-recording-a-novitasphere-transmission)
+
+Kustomize with kubectl 1.34.1 at Tenant `3bf31da` changed exactly 11 shared
+image references in each of the PracticeLab overlay and the complete QA
+workload render. Byte comparison found no other render changes. Tenant PR #672
+still stages the earlier `4e9f5ca` image. Select the rollout digest and verify
+approved copies of the four QA sites before promotion. The dedicated hosted
+T049, deployed diagnostics and T050 reviewer disposition, and the enrolled
+Novitas upload with original payer acknowledgments remain pending.
+[Staged Tenant PR](https://github.com/opensoft/Opensoft-Tenant/pull/672)
+
 ### Dedicated site and artifacts
 
 Before the consolidation, a December 7 AKS readback confirmed all five PracticeLab app workloads were ready on `sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c`, matching the container registry tag for source `606466c`. Each workload mounted the bound `practicelab-sites-smb` claim. The bound Azure Files volume reports `dir_mode=0770` and `file_mode=0660`, and a read-only `stat` from the backend confirmed the mounted sites directory was `0770`. The standalone MariaDB StatefulSet had zero replicas. Tenant revision `578a479c40783b006b812ae58c250f59b43a1a42` routes the workload to the shared QA MariaDB service. The shared sites mount therefore fails the private audit journal permission check. [QA image pin](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/onboarding-image.yaml) · [QA database routing](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/kustomization.yaml) · [Sites storage mounts](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/sites-smb-mounts.yaml)
