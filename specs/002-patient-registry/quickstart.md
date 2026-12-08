@@ -426,6 +426,25 @@ The registry CI script now requires a passing claim-batch test summary.
 A failing, skipped, or empty test result makes the required check fail even
 when the Frappe command returns zero. [Code PR #70](https://github.com/opensoft/openPractice-code/pull/70)
 
+### Billing provider street address for a new Colorado 837P
+
+Enter the enrolled billing provider's physical street address in EDI Settings.
+The exporter writes it to loop 2010AA. Common P.O. box, lockbox and lock bin
+formats are rejected before the batch is frozen.
+[CMS 5010 address guidance](https://www.cms.gov/regulations-and-guidance/administrative-simplification/versions5010andd0/downloads/5010_8-31-11national_call_qa.pdf#page=2)
+
+All eight box address variants reproduced the defect on the previous candidate.
+The 38 portable billing, X12 and acknowledgment checks passed on the corrected
+candidate with both pinned clinical-facts schemas. The tests accepted a valid
+Box Canyon street address and reconstructed the historical P.O. box file with
+its original SHA-256. [Code PR #71](https://github.com/opensoft/openPractice-code/pull/71)
+
+The pinned Frappe regression at `d88b8ee` checks that a rejected batch stays in
+draft without a restricted snapshot, release digest, or claim association.
+It then corrects the address and releases the batch on the original first
+control number. [Pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/48043210966/job/147397588557)
+The enrolled Colorado upload and hosted T049 remain pending.
+
 ### TA1 interchange rejection for a frozen Colorado submission
 
 Novitas can reject the interchange before issuing a 999 or 277CA. Use **Import Novitas acknowledgment** on the released Desk batch to retain the original TA1 against the existing portal reference and release digest. A correlated rejection shows the TA1 note code and **Not generated** for both downstream reports. [Novitas JH acknowledgment guide](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=28) · [Novitas TA1 example](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00004762#page=6)
