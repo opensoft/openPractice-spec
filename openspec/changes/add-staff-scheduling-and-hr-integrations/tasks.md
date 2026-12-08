@@ -1098,6 +1098,34 @@ left two RN-minutes short from 09:10 to 09:12. The scenario also passed its
 attendance withdrawal and correction checks. Hosted upgrade T049 remains
 pending. [Native test on the candidate](https://github.com/opensoft/openPractice-code/blob/4e9f5ca2fae9fb87fd81f24f953b7a2896f50724/src/open_practice/tests/test_openhr_native.py)
 
+#### Native openHR T-26 on the published registry candidate
+
+Azure Container Registry run `cf6k` passed on December 8, 2026, using the
+same published `606466c` source image and native openHR fixture as `cf52`.
+The Linux amd64 restore target was openPractice code `f4a4b82` at
+`acropensoftxfactoryqa.azurecr.io/apps/practicelab-shared-qa@sha256:778e9adcd728c02b4e4ac0ac96fbff6f448d3b3e11e7f71b126191db9b01134f`.
+Both phases verified Frappe 15.128.0 and the openHR fork at `0a54d2c`.
+[Exact candidate test](https://github.com/opensoft/openPractice-code/blob/f4a4b82027cd70242167a1e79e19f2886e45a0ec/src/open_practice/tests/test_openhr_native.py)
+
+After restoring and migrating the disposable site, the original service account
+read back the published roster, revised coverage, and approved attendance.
+The provider response matched the source byte for byte before and after a
+new native T-26 run. The canonical JSON SHA-256 was
+`b67427333763093dcc347669b24de59b2c756363570a8331ade85a7166e6765c`.
+
+The new run required two qualified RNs from 09:10 to 09:20, totaling 20
+RN-minutes. The callout left one RN short for that interval. The unqualified RN
+was excluded, and the other company's submitted shifts and approved attendance
+left the request pending. The read-only account received HTTP 403 when it
+tried to submit the draft float assignment. The manager's submission closed
+the planned gap and preserved the published assignments. Approved arrival at
+09:12 left two RN-minutes short, and the attendance withdrawal and correction
+checks passed.
+
+Read the isolated run with
+`az acr task logs --registry acropensoftxfactoryqa --run-id cf6k`.
+Hosted upgrade T049 remains pending.
+
 #### Denver Session Desk and native openHR callout
 
 **Passed on 2026-12-03.** An isolated Session Desk site mapped one synthetic
