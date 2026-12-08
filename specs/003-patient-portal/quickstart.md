@@ -32,6 +32,21 @@ Code PR #54 merged the identical tested tree into the registry candidate at `009
 
 The Flutter widget regression reproduced a calendar save after the appointment became unavailable and was restored. Code `9cd462392ed6315fa2da23e1601304abf58beee9` discards the pending attachment when the visit action is cleared or replaced. The restored visit starts a new request while the old request is still pending. The old response saves nothing and leaves the new request's announcement intact. The new response saves exactly one attachment. Flutter analysis, five widget tests, seven portable calendar tests and local Chromium passed. [Code PR #66](https://github.com/opensoft/openPractice-code/pull/66) · [Pinned CI](https://github.com/opensoft/openPractice-code/actions/runs/47974748691/job/147169273384)
 
+### Calendar retry when scheduling is unavailable
+
+If a calendar request fails and the practice has no usable scheduling phone,
+the portal announces **Calendar download failed. Try again.** The download
+control keeps focus, and the configured billing phone action stays available.
+A usable scheduling number keeps the scheduling option in the failure
+announcement.
+
+The focused Flutter test reproduced the missing retry-only announcement before
+the fix. The corrected test and the other five widgets passed. The 320-pixel
+Chromium fixture kept keyboard focus on download through the failure, saved one
+attachment on retry and then reached the billing phone action by Tab. This is
+independent PP-06 evidence. Integrated T026 remains pending.
+[Code PR #73](https://github.com/opensoft/openPractice-code/pull/73) · [Python, Flutter and Chromium acceptance](https://github.com/opensoft/openPractice-code/actions/runs/48087380122/job/147551442072)
+
 ### Independent screen-reader rehearsal
 
 On December 8, 2026, the synthetic visit tools from code
