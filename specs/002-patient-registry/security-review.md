@@ -719,6 +719,32 @@ and one unknown host. HealthLinc reached its separate backend. The Frappe
 directory served its pinned page and refused app API requests.
 [Exact Tenant Nginx configuration](https://github.com/opensoft/Opensoft-Tenant/blob/0fa94e1a7e045f265ae2ab1a8b876840a9c59d04/gitops/azure/practicelab/overlays/qa/shared-nginx.conf.template)
 
+### T050 review index for published candidate e3d5660
+
+Code `e3d56602272d132d6e5885722604b38bdda8c4ae` ran in
+`apps/frappe-one-bench@sha256:b6b92889d469f499875db022ad3d4686264b07c6563d8e9ad3a1ec35d557aa74`.
+The code delta from `05632fa` is confined to the ClaimLab test module. The
+[exact post-merge Frappe and staff browser bench](https://github.com/opensoft/openPractice-code/actions/runs/48180397321/job/147881493681)
+and [published-image qualification](quickstart.md#published-registry-candidate-e3d5660)
+provide the following isolated evidence.
+
+| Risk | Exact candidate evidence |
+| --- | --- |
+| R-PR-01 | Named Frappe sessions enforced CSRF and explicit scope, refused API keys, and refused idle reads and writes. Isolated T049 run `cf7p` used distinct HTTPS sessions for the approved registrar, setup-only owner and other-practice registrar. Five-site restore `cf7m` passed 20 cross-site denials. |
+| R-PR-02 | The bench denied raw resource access. An unconfirmed audit write returned HTTP 503, and a same-key HTTPS retry anchored the original mutation once. |
+| R-PR-03 | The guarantor read exposed only the assigned role and audited the related patient record. Proxy run `cf7r` mapped seven hostnames to four sites, denied 21 wrong-site credential attempts, refused an unknown host, and verified the no-store staff page and exact packaged asset. The Nginx and Frappe log scan found none of the tested synthetic patient fields, patient ID or credentials. |
+| R-PR-04 | A concurrent hold stopped hard deletion. Protected guarantor changes held until the named reviewer or eligible outside accountant acted, and dependent history survived. |
+| R-PR-05 | Redaction and the tombstone committed together and detected restored patient-only data. The audit key resolved from a private file outside the bench sites directory. |
+| R-PR-06 | On the published image, `cf7q` authenticated native AES backup, refused plaintext, and re-applied signed deletion and grant revocation under quarantine. Injected migration failure kept the holds in place. Recovery refused stale or altered charge work. Authorized isolated release preserved deletion, revocation and the held delivery. `cf7p` separately restored the original setup, Company and file markers in an independent quarantined database. |
+| R-PR-07 | The pinned Frappe bench verified at-rest encryption on 295 migrated tables. Trusted TLS 1.2 and 1.3 worked. TLS 1.1, wrong names and untrusted roots were refused. |
+| R-PR-08 | The outbox commitments followed their source events. Correction and retraction of the original duplicate encounter held for reread and void or rebill. Migration replay kept the frozen 837P and both synthetic reports. `cf7m` and `cf7q` refused altered export bytes and mismatched interchange parties. |
+
+Proxy run `cf7r` used the [exact Nginx configuration from Tenant main `ce87ac9`](https://github.com/opensoft/Opensoft-Tenant/blob/ce87ac95c1cc2a386fc9c22a3379946cb22802ab/gitops/azure/practicelab/overlays/qa/shared-nginx.conf.template), Git blob `939be0c1ff66d7d6f49bc077fb561d8c58b0e4fb`.
+
+Hosted T049 still requires the approved site and running digests. The named
+T050 reviewer records the dispositions and the deployed diagnostics, data and
+configuration observations. T051 still requires release approval.
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.
