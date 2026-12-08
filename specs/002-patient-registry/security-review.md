@@ -290,6 +290,35 @@ requires operator approval and qualification of approved copies of all four
 QA sites. Hosted T049, deployed T050 evidence and named review, and release
 T051 remain open. [Held Tenant PR](https://github.com/opensoft/Opensoft-Tenant/pull/672)
 
+### Protected recovery on the published candidate
+
+On December 8, 2026, Azure Container Registry run `cf5u` ran the pinned database restore cases for
+T047 and T048 inside the published `330de38` image at
+`sha256:a6317f705d4fe20d2209ebf8e7b2fd9645719f34fe24d324de133b5255bcdf1e`.
+It used disposable Frappe and MariaDB sites, a private synthetic audit key
+outside the sites directory, and a separate copy of the independent audit
+journal for replay. The first run `cf5t` received HTTP 403 when the targeted
+harness omitted the pinned review-grant setup. The rerun included the
+existing synthetic grants and used the same image and acceptance code.
+[Pinned recovery acceptance](https://github.com/opensoft/openPractice-code/blob/330de38c61b33ee1ae18fcb953b4a1f51f2b729e/tests/registry/bench_acceptance.py#L2727)
+
+- Native Frappe produced two encrypted database backups. The verifier
+  authenticated the AES backups and refused a plaintext fixture. The original
+  encrypted backup's SHA-256 was identical before and after restore.
+- The restored site kept its HTTP and worker quarantine through an injected
+  migration failure and a successful retry. Replay restored the newer audit
+  checkpoint, enforced the deletion and grant revocation, and preserved the
+  independent guarantor relationship and held delivery.
+- Release refused incomplete practice checkpoints and altered charge work.
+  With the newer encrypted recovery point and a synthetic approval, the
+  permitted registrar and worker resumed. The deleted patient remained
+  unavailable, the revoked read remained denied, and delivery and both charge
+  records remained held.
+
+This adds exact-image evidence for R-PR-05, R-PR-06 and R-PR-07 under T050.
+Hosted T049, deployed recovery and the named T050 disposition, and T051
+release approval are pending.
+
 ### Dedicated site and artifacts
 
 Before the consolidation, a December 7 AKS readback confirmed all five PracticeLab app workloads were ready on `sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c`, matching the container registry tag for source `606466c`. Each workload mounted the bound `practicelab-sites-smb` claim. The bound Azure Files volume reports `dir_mode=0770` and `file_mode=0660`, and a read-only `stat` from the backend confirmed the mounted sites directory was `0770`. The standalone MariaDB StatefulSet had zero replicas. Tenant revision `578a479c40783b006b812ae58c250f59b43a1a42` routes the workload to the shared QA MariaDB service. The shared sites mount therefore fails the private audit journal permission check. [QA image pin](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/onboarding-image.yaml) · [QA database routing](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/kustomization.yaml) · [Sites storage mounts](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/sites-smb-mounts.yaml)
