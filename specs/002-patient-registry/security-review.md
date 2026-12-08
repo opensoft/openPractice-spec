@@ -271,6 +271,20 @@ PracticeLab overlay and the full QA workload root. All other renders
 matched, and restoring the baseline digest reproduced every original
 render byte for byte.
 
+ACR run `cf5s` checked the same published `330de38` digest using the
+exact Nginx template from Tenant PR #672 at `53fe041c`. Both openPractice
+hostnames reached the same synthetic PracticeLab site. OpenChart and
+HealthLinc reached separate sites. The four hostnames returned eight
+cross-site authorization denials, and the unlisted hostname returned HTTP
+421. A named registrar registered through the alias and read the same
+record through the canonical hostname. The other practice was denied. The
+staff page and registry response used `no-store`, and the proxy served
+byte-identical packaged Flutter bootstrap. The proxy, Frappe logs and
+Frappe Error Log scan found no tested patient values or credentials.
+This evidence supports R-PR-01, R-PR-03 and R-PR-07 in T050 on the
+isolated runner with simulated HTTPS forwarding.
+[Exact proxy template](https://github.com/opensoft/Opensoft-Tenant/blob/53fe041cfdb5bcb4141ba25f66407f1a9c3d5b57/gitops/azure/practicelab/overlays/qa/shared-nginx.conf.template)
+
 Tenant PR #672 remains open with its `d7d4b29` digest. The shared rollout
 requires operator approval and qualification of approved copies of all four
 QA sites. Hosted T049, deployed T050 evidence and named review, and release
