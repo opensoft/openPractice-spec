@@ -15,7 +15,7 @@ This record collects acceptance evidence for OpenSpec change `define-mvp-practic
 
 ## Product Acceptance Evidence
 
-- Patient Registry [planned requirement and scenario traceability](../../../specs/002-patient-registry/traceability.md). Observed implementation and QA results: _pending_.
+- Patient Registry [requirement and scenario traceability](../../../specs/002-patient-registry/traceability.md) links the observed registry evidence and remaining release cases. [Feature 1 evidence](#feature-1--administrative-patient-registry).
 - Requirement and scenario traceability for `ehr-boundary`: _pending_
 - Requirement and scenario traceability for `billing-accounting-boundary`: _pending_
 - Requirement and scenario traceability for `accounting-integration`: _pending_
@@ -40,6 +40,38 @@ This record collects acceptance evidence for OpenSpec change `define-mvp-practic
 - Date-of-birth hold suspension, correction requests and single-resolver identity review: _pending_
 - Messages validated against canonical schemas at their recorded digests (`contracts/SHA256SUMS`): _pending_
 - Hard-delete removal scope (live data and audit values, PHI-free tombstone, tamper-evident redaction evidence), and verification flagging any audit value missing without a redaction event: _pending_
+
+### Feature 1 — Administrative Patient Registry
+
+The Shape A owner record approves the exact foundation revision `748903b`.
+The [registry implementation plan](../../../specs/002-patient-registry/plan.md)
+and [traceability matrix](../../../specs/002-patient-registry/traceability.md)
+identify the governing scenarios and their acceptance owners. The foundation
+main branch still needs adoption of the ratified artifacts. Its proposed
+adoption conflicts in the proposal and task files, which require reconciliation
+while preserving the exact approved revision and later approved changes.
+[Owner ratification](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md)
+
+The candidate `4e9f5ca2fae9fb87fd81f24f953b7a2896f50724` passed the pinned
+post-merge Frappe bench. The [registry quickstart](../../../specs/002-patient-registry/quickstart.md)
+records standalone staff and registry journeys, including verified guarantor
+reuse, restricted reads, redaction, and synthetic recovery. The
+[implementation security evidence](../../../specs/002-patient-registry/security-review.md#observed-implementation-evidence)
+covers the observed controls and their remaining review requirements.
+[Pinned candidate CI](https://github.com/opensoft/openPractice-code/actions/runs/47987416505)
+
+T045 passed the isolated upgrade from the published `606466c` source to
+`3cf7652`. The shared candidate rehearsal in ACR task `cf4s` restored synthetic
+sites onto `4e9f5ca`, preserved the PracticeLab setup, clinic and Company, and
+verified named registrar access and both setup-only and cross-practice denials.
+The same rehearsal recovered the frozen test 837P and checked synthetic
+acknowledgments. Hosted upgrade T049, deployed diagnostics and named security
+reviewer dispositions under T050, and approved landing, pins and promoted
+smoke and recovery under T051 remain pending. Colorado filing still requires
+the enrolled test transmission and payer acknowledgments.
+[Published-source T045](../../../specs/002-patient-registry/quickstart.md#rehearsal-with-published-image-digests) ·
+[Shared candidate rehearsal](../../../specs/002-patient-registry/security-review.md#shared-image-for-registry-candidate-4e9f5ca) ·
+[Release checklist](../../../specs/002-patient-registry/tasks.md#phase-7--integration-security-and-release)
 
 ## Boundary and Merge Evidence
 
