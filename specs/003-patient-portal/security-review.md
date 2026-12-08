@@ -18,6 +18,12 @@ Codex reviewed the independent controls on December 7 at `b7b541cdd72ae85eaeaa7f
 
 Code PR #52 verified that calendar locations reject root-relative and dot-relative paths, a query-only reference, a host-relative link, and an HTTPS scheme form without slashes. The renderer still accepts a descriptive public site label with punctuation. Seven calendar tests passed on Python 3.10.22. Flutter and Chromium verified keyboard-triggered download and the configured HealthLinc fallback without forwarding credentials. The pinned registry bench also passed. Codex reported no findings at `6379339e28e8a62ea9cc01ce3f58556dcfa46fbb`. The registry candidate at `fdbc59222740c47f21a46b35a817515fd53c9fb1` has the same Git tree. [Portal CI](https://github.com/opensoft/openPractice-code/actions/runs/47901665465/job/146915948226) · [Registry bench](https://github.com/opensoft/openPractice-code/actions/runs/47901608033/job/146915692427) · [Code PR #52](https://github.com/opensoft/openPractice-code/pull/52)
 
+The [Orca rehearsal](quickstart.md#independent-screen-reader-rehearsal) adds
+screen-reader output for the synthetic calendar flow. The browser announced its
+own download completion, and the standalone fixture showed inconsistent speech
+on repeat runs. The integrated T026 screen-reader and authorization evidence
+remain pending.
+
 ## Integrated design and release evidence
 
 Track invitation and identity proof, cross-practice access, browser and diagnostic disclosure, scheduling retries, verified payment, guest scope, and disablement in the shared register. The registry branch holds that register alongside its patient identity and audit risks. [Portal risks R-PP-01 through R-PP-07](https://github.com/opensoft/openPractice-spec/blob/d225d83c01a3301ada24b05d6a5387956acd212d/security/risk-analysis.md#feature-003--patient-portal)
