@@ -144,7 +144,17 @@ with disposable synthetic services. Both images came from
   key and private writable journal. The target endpoint stayed closed until
   migration, replay and explicit release.
 
-Read the run with `az acr task logs --registry acropensoftxfactoryqa --run-id cf6f`.
+ACR task `cf6h` repeated signup, the openHR Company connection, backup
+authentication and migration replay on the same published image pair. After
+release in the disposable runner, an explicitly approved registrar signed in
+over HTTPS, registered a synthetic patient and read the record back in the
+migrated practice. The setup-only owner and a registrar from a second practice
+were denied both search and patient read in that scope. The second registrar
+could search their own practice. All three users had independent authenticated
+sessions, and the migrated practice's audit journal verified after the checks.
+
+Read both runs with `az acr task logs --registry acropensoftxfactoryqa --run-id cf6f`
+and `az acr task logs --registry acropensoftxfactoryqa --run-id cf6h`.
 Hosted T049 remains pending. The dedicated hosted site still requires runtime
 digest and mount readback, hosted signup, the named registrar and both denial
 checks. [Hosted audit preflight](security-review.md#hosted-upgrade-preflight)
