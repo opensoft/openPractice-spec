@@ -50,11 +50,15 @@ The complete visit-type resource model, reserve model, resolution ladder, varian
 
 ### T-05 demand during an openHR outage
 
-The disposable PracticeLab run at code `013fe5ca65b780883db8baa13c703ef1468e291b` configured an openHR fixture, saved two procedures, and read confirmed coverage. When the configured roster endpoint returned HTTP 503, openPractice kept the same saved bookings and demand of two procedure-qualified RNs from 09:10 to 09:20 and 20 RN-minutes in the 30-minute view. The browser showed roster coverage as unavailable and saved another appointment. After the provider recovered, the browser and API read confirmed coverage again. [PracticeLab acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47791817977/job/146535662128) · [Outage test PR](https://github.com/opensoft/openPractice-code/pull/33)
+The disposable PracticeLab run at code `013fe5ca65b780883db8baa13c703ef1468e291b` configured an openHR fixture, saved two procedures, and read confirmed coverage. When the configured roster endpoint returned HTTP 503, openPractice kept the same saved bookings and demand of two procedure-qualified RNs from 09:10 to 09:20 with 20 RN-minutes. The browser showed roster coverage as unavailable and saved another appointment. After the provider recovered, the browser and API read confirmed coverage again. [PracticeLab acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47791817977/job/146535662128) · [Outage test PR](https://github.com/opensoft/openPractice-code/pull/33)
 
 The draft registry candidate repeated these checks after merge at `a30d70505f02efdc894299f84804e1f576b924be`. [Post-merge PracticeLab acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47792944357/job/146539492639)
 
 The [degraded operation tasks](#seam-and-degraded-operation) track cache freshness, queued writes, provisional attendance and reconnect reconciliation.
+
+### T-05 half-hour summary in Session Desk
+
+The disposable Frappe and Chromium run for code `5ea1c1de1c68800d9bdb0a791d822257aea32ff9` showed exact demand of two procedure-qualified RNs from 09:10 to 09:20 alongside a 09:00–09:30 bucket with peak demand of two and 20 RN-minutes. The UI and API retained both projections for the same saved bookings across reload, a simulated openHR roster HTTP 503, and provider recovery. The portable HTTP regression also covered two overlapping bookings that crossed 09:30. It reported peak demand of two in each bucket and allocated six RN-minutes before 09:30 and 14 afterward. [Disposable browser run](https://github.com/opensoft/openPractice-code/actions/runs/47960857554/job/147122575879) · [Code and tests](https://github.com/opensoft/openPractice-code/pull/62)
 
 ### T-12 QuickBooks Time validation evidence
 
