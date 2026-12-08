@@ -104,6 +104,52 @@ All four restored sites migrated on Frappe 15.128.0. Each retained its own insta
 
 At Tenant revision `3bf31da1a2af44b5e9c2c979821c329a635d838e`, substituting the candidate digest changed only 11 shared application image references in each Kustomize render, for the PracticeLab overlay and the full QA workload. Before promoting the shared image, qualify approved copies of the four QA sites under the Tenant runbook. The dedicated registry T049 still needs its own approved source and target images, isolated site and journal verification. [Tenant shared bench procedure](https://github.com/opensoft/Opensoft-Tenant/blob/dd6436e132bebadf19bd37f8548c390e3ded9f4a/gitops/azure/practicelab/README.md#shared-qa-bench)
 
+### Shared image for registry candidate 4e9f5ca
+
+On December 8, 2026, ACR build `cf4r` staged Linux amd64 image
+`apps/practicelab-shared-qa@sha256:82c4df09679fade2ec985bcec436d7c19005830fd0d4e970526057e0e6886d37`
+from registry candidate
+[4e9f5ca](https://github.com/opensoft/openPractice-code/commit/4e9f5ca2fae9fb87fd81f24f953b7a2896f50724).
+Its manifest retained all 28 layers of the published shared source
+`sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806` in
+order. The build matched 365 packaged files against the Git source, passed all
+29 staff app tests with the pinned Flutter SDK, and verified Frappe 15.128.0
+and imports for all four sites' apps.
+[Pinned Frappe and browser CI](https://github.com/opensoft/openPractice-code/actions/runs/47987416505/job/147211141568)
+
+The PracticeLab overlay and full QA workload at Tenant `3bf31da` each rendered
+with exactly 11 changed shared image references when substituting this digest.
+The renders matched byte for byte after normalizing those image references.
+[QA image pin](https://github.com/opensoft/Opensoft-Tenant/blob/3bf31da1a2af44b5e9c2c979821c329a635d838e/gitops/azure/practicelab/overlays/qa/onboarding-image.yaml)
+
+ACR task `cf4s` passed using synthetic sites with the installed app lists of
+PracticeLab, openHR, openChart, and HealthLinc. It restored all four backups into
+a separate MariaDB service. Each restore preserved its site database marker and
+both public and private file markers. Each hostname admitted its own token and
+denied the other three, for 12 cross-site denials.
+
+The PracticeLab case used the existing signup and upgrade fixture from the exact
+registry candidate. Its work-email verification used an in-memory mailbox, and
+Company setup used the fixture connector.
+
+- Replaying migration preserved the practice and office identifiers, primary
+  clinic, setup record, Company link and completed Staffing QA result. The
+  original synthetic T-13 receipt was readable with its Redis key absent.
+- The candidate recognized the private audit key file and journal. A named,
+  independently granted registrar registered and read a synthetic patient. The
+  setup-only owner and a registrar from another practice were denied.
+- The upgraded exporter reconstructed the identical frozen G0008/Z23 837P and
+  digest after a roster edit. It denied the reviewer download and correlated
+  fixture 999 and 277CA reports to the original submission.
+- The restored admin's NPI lookup accepted the synthetic identifier. The
+  authenticated name and location search returned the expected organization
+  from an isolated registry response.
+
+Hosted T049, deployed diagnostics and the T050 reviewer disposition remain
+pending. A hosted rollout still requires qualification of approved copies of
+the four QA sites, and the Colorado filing acceptance requires the enrolled
+Novitas test upload and payer acknowledgments.
+
 ### Dedicated site and artifacts
 
 Before the consolidation, a December 7 AKS readback confirmed all five PracticeLab app workloads were ready on `sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c`, matching the container registry tag for source `606466c`. Each workload mounted the bound `practicelab-sites-smb` claim. The bound Azure Files volume reports `dir_mode=0770` and `file_mode=0660`, and a read-only `stat` from the backend confirmed the mounted sites directory was `0770`. The standalone MariaDB StatefulSet had zero replicas. Tenant revision `578a479c40783b006b812ae58c250f59b43a1a42` routes the workload to the shared QA MariaDB service. The shared sites mount therefore fails the private audit journal permission check. [QA image pin](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/onboarding-image.yaml) · [QA database routing](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/kustomization.yaml) · [Sites storage mounts](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/sites-smb-mounts.yaml)
