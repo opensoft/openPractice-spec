@@ -465,6 +465,12 @@ Hosted T049 and the enrolled Novitasphere test remain pending.
 [Isolated upgrade](https://github.com/opensoft/openPractice-code/actions/runs/48136177072/job/147725160896) ·
 [Exact-head Codex review](https://github.com/opensoft/openPractice-code/pull/79#issuecomment-7527718325)
 
+Code PR #79 merged into the registry candidate at `b181d2a1eee8e0c5392b4387d53996b222273ae5`
+with the exact reviewed tree. The post-merge pinned bench reran both new
+status-category checks and the 25-claim import. It verified that migration
+and replay preserved the original 837P and both correlated synthetic
+acknowledgment reports. [Post-merge upgrade](https://github.com/opensoft/openPractice-code/actions/runs/48139726531/job/147737745756)
+
 ### Provider NPI preflight on the Colorado test release
 
 On code `07a27d313c33afc41bb80c453d34c1abc4d38060`, the portable regression reproduced acceptance of invalid billing and rendering NPI check digits before the fix. The fix applies the existing CMS check to both fields when preparing a new release. The fixture now uses a checksum-valid rendering identifier. The earlier synthetic 837P still reconstructs to its recorded SHA-256. All 33 portable billing, clinical-facts and X12 tests passed against the two exact clinical-facts schemas. [Code PR #64](https://github.com/opensoft/openPractice-code/pull/64) · [Novitas JH 837P rules](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=28) · [CMS check-digit rules](https://www.cms.gov/regulations-and-guidance/administrative-simplification/nationalprovidentstand/downloads/npicheckdigit.pdf)
