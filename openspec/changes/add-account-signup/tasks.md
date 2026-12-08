@@ -95,6 +95,10 @@ On December 7, 2026, the isolated Frappe, Mailpit and Keycloak run on test revis
 
 The GitHub browser suite also passed its Keycloak signup step with the same runtime source. It exercised existing sign-in with the saved practice, the original invitation route, and the new email-link flow. [Browser CI](https://github.com/opensoft/openPractice-code/actions/runs/46998324150)
 
+#### Concurrent first practice saves
+
+On December 7, 2026, the disposable PracticeLab run for code `e3c80aef3e2c1b8ae87eb39d3323a702b87629be` covered the AS-06 domain uniqueness rule. Two prospects at the same synthetic domain each confirmed a separate email link before either saved a practice. Concurrent first-save requests returned HTTP 200 and 417. An administrator read back exactly one practice associated with the domain and confirmed that the other prospect had no practice access record. The other prospect still had an empty setup and received HTTP 403 when opening the winning practice. The successful prospect repeated the save and kept the same practice ID. [Disposable browser run](https://github.com/opensoft/openPractice-code/actions/runs/47957340863/job/147110555250) · [Test change](https://github.com/opensoft/openPractice-code/pull/61)
+
 ### Hosted domain-first acceptance
 
 On 2026-12-02 at 20:40 La Paz time, all five PracticeLab deployments ran the image built from code `8c52a76cb2df915d3c6b6602e88476334f15cea0` at digest `sha256:a0ec1bece3de224f9d41c246dda6e28656b6b04ffcd32dc1c2ee671e195f88a5`. The QA migration completed and the domain-first flag was enabled. [QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/541)
