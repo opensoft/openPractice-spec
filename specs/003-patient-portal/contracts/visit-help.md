@@ -14,6 +14,8 @@ This contract covers the independently testable parts of PP-06 and PP-07. The cl
 
 The renderer produces one UTF-8 iCalendar event with a neutral **Appointment** title, UTC event times, a readable appointment time and time zone, and the optional location. It excludes private URLs, patient and visit identifiers, attendee or organizer details and clinical instructions. The event UID is separate from application identifiers. The integrated download must recheck appointment and patient scope at request time and return a private, non-cacheable attachment named `appointment.ics`. [iCalendar format](https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1)
 
+Keep the download action stable for the current visit projection and clear or replace it when that projection changes. The control discards pending attachments and status from the prior action. A visit that becomes available again can start a fresh request.
+
 ## Contact and navigation
 
 The practice supplies separate scheduling and billing phone numbers. Display each as a labeled phone action even when the visit projection is unavailable. Announce a successful download start or a failure, and let the patient retry or call scheduling.

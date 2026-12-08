@@ -70,9 +70,26 @@ The [broader onboarding draft](https://github.com/opensoft/openPractice-spec/tre
 
 - Final openPractice changed-file and dependency inventory, confirming no core import of ERPNext or any vendor library: _pending_
 - No-cross-repository-runtime confirmation: _pending_
-- Cross-repository contract consistency with openChart's landed implementation, or a pending note: _pending_
+- Cross-repository contract consistency with openChart's landed implementation: pending. The [paired specification comparison](#ehr-contract-comparison-for-task-13) records pre-ratification evidence.
 - Merged leg PR identifiers, exact heads, and the assembly root pin-bump PR: _pending_
 - Required checks, review disposition and validation summary: _pending_
+
+### EHR contract comparison for task 1.3
+
+OpenSpec 1.3.1 strict validation exited 0 for `define-mvp-practice-foundation` and `define-openpractice-boundary` at all four revisions below. All three openPractice files in `contracts/SHA256SUMS` matched their manifests at each openPractice revision. In each pair, the two EHR digests matched the corresponding openChart PL-04 citations. The comparison used the committed schema bytes.
+
+| openPractice source | openChart PL-04 source | Patient-link SHA-256 | Clinical-facts SHA-256 |
+| --- | --- | --- | --- |
+| [Spec main at comparison](https://github.com/opensoft/openPractice-spec/tree/4f0b10b42e2d71cbdd15ac9f3f0dd876b940542f/openspec/changes/define-mvp-practice-foundation) | [Current PR #2 head](https://github.com/opensoft/openChart-spec/blob/afcca3be7f466b5e90ceaa491df991dc72752694/openspec/changes/define-openpractice-boundary/specs/openpractice-patient-linkage/spec.md) | `76f465e144893000de4bd2240adb9f547899e2e8100315f698c3cc6cb885b802` | `6b2071fe61693d144aa91f4fc68e51d0cd7563d66b5cd2086f281a959f7e69ec` |
+| [Owner-ratified foundation](https://github.com/opensoft/openPractice-spec/tree/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation) | [Companion candidate named in the owner record](https://github.com/opensoft/openChart-spec/blob/32ef1ede6854784bb4b29d414236a6fedf0f5b99/openspec/changes/define-openpractice-boundary/specs/openpractice-patient-linkage/spec.md) | `82d87592de7101a5aa0ac4a4c926a4c5ebced906f48508ca4961685905f600a3` | `9ae9648bd803f3bae6ee04fc0123409b741b8466a9a013f19d4dd91def07900d` |
+
+Both pairs use `openpractice-ehr-patient-link/1.0` and `openpractice-ehr-clinical-facts/1.0`. openChart stores the reciprocal administrative identifier in namespace `openpractice`, and openPractice stores the chart identifier in namespace `openchart`. EB-02 and PL-03 require a configured issuer that is stable, unique to its deployment, and independent of its host path. Both sides compare issuer, namespace, and value together.
+
+The owner-ratified foundation pair requires per-peer admission of the exact version and digest, and its clinical-facts schema supports coded retraction reasons. The draft pair uses the earlier same-MAJOR rule and schema digests. The `1.0` label alone cannot identify which schema a peer has admitted. [Owner ratification](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md) · [openChart boundary PR #2](https://github.com/opensoft/openChart-spec/pull/2)
+
+The synthetic openChart response check on code `6c88fbc` validated the generic billing, Meds Rx flu, Session Desk, and registry-linked flu fixtures against both clinical-facts schemas. The owner-ratified schema and the billing reader refused the test response with unadmitted version `1.1`. [Acceptance code PR #59](https://github.com/opensoft/openPractice-code/pull/59)
+
+The foundation owner record for this draft, the separately approved openChart boundary, and the landed peer implementation remain release gates. Feature 2 also requires the merged registry foundation. This comparison supports the technical portion of task 1.3.
 
 ## Final Validation and Archive Evidence
 

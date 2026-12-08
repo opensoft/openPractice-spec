@@ -89,7 +89,15 @@ On 2026-12-02, an isolated Frappe site ran the immutable image built from code `
 
 Saving the practice registered its synthetic domain. A different address on that domain was sent to the configured Keycloak authorization endpoint. The verified setup account received a fresh link and returned to its saved practice. [Candidate code](https://github.com/opensoft/openPractice-code/commit/8c52a76cb2df915d3c6b6602e88476334f15cea0)
 
+#### Verification link issued before domain association
+
+On December 7, 2026, the isolated Frappe, Mailpit and Keycloak run on test revision `713d4859b8240f3ee08bf1e6892c69f2bd781602` issued a verification email while a synthetic practice domain was unassociated. After the first prospect created the practice, confirming the earlier unused link left its recipient signed out. Entering the same work email initiated Keycloak without sending another verification email. The verified Keycloak identity could request access, and the protected setup endpoint denied the request. An administrator confirmed that the recipient had neither a local account nor a practice access record. The original administrator could still reopen their saved practice. [Exact disposable acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47940689986/job/147053119713) · [Test change](https://github.com/opensoft/openPractice-code/pull/56)
+
 The GitHub browser suite also passed its Keycloak signup step with the same runtime source. It exercised existing sign-in with the saved practice, the original invitation route, and the new email-link flow. [Browser CI](https://github.com/opensoft/openPractice-code/actions/runs/46998324150)
+
+#### Concurrent first practice saves
+
+On December 7, 2026, the disposable PracticeLab run for code `e3c80aef3e2c1b8ae87eb39d3323a702b87629be` covered the AS-06 domain uniqueness rule. Two prospects at the same synthetic domain each confirmed a separate email link before either saved a practice. Concurrent first-save requests returned HTTP 200 and 417. An administrator read back exactly one practice associated with the domain and confirmed that the other prospect had no practice access record. The other prospect still had an empty setup and received HTTP 403 when opening the winning practice. The successful prospect repeated the save and kept the same practice ID. [Disposable browser run](https://github.com/opensoft/openPractice-code/actions/runs/47957340863/job/147110555250) · [Test change](https://github.com/opensoft/openPractice-code/pull/61)
 
 ### Hosted domain-first acceptance
 
