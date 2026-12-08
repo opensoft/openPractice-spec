@@ -402,6 +402,30 @@ upload and original payer acknowledgments remain pending. Hosted registry
 upgrade T049 remains pending. [Code PR](https://github.com/opensoft/openPractice-code/pull/68) ·
 [Post-merge registry run](https://github.com/opensoft/openPractice-code/actions/runs/48008132793)
 
+### Billing Evidence role for the transmission reference
+
+A staff member needs the **OpenPractice Billing Evidence** role to record
+the Novitasphere transmission reference on a released batch. Desk makes
+the field read-only for a billing-only reviewer. Frappe checks the role
+before reading the frozen payload to verify the upload digest. The review
+still requires the applicable registry scope.
+
+The test-only run at `e39a491` reproduced a billing-only reviewer saving
+the reference. The lifecycle test failed with `PermissionError not raised`.
+The old bench command returned success despite the failed assertion.
+[Baseline Frappe log](https://github.com/opensoft/openPractice-code/actions/runs/48033154853/job/147363062135)
+
+At `72ebdf3` the same reviewer received a permission error. The batch kept
+`Awaiting upload`, with an empty transmission reference and upload digest.
+The biller with Billing Evidence saved the authorized reference, verified
+the frozen digest, and imported the corresponding synthetic reports. The
+bench reproduced the original frozen export and verified the TA1, 999 and
+277CA paths. [Passing Frappe log](https://github.com/opensoft/openPractice-code/actions/runs/48033414753/job/147363965449)
+
+The registry CI script now requires a passing claim-batch test summary.
+A failing, skipped, or empty test result makes the required check fail even
+when the Frappe command returns zero. [Code PR #70](https://github.com/opensoft/openPractice-code/pull/70)
+
 ### TA1 interchange rejection for a frozen Colorado submission
 
 Novitas can reject the interchange before issuing a 999 or 277CA. Use **Import Novitas acknowledgment** on the released Desk batch to retain the original TA1 against the existing portal reference and release digest. A correlated rejection shows the TA1 note code and **Not generated** for both downstream reports. [Novitas JH acknowledgment guide](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=28) · [Novitas TA1 example](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00004762#page=6)
