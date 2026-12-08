@@ -60,6 +60,53 @@ The [degraded operation tasks](#seam-and-degraded-operation) track cache freshne
 
 The disposable Frappe and Chromium run for code `5ea1c1de1c68800d9bdb0a791d822257aea32ff9` showed exact demand of two procedure-qualified RNs from 09:10 to 09:20 alongside a 09:00–09:30 bucket with peak demand of two and 20 RN-minutes. The UI and API retained both projections for the same saved bookings across reload, a simulated openHR roster HTTP 503, and provider recovery. The portable HTTP regression also covered two overlapping bookings that crossed 09:30. It reported peak demand of two in each bucket and allocated six RN-minutes before 09:30 and 14 afterward. [Disposable browser run](https://github.com/opensoft/openPractice-code/actions/runs/47960857554/job/147122575879) · [Code and tests](https://github.com/opensoft/openPractice-code/pull/62)
 
+### T-05 staffing windows captured at booking
+
+The synthetic Session Desk HTTP regression reproduced existing bookings
+changing from two procedure-qualified RNs and 20 RN-minutes at 09:10–09:20 to
+40 RN-minutes at 09:05–09:25 after their visit-type definition changed. Code
+`275bedcc98d90d7165d764efb74ac21579b3dc50` saves each booking's staffing
+requirements when it is inserted and reuses them on retry and readback. A
+booking from before the snapshot field retains the original shipped window.
+The original pair still needs two qualified RNs and 20 RN-minutes. A new
+10:10 booking uses the revised 10:05–10:25 window, including its pre-visit
+work. All 32 focused Session Desk and staffing tests passed locally.
+
+The isolated upgrade fixture checks an actual source booking from rebuilt
+`606466c`, a booking made before the definition change on the target, and a
+new booking after the change. It repeats the same checks after migration
+replay. The existing Staffing QA scenarios still read the same booked
+windows and preserve the terminal receipt format. Hosted T049 and the T-28
+owner decision remain pending.
+[Code PR #77](https://github.com/opensoft/openPractice-code/pull/77) ·
+[Fresh bench](https://github.com/opensoft/openPractice-code/actions/runs/48124404593/job/147683396263) ·
+[Isolated upgrade](https://github.com/opensoft/openPractice-code/actions/runs/48124456323/job/147683593703)
+
+### T-05 booked staffing across local midnight
+
+The Session Desk regression booked a procedure at 00:03 with one qualified
+RN required from 23:58 to 00:08. Code `df699091e7389582d6700e3893efee88c8d9570d`
+finds the booking on both dates and preserves the full staffing window. The
+day reports count two RN-minutes before midnight and eight afterward, including
+when an older booking lacks the new report dates. The isolated Frappe upgrade
+from rebuilt `606466c` logged that split after both its first migration and
+migration replay. [Code PR #78](https://github.com/opensoft/openPractice-code/pull/78) ·
+[Original isolated upgrade](https://github.com/opensoft/openPractice-code/actions/runs/48128505634/job/147697987563)
+
+The combined code head `93ffca6c8643bc4b8a31819cda554e155531a9da` retains the
+same AP-10 patch on the Colorado acknowledgment fix. All 87 portable Session
+Desk, staffing, billing and X12 checks passed with both exact clinical-facts
+schemas.
+
+The fresh Frappe bench, PracticeLab browser and native openHR T-26, and
+isolated upgrade passed on the combined head. The upgrade repeated the 2/8
+RN-minute split after migration and replay, and also kept the frozen 837P and
+its correlated synthetic reports. Hosted T049 and the T-28 owner decision
+remain pending.
+[Fresh bench](https://github.com/opensoft/openPractice-code/actions/runs/48140256782/job/147739618868) ·
+[PracticeLab](https://github.com/opensoft/openPractice-code/actions/runs/48140266694) ·
+[Combined isolated upgrade](https://github.com/opensoft/openPractice-code/actions/runs/48140257198/job/147739629158)
+
 ### T-07 unresolved attendance in Session Desk
 
 The disposable Frappe and Chromium run for code `5de929e09b9f069c870804a3c8bf6b3ac388b9bd` read approved attendance for two saved 09:10 procedures from a synthetic openHR reconciliation. An approved 09:12 arrival left a shortfall of two RN-minutes. Session Desk separately displayed one attendance exception needing review. The Desk API returned the count without the provider's exception reference. When the roster fixture returned HTTP 503, the Desk showed coverage as unavailable and hid the count. Both the shortfall and the count returned after recovery. The portable regression distinguishes an unavailable reconciliation, an approved reconciliation with zero exceptions, and one with an unresolved exception. [Disposable browser run](https://github.com/opensoft/openPractice-code/actions/runs/47962513376/job/147128205762) · [Code and tests](https://github.com/opensoft/openPractice-code/pull/63)
