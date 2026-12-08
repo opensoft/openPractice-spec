@@ -414,6 +414,39 @@ Read the run with
 Hosted T049, T050 deployed evidence and review, and the enrolled Novitasphere
 test remain pending.
 
+#### Release rehearsals on 599c699
+
+ACR runs `cf6r` and `cf6q` used the published `606466c` source at
+`sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806`
+and the published `599c699` target above.
+
+- In `cf6r`, a synthetic prospect verified their work email and saved a Company
+  in the isolated openHR site. A separate quarantined MariaDB restored the
+  authenticated native AES-256 source backup and verified the original setup,
+  Company link and both file markers. The target authenticated the same backup
+  bytes and preserved the setup, Company, practice, office and clinic through two
+  migrations. Its proxy stayed closed until explicit release. The named registrar
+  registered and read the synthetic patient. The setup-only owner and the
+  registrar from a second practice were denied in separate HTTPS sessions.
+  The independent audit journal verified after those checks.
+- In `cf6q`, a separate runner restored PracticeLab, openHR, openChart and
+  HealthLinc. All four app lists and public and private markers passed.
+  Each site denied the other three sites' credentials. PracticeLab retained
+  the original setup, Company link and T-13 receipt. Its receipt was accessible
+  with the Redis key absent. The frozen test 837P and correlated synthetic 999
+  and 277CA survived replay, and the candidate refused a new upload reference
+  against changed frozen bytes.
+
+The alternate T049 packet rendered 16 resources per phase with kubectl 1.34.1.
+Its source matched the previous packet byte for byte. Substituting the former
+target digest reproduced the previous target render. Hosted admission, operator
+approval and hosted T049 remain pending. Shared QA still requires approval and
+qualification of approved copies of its four sites.
+
+Read the isolated runs with
+`az acr task logs --registry acropensoftxfactoryqa --run-id cf6r`
+and `az acr task logs --registry acropensoftxfactoryqa --run-id cf6q`.
+
 ### Dedicated site and artifacts
 
 Before the consolidation, a December 7 AKS readback confirmed all five PracticeLab app workloads were ready on `sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c`, matching the container registry tag for source `606466c`. Each workload mounted the bound `practicelab-sites-smb` claim. The bound Azure Files volume reports `dir_mode=0770` and `file_mode=0660`, and a read-only `stat` from the backend confirmed the mounted sites directory was `0770`. The standalone MariaDB StatefulSet had zero replicas. Tenant revision `578a479c40783b006b812ae58c250f59b43a1a42` routes the workload to the shared QA MariaDB service. The shared sites mount therefore fails the private audit journal permission check. [QA image pin](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/onboarding-image.yaml) · [QA database routing](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/kustomization.yaml) · [Sites storage mounts](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/sites-smb-mounts.yaml)
