@@ -319,6 +319,40 @@ This adds exact-image evidence for R-PR-05, R-PR-06 and R-PR-07 under T050.
 Hosted T049, deployed recovery and the named T050 disposition, and T051
 release approval are pending.
 
+### Published billing evidence candidate 11d9083
+
+On December 8, 2026, ACR build `cf5v` published Linux amd64 code
+`11d9083` as
+`apps/practicelab-shared-qa@sha256:78b305c090c0b57db8d08f22169708c468da6fbbc99fdf1b999773b2257621c4`.
+The build matched all 365 packaged Git files, all 35 staff browser asset
+hashes, and all 40 layers of the published `330de38` parent. The patched
+package contains the three changed claim-batch files. The registry tag
+resolved to the build digest. [Code PR #70](https://github.com/opensoft/openPractice-code/pull/70) ·
+[Exact post-merge tests](https://github.com/opensoft/openPractice-code/actions/runs/48037811636/job/147378979567)
+
+ACR run `cf5w` restored synthetic PracticeLab, openHR, openChart, and
+HealthLinc backups from the published `606466c`-based shared QA image
+onto that digest using a separate MariaDB service. It preserved app lists
+and public and private file markers and verified 12 cross-site denials.
+Both synthetic NPI lookup paths and the saved T-13 receipt with its Redis
+key absent passed. The packaged billing test denied a billing-only
+reviewer's transmission save, kept the reference and upload digest empty,
+and accepted a duly authorized reference after verifying the frozen
+digest. The historic G0008/Z23 837P and its correlated synthetic 999 and
+277CA survived the migration and live roster edit.
+[Billing evidence scenarios](quickstart.md#billing-evidence-role-for-the-transmission-reference)
+
+A scratch Kustomize render of the staged Tenant revision `53fe041c` with
+the candidate digest changed exactly 11 image references in each of the
+two affected renders, the QA workload root and the PracticeLab overlay.
+The remaining QA roots and all four production roots matched. Substituting
+the rollback digest reproduced the Tenant main renders byte for byte.
+
+Tenant PR #672 still stages `d7d4b29`. Shared QA promotion requires
+operator approval and qualification of approved copies of the four
+sites. Hosted T049, the named T050 disposition, and T051 remain pending.
+[Held Tenant PR](https://github.com/opensoft/Opensoft-Tenant/pull/672)
+
 ### Dedicated site and artifacts
 
 Before the consolidation, a December 7 AKS readback confirmed all five PracticeLab app workloads were ready on `sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c`, matching the container registry tag for source `606466c`. Each workload mounted the bound `practicelab-sites-smb` claim. The bound Azure Files volume reports `dir_mode=0770` and `file_mode=0660`, and a read-only `stat` from the backend confirmed the mounted sites directory was `0770`. The standalone MariaDB StatefulSet had zero replicas. Tenant revision `578a479c40783b006b812ae58c250f59b43a1a42` routes the workload to the shared QA MariaDB service. The shared sites mount therefore fails the private audit journal permission check. [QA image pin](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/onboarding-image.yaml) · [QA database routing](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/kustomization.yaml) · [Sites storage mounts](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/sites-smb-mounts.yaml)
