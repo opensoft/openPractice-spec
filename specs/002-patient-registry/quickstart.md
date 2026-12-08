@@ -201,6 +201,29 @@ The pinned Frappe and Chromium run at `c06913eb9c7b369074c24ca5ba66c2221e53cb3a`
 
 The bench used a disposable site. Hosted upgrade acceptance remains under T049.
 
+### A booked session after patient deactivation
+
+The pinned Frappe 15.128.0 run on December 8, 2026 verified the dated
+activity guard through the Session Desk API at code `d9e1917`. A named
+registrar booked a future clinic session for an active synthetic patient.
+After deactivation, the arrival transition returned HTTP 409
+`patient_inactive`. Listing the same day returned the original booking
+with its scheduled stage and identifier. After a dated reactivation
+effective on the session date, the same appointment became available.
+A new booking for the inactive period was still refused and the earlier
+service remained eligible for charge finalization. [Pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/48151640710/job/147780012073)
+
+The Flutter regression first reproduced the generic error on `b181d2a`.
+The staff client now explains that the patient record was inactive on the
+session date for both booking and arrival. All 30 Flutter tests and
+static analysis passed on Flutter 3.50.1. The independent PracticeLab
+regression and browser checks passed at the same code head. Code PR #81
+merged into the registry candidate at `982ea11` after exact-head Codex
+review and verification of the combined staffing and Session Desk tree.
+[Code PR](https://github.com/opensoft/openPractice-code/pull/81) ·
+[PracticeLab evidence](https://github.com/opensoft/openPractice-code/actions/runs/48151655879) ·
+[Ratified PR-11](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L144)
+
 ### Office-scoped assisted living facility registration
 
 Code `a02200a98f2869fa057992c9bce64b3fc5314ec6` passed the pinned Frappe 15.128.0 and Chromium suite. A named scheduler registered a synthetic ALF for the selected office. Retrying with the same normalized name, address and agreement reused the location ID. The scheduler recorded an agreement and the server refused a conflicting edit based on the earlier revision. The protected audit recorded the named scheduler and the previous and new agreement, and verified its independent anchor. Setup-only and legacy Desk accounts could not register the site. A different practice could neither list, change, nor book it. [Pinned Frappe and Chromium evidence](https://github.com/opensoft/openPractice-code/actions/runs/47780183641/job/146496975555)
