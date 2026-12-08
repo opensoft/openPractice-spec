@@ -91,6 +91,14 @@ The synthetic openChart response check on code `6c88fbc` validated the generic b
 
 The foundation owner record for this draft, the separately approved openChart boundary, and the landed peer implementation remain release gates. Feature 2 also requires the merged registry foundation. This comparison supports the technical portion of task 1.3.
 
+### Exact paired openChart review
+
+[openChart spec PR #10](https://github.com/opensoft/openChart-spec/pull/10) presents the two existing commits from boundary draft `afcca3be7f466b5e90ceaa491df991dc72752694` to `32ef1ede6854784bb4b29d414236a6fedf0f5b99`. Its base is the existing openChart boundary proposal. The companion head is the revision named in the owner record for openPractice `748903bb7c7e9de4ca7edd5d827376daae8a0901`. OpenSpec 1.3.1 strict validation passed on that exact companion head. The two committed schema files matched both the foundation digest manifest and the PL-04 citations.
+
+Ten synthetic schema checks verified the compatibility differences. Both patient-link schemas accepted a valid `1.0` acknowledgment. The ratified openPractice schema refused unadmitted `1.1` and an undeclared envelope field. The ratified clinical-facts schema accepted a coded single-condition retraction, refused `1.1` and an encounter using `entered_in_error`, allowed a generic encounter withdrawal, and refused a reason on a correction. The otherwise valid undefined code passed the wire schema for EB-15 fallback. The earlier schema refused the coded retraction. These checks used contract fixtures.
+
+At ruling-93 PR #7 head `e746f5838b946d25efe7fc1359816fabd8037137`, the clinical-facts digest is the intermediate `3aac773e9e8a8a370e1a78c845e5837d059b60146e411d973e0c54464aad12db`, and the patient-link digest is still `76f465e1…`. OpenChart task 1.4 requires the ruling-93 follow-up and both exact paired schema bytes on openPractice main before adoption. OpenChart task 1.2 awaits its exact-revision ratification. The pinned openChart `7c762a0` public API serves the guarded intake workflow. CF-06 keeps billable publication gated on the separately governed clinician-authored encounter capability. [Ruling-93 follow-up](https://github.com/opensoft/openPractice-spec/pull/7) · [OpenChart checklist](https://github.com/opensoft/openChart-spec/blob/32ef1ede6854784bb4b29d414236a6fedf0f5b99/openspec/changes/define-openpractice-boundary/tasks.md#1-ratification-and-contract-alignment) · [Pinned OpenChart API](https://github.com/opensoft/openChart-code/blob/7c762a0230135a68756e735ab648b74434e4af5f/open_chart/api/v1.py)
+
 ## Final Validation and Archive Evidence
 
 - Final strict OpenSpec validation command, version, timestamp, revision, exit code and output: _pending_
