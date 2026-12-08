@@ -169,6 +169,20 @@ Hosted T049 remains pending. The dedicated hosted site still requires runtime
 digest and mount readback, hosted signup, the named registrar and both denial
 checks. [Hosted audit preflight](security-review.md#hosted-upgrade-preflight)
 
+#### Isolated operator rehearsal for the published 982ea11 candidate
+
+ACR task `cf77` passed on the exact source and target digests in the
+current offline T049 packet. The synthetic source verified email
+signup and linked the Company in isolated openHR. The original native
+AES-256 database backup authenticated. An independent quarantined
+database restored the original setup, Company linkage and both file
+markers. The target reauthenticated the backup, migrated twice and held
+the browser gate until explicit release. The approved registrar
+registered and read the synthetic record over HTTPS, the setup-only
+owner and a second-practice registrar were denied, and the independent
+audit journal verified. Hosted T049 remains pending.
+[Published image and exact digest pair](security-review.md#published-five-site-registry-candidate-982ea11)
+
 ### PracticeLab registry image
 
 Code `c2c79233d49b32bb353cae200d44d80a295b69d9` ran the registry browser suite using the PracticeLab image recipe. The build required the compiled staff assets and installed cryptography 50.0.0. The disposable run verified Frappe 15.128.0, signed-in staff access, audit, ALF registration and booking, and the frozen Colorado claim and synthetic acknowledgment round trip. CI reported local image ID `sha256:289229d194653c79bb15b6cea7a0866cbe793a4698fa37ab73a63221aec17a70`. [Packaged image acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47782651220/job/146505100319) · [Build recipe](https://github.com/opensoft/openPractice-code/blob/c2c79233d49b32bb353cae200d44d80a295b69d9/deploy/registry/README.md#pinned-bench-and-staff-browser)
