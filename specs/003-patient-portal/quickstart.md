@@ -32,4 +32,33 @@ Code PR #54 merged the identical tested tree into the registry candidate at `009
 
 The Flutter widget regression reproduced a calendar save after the appointment became unavailable and was restored. Code `9cd462392ed6315fa2da23e1601304abf58beee9` discards the pending attachment when the visit action is cleared or replaced. The restored visit starts a new request while the old request is still pending. The old response saves nothing and leaves the new request's announcement intact. The new response saves exactly one attachment. Flutter analysis, five widget tests, seven portable calendar tests and local Chromium passed. [Code PR #66](https://github.com/opensoft/openPractice-code/pull/66) · [Pinned CI](https://github.com/opensoft/openPractice-code/actions/runs/47974748691/job/147169273384)
 
+### Independent screen-reader rehearsal
+
+On December 8, 2026, the synthetic visit tools from code
+[4e9f5ca](https://github.com/opensoft/openPractice-code/commit/4e9f5ca2fae9fb87fd81f24f953b7a2896f50724)
+ran in an isolated Linux desktop with Orca 43.1 and Chromium 156.0.8078.129.
+The test used native keyboard events, a 390-pixel viewport, fixture phone
+numbers, and a browser-intercepted HealthLinc destination. Orca captured the
+speech sent for synthesis. [Orca debugging guidance](https://orca.gnome.org/debugging)
+
+ACR run `cf4w` verified that Orca spoke the calendar button's name and role,
+the preparing status, and the download error with its retry instruction.
+A second Enter while the first request was pending left one request in progress.
+The retry wrote one neutral calendar file. Chromium's download notification
+spoke completion. Orca did not separately speak the portal's success message
+during the browser's download notification.
+
+The uninterrupted screen-reader journey remains unverified. Runs `cf4x` and
+`cf4y` focused the calendar button but did not produce its speech output in
+the fixture. Run `cf50` captured the button's generated utterance with audio
+playback disabled but did not capture the preparing utterance. In run `cf51`,
+the unavailable-calendar fixture let Tab reach Call scheduling, and Orca
+identified it as a push button. The label appeared in Orca's speech generator
+trace, but no emitted utterance followed. That run ended before the billing
+control and HealthLinc fallback could be verified with Orca.
+
+Keep these variations in the integrated screen-reader test matrix under T026.
+The pinned Flutter 3.50.1 analysis and five widget tests passed, and all seven
+portable calendar tests passed.
+
 The hosted acceptance must run the real appointment authorization and the configured HealthLinc domain with and without the installed app. Use the [CI workflow](https://github.com/opensoft/openPractice-code/blob/dd5c3b55b7d25d5b4df66cc7ccf654d218872aef/.github/workflows/portal-visit-tools.yml) to rerun the synthetic checks.
