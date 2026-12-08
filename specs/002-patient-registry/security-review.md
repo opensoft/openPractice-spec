@@ -573,6 +573,36 @@ Read the isolated runs with
 `az acr task logs --registry acropensoftxfactoryqa --run-id cf6x`
 and `az acr task logs --registry acropensoftxfactoryqa --run-id cf6y`.
 
+### T050 isolated evidence for registry candidate `b181d2a`
+
+The post-merge Frappe bench and Chromium run tested code
+`b181d2a1eee8e0c5392b4387d53996b222273ae5` at tree
+`1304c79a71170235e3a859aab56f6aa7076b5b14`. Compared with the
+five-site `d1cbd12` source, this candidate saves staffing windows with a
+booking and tightens Colorado 277CA status validation. The registry package,
+the registry deployment inputs and the CI definitions are byte-identical
+between the two code revisions. The current run checked the following
+controls on a disposable synthetic bench, including the upgrade from
+rebuilt `606466c` and migration replay.
+[Exact post-merge bench](https://github.com/opensoft/openPractice-code/actions/runs/48139726531/job/147737745756) ·
+[Code changes since the five-site source](https://github.com/opensoft/openPractice-code/compare/d1cbd125c452bfae4fa2c8acf8ca6b9650eb656e...b181d2a1eee8e0c5392b4387d53996b222273ae5)
+
+| Risk | Confirmed in the disposable bench |
+| --- | --- |
+| R-PR-01 | Frappe sessions enforced CSRF and explicit registry scope. Idle sessions lost access. The upgrade retained the practice setup and Company link, and offline registrar provisioning remained scoped, explicit and idempotent. |
+| R-PR-02 | Native Desk forms, reports and imports respected scope. Raw resource requests were denied. An unconfirmed audit write returned 503, and retry confirmed the original mutation once. |
+| R-PR-03 | Guarantor reads disclosed only the assigned role. The browser and synthetic site checks exercised scoped records and frozen claim access. Frappe, Nginx and Error Log scans omitted the tested synthetic patient data. |
+| R-PR-04 | The second practice could register while the first was locked. A concurrent hold stopped hard deletion. Guarantor changes required the named reviewer or eligible accountant, and split pairs stayed held for independent disposition. |
+| R-PR-05 | Atomic redaction and signed tombstone verification detected restored patient-only data. The audit key resolved through a private file outside the bench sites directory. |
+| R-PR-06 | The bench authenticated its encrypted backup and refused plaintext. The restored site stayed quarantined through a failed migration and retry. Its authorized release preserved deletion, revocation and held delivery. |
+| R-PR-07 | All 295 migrated registry tables were encrypted. The key volume was read-only and unavailable to an unprivileged database user. TLS 1.2 and 1.3 passed, and the two-practice fixture manifest verified synthetic scope. |
+| R-PR-08 | Local outbox commitments followed their audited source events. Duplicate charges and corrections stayed held for their authorized disposition. The exact historical 837P and correlated synthetic 999 and 277CA survived migration replay. |
+
+The [five-site image results](#t050-review-index-for-five-site-candidate-d1cbd12)
+apply to the published `d1cbd12` image. Hosted T049, the hosted observations
+against the selected artifact, and all named T050 risk dispositions remain open.
+[Hosted review criteria](#t050-review-index-for-published-candidate-599c699)
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.
