@@ -381,6 +381,25 @@ Record the payer reference and the SHA-256 of the exact local CSV after matching
 
 The pinned Frappe acceptance checks a refused batch with no release digest or restricted snapshot and an available case. A separately approved replacement must also pass the case's existing roster binding check. The upgrade rehearsal keeps the prior reference-only configuration and reconstructs the historical 837P after a live roster edit. Hosted acceptance requires the actual approved roster, enrolled test transmission, and original acknowledgment reports. [Pinned Frappe acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47985414192) · [Packaged upgrade rehearsal](https://github.com/opensoft/openPractice-code/actions/runs/47985435006)
 
+### Verify the frozen file when recording a Novitasphere transmission
+
+On December 8, 2026, the pinned Frappe bench changed a synthetic name in the
+restricted snapshot after the batch was released. The test-only revision
+`a876c33` reproduced Desk saving the transmission reference without detecting
+the changed bytes. At `1cf2b3a`, Desk reconstructed the persisted frozen
+submission, rejected the mismatched digest, and kept the reference and upload
+digest empty. Restoring the original snapshot allowed the same reference to
+be saved against the release SHA-256. Both the standalone Frappe test and the
+registry billing flow passed, and the registry flow retained matching synthetic
+999 and 277CA reports. [Reproduction](https://github.com/opensoft/openPractice-code/actions/runs/48006453362) ·
+[Passing pinned bench](https://github.com/opensoft/openPractice-code/actions/runs/48006521947/job/147273967854)
+
+Code PR #68 merged the exact tested tree into the registry candidate at
+`d7d4b298e28d36037a431b32437b7ded487686a7`. The enrolled Novitasphere test
+upload and original payer acknowledgments remain pending. Hosted registry
+upgrade T049 remains pending. [Code PR](https://github.com/opensoft/openPractice-code/pull/68) ·
+[Post-merge registry run](https://github.com/opensoft/openPractice-code/actions/runs/48008132793)
+
 ### TA1 interchange rejection for a frozen Colorado submission
 
 Novitas can reject the interchange before issuing a 999 or 277CA. Use **Import Novitas acknowledgment** on the released Desk batch to retain the original TA1 against the existing portal reference and release digest. A correlated rejection shows the TA1 note code and **Not generated** for both downstream reports. [Novitas JH acknowledgment guide](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=28) · [Novitas TA1 example](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00004762#page=6)
