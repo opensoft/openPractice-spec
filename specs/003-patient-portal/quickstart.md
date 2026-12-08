@@ -82,9 +82,46 @@ from AT-SPI independently of the speech sent to the synthesis service.
   configured synthetic fallback host through an isolated proxy. The run failed
   its timed speech assertions for billing and HealthLinc.
 
-The observed keyboard and speech results apply to the independent synthetic
-fixture. Keep the complete spoken journey, the configured HealthLinc site with
-and without the installed app, and the owning appointment authorization in T026.
+##### Live speech capture with the calendar unavailable
+
+In ACR run `cf5b`, two fresh Firefox ESR and Orca sessions repeated the
+synthetic practice-help path. The harness used Orca's customizations hook to
+line-buffer its speech trace, then measured each announcement from the
+corresponding OS Tab event. The browser accessibility tree confirmed the focused
+name and role independently. The fixture build came from `4e9f5ca`. Its portal
+source tree `11f74a4` and portal test tree `4093b06` match `d7d4b29`.
+[Orca debug configuration](https://orca.gnome.org/debugging)
+
+Both sessions announced the native comparison button and the link into the
+fixture. With the calendar unavailable, both announced **Call scheduling**,
+**Call billing**, and **Open HealthLinc** as buttons, in that order. Each of
+the six portal announcements appeared 0.32 to 0.50 seconds after its Tab
+event. Enter on **Open HealthLinc** attempted the configured synthetic
+connection through the isolated proxy in each session.
+
+##### Calendar retry and practice help in one screen-reader session
+
+ACR run `cf5d` passed in Chromium 156.0.8078.129 with Orca 43.1, eSpeak and
+the same line-buffered capture. The earlier run `cf5c` reached the calendar
+button and generated its speech. Its assertion failed because the harness
+compared words before removing Speech Synthesis Markup Language markers.
+
+In `cf5d`, Orca announced the calendar button, preparation, and the failure
+with retry and scheduling guidance after the fixture returned HTTP 503.
+A repeated Enter during preparation issued no duplicate request. The next
+Enter saved exactly one neutral calendar attachment with the synthetic visit
+time and approved public location label. Chromium announced download
+completion and the portal success message was present in its live region.
+
+In the same session, Orca announced **Call scheduling**, **Call billing**
+and **Open HealthLinc** as keyboard focus advanced after the retry. Enter
+opened the intercepted HealthLinc fallback once in a new tab with no opener
+and no referrer, authorization or cookie headers. Closing it returned to a
+page where practice help was still available.
+
+T026 still needs the accepted owning appointment authorization, the configured
+HealthLinc site with and without the installed app, and the integrated staff,
+patient and guest paths.
 
 Keep these variations in the integrated screen-reader test matrix under T026.
 The pinned Flutter 3.50.1 analysis and five widget tests passed, and all seven
