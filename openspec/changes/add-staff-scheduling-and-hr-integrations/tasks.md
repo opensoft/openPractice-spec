@@ -920,11 +920,28 @@ approved work. The full local suite finished with 127 passed and three
 live integration cases skipped.
 [BambooHR public OpenAPI](https://documentation.bamboohr.com/docs/postman-collection)
 
-**Live BambooHR validation remains pending.** Use a tenant with Scheduling,
-Open Shifts and Time Tracking enabled. Verify that a scheduling manager
-can approve the float claim, that the approval appears with the published
-assignee, and that a genuinely approved timesheet returns the 09:12 clock
-entry with its scheduling shift ID.
+A synthetic regression at code head `3be8aee` exercises the distinction
+between a virtual recurring occurrence in the published roster and an
+approved clock entry linked to a persisted shift. The composite occurrence ID
+remained visible in the roster. A clock row using that ID remained unresolved
+and contributed no worked time. The same 09:12–09:20 interval counted once
+its clock row referenced the persisted shift UUID for the assigned worker.
+A separate virtual-linked row remained unresolved. The 34 focused local
+adapter, demand and variance tests passed.
+[Code PR #80](https://github.com/opensoft/openPractice-code/pull/80) ·
+[Regression job](https://github.com/opensoft/openPractice-code/actions/runs/48147802744/job/147766423675) ·
+[BambooHR public OpenAPI](https://documentation.bamboohr.com/docs/postman-collection)
+
+**Live BambooHR validation remains pending.** Use a synthetic tenant with
+Scheduling, Open Shifts and Time Tracking enabled. Verify that the approved
+float claim appears with the published assignment and record the
+persisted shift UUID. Use native shift-linked clock-in for the 09:12
+arrival, have the manager approve the timesheet, and verify that the clock
+entry readback carries the same UUID and assigned worker. The manual
+clock-entry create request has no `schedulingShiftId` field. Record live
+acceptance once the confirmed float closes the ten-minute planned gap
+and the approved attendance leaves two RN-minutes short.
+[Clock-entry create reference](https://documentation.bamboohr.com/reference/create-clock-entry)
 
 ### T-19 Odoo Community HR validation evidence
 
