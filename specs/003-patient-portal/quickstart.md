@@ -28,4 +28,8 @@ The pinned CI run passed seven calendar tests on Python 3.10.22, Flutter analysi
 
 Code PR #54 merged the identical tested tree into the registry candidate at `00912a3cee413626426757877d0ce92392f7dc3f`. The scheduling regression and disposable PracticeLab browser checks passed on the reviewed tree. [PracticeLab CI](https://github.com/opensoft/openPractice-code/actions/runs/47930593938)
 
+### Visit availability changes during a calendar download
+
+The Flutter widget regression reproduced a calendar save after the appointment became unavailable and was restored. Code `9cd462392ed6315fa2da23e1601304abf58beee9` discards the pending attachment when the visit action is cleared or replaced. The restored visit starts a new request while the old request is still pending. The old response saves nothing and leaves the new request's announcement intact. The new response saves exactly one attachment. Flutter analysis, five widget tests, seven portable calendar tests and local Chromium passed. [Code PR #66](https://github.com/opensoft/openPractice-code/pull/66) · [Pinned CI](https://github.com/opensoft/openPractice-code/actions/runs/47974748691/job/147169273384)
+
 The hosted acceptance must run the real appointment authorization and the configured HealthLinc domain with and without the installed app. Use the [CI workflow](https://github.com/opensoft/openPractice-code/blob/dd5c3b55b7d25d5b4df66cc7ccf654d218872aef/.github/workflows/portal-visit-tools.yml) to rerun the synthetic checks.
