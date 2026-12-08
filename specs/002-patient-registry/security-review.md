@@ -487,6 +487,58 @@ and `az acr task logs --registry acropensoftxfactoryqa --run-id cf6s`.
 The eight risks are open pending the named reviewer's dispositions and the
 applicable hosted evidence.
 
+### Registry candidate on the five-site QA image
+
+Tenant PR #674 added Dartwing to the always-on Frappe bench and aligned the
+two parked, on-demand QA overlays to the same image. Tenant `1bc3165` pins the
+running shared image to
+`apps/frappe-one-bench@sha256:6b88e820d3c2d111231fc4528397dfd8813e119228ce2cbd6abd0027fbf0ba57`.
+The QA backend reported that image, and both on-demand deployments reported
+zero replicas with that same pin. The earlier Tenant PR #672 targets the
+four-site image and conflicts with the new image selection.
+[Tenant PR #674](https://github.com/opensoft/Opensoft-Tenant/pull/674) ·
+[Current shared pin](https://github.com/opensoft/Opensoft-Tenant/blob/1bc3165cbc4c7e06b3ba926f366f3b110a57c406/gitops/azure/practicelab/overlays/qa/onboarding-image.yaml)
+
+ACR build `cf6u` published Linux amd64 registry code
+`d1cbd125c452bfae4fa2c8acf8ca6b9650eb656e` at
+`apps/practicelab-shared-qa@sha256:b9c2912ca0b8901aef47f4ac257b705bb17880433b474e30b2fffa5883f974e6`.
+The build verified all 366 packaged Git files and retained the 35 staff
+browser asset hashes. ACR build `cf6v` used Tenant `1bc3165` and changed the
+Dockerfile's registry base digest to that artifact. The resulting image kept
+all 55 verified registry layers and added the Dartwing libraries, Keycloak
+module and asset manifest entries. The build verified the app imports,
+Frappe 15.128.0, and Pillow image read, resize and WebP write. The published
+candidate digest is
+`apps/frappe-one-bench@sha256:61558628138f38fde2f247b3a0ea752bb8aa3f0758bc2d37797e26f30d59f5c9`.
+[Registry code PR #74](https://github.com/opensoft/openPractice-code/pull/74)
+
+In ACR run `cf6w`, the currently pinned shared image seeded and backed up
+synthetic PracticeLab, openHR, openChart, HealthLinc and Dartwing sites. The
+candidate restored and migrated all five to a separate MariaDB service. Each
+site matched its installed apps, isolated database, and both public and
+private file markers. Each site refused the other four sites' credentials,
+for 20 denials across the five isolated hostnames.
+
+The source exercised work-email verification, saved the isolated openHR
+Company and PracticeLab setup, and froze a G0008/Z23 claim. Migration and
+replay retained the setup, Company link, primary clinic and registry identifiers.
+The authorized registrar registered and read the synthetic patient. The signup
+owner and the second-practice registrar were denied. The saved T-13 receipt
+read back with its Redis key absent. The historical 837P reconstructed after a
+live roster edit and retained the correlated synthetic 999 and 277CA. The candidate
+refused a new portal reference when the frozen bytes were altered.
+[Post-merge registry bench](https://github.com/opensoft/openPractice-code/actions/runs/48095342311/job/147579813522)
+
+Read the isolated run with
+`az acr task logs --registry acropensoftxfactoryqa --run-id cf6w`.
+
+An offline render based on Tenant `1bc3165` replaced exactly 11 image references
+for the always-on bench and seven each for QA1 and QA2. The full QA workload
+render matched the baseline after the 25 image references were substituted.
+The archived patch includes the matching Dockerfile base and all three image
+pins. Shared rollout still needs operator approval and qualification of
+approved copies of the five sites. Hosted T049 remains pending.
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.
