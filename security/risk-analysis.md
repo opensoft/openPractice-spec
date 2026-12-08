@@ -5,7 +5,7 @@ This register tracks security risks introduced by the openPractice features it l
 ## Feature 1 · Patient Registry
 
 - **Assessment** · Planning stage, 2026-11-29
-- **Context** · Feature 1 handles administrative and protected patient data. Alpha.2 targets synthetic QA with live registry integrations disabled. The hosted acceptance run uses a practice created through the alpha.1 setup workflow. See the [registry specification](../specs/002-patient-registry/spec.md) and [security review](../specs/002-patient-registry/security-review.md). The [published candidate review index](../specs/002-patient-registry/security-review.md#t050-review-index-for-published-candidate-599c699) traces the isolated results for R-PR-01 through R-PR-08 to code `599c699` and lists the outstanding hosted evidence.
+- **Context** · Feature 1 handles administrative and protected patient data. Alpha.2 targets synthetic QA with live registry integrations disabled. The hosted acceptance run uses a practice created through the alpha.1 setup workflow. See the [registry specification](../specs/002-patient-registry/spec.md) and [security review](../specs/002-patient-registry/security-review.md). The [published candidate review index](../specs/002-patient-registry/security-review.md#t050-review-index-for-published-candidate-e3d5660) traces the isolated results for R-PR-01 through R-PR-08 to code `e3d5660` and lists the outstanding hosted evidence.
 
 | ID | Exposure and impact | Priority | Control owner | Planned mitigation and closure evidence | Status |
 |---|---|---|---|---|---|
