@@ -184,10 +184,14 @@ verified the roster digest requirement and rejected TA1 behavior.
 Kustomize with kubectl 1.34.1 at Tenant `3bf31da` changed exactly 11 shared
 image references in each of the PracticeLab overlay and the complete QA
 workload render. Byte comparison found no other render changes. Tenant PR #672
-still stages the earlier `4e9f5ca` image. Select the rollout digest and verify
-approved copies of the four QA sites before promotion. The dedicated hosted
-T049, deployed diagnostics and T050 reviewer disposition, and the enrolled
-Novitas upload with original payer acknowledgments remain pending.
+stages this digest at `53fe041cfdb5bcb4141ba25f66407f1a9c3d5b57`.
+All seven QA roots and four production roots rendered locally. Replacing the
+candidate digest with the prior shared image digest reproduced every render
+byte for byte. Both GitHub validation jobs were queued at the staged head.
+The shared rollout requires operator approval and verification of restored
+copies of the four QA sites. Hosted T049, deployed diagnostics and the T050
+reviewer disposition, and the enrolled Novitas upload with original payer
+acknowledgments remain pending.
 [Staged Tenant PR](https://github.com/opensoft/Opensoft-Tenant/pull/672)
 
 ### Dedicated site and artifacts
