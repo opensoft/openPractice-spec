@@ -229,6 +229,53 @@ readback of the deployed ingress, storage and logs, verification on approved
 restored sites, and the named T050 reviewer's dispositions. Hosted T049 and
 release T051 remain pending.
 
+### Published Session Desk candidate 330de38
+
+On December 8, 2026, ACR build `cf5j` published Linux amd64 candidate
+`apps/practicelab-shared-qa@sha256:a6317f705d4fe20d2209ebf8e7b2fd9645719f34fe24d324de133b5255bcdf1e`
+from [code `330de38`](https://github.com/opensoft/openPractice-code/commit/330de38c61b33ee1ae18fcb953b4a1f51f2b729e).
+It rebuilt and replaced the registry staff web assets on the published
+`d7d4b29` image. The build passed 29 staff tests and static analysis with
+Flutter 3.50.1 at `ae9b586`. It matched 365 packaged Git files and all 35
+new web asset hashes. The registry resolved the candidate tag to the build
+digest and preserved all 37 parent image layers in order.
+The exact post-merge registry bench passed the pinned Frappe, browser and
+two-scheduler acceptance on `330de38`.
+[Post-merge bench](https://github.com/opensoft/openPractice-code/actions/runs/48022913914/job/147328230686)
+
+ACR run `cf5m` restored synthetic PracticeLab, openHR, openChart and
+HealthLinc backups from the published rollback image onto the new digest
+using a separate MariaDB service. All four preserved their app lists and
+public and private archive markers. Each hostname denied the other three
+sites' tokens. PracticeLab preserved the setup, Company, primary clinic and
+T-13 result across migration replay. The scoped registrar and denial cases
+passed. The frozen G0008/Z23 837P reconstructed byte for byte after the
+synthetic roster edit, with the fixture 999 and 277CA still correlated to the
+original claim.
+
+In ACR run `cf5r`, Chromium loaded the bundled staff app through the
+candidate's Nginx proxy and used two named synthetic scheduler sessions
+against Frappe. One scheduler saved the chart-confirmed wrap-up while the
+other had the confirmation dialog open. The stale browser sent one advance
+request, received HTTP 409 and made one new session read. It displayed
+**Ready for billing**, removed the wrap-up button and announced its refresh
+through the polite live region. Earlier attempts corrected the Chromium
+profile and the harness selectors for the combined appointment label and
+live announcement. This was a disposable browser run through an isolated
+loopback gateway.
+
+A scratch Kustomize render at Tenant main `3bf31da` rendered the seven QA
+roots and four production roots. Comparing this candidate with the shared QA
+baseline changed only 11 application image references in each of the
+PracticeLab overlay and the full QA workload root. All other renders
+matched, and restoring the baseline digest reproduced every original
+render byte for byte.
+
+Tenant PR #672 remains open with its `d7d4b29` digest. The shared rollout
+requires operator approval and qualification of approved copies of all four
+QA sites. Hosted T049, deployed T050 evidence and named review, and release
+T051 remain open. [Held Tenant PR](https://github.com/opensoft/Opensoft-Tenant/pull/672)
+
 ### Dedicated site and artifacts
 
 Before the consolidation, a December 7 AKS readback confirmed all five PracticeLab app workloads were ready on `sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c`, matching the container registry tag for source `606466c`. Each workload mounted the bound `practicelab-sites-smb` claim. The bound Azure Files volume reports `dir_mode=0770` and `file_mode=0660`, and a read-only `stat` from the backend confirmed the mounted sites directory was `0770`. The standalone MariaDB StatefulSet had zero replicas. Tenant revision `578a479c40783b006b812ae58c250f59b43a1a42` routes the workload to the shared QA MariaDB service. The shared sites mount therefore fails the private audit journal permission check. [QA image pin](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/onboarding-image.yaml) · [QA database routing](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/kustomization.yaml) · [Sites storage mounts](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/sites-smb-mounts.yaml)
