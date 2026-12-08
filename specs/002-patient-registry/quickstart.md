@@ -375,6 +375,14 @@ On code `07a27d313c33afc41bb80c453d34c1abc4d38060`, the portable regression repr
 
 The pinned Frappe test rejected the invalid rendering NPI before it stored a PHI snapshot or release digest. The billing case remained available, and repairing the settings released the original batch at its first configured test control number. Chromium downloaded the frozen file and retained both matching synthetic acknowledgments after reload. The tested tree merged into the registry candidate at `9fc9322f22e8deab6ae7d5a71599319d796472aa`. The enrolled Novitasphere upload remains pending. [Pinned Frappe and Chromium run](https://github.com/opensoft/openPractice-code/actions/runs/47965900282/job/147139536039)
 
+### TA1 interchange rejection for a frozen Colorado submission
+
+Novitas can reject the interchange before issuing a 999 or 277CA. Use **Import Novitas acknowledgment** on the released Desk batch to retain the original TA1 against the existing portal reference and release digest. A correlated rejection shows the TA1 note code and **Not generated** for both downstream reports. [Novitas JH acknowledgment guide](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=28) · [Novitas TA1 example](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00004762#page=6)
+
+The portable regression on code `f2edfea46cc99f9662aa0b1a404f725811eae80a` matched the rejected test interchange by its trading partners, control number, date and time. It refused a stale control, conflicting report usage and a TA1 embedded in a 999 functional group. All 36 portable billing, clinical-facts and X12 checks passed. [Code PR #65](https://github.com/opensoft/openPractice-code/pull/65)
+
+The pinned Frappe test exercises authorized TA1 import, immutable replay, restricted report storage and the separate 999 and 277CA path. It checks that a matching rejected TA1 retains its original bytes and digest, changes the batch to rejected, and leaves both downstream reports as **Not generated** after reload. A 999 or 277CA for that same transmission conflicts with the TA1. The enrolled test remains open. [Pinned Frappe acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47970548241/job/147155231965)
+
 ## Wrapped registry session to frozen Colorado submission
 
 Code `2738eb9` passed the pinned Frappe, MariaDB and Chromium suite using the synthetic Meds Rx flu case. A named staff member with scheduling and billing access booked an in-person ALF session for a linked registry patient. The API held the handoff before wrap-up. After chart completion, the biller prepared one draft and an identical retry returned the same case. Session readback exposed that case only to eligible staff. The foreign biller and scheduler without the billing role were denied. [Pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47755262231/job/146417045435)
