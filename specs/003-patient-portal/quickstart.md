@@ -57,6 +57,35 @@ identified it as a push button. The label appeared in Orca's speech generator
 trace, but no emitted utterance followed. That run ended before the billing
 control and HealthLinc fallback could be verified with Orca.
 
+#### Firefox and Orca practice help
+
+The same synthetic portal build from `4e9f5ca` ran with Firefox 153.8.0 ESR,
+Orca 43.1, eSpeak, and a virtual audio device. The portal sources and tests
+match those at `d7d4b29`. The rehearsal used OS keyboard input and read focus
+from AT-SPI independently of the speech sent to the synthesis service.
+[Fixture source](https://github.com/opensoft/openPractice-code/tree/4e9f5ca2fae9fb87fd81f24f953b7a2896f50724/apps/patient_portal) ·
+[Orca web navigation preferences](https://help.gnome.org/orca/preferences_web.html)
+
+- Run `cf56` focused **Call scheduling** with the calendar unavailable. Orca
+  sent that label and button role to the speech service during the focus check.
+  The run ended before verifying the next control.
+- Run `cf57` confirmed speech on the plain HTML comparison button. Address-bar
+  navigation failed to load the portal fixture. The next run used a keyboard
+  link to open the fixture.
+- Run `cf58` reached **Call scheduling**, **Call billing**, and **Open HealthLinc**
+  in order with the calendar unavailable. Firefox needed two Tab presses to
+  advance from scheduling to billing in that run. Orca spoke scheduling during
+  its focus check. Speech for billing and HealthLinc appeared in the final trace
+  after their focus checks timed out. The plain HTML comparison button received
+  focus without recorded speech in the same run.
+- Pressing Enter on **Open HealthLinc** in `cf58` attempted a connection to the
+  configured synthetic fallback host through an isolated proxy. The run failed
+  its timed speech assertions for billing and HealthLinc.
+
+The observed keyboard and speech results apply to the independent synthetic
+fixture. Keep the complete spoken journey, the configured HealthLinc site with
+and without the installed app, and the owning appointment authorization in T026.
+
 Keep these variations in the integrated screen-reader test matrix under T026.
 The pinned Flutter 3.50.1 analysis and five widget tests passed, and all seven
 portable calendar tests passed.
