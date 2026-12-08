@@ -120,6 +120,29 @@ float stayed pending until a submitted assignment confirmed it, another
 company could not cover the gap, and the approved 09:12 arrival left
 two RN-minutes short. [Browser and native openHR results](https://github.com/opensoft/openPractice-code/actions/runs/48031184590/job/147356310927)
 
+#### PracticeLab browser acceptance on the registry candidate
+
+The December 8, 2026, PracticeLab run built its disposable image from
+exact code `f4a4b82027cd70242167a1e79e19f2886e45a0ec`. Chromium completed a
+Session Desk booking through wrap-up. Staffing QA restored both saved procedures
+after reload and displayed pending, confirmed and approved results. MariaDB
+also passed the staffing receipt ordering and failure-state checks.
+
+A new prospect verified their work email and created a practice without an
+operator invite. The browser exercised the provider invite, existing Keycloak
+sign-in, practice switching, sign-out, and request-only access for an uninvited
+user. It refused a stale verification link after the domain association changed
+and gave access to only one of two verified prospects claiming the same domain.
+
+In the disposable openHR site, the solo setup created a Company, the group
+linked to an existing Company, and a dropped create response retried without
+a duplicate. Both native T-26 cases passed, including company isolation. The
+separate regression job reported 186 tests with four integration skips and
+passed the hosted session cleanup retry checks.
+[Browser acceptance](https://github.com/opensoft/openPractice-code/actions/runs/48072636346/job/147499271487) ·
+[Regression job](https://github.com/opensoft/openPractice-code/actions/runs/48072636346/job/147499270766) ·
+[Published-image T-26 evidence](https://github.com/opensoft/openPractice-spec/blob/0d57f367288a88d04bc622cd1f222938e5179b70/openspec/changes/add-staff-scheduling-and-hr-integrations/tasks.md#native-openhr-t-26-on-the-published-registry-candidate)
+
 The isolated evidence is ready for review under T050. T049 still requires
 the hosted upgrade and the exact running digest. T050 retains deployed
 diagnostics and the named reviewer disposition. T051 retains release
