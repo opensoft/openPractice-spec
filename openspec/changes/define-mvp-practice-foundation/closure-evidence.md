@@ -101,11 +101,14 @@ At ruling-93 PR #7 head `e746f5838b946d25efe7fc1359816fabd8037137`, the clinical
 
 ### Proposed landing of the reviewed EHR pair
 
-The two EHR schemas and the EHR-boundary requirements come from the owner-reviewed
-revision [748903b](https://github.com/opensoft/openPractice-spec/commit/748903bb7c7e9de4ca7edd5d827376daae8a0901).
+The two EHR schemas and the requirements for wire admission, reviewed links, and
+clinical retractions come from the owner-reviewed revision
+[748903b](https://github.com/opensoft/openPractice-spec/commit/748903bb7c7e9de4ca7edd5d827376daae8a0901).
 The landing candidate retains the later EB-16 amendment on main, including the
 frozen billing and restricted PHI records and audited reconstruction. It keeps
-the existing accounting schema and digest.
+the existing accounting schema and digest and the current EB-06 demographic
+publication requirements. The proposed extension of EB-06 for same-person
+restriction inheritance depends on PR-15 and its end-of-link review.
 
 On 2026-12-08, strict OpenSpec 1.3.1 validation and 11 synthetic wire fixtures
 passed. The gateway snapshot and all six referenced definitions matched the
