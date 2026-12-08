@@ -388,6 +388,32 @@ operator approval and qualification of approved copies of the four sites.
 Hosted T049, the named T050 disposition, and T051 remain pending.
 [Held Tenant PR](https://github.com/opensoft/Opensoft-Tenant/pull/672)
 
+### Published Colorado acknowledgment candidate 599c699
+
+ACR build `cf6m` published Linux amd64 code
+`599c6997c7be318aea93eff1ac9ba6f0c00eca44` as
+`apps/practicelab-shared-qa@sha256:7e7633fcc492ae661065a9e7d1d29ebdde0247cf571aeeaa0699772cd8d79bbf`.
+The tag `candidate-599c699-shared` resolved to that digest. The build verified
+all 366 packaged Git files and all 35 staff browser assets. The manifest kept
+all 46 layers of the published `f4a4b82` parent in order. [Code PR #72](https://github.com/opensoft/openPractice-code/pull/72) ·
+[Post-merge bench](https://github.com/opensoft/openPractice-code/actions/runs/48077950050/job/147517861414)
+
+In ACR run `cf6p`, a named synthetic biller froze a G0008/Z23 test claim on
+the published `f4a4b82` image and imported its matching rejected 999. The
+restored database still showed **Pending** for the 277CA before migration. The
+published target ran the historical status patch and showed **Not generated**.
+The authorized biller reconstructed the original 837P without the live roster.
+The original restricted snapshot reference, export SHA-256, raw 999 and report
+SHA-256 matched before and after migration. Reimporting the 999 returned the
+original receipt. A user without the Billing Evidence role was denied the
+download, and the rejected batch refused a 277CA. Migration replay verified the
+same result and both original digests. [Report workflow](quickstart.md#999-file-rejection-before-claim-acknowledgment)
+
+Read the run with
+`az acr task logs --registry acropensoftxfactoryqa --run-id cf6p`.
+Hosted T049, T050 deployed evidence and review, and the enrolled Novitasphere
+test remain pending.
+
 ### Dedicated site and artifacts
 
 Before the consolidation, a December 7 AKS readback confirmed all five PracticeLab app workloads were ready on `sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c`, matching the container registry tag for source `606466c`. Each workload mounted the bound `practicelab-sites-smb` claim. The bound Azure Files volume reports `dir_mode=0770` and `file_mode=0660`, and a read-only `stat` from the backend confirmed the mounted sites directory was `0770`. The standalone MariaDB StatefulSet had zero replicas. Tenant revision `578a479c40783b006b812ae58c250f59b43a1a42` routes the workload to the shared QA MariaDB service. The shared sites mount therefore fails the private audit journal permission check. [QA image pin](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/onboarding-image.yaml) · [QA database routing](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/kustomization.yaml) · [Sites storage mounts](https://github.com/opensoft/Opensoft-Tenant/blob/578a479c40783b006b812ae58c250f59b43a1a42/gitops/azure/practicelab/overlays/qa/sites-smb-mounts.yaml)
