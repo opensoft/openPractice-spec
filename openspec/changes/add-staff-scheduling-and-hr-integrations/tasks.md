@@ -1065,6 +1065,39 @@ The on-demand run on the merged default branch passed on December 7, 2026. It ch
 
 Both native T-26 cases passed on December 7 in the disposable PracticeLab CI site with openHR `0a54d2c`, the companion app and code `e99d35a`. The two synthetic companies shared the native shift location, shift type and work date. Company B's two submitted procedure-qualified RN shifts and 20 approved RN-minutes from 09:10 to 09:20 left Company A's request pending with the same ten RN-minute planned gap. Company A's own float confirmation closed that gap while preserving the published roster. Approved arrival at 09:12 left two RN-minutes short from 09:10 to 09:12. The regular native case also passed its attendance withdrawal and correction checks. [Pinned openHR CI](https://github.com/opensoft/openPractice-code/actions/runs/47811257284/job/146601919807) · [Candidate code PR #39](https://github.com/opensoft/openPractice-code/pull/39)
 
+#### Native openHR T-26 after shared QA image restore
+
+On December 8, 2026, Azure Container Registry run `cf52` passed on a disposable
+runner with synthetic staff. The source was the published shared QA image
+`sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806` with
+code `606466c36947509fe1b96d357788ad969f83a2f3`. The restore target was the
+published candidate
+`sha256:82c4df09679fade2ec985bcec436d7c19005830fd0d4e970526057e0e6886d37` with
+code `4e9f5ca2fae9fb87fd81f24f953b7a2896f50724`. Both verified Frappe 15.128.0,
+HRMS 15.64.3 from openHR commit `0a54d2c7b8b6043e2705b6f557b6ed65260670dd`,
+and the installed openHR companion app. The provider messages were validated
+against the pinned 1.0 schema from spec `ec2625b`, byte-identical to the schema
+at `de65b80`. [Source code](https://github.com/opensoft/openPractice-code/tree/606466c36947509fe1b96d357788ad969f83a2f3) · [Candidate code](https://github.com/opensoft/openPractice-code/tree/4e9f5ca2fae9fb87fd81f24f953b7a2896f50724) · [Provider schema](https://github.com/opensoft/openPractice-spec/blob/ec2625b6657a856278f355e646b02d017df24c79/contracts/staff-schedule-provider/1.0/schema.json)
+
+The runner passed native T-26 on the source, backed up its database, then
+restored and migrated it on the candidate with a separate MariaDB service
+and Redis database. The original service account authenticated to the disposable
+site after restore. The provider readback preserved the published roster,
+revisions, coverage-request link, and approved attendance byte for byte in
+canonical JSON with SHA-256
+`338714fd1ee606a61502e4d48b53c65d02b3d1d2b9b6dd503e555b798054aed1`.
+That readback still matched after a fresh native T-26 run on the candidate.
+
+The new run reported two qualified RNs needed from 09:10 to 09:20 and
+20 RN-minutes of demand. The callout left one qualified RN short for ten
+minutes. The unqualified RN was excluded. Company B's submitted shifts and
+approved attendance did not change Company A's pending request. The float
+remained pending through draft assignment. The manager's submission closed
+the planned gap and preserved the published roster. Approved arrival at 09:12
+left two RN-minutes short from 09:10 to 09:12. The scenario also passed its
+attendance withdrawal and correction checks. Hosted upgrade T049 remains
+pending. [Native test on the candidate](https://github.com/opensoft/openPractice-code/blob/4e9f5ca2fae9fb87fd81f24f953b7a2896f50724/src/open_practice/tests/test_openhr_native.py)
+
 #### Denver Session Desk and native openHR callout
 
 **Passed on 2026-12-03.** An isolated Session Desk site mapped one synthetic
