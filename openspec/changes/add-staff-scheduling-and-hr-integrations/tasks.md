@@ -1126,6 +1126,36 @@ Read the isolated run with
 `az acr task logs --registry acropensoftxfactoryqa --run-id cf6k`.
 Hosted upgrade T049 remains pending.
 
+#### Native openHR T-26 on the five-site Frappe candidate
+
+Azure Container Registry run `cf73` restored the disposable openHR site from the
+current QA base image
+`apps/frappe-one-bench@sha256:6b88e820d3c2d111231fc4528397dfd8813e119228ce2cbd6abd0027fbf0ba57`
+onto the published five-site candidate for code `d1cbd12` at
+`apps/frappe-one-bench@sha256:61558628138f38fde2f247b3a0ea752bb8aa3f0758bc2d37797e26f30d59f5c9`.
+Both phases verified Frappe 15.128.0, HRMS 15.64.3 and openHR fork commit
+`0a54d2c7b8b6043e2705b6f557b6ed65260670dd`.
+[Exact candidate test](https://github.com/opensoft/openPractice-code/blob/d1cbd125c452bfae4fa2c8acf8ca6b9650eb656e/src/open_practice/tests/test_openhr_native.py)
+
+After restore and migration on a separate MariaDB service, the service account
+read the original published roster, revised coverage and approved attendance.
+The canonical provider response matched byte for byte before and after the new
+run. Its SHA-256 was
+`192a35380bae0b3b350d45c4b9bddab67982c19d5d28948f828e3f475097bbcb`.
+
+The new callout required two qualified RNs from 09:10 to 09:20, totaling 20
+RN-minutes. The unqualified RN was excluded, and the other company's
+submitted coverage and approved attendance left the ten-minute gap open.
+The read-only account was denied submission. The manager's submitted float
+assignment cleared the planned gap while preserving the published roster.
+Approved arrival at 09:12 left two RN-minutes short. Attendance withdrawal
+and correction passed.
+
+Read the isolated run with
+`az acr task logs --registry acropensoftxfactoryqa --run-id cf73`.
+The shared QA rollout, hosted T049 and T-28 owner decision remain pending.
+[Tenant rollout draft](https://github.com/opensoft/Opensoft-Tenant/pull/690)
+
 #### Denver Session Desk and native openHR callout
 
 **Passed on 2026-12-03.** An isolated Session Desk site mapped one synthetic
