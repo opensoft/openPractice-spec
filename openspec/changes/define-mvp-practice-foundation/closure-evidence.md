@@ -6,7 +6,7 @@ This record collects acceptance evidence for OpenSpec change `define-mvp-practic
 
 ## Governance Evidence
 
-- Owner ratification reference: `owner-ratification.md` — _pending completion_
+- The [signed Shape A decision](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md) approves exact artifact revision `748903b`. Adoption of this reconciled revision remains pending.
 - Handoff shape ratified (A or B) and the resulting feature or change list: _pending_
 - Constitution version and per-feature Constitution Check evidence: _pending_
 - Per-feature security review records and risk-analysis updates: _pending_
@@ -15,7 +15,16 @@ This record collects acceptance evidence for OpenSpec change `define-mvp-practic
 
 ## Product Acceptance Evidence
 
+- Paired exact EHR version and digest admission, rejected extra fields, and current-review and terminal-link dispatch tests: _pending_
+- Queued and retried customer-detail confidentiality checks, delivery-status reconciliation and single-posting evidence: _pending_
+- Owning core handoff or a separately ratified replacement, covering prerequisites and unchanged later acceptance obligations: _pending_
+
+- Feature 1 evidence for tier-4 link, unlink and duplicate deactivation, alternate-path and split behavior, persistent own-record conflicts, independently authorized pair-specific release, and refusal of generic mutation paths: _pending_
+- Patient-role hard-delete evidence for separately authorized shared facts, redacted patient audit and tombstone, identity history and indeterminate evidence refusal: _pending_
+- Registry role and review-work evidence, plus linked synthetic tests and later owning-feature activation evidence for EHR, gateway, appointments, charge and claim effects: _pending_
+
 - Requirement and scenario traceability for `patient-registry`: _pending_
+- One party per person (PR-15): roles and links, never a second person record; agents and integrations not parties; no automatic merge, and no merge at all, only a reversible same-person link; matching evidence before an existing party gains the patient role; confidential-communication instructions for every role; review work after a death; own-record money, coverage and sign-off actions decided by another human roster entry or an agent the actor does not sponsor, or under the recorded one-person alternative with its notice to the outside accountant, which waits while the roster holds no outside accountant (rulings 141 and 144); same-person groups that move nothing and can be ended, with restrictions crossing them and reaching the EHR snapshot and gateway notices as flags only, alternate channels never crossing, own-record treatment of link acts, the double-billing safeguard from the moment of linking, and a second signer for a duplicate deactivation, duplicate deactivation only under its preconditions, nothing retired while the EHR has its own duplicate, one encounter never charged on both records, crossing restrictions kept until the end-of-link review, the safeguard's hold escalating at the filing threshold, and the practice's owners recorded as dated links: _pending_
 - Requirement and scenario traceability for `ehr-boundary`: _pending_
 - Requirement and scenario traceability for `billing-accounting-boundary`: _pending_
 - Requirement and scenario traceability for `accounting-integration`: _pending_
@@ -35,7 +44,9 @@ This record collects acceptance evidence for OpenSpec change `define-mvp-practic
 - Customers keyed by guarantor account number and named only in customer-detail mode behind the BAA gate, with the recipient-profile version recorded (ruling 25); neutral labels; accounting dates, including event dates for payments, refunds and deposits; late-charge flag: _pending_
 - Single deposit poster with `other_route_share` lines, refund-disbursement matching, and the offering-route check before charge finalization (BAB-14, BAB-16): _pending_
 - Manual entry under identity review only with a recorded attestation, and refusal without it (EB-17): _pending_
+- Retractions with `entered_in_error` or `withdrawn` handled alike, no cause inferred or shown, undefined codes applied and recorded as `withdrawn`, their values kept nowhere and reported only as a per-period count to the integration operator, retractions applied only to facts from the same link and subject, and retractions accepted after a link ends (EB-15; rulings 87 to 89): _pending_
 - Sign-offs per FD-5 tiers: agent signing opt-in only, refused at tier 4, recorded with the openWallet ID (BAB-17, ruling 33): _pending_
+- Money per BAB-18 (ruling 103): decimal text with a currency code on the wire, never a JSON number, whole cents in storage, USD only in 1.0, enforced by the accounting schema, one currency per batch and per bank-lines result, and BAB-18's one rounding rule, including splits by cumulative rounding in exact arithmetic, in ascending order of identifier where none is stated (parts equal the whole, each within a cent of its share, none negative for non-negative shares): _pending_
 - Summary-journal minimum group size and roll-up, and automatic close re-estimates (AI-15, AI-12): _pending_
 - Bank register, deposit links, expected-account check, re-enrollment worklist, and encrypted, role-restricted, audited bank numbers: _pending_
 - Date-of-birth hold suspension, correction requests and single-resolver identity review: _pending_

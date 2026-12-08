@@ -1,8 +1,10 @@
 Status: draft
 
+The owner approved exact artifact revision `748903b` under Shape A. This draft reconciles those artifacts with later changes on main. Adoption of the reconciled revision is pending owner review. [Signed decision](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md)
+
 ## Why
 
-openPractice has no ratified statement of what its minimum viable product must contain at the boundaries it shares with other systems. The ideation packet sequences a small-practice beta into six slices, but it leaves four boundaries implicit:
+This change defines the boundaries openPractice shares with other systems in the MVP. The ideation packet sequences a small-practice beta into six slices, but it leaves four boundaries implicit:
 
 - what an administrative patient record is and how it is kept;
 - where openPractice ends and a connected electronic health record (EHR) begins;
@@ -11,7 +13,7 @@ openPractice has no ratified statement of what its minimum viable product must c
 
 Two of these are tracked as open items in the packet. Risk R-7 says the EHR boundary is specified in one direction only. The packet also leaves the accounting destination open.
 
-Brett Heap, the product owner, settled these boundaries on 2026-11-14 and ruled on 33 follow-up design questions the same day. Ruling 25 supersedes ruling 3, and ruling 30 supersedes ruling 22. The rulings are recorded in `design.md` under "Owner rulings (2026-11-14)". This change records the decisions and rulings as governed requirements before any runtime exists. **Rulings are not ratification:** the change stays draft until the owner completes `owner-ratification.md`.
+Brett Heap, the product owner, settled these boundaries on 2026-11-14 and ruled on 33 follow-up design questions the same day. Ruling 25 supersedes ruling 3, and ruling 30 supersedes ruling 22. The rulings are recorded in `design.md` under "Owner rulings (2026-11-14)". On 2026-11-15 he accepted rulings 87 to 89 and 93, which add a retraction reason code to the clinical-facts contract and align its diagnosis and ended-link wording; `design.md` lists those edits under "Follow-up of 2026-11-15". This change records the decisions and rulings as governed requirements before any runtime exists. **Rulings are not ratification:** the change stays draft until the owner completes `owner-ratification.md`.
 
 All ideation paths below are relative to the root of `opensoft/openPractice-spec`. Every cited ideation document is `Status: brainstorm`, except the framing decisions FD-1 to FD-11 in [`ideation/review/openpractice-framing-decisions.md`](../../../ideation/review/openpractice-framing-decisions.md), which were ratified on 2026-08-27. This change contradicts none of them, with two recorded exceptions:
 
@@ -62,14 +64,15 @@ The slicing in [`ideation/brainstorm/openpractice-small-practice-beta-scope-and-
   - zero or more coverages, prioritized and versioned.
 
   It also defines exact-match search before create; a tamper-evident audit of every change and read; deactivation that still lets services already given be charged; and a tier-4 hard delete limited to records created in error with no linked activity. Such records sit outside every retention record family, and the removal scope is stated exactly. Fixtures are synthetic only.
+- **Feature 1 PR-15 scope.** Includes the shared party and role model, verified exact-match reuse, confidentiality and role-scoped audit, and the guarded same-person link, unlink and duplicate-deactivation operations together. It includes the human authority and owned review those paths need. The registry's synthetic acceptance exercises conflicting and indeterminate dependency states. Each later owning feature qualifies its live connection before activation.
 - **`ehr-boundary`.** Adds:
   - links as (issuer, namespace, value) triples with a configured issuer on each side;
-  - one canonical schema per EHR contract, identified by digest;
+  - a canonical schema per exact admitted EHR version, identified by digest and explicitly paired for each peer;
   - explicit links, with `link_existing` confirmed by a person at tier 2;
   - identity review with a single resolver, where revocation wins;
   - demographic publication under `openpractice-ehr-patient-link/1.0`, with a link-level suspension while the EHR holds an update;
   - correction requests from the EHR;
-  - clinical facts under `openpractice-ehr-clinical-facts/1.0`, including a capability result;
+  - clinical facts under `openpractice-ehr-clinical-facts/1.0`, including a capability result, confirmed diagnoses only (ruling 87), and retractions that carry a reason code, `entered_in_error` or `withdrawn`, that never reveals a restricted act and are still accepted after a link ends (rulings 88 and 89);
   - manual charge entry, marked manual, while no billable facts are available;
   - the FD-5 deadline escape, where manual entry for a visit under identity review needs a staff attestation that identity was verified and documentation is final and signed;
   - no PHI in diagnostics, and no direct database access;
@@ -98,9 +101,9 @@ The slicing in [`ideation/brainstorm/openpractice-small-practice-beta-scope-and-
   - per-destination verification before go-live;
   - contract tests.
 - **`practice-onboarding`.** Adds guided office setup and a verified, retry-safe link between the legal entity and its openHR Company.
-- **Ownership split with `define-customer-financial-data-boundaries` (ruling 26).** This change owns the posting mechanics of `openpractice-accounting-integration/1.0`: posting identity and idempotency, batches and their freeze, release, retries, the reconciliation report, the posting modes and the BAA gate. Change `define-customer-financial-data-boundaries` (`openspec/changes/define-customer-financial-data-boundaries/`, with its brainstorm packet `ideation/brainstorm/openpractice-customer-financial-separation-overview.md` and companions) owns customer and party roles, routing by offering (insurance-billed healthcare, direct-pay healthcare, membership, retail), obligation ownership and purpose-bound business views. It references this contract for posting. That change and its packet are on branch `define-customer-financial-data-boundaries`, not yet on main.
-- **Framework document.** `ideation/brainstorm/openpractice-domain-framework.md`, on branch `docs/ideation-domain-framework-revenue-recognition` and not yet on main, is a proposal-status brainstorm. Rulings 28 to 31 adopt its Option A and D5/D8, keep demographics with openPractice, and settle appointments. Its posting contract (§5.4, §7) is governed by this change's accounting contract (ruling 26).
-- **Companion change.** `opensoft/openChart-spec` change `define-openpractice-boundary` is openChart's side of both EHR contracts. It references this change's canonical schemas by path and digest.
+- **Ownership split with `define-customer-financial-data-boundaries` (ruling 26).** This change owns the posting mechanics of `openpractice-accounting-integration/1.0`: posting identity and idempotency, batches and their freeze, release, retries, the reconciliation report, the posting modes and the BAA gate. Change `define-customer-financial-data-boundaries` (`openspec/changes/define-customer-financial-data-boundaries/`, with its brainstorm packet `ideation/brainstorm/openpractice-customer-financial-separation-overview.md` and companions) owns customer and party roles, routing by offering (insurance-billed healthcare, direct-pay healthcare, membership, retail), obligation ownership and purpose-bound business views. It references this contract for posting. That change and its packet are merged on `main`.
+- **Framework document.** `ideation/brainstorm/openpractice-domain-framework.md`, merged on `main`, is a proposal-status brainstorm. Rulings 28 to 31 adopt its Option A and D5/D8, keep demographics with openPractice, and settle appointments. Its posting contract (§5.4, §7) is governed by this change's accounting contract (ruling 26).
+- **Companion change.** `opensoft/openChart-spec` change `define-openpractice-boundary` is openChart's side of both EHR contracts. It references this change's canonical schemas by path and digest. It is asked to adopt EB-06's companion expectation: a restriction that leaves the EHR no permitted channel means that the EHR sends nothing by that route.
 - **Owner ratification.** An unconditional owner ratification (`owner-ratification.md`) is required after strict validation and before any Speckit feature is created.
 
 ## What this supersedes or resolves
@@ -131,9 +134,9 @@ The slicing in [`ideation/brainstorm/openpractice-small-practice-beta-scope-and-
 ## Capabilities
 
 ### New Capabilities
-- `patient-registry` (PR-01 to PR-14): the administrative patient record, its fields, confidential-communication instructions, guarantor, coverages, search, audit, deactivation and bounded hard delete.
+- `patient-registry` (PR-01 to PR-15): the administrative patient record, its fields, confidential-communication instructions, guarantor, coverages, search, audit, deactivation and bounded hard delete.
 - `ehr-boundary` (EB-01 to EB-20): linked records, issuers, canonical schemas, identity review, demographic publication and suspension, correction requests, clinical facts, manual entry, deadline escape and no-PHI diagnostics.
-- `billing-accounting-boundary` (BAB-01 to BAB-17): billing ownership, the books of record, FD-3, the taxonomy, the bank register and deposit links, deposit-only reconciliation with a single deposit poster, legacy and other-route shares, late charges and the offering-route check.
+- `billing-accounting-boundary` (BAB-01 to BAB-18): billing ownership, the books of record, FD-3, the taxonomy, the bank register and deposit links, deposit-only reconciliation with a single deposit poster, legacy and other-route shares, late charges and the offering-route check.
 - `accounting-integration` (AI-01 to AI-23): the contract and schema, ownership of posting mechanics, adapters, keys, batches, mode, customers created by this contract and their recipient profile, dates, accrual, money events, BAA gate, PHI minimization, bank lines, verification, tests, no posting to records the contract does not own, and the one recipient-profile definition.
 - `practice-onboarding` (PO-01 to PO-03): one-office setup, solo or group selection, and create or link an openHR Company without duplicates on retry.
 
