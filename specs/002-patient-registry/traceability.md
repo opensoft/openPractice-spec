@@ -42,7 +42,6 @@ The 76 cases below are the ratified acceptance inventory. Use the case ID to nam
 | PR-15 | [A guarantor later becomes a patient](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L264) | FR-003 | `PR-15-L264` · T017 | Feature 1 registry acceptance with synthetic fixtures. |
 | PR-15 | [A name and birth date match the wrong person](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L268) | FR-003 | `PR-15-L268` · T017 | Feature 1 registry acceptance with synthetic fixtures. |
 | PR-15 | [A patient's mail restriction reaches her guarantor role](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L272) | FR-002, FR-004, FR-012 | `PR-15-L272` · T022 | Registry restriction and review. Messaging or statement owner proves live downstream handling. |
-| PR-15 | [A staff member changes an assignment in which they hold a role](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L257) | FR-004, FR-011 | [T026 · Protected guarantor changes](quickstart.md#protected-guarantor-changes) | Independent named approval, stale proposal refusal and the accountable one-person alternative with synthetic fixtures. |
 | PR-15 | [A staff member's own balance](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L276) | FR-011, FR-012 | `PR-15-L276` · T023 | Registry authority boundary with synthetic grant inputs. Financial or agent owner proves live enforcement. |
 | PR-15 | [The staff member sponsors an agent with the grant](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L280) | FR-011, FR-012 | `PR-15-L280` · T023 | Registry authority boundary with synthetic grant inputs. Financial or agent owner proves live enforcement. |
 | PR-15 | [No accountant is recorded](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L284) | FR-011, FR-012 | `PR-15-L284` · T023 | Registry authority boundary with synthetic grant inputs. Financial or agent owner proves live enforcement. |
@@ -83,6 +82,48 @@ The 76 cases below are the ratified acceptance inventory. Use the case ID to nam
 | PR-15 | [A held fact reaches the filing threshold](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L424) | FR-008, FR-009, FR-012 | `PR-15-L424` · T032 | Registry decision with synthetic dependency. EHR link or revenue-cycle owner proves applicable live effect. |
 | PR-15 | [A patient record is deactivated while its party is a guarantor](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L428) | FR-005 | `PR-15-L428` · T038 | Feature 1 registry acceptance with synthetic fixtures. |
 | PR-15 | [A guarantor dies](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L432) | FR-005, FR-011 | `PR-15-L432` · T038 | Feature 1 registry acceptance with synthetic fixtures. |
+
+## Additional requirement example
+
+The [PR-15 rule on changes to one's own record](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L257) also has a T026 example. The bench exercised a staff member changing an assignment in which they hold a role. It verified independent named approval, stale-proposal refusal, and the accountable one-person alternative. [Protected guarantor changes](quickstart.md#protected-guarantor-changes)
+
+## Observed evidence on the registry candidate
+
+The ratified source has 76 scenario headings. Each scenario row above
+matches its source heading, line number and requirement at `748903b`.
+The [post-merge bench on code `330de38`](https://github.com/opensoft/openPractice-code/actions/runs/48022913914/job/147328230686)
+passed 166 registry tests, 36 billing and X12 tests, the native Frappe
+acceptance, and the staff Chromium flow. The following index connects that
+run to the scoped evidence used in the T050 review.
+
+| Scope | Observed evidence |
+|---|---|
+| PR-01 through PR-03 | Standalone administrative registration, independent identity fields, single-name registration and refusal of clinical or unsupported fields. The restricted payer projection used administrative sex and omitted staff-only identity. [Standalone bench](quickstart.md#standalone-registry-runtime-and-staff-smoke) · [Patient tests](https://github.com/opensoft/openPractice-code/blob/330de38c61b33ee1ae18fcb953b4a1f51f2b729e/tests/registry/test_patients.py) · [Frozen payer projection](quickstart.md#registry-identity-in-the-frozen-synthetic-colorado-837p) |
+| PR-04, PR-06 and PR-07 | Dated address and preference changes, replacement of a parent guarantor with self, retained history, refused priority collisions, corrections to used coverage and self-pay. [Dated facts](quickstart.md#dated-contacts-and-coverage-evidence) · [Guarantor history](quickstart.md#dated-guarantor-assignment-and-replacement) · [Coverage tests](https://github.com/opensoft/openPractice-code/blob/330de38c61b33ee1ae18fcb953b4a1f51f2b729e/tests/registry/test_coverage.py) |
+| PR-05 and PR-15 contact restrictions | Role-scoped alternate address and voicemail restrictions, held delivery without a safe destination, and signed link and split changes that preserve the applicable restrictions. Live reminders and statement delivery remain with their owning services. [Guarantor contact](quickstart.md#guarantor-instructions-and-review-of-a-held-contact) · [Linked confidentiality](quickstart.md#confidentiality-and-own-record-safeguards-across-active-links) |
+| PR-08 and PR-15 party reuse | Exact, inactive and existing guarantor matches, separate registration with a coded reason, named verification on reuse, and serialized registration that keeps one patient role. [Exact search](quickstart.md#concurrent-registration-and-scoped-exact-search) · [Separate registration](quickstart.md#separate-registration-after-an-exact-patient-match) · [Verified party reuse](quickstart.md#verified-reuse-of-an-existing-guarantor) |
+| PR-09 and PR-10 | Denials across Frappe Desk, resource, import and report paths. The named change and protected read were audited. A dropped audit publication held the response, and same-key retry anchored the original write exactly once. Portable verification rejected edits, missing key material and truncation. [Frappe permissions](quickstart.md#native-frappe-entry-points-and-scoped-registry-access) · [Attributed changes](quickstart.md#audited-v1-patient-api-increment) · [Audit tests](https://github.com/opensoft/openPractice-code/blob/330de38c61b33ee1ae18fcb953b4a1f51f2b729e/tests/registry/test_audit.py) |
+| PR-11 through PR-13 | Dated deactivation and reactivation, eligible earlier service and retained balance, refusal with an EHR link or concurrent hold, and eligible removal that erased patient-role data and keys while preserving a separately authorized guarantor. The receipt describes backup aging. [Lifecycle](quickstart.md#ordinary-dated-deactivation-and-reactivation) · [Eligibility](quickstart.md#hard-delete-eligibility-and-the-concurrent-hold) · [Removal and receipt](quickstart.md#guarded-patient-role-removal-and-restore-record) |
+| PR-14 | The pinned fixture manifest passed synthetic identity, scope and dependency checks. Published recovery also used disposable synthetic sites. [Fixture validation](quickstart.md#synthetic-fixture-manifest-and-validation) · [Published candidate recovery](security-review.md#protected-recovery-on-the-published-candidate) |
+| PR-15 authority and ownership | Independent own-record decisions, verified outside-accountant conditions and first-owner recording without gaining authority. Registry tests use synthetic financial, gateway and agent inputs. [Named authority](quickstart.md#own-coverage-review-and-outside-accountant-acknowledgement) · [Ownership](quickstart.md#factual-owner-recording-and-ordinary-endings) · [Authority tests](https://github.com/opensoft/openPractice-code/blob/330de38c61b33ee1ae18fcb953b4a1f51f2b729e/tests/registry/test_authority.py) |
+| PR-15 identity links, duplicate retirement and downstream holds | Alternate paths, distinct split releases, competing writes, protected duplicate retirement, and controlled EHR, billing and gateway decisions. Live receiving-system actions retain the owners listed in the scenario rows. [Split decisions](quickstart.md#independent-disposition-of-separated-pairs) · [Retirement](quickstart.md#protected-duplicate-retirement) · [Encounter and filing holds](quickstart.md#same-date-charge-holds-and-retired-encounter-reconciliation) · [Gateway handoff](quickstart.md#controlled-duplicate-gateway-handoff) |
+
+The [PracticeLab smoke on `330de38`](https://github.com/opensoft/openPractice-code/actions/runs/48031184590)
+also passed. The browser verified the Session Desk, saved staffing demand
+and attendance, self-service signup, provider invitations, existing
+Keycloak access, and solo Company creation and group Company linking.
+A dropped Company response was retried without a duplicate. The
+[regression job](https://github.com/opensoft/openPractice-code/actions/runs/48031184590/job/147356310432)
+reported 184 tests with four integration skips. Both native openHR
+T-26 cases passed separately on the disposable fork at `0a54d2c`. The
+float stayed pending until a submitted assignment confirmed it, another
+company could not cover the gap, and the approved 09:12 arrival left
+two RN-minutes short. [Browser and native openHR results](https://github.com/opensoft/openPractice-code/actions/runs/48031184590/job/147356310927)
+
+The isolated evidence is ready for review under T050. T049 still requires
+the hosted upgrade and the exact running digest. T050 retains deployed
+diagnostics and the named reviewer disposition. T051 retains release
+approval, lockstep pins, and promoted smoke and recovery.
 
 ## Release and security cases
 
