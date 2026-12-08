@@ -119,6 +119,36 @@ The published source verified the synthetic prospect's work email and saved the 
 
 The separate post-merge CI at `3cf7652` passed on attempt 2, including both recovery restores, Chromium and the Frappe and Nginx diagnostics scan. The first attempt stopped when Frappe did not create the encrypted database backup, and the verification rejected it. The rerun used the same code revision. [First attempt](https://github.com/opensoft/openPractice-code/actions/runs/47882992348/attempts/1) · [Passing post-merge job](https://github.com/opensoft/openPractice-code/actions/runs/47882992348/job/146857536169)
 
+#### Isolated T049 rerun on published images
+
+On December 8, 2026, Azure Container Registry Task `cf6f` passed on Linux amd64
+with disposable synthetic services. Both images came from
+`acropensoftxfactoryqa.azurecr.io/apps/practicelab-shared-qa`.
+[Published image evidence](security-review.md#published-colorado-billing-address-candidate-f4a4b82)
+
+| Phase | Code | Image digest |
+| --- | --- | --- |
+| Source | `606466c36947509fe1b96d357788ad969f83a2f3` | `sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806` |
+| Target | `f4a4b82027cd70242167a1e79e19f2886e45a0ec` | `sha256:778e9adcd728c02b4e4ac0ac96fbff6f448d3b3e11e7f71b126191db9b01134f` |
+
+- The source sent a synthetic work-email verification message to the isolated
+  inbox. The signup flow redeemed the verification link and saved the practice
+  setup with a Company in the separate openHR site.
+- With the source endpoint closed, the operator scripts produced and
+  authenticated a native AES-256 Frappe database backup. Before migration, the
+  target matched the source SHA-256 and reauthenticated the encrypted file
+  through the registry recovery verifier.
+- The target migrated the same site twice. The saved setup and openHR Company
+  link persisted, and replay preserved the registry practice, primary office,
+  organization and clinic identifiers. The runner verified the mounted audit
+  key and private writable journal. The target endpoint stayed closed until
+  migration, replay and explicit release.
+
+Read the run with `az acr task logs --registry acropensoftxfactoryqa --run-id cf6f`.
+Hosted T049 remains pending. The dedicated hosted site still requires runtime
+digest and mount readback, hosted signup, the named registrar and both denial
+checks. [Hosted audit preflight](security-review.md#hosted-upgrade-preflight)
+
 ### PracticeLab registry image
 
 Code `c2c79233d49b32bb353cae200d44d80a295b69d9` ran the registry browser suite using the PracticeLab image recipe. The build required the compiled staff assets and installed cryptography 50.0.0. The disposable run verified Frappe 15.128.0, signed-in staff access, audit, ALF registration and booking, and the frozen Colorado claim and synthetic acknowledgment round trip. CI reported local image ID `sha256:289229d194653c79bb15b6cea7a0866cbe793a4698fa37ab73a63221aec17a70`. [Packaged image acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47782651220/job/146505100319) · [Build recipe](https://github.com/opensoft/openPractice-code/blob/c2c79233d49b32bb353cae200d44d80a295b69d9/deploy/registry/README.md#pinned-bench-and-staff-browser)
