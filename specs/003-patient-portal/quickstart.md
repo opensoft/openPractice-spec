@@ -180,15 +180,17 @@ The check used signed-out navigation without form submissions.
 [HealthLinc QA web route](https://healthlinc-qa.opensoft.dev/intake)
 
 The standard iOS and Android association URLs both returned HTTP 404.
-The root-level Apple association URL also returned 404. HealthLinc needs
-to confirm the portal's intended landing URL and the signed test builds
-and serve matching domain associations for the supported platforms.
+The root-level Apple association URL also returned 404. HealthLinc main at
+b8e7377 contains the Frappe web app. The HealthLinc owner needs to confirm
+the intended portal landing URL and supported app launch. A native iOS or
+Android link needs the matching signed app and domain association.
+[HealthLinc app source](https://github.com/opensoft/HealthLinc/tree/b8e73774b20a9caf5e962a51a830b3ffd1a5a714)
 [Apple associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains) ·
 [Android App Links verification](https://developer.android.com/training/app-links/configure-assetlinks#publish-the-json-verification-file)
 
 The QA route is a reachable browser fallback candidate. T026 still needs
 an end-to-end click from the configured portal, return to the same portal
-session, and a launch on each supported device with the matching HealthLinc
-app installed. Capture a credential-free request and verify the original
-portal tab remains usable with and without the app. HealthLinc intake and
+session, and a test of the supported installed-app behavior. Capture a
+credential-free request and verify the original portal tab remains usable
+with and without the app. HealthLinc intake and
 gateway account linking remain owned by their separate interfaces.
