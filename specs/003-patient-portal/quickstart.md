@@ -166,3 +166,29 @@ The pinned Flutter 3.50.1 analysis and five widget tests passed, and all seven
 portable calendar tests passed.
 
 The hosted acceptance must run the real appointment authorization and the configured HealthLinc domain with and without the installed app. Use the [CI workflow](https://github.com/opensoft/openPractice-code/blob/dd5c3b55b7d25d5b4df66cc7ccf654d218872aef/.github/workflows/portal-visit-tools.yml) to rerun the synthetic checks.
+
+## HealthLinc QA destination preflight
+
+On December 8, 2026, a fresh signed-out Chromium 159.0.8154.6 session with
+Playwright 1.65.2 opened the HealthLinc QA web route listed by Tenant
+`0fa94e1a7e045f265ae2ab1a8b876840a9c59d04`. The exact HTTPS URL returned
+200 without redirecting. The browser displayed **Your health intake** and
+the sign-in link. The initial GET carried no Referer, Authorization or
+Cookie headers, and the response specified `Cache-Control: no-store, private`.
+The check used signed-out navigation without form submissions.
+[QA directory configuration](https://github.com/opensoft/Opensoft-Tenant/blob/0fa94e1a7e045f265ae2ab1a8b876840a9c59d04/gitops/azure/practicelab/overlays/qa/frappe-index.html) ·
+[HealthLinc QA web route](https://healthlinc-qa.opensoft.dev/intake)
+
+The standard iOS and Android association URLs both returned HTTP 404.
+The root-level Apple association URL also returned 404. HealthLinc needs
+to confirm the portal's intended landing URL and the signed test builds
+and serve matching domain associations for the supported platforms.
+[Apple associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains) ·
+[Android App Links verification](https://developer.android.com/training/app-links/configure-assetlinks#publish-the-json-verification-file)
+
+The QA route is a reachable browser fallback candidate. T026 still needs
+an end-to-end click from the configured portal, return to the same portal
+session, and a launch on each supported device with the matching HealthLinc
+app installed. Capture a credential-free request and verify the original
+portal tab remains usable with and without the app. HealthLinc intake and
+gateway account linking remain owned by their separate interfaces.
