@@ -421,6 +421,26 @@ The pinned rehearsal at code `3c33efa4531f573857ab0fda93fe394542c77eea` checked 
 
 This proves the local correlation and evidence path. Hosted acceptance still needs the approved Colorado roster and submitter profile, the enrolled test upload, and the original Novitas 999 and 277CA from that transmission. The integrated session handoff evidence follows below. [Novitas JH test instructions](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=15)
 
+### Conflicting 277CA claim and service-line outcomes
+
+The portable regression reproduced a false acceptance on the previous parser.
+A synthetic 277CA marked a claim accepted and included a service-line
+rejection. Code `3f95e193552f78f672a875530b212ad5e8f4e311` refuses the
+contradictory report. A consistent claim rejection with rejected service-line
+details still correlates as a claim-level rejection and retains its original
+report digest. All 40 portable checks passed, including the pinned clinical
+facts schemas.
+[Code PR #75](https://github.com/opensoft/openPractice-code/pull/75) ·
+[X12 interpretation of 005010X214 service-line rejection](https://x12.org/resources/requests-for-interpretation/rfi-2203-277ca-non-rejecting-issues)
+
+The Frappe importer regression first records a matching accepted 999. It
+then refuses the contradictory 277CA without saving an acknowledgment or
+changing the claim's pending status. The isolated upgrade also verifies
+historical 837P reconstruction after live roster edits. The enrolled
+Novitasphere upload and original payer reports remain pending.
+[Fresh install](https://github.com/opensoft/openPractice-code/actions/runs/48117225470/job/147657809722) ·
+[Upgrade from rebuilt `606466c`](https://github.com/opensoft/openPractice-code/actions/runs/48117278093/job/147658008627)
+
 ### Provider NPI preflight on the Colorado test release
 
 On code `07a27d313c33afc41bb80c453d34c1abc4d38060`, the portable regression reproduced acceptance of invalid billing and rendering NPI check digits before the fix. The fix applies the existing CMS check to both fields when preparing a new release. The fixture now uses a checksum-valid rendering identifier. The earlier synthetic 837P still reconstructs to its recorded SHA-256. All 33 portable billing, clinical-facts and X12 tests passed against the two exact clinical-facts schemas. [Code PR #64](https://github.com/opensoft/openPractice-code/pull/64) · [Novitas JH 837P rules](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=28) · [CMS check-digit rules](https://www.cms.gov/regulations-and-guidance/administrative-simplification/nationalprovidentstand/downloads/npicheckdigit.pdf)
