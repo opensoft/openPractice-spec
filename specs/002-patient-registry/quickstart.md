@@ -209,6 +209,48 @@ The hosted operator still needs to approve the dedicated resources and check
 running digests, admission, the independent journal and private key mount.
 [Exact candidate reviewer index](security-review.md#t050-review-index-for-published-candidate-05632fa)
 
+#### Published registry candidate e3d5660
+
+Code `e3d56602272d132d6e5885722604b38bdda8c4ae` enables all four existing
+ClaimLab exporter cases in the registry CI command. The [reviewed code
+change](https://github.com/opensoft/openPractice-code/pull/83) touched only the
+test module. ACR build `cf7k` published the private candidate at
+`sha256:b6b92889d469f499875db022ad3d4686264b07c6563d8e9ad3a1ec35d557aa74`.
+It verified 366 exact packaged Git files, 35 compiled staff browser assets,
+all 69 inherited image layers, and all 23 packaged tests for the exporter and
+Novitas acknowledgments.
+
+The [post-merge bench](https://github.com/opensoft/openPractice-code/actions/runs/48180397321/job/147881493681) passed all 47 portable billing and exporter tests, the staff browser, migration replay and correlation of the original synthetic 999 and 277CA.
+
+The offline T049 rehearsal uses the source in the previous table and the new
+target digest above. All 16 resources per phase passed schema and isolation
+checks. Compared with the previous packet, the source render is
+byte-for-byte identical and the target changes exactly three bench image
+references. The local assembly rehearsal confirmed code tree
+`c08e7ea233b2e0a07262174daae6e703aa0230b3` and passed its naming, manifest, and
+lockstep pin checks. Hosted T049 and reviewer and release decisions remain
+pending.
+
+ACR `cf7p` passed the isolated operator rehearsal on this digest. Synthetic
+signup saved a Company in isolated openHR. The native AES-256 backup
+authenticated and restored the setup, Company link and both file markers in a
+separate quarantined database. The target reauthenticated the original backup,
+replayed migration and stayed closed until explicit release. The approved
+registrar registered and reopened a synthetic patient. Separate HTTPS sessions
+denied the setup-only owner and other-practice registrar. The independent
+audit journal verified. The earlier run `cf7n` stopped before signup because
+the runner package omitted two fixture directories. The rerun included and
+verified all 12 files from the prior successful context.
+
+ACR `cf7m` restored and migrated all five synthetic sites from shared image
+`sha256:6b88e820d3c2d111231fc4528397dfd8813e119228ce2cbd6abd0027fbf0ba57`.
+It verified the database and both file markers at each site, all 20 cross-site
+denials, the original T-13 receipt with its Redis key absent, and the two and
+eight RN-minute split across midnight after replay. Replay kept the original
+frozen 837P and both correlated synthetic reports. Desk refused a modified
+frozen file and held reports with mismatched interchange parties. Payer test
+upload and original payer acknowledgments remain pending.
+
 ### PracticeLab registry image
 
 Code `c2c79233d49b32bb353cae200d44d80a295b69d9` ran the registry browser suite using the PracticeLab image recipe. The build required the compiled staff assets and installed cryptography 50.0.0. The disposable run verified Frappe 15.128.0, signed-in staff access, audit, ALF registration and booking, and the frozen Colorado claim and synthetic acknowledgment round trip. CI reported local image ID `sha256:289229d194653c79bb15b6cea7a0866cbe793a4698fa37ab73a63221aec17a70`. [Packaged image acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47782651220/job/146505100319) · [Build recipe](https://github.com/opensoft/openPractice-code/blob/c2c79233d49b32bb353cae200d44d80a295b69d9/deploy/registry/README.md#pinned-bench-and-staff-browser)
