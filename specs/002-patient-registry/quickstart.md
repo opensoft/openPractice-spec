@@ -153,8 +153,18 @@ were denied both search and patient read in that scope. The second registrar
 could search their own practice. All three users had independent authenticated
 sessions, and the migrated practice's audit journal verified after the checks.
 
-Read both runs with `az acr task logs --registry acropensoftxfactoryqa --run-id cf6f`
-and `az acr task logs --registry acropensoftxfactoryqa --run-id cf6h`.
+ACR task `cf6j` verified the rollback checkpoint before upgrading. An
+independent MariaDB service on the disposable runner restored the native
+AES-256 source database backup and its archived public and private files
+using the published source image. The restored setup, stored openHR Company
+link and both file markers matched the source checkpoint. The recovery site
+stayed offline under maintenance, scheduler and email holds. On the original
+test bench, the target then authenticated the same backup, passed migration
+replay and repeated the registrar and denial checks.
+
+Read the runs with `az acr task logs --registry acropensoftxfactoryqa --run-id cf6f`,
+`az acr task logs --registry acropensoftxfactoryqa --run-id cf6h` and
+`az acr task logs --registry acropensoftxfactoryqa --run-id cf6j`.
 Hosted T049 remains pending. The dedicated hosted site still requires runtime
 digest and mount readback, hosted signup, the named registrar and both denial
 checks. [Hosted audit preflight](security-review.md#hosted-upgrade-preflight)
