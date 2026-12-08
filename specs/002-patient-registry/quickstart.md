@@ -503,6 +503,32 @@ The portable regression on code `f2edfea46cc99f9662aa0b1a404f725811eae80a` match
 
 The pinned Frappe test exercises authorized TA1 import, immutable replay, restricted report storage and the separate 999 and 277CA path. It checks that a matching rejected TA1 retains its original bytes and digest, changes the batch to rejected, and leaves both downstream reports as **Not generated** after reload. A 999 or 277CA for that same transmission conflicts with the TA1. The enrolled test remains open. [Pinned Frappe acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47970548241/job/147155231965)
 
+### 999 file rejection before claim acknowledgment
+
+On a released Colorado test batch, import the original 999 against the saved
+Novitasphere transmission reference. A verified file rejection sets the file
+acknowledgment to **Rejected** and the claim acknowledgment to **Not generated**.
+An accepted 999, including one accepted with errors, leaves the 277CA pending
+until it is imported. [Novitas 277CA guidance](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00004758#page=4) ·
+[Novitas 999 guidance](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00004759#page=11)
+
+For an older rejected batch, the migration verifies the frozen 837P against its
+release digest and rechecks the original 999 against that submission. It
+updates the claim status only when the evidence matches. If it cannot verify
+the report, it leaves the prior status for review.
+
+The pinned Frappe bench on `f27616b` reproduced the old **Pending** status
+after a rejected 999. Code PR #72 merged the corrected tree at `599c699`.
+Fresh install and the packaged upgrade both retained the original 999 bytes
+and digest, refused a 277CA for that transmission, and returned the same result
+on replay. The migration left an unreadable historical 999 pending, then fixed
+the historical status after the original report was restored. Both digests
+survived migration replay. The enrolled upload and payer acknowledgment checks
+remain pending. [Reproduction](https://github.com/opensoft/openPractice-code/actions/runs/48074966312/job/147507407414) ·
+[Fresh install](https://github.com/opensoft/openPractice-code/actions/runs/48075206054/job/147508239562) ·
+[Packaged upgrade](https://github.com/opensoft/openPractice-code/actions/runs/48075246019/job/147508386957) ·
+[Code PR #72](https://github.com/opensoft/openPractice-code/pull/72)
+
 ## Wrapped registry session to frozen Colorado submission
 
 Code `2738eb9` passed the pinned Frappe, MariaDB and Chromium suite using the synthetic Meds Rx flu case. A named staff member with scheduling and billing access booked an in-person ALF session for a linked registry patient. The API held the handoff before wrap-up. After chart completion, the biller prepared one draft and an identical retry returned the same case. Session readback exposed that case only to eligible staff. The foreign biller and scheduler without the billing role were denied. [Pinned acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47755262231/job/146417045435)
