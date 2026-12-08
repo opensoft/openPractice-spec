@@ -508,6 +508,36 @@ status-category checks and the 25-claim import. It verified that migration
 and replay preserved the original 837P and both correlated synthetic
 acknowledgment reports. [Post-merge upgrade](https://github.com/opensoft/openPractice-code/actions/runs/48139726531/job/147737745756)
 
+### Mismatched interchange partners in the 999 or 277CA
+
+The Colorado test importer checks that the acknowledgment's ISA06 and ISA08
+identify the frozen submission's original receiver and sender in that order.
+The functional-group partners, transaction controls and claim traces still
+identify the corresponding report within the interchange. The Novitas 999
+examples show the payer and submitter IDs in both headers.
+[Novitas 999 guide](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00004759#page=13)
+
+Four portable cases changed only one ISA partner at a time. The previous
+parser accepted each case. The reviewed fix refuses all four. All 43 portable
+billing, X12 and mock-openChart checks passed against both pinned
+clinical-facts contracts. [Code PR #82](https://github.com/opensoft/openPractice-code/pull/82)
+
+The pinned fresh Frappe bench refused a mismatched 999 while both outcomes
+were pending and refused a mismatched 277CA after the matching 999 was
+recorded. In both cases it left the stored evidence unchanged. The first
+isolated upgrade ran the same import check successfully. Its later native
+restore attempted to read an authenticated encrypted backup as gzip and
+stopped. [Pinned fresh bench](https://github.com/opensoft/openPractice-code/actions/runs/48165824678/job/147830349331) ·
+[First isolated upgrade attempt](https://github.com/opensoft/openPractice-code/actions/runs/48165929291/job/147830725820)
+
+The isolated migration rehearsal preserved the earlier frozen 837P and its
+original synthetic 999 and 277CA through replay. Code PR #82 merged into the
+registry candidate at `05632fa362deea6775ae1584b9a2ee7a4c1959d4` with the
+reviewed tree. The enrolled upload, original Novitas reports and hosted
+T049 remain pending.
+[PracticeLab acceptance](https://github.com/opensoft/openPractice-code/actions/runs/48165836660) ·
+[Exact-head Codex review](https://github.com/opensoft/openPractice-code/pull/82#issuecomment-7531852101)
+
 ### Provider NPI preflight on the Colorado test release
 
 On code `07a27d313c33afc41bb80c453d34c1abc4d38060`, the portable regression reproduced acceptance of invalid billing and rendering NPI check digits before the fix. The fix applies the existing CMS check to both fields when preparing a new release. The fixture now uses a checksum-valid rendering identifier. The earlier synthetic 837P still reconstructs to its recorded SHA-256. All 33 portable billing, clinical-facts and X12 tests passed against the two exact clinical-facts schemas. [Code PR #64](https://github.com/opensoft/openPractice-code/pull/64) · [Novitas JH 837P rules](https://www.novitas-solutions.com/webcenter/content/conn/UCM_Repository/uuid/dDocName%3A00198701#page=28) · [CMS check-digit rules](https://www.cms.gov/regulations-and-guidance/administrative-simplification/nationalprovidentstand/downloads/npicheckdigit.pdf)
