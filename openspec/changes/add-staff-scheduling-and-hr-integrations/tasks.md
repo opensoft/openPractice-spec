@@ -1220,6 +1220,30 @@ Read the isolated run with
 The shared QA rollout, hosted T049 and T-28 owner decision remain pending.
 [Tenant rollout draft](https://github.com/opensoft/Opensoft-Tenant/pull/690)
 
+#### Native openHR T-26 on published candidate 982ea11
+
+Azure Container Registry run `cf78` restored a disposable openHR site
+from `apps/frappe-one-bench@sha256:6b88e820d3c2d111231fc4528397dfd8813e119228ce2cbd6abd0027fbf0ba57`
+into the published candidate for code `982ea11` at
+`apps/frappe-one-bench@sha256:71be77c864009301bc6037abe439ba479a53221c7a4be6bc40b938e6edcdf022`.
+Both phases verified Frappe 15.128.0, HRMS 15.64.3 and openHR fork
+commit `0a54d2c7b8b6043e2705b6f557b6ed65260670dd`.
+
+On the restored image, the two procedures required two qualified RNs
+and 20 RN-minutes from 09:10 to 09:20. The ten-minute callout gap stayed
+open while the float was pending. The submitted native replacement
+closed the planned gap. The approved 09:12 arrival left a two-minute
+actual gap ending at 09:12, totaling two RN-minutes short. The original
+published roster, revised coverage and approved attendance response
+matched byte for byte after restore and after the new scenario. Its
+canonical SHA-256 was
+`ad672eb7bcbafeceae0ab8564929ce233e73fc226bc5568c41987ebed25dd426`.
+
+Read the isolated run with
+`az acr task logs --registry acropensoftxfactoryqa --run-id cf78`.
+The shared QA rollout and T-28 owner decision remain pending.
+[Native scenarios](https://github.com/opensoft/openPractice-code/blob/982ea1114ca33c4533ff00c5305bd883d92b78c1/src/open_practice/tests/test_openhr_native.py)
+
 #### Denver Session Desk and native openHR callout
 
 **Passed on 2026-12-03.** An isolated Session Desk site mapped one synthetic
