@@ -455,6 +455,38 @@ Before running T049, the QA and registry operators need an approved dedicated sy
 
 Use the old image to complete synthetic signup and setup. After migrating to the new image, reconcile the original setup and Company link to one stable registry practice and office. Exercise the explicitly approved registrar, the setup-only denial, and second-practice denial against the running application. Record the audited results, expected recovery checkpoint, operator, reviewer, and running digest under T049 and T050. [Registry release tasks](tasks.md#phase-7--integration-security-and-release)
 
+### T050 review index for published candidate 599c699
+
+This index ties the registry risk register to code
+`599c6997c7be318aea93eff1ac9ba6f0c00eca44` and its published QA image
+`sha256:7e7633fcc492ae661065a9e7d1d29ebdde0247cf571aeeaa0699772cd8d79bbf`.
+The pinned post-merge Frappe and Chromium bench rebuilt that exact code. The
+ACR rehearsals used the published image by digest. [Post-merge bench](https://github.com/opensoft/openPractice-code/actions/runs/48077950050/job/147517861414) ·
+[Published image](#published-colorado-acknowledgment-candidate-599c699) ·
+[Release and security traceability](traceability.md#release-and-security-cases)
+
+| Risk | Verified on the isolated candidate | Evidence for hosted review |
+| --- | --- | --- |
+| R-PR-01 | The bench enforced explicit scope, CSRF and idle-session expiry. In `cf6r`, the migrated practice admitted the named registrar and denied both the setup-only and second-practice users in separate HTTPS sessions. | Read back the deployed idle policy and repeat the named registrar and denial checks on the hosted upgrade. |
+| R-PR-02 | The bench refused bypass through native Desk, reports, imports and direct resources. An unconfirmed audit write returned 503, and the same-key retry anchored the original mutation once. | Confirm the deployed entry points and attach the read/write denial and audit-failure evidence. |
+| R-PR-03 | Guarantor reads disclosed only the assigned role. ACR `cf6t` served the no-store staff page and registry responses through the staged Nginx template. The staged proxy and Frappe log scan found none of the tested synthetic patient values, identifiers or credentials. | Inspect browser persistence and sanitized proxy and Frappe diagnostics on the deployed candidate. |
+| R-PR-04 | Two competing registrations created one patient. An arriving legal hold blocked removal. The independent split and outside-accountant checks passed. | Review the named signers, accountant alternative and commit-time authority checks against the approved operating design. |
+| R-PR-05 | A qualifying hard delete removed the patient-only role, preserved the independent guarantor, and committed the redaction and tombstone together. The verifier detected restored patient-only data. Isolated run `cf6r` verified the independent audit journal after the registrar checks. | Verify the deployed journal and key mount, and record the retention and backup-aging disposition. |
+| R-PR-06 | ACR `cf6s` verified native encrypted recovery on the published image. The restored site stayed quarantined through an injected migration failure and retry. Release refused incomplete or altered later evidence, and the approved synthetic release kept deletion, revocation and held delivery in force. | Repeat recovery with the approved hosted storage and journal, and retain the release receipt. |
+| R-PR-07 | The pinned bench verified TLS 1.2 and 1.3, refused TLS 1.1 and untrusted endpoints, and verified encryption on 295 registry database tables. The published artifact matched its tracked source and bundled browser assets. | Read back hosted TLS, storage and key-custody settings and verify the approved synthetic-data boundary. |
+| R-PR-08 | The standalone bench ran without live integrations. EHR conflicts produced local held work, and duplicate charges stayed held through the filing threshold until a scoped signed disposition. | Confirm the hosted dependency settings and record any separately accepted owning-system effects. |
+
+The `cf6t` diagnostic run used the exact staged Tenant PR #672 Nginx
+template at `53fe041c` with simulated HTTPS forwarding. It verified both
+openPractice hostnames, eight cross-site denials and the unknown-host
+response. [Staged proxy template](https://github.com/opensoft/Opensoft-Tenant/blob/53fe041cfdb5bcb4141ba25f66407f1a9c3d5b57/gitops/azure/practicelab/overlays/qa/shared-nginx.conf.template)
+
+Read the isolated runs with
+`az acr task logs --registry acropensoftxfactoryqa --run-id cf6t`
+and `az acr task logs --registry acropensoftxfactoryqa --run-id cf6s`.
+The eight risks are open pending the named reviewer's dispositions and the
+applicable hosted evidence.
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.
