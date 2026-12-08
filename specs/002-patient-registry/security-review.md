@@ -539,6 +539,40 @@ The archived patch includes the matching Dockerfile base and all three image
 pins. Shared rollout still needs operator approval and qualification of
 approved copies of the five sites. Hosted T049 remains pending.
 
+### T050 review index for five-site candidate d1cbd12
+
+The post-merge bench tested code `d1cbd125c452bfae4fa2c8acf8ca6b9650eb656e`.
+Isolated ACR runs used the published five-site image
+`sha256:61558628138f38fde2f247b3a0ea752bb8aa3f0758bc2d37797e26f30d59f5c9`.
+The dedicated hosted T049 rehearsal and the named T050 risk dispositions
+remain pending. The earlier index lists the hosted evidence required for each
+risk. [Post-merge bench](https://github.com/opensoft/openPractice-code/actions/runs/48095342311/job/147579813522) ·
+[Published candidate and five-site restore](#registry-candidate-on-the-five-site-qa-image) ·
+[Hosted review criteria](#t050-review-index-for-published-candidate-599c699)
+
+| Risk | Evidence on the exact code or published image |
+| --- | --- |
+| R-PR-01 | The bench passed CSRF, explicit-scope and idle-session checks. In `cf6w`, the migrated practice allowed the named registrar to register and read the patient and denied the signup owner and the registrar from a second practice. |
+| R-PR-02 | Direct resources, native Desk, reports and imports remained scoped. An unconfirmed audit write returned 503, and the same-key HTTPS retry anchored the original mutation once. |
+| R-PR-03 | The bench limited guarantor reads to the assigned role. ACR `cf6x` served the no-store registry and accepted a scoped registration through the current Nginx template. Nginx and Frappe diagnostics contained none of the tested synthetic patient fields, patient ID or credentials. |
+| R-PR-04 | The bench refused hard deletion during a concurrent hold, required the named independent reviewer for a guarantor change and kept the staff guarantor change held for an eligible accountant. |
+| R-PR-05 | Atomic redaction and the tombstone detected restored patient-only data. Guarded hard deletion preserved the independent guarantor. The isolated five-site restore read the configured audit key from a private file outside the bench sites directory. |
+| R-PR-06 | ACR `cf6y` authenticated the native AES backup, refused plaintext and enforced quarantine across an injected migration failure and retry. The authorized isolated release preserved the signed deletion, revoked access and held delivery. |
+| R-PR-07 | The pinned bench verified encryption on 295 migrated registry tables. It accepted TLS 1.2 and 1.3 and refused TLS 1.1, wrong names and untrusted roots. |
+| R-PR-08 | Signed identity changes queued local EHR conflict work. Corrections and retractions for the original duplicate encounter stayed held for reread and void or rebill. |
+
+Run `cf6x` used the exact Nginx template and directory page from Tenant
+`d04a9be`. Both openPractice hostnames and all three Dartwing aliases resolved to
+their intended sites. Across the seven application hostnames, all 21 wrong-site
+credential checks were denied. HealthLinc used its separate backend. The
+directory served its pinned HTML and refused app API requests. Unknown hosts
+returned HTTP 421.
+[Tenant proxy template](https://github.com/opensoft/Opensoft-Tenant/blob/d04a9beec71ef64be828fa64c340c03b6f9387aa/gitops/azure/practicelab/overlays/qa/shared-nginx.conf.template)
+
+Read the isolated runs with
+`az acr task logs --registry acropensoftxfactoryqa --run-id cf6x`
+and `az acr task logs --registry acropensoftxfactoryqa --run-id cf6y`.
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.
