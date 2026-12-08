@@ -644,6 +644,42 @@ apply to the published `d1cbd12` image. Hosted T049, the hosted observations
 against the selected artifact, and all named T050 risk dispositions remain open.
 [Hosted review criteria](#t050-review-index-for-published-candidate-599c699)
 
+### T050 review index for published candidate 982ea11
+
+The current candidate is code `982ea1114ca33c4533ff00c5305bd883d92b78c1`
+and published image
+`apps/frappe-one-bench@sha256:71be77c864009301bc6037abe439ba479a53221c7a4be6bc40b938e6edcdf022`.
+The isolated GitHub bench, published restore and disposable operator
+rehearsal used the exact versions recorded below. Each named risk
+disposition awaits the reviewer after the hosted observations.
+[Exact post-merge bench](https://github.com/opensoft/openPractice-code/actions/runs/48154145617/job/147788858474) ·
+[Published restore and operator rehearsal](#published-five-site-registry-candidate-982ea11) ·
+[Hosted review criteria](#t050-review-index-for-published-candidate-599c699)
+
+| Risk | Isolated evidence on the exact candidate |
+| --- | --- |
+| R-PR-01 | Named Frappe sessions enforced CSRF, explicit scope and idle expiration. In `cf77`, the approved registrar registered and read the synthetic record. The setup-only owner and other-practice registrar were denied in distinct HTTPS sessions. |
+| R-PR-02 | Raw resource requests were denied. Native Desk forms, reports and imports kept the same registry scope. An unconfirmed audit write returned 503, and a retry with the same key anchored the original mutation once. |
+| R-PR-03 | Guarantor reads exposed only the assigned role and audited the related patient record. ACR `cf79` verified the no-store staff page, exact packaged browser asset and scoped registration through the rendered Tenant proxy. The scan of Nginx and Frappe diagnostics found none of the tested synthetic patient fields, identifiers or credentials. |
+| R-PR-04 | A concurrent hold prevented hard deletion. Guarantor changes stayed held for the named reviewer or eligible accountant, and split pairs retained their required independent disposition. |
+| R-PR-05 | Redaction and the tombstone committed together and detected restored patient-only data. The audit key resolved from a private file outside the bench sites directory. |
+| R-PR-06 | ACR `cf7a` authenticated its AES backup, refused plaintext and stayed quarantined across an injected migration failure and retry. Its authorized isolated release kept the signed deletion, revoked access and held delivery. ACR `cf77` separately restored the native AES-256 backup into an independent offline database and verified its audit journal after explicit release. |
+| R-PR-07 | The bench verified encryption on all 295 migrated registry tables, a read-only key volume restricted to the database service, and trusted TLS 1.2 and 1.3. TLS 1.1, wrong names and untrusted roots were refused. |
+| R-PR-08 | Local outbox intents followed their audited source events. Corrections and retractions for a duplicate encounter stayed held for reread and void or rebill. ACR `cf76` reconstructed the byte-identical 837P and kept both correlated synthetic reports through migration replay. |
+
+The packaged proxy run tested seven hostnames across four app sites,
+refused all 21 wrong-site credential attempts and refused an unknown
+host. HealthLinc reached its own backend and the Frappe directory
+served the pinned page and refused application API calls.
+[Exact Tenant proxy template](https://github.com/opensoft/Opensoft-Tenant/blob/0fa94e1a7e045f265ae2ab1a8b876840a9c59d04/gitops/azure/practicelab/overlays/qa/shared-nginx.conf.template)
+
+The offline rollout preview from Tenant main
+`0fa94e1a7e045f265ae2ab1a8b876840a9c59d04` replaces exactly 11 shared-bench
+image references and seven each on QA1 and QA2. The 25 substitutions account
+for every change in the complete rendered QA workload. Tenant PR #690
+stages the earlier digest and its two platform checks remain queued.
+[Tenant rollout draft](https://github.com/opensoft/Opensoft-Tenant/pull/690)
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.
