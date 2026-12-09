@@ -319,6 +319,39 @@ frozen claim and both correlated synthetic acknowledgment reports.
 Hosted T049 remains pending. Its prepared rehearsal still uses the published
 `5c7bec6` target.
 
+#### Combined registry and standalone install candidate
+
+This isolated build combines registry code `90b4e59de19beecc8fffc13eef62827f140a8766`
+with code main `82a5544feb313d789034b9d74bd57ea7fdf77d9b`, which includes the
+standalone install fix. Private ACR build `cf86` verified the local combined
+tree `9db1ca95ea6b874b2df7e055d2729d5709c76909` and published
+`apps/frappe-one-bench` at
+`sha256:60f851774b1a3fcd9a5d3560734293411324d3a758161aa36c8a2d1a0eeb21af`.
+It checked 366 packaged Git files, 35 staff browser assets, and 33 staffing
+tests. All 78 base layers were retained.
+[Standalone install fix](https://github.com/opensoft/openPractice-code/pull/86) ·
+[Assembly baseline](https://github.com/opensoft/openPractice/pull/77)
+
+- Fresh-install run `cf8a` installed only Frappe and openPractice and migrated
+  the registry without either PracticeLab or Novitas enabled. It confirmed no
+  PracticeLab demo records were seeded and refused the Novitas roster read.
+  The first run `cf87` reached the post-migration probe, which started Frappe
+  outside the bench sites directory. The retry corrected the probe and used
+  the same image digest.
+- Operator run `cf89` verified synthetic email signup and the openHR Company
+  link. It authenticated the AES-256 backup, restored it in a separate
+  quarantined database, and verified the migrated setup, practice, office,
+  and clinic through replay. It also verified the independently granted
+  registrar, both denial cases, and the independent audit journal.
+- Five-site restore run `cf88` verified each database and both file markers,
+  denied all 20 cross-site credential attempts, and read the original Teams
+  T-13 receipt with its Redis key absent. Both offset-aware clock-change
+  splits and the exact historical 837P with its correlated synthetic 999 and
+  277CA survived replay.
+
+Hosted T049, the named T050 risk dispositions, T051 release approval, and
+live Novitasphere acceptance remain pending.
+
 ### PracticeLab registry image
 
 Code `c2c79233d49b32bb353cae200d44d80a295b69d9` ran the registry browser suite using the PracticeLab image recipe. The build required the compiled staff assets and installed cryptography 50.0.0. The disposable run verified Frappe 15.128.0, signed-in staff access, audit, ALF registration and booking, and the frozen Colorado claim and synthetic acknowledgment round trip. CI reported local image ID `sha256:289229d194653c79bb15b6cea7a0866cbe793a4698fa37ab73a63221aec17a70`. [Packaged image acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47782651220/job/146505100319) · [Build recipe](https://github.com/opensoft/openPractice-code/blob/c2c79233d49b32bb353cae200d44d80a295b69d9/deploy/registry/README.md#pinned-bench-and-staff-browser)
