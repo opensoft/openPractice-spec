@@ -251,6 +251,46 @@ frozen 837P and both correlated synthetic reports. Desk refused a modified
 frozen file and held reports with mismatched interchange parties. Payer test
 upload and original payer acknowledgments remain pending.
 
+#### Published registry candidate 5c7bec6
+
+Code `5c7bec608b2951344438546973b5573838d78d72` preserves the recorded
+seconds in a staffing shortfall. In the approved 09:12:30 arrival case,
+the Session Desk shows 09:10 to 09:12:30 and 2.5 RN-minutes. The earlier
+whole-minute 09:12 case still shows two RN-minutes. The overlapping
+procedures still require two qualified RNs and 20 RN-minutes.
+[Reviewed change](https://github.com/opensoft/openPractice-code/pull/84) ·
+[Exact browser acceptance](https://github.com/opensoft/openPractice-code/actions/runs/48187797171/job/147907349871) ·
+[Exact post-merge registry bench](https://github.com/opensoft/openPractice-code/actions/runs/48189983484/job/147914954782)
+
+ACR build `cf7s` published the private candidate at
+`sha256:e61b3a04af86792e9f179aee59fec370df97844b5da00e59cd198ee5fe66dd08`.
+All 33 packaged staffing tests passed. The build matched 366 packaged
+Git files and 35 staff browser assets and retained all 71 base layers.
+The same 25 saved synthetic Meds Rx flu claims rebuilt the original frozen
+SHA-256 and correlated both fixture acknowledgment types.
+
+The offline hosted T049 packet passed schema and isolation validation on 16
+resources in each phase. The source render stayed byte-for-byte identical.
+The target render changed only the three bench image references from the
+prior packet. Hosted T049 still requires the approved site and actual running
+digests.
+
+ACR `cf7u` passed isolated T049 on the published source and this exact
+target. It verified synthetic signup, the linked openHR Company and the
+authenticated native AES-256 backup. Independent quarantined rollback
+restored the original setup, the Company link and both file markers.
+The target verified the original backup and survived migration replay.
+The separate HTTPS sessions confirmed the approved registrar could use
+the migrated practice and denied the setup-only and other-practice
+accounts. The independent audit journal verified after release.
+
+ACR `cf7t` restored the five synthetic sites from the prior shared image,
+including the database and both file markers at each site. It denied all 20 cross-site credential attempts and read the original T-13 receipt with its Redis key absent. The restored
+Frappe report kept 09:12:30 and 2.5 RN-minutes after the first migration and
+after migration replay. The two and eight RN-minute midnight split and the
+original frozen claim with its correlated synthetic 999 and 277CA also
+survived replay.
+
 ### PracticeLab registry image
 
 Code `c2c79233d49b32bb353cae200d44d80a295b69d9` ran the registry browser suite using the PracticeLab image recipe. The build required the compiled staff assets and installed cryptography 50.0.0. The disposable run verified Frappe 15.128.0, signed-in staff access, audit, ALF registration and booking, and the frozen Colorado claim and synthetic acknowledgment round trip. CI reported local image ID `sha256:289229d194653c79bb15b6cea7a0866cbe793a4698fa37ab73a63221aec17a70`. [Packaged image acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47782651220/job/146505100319) · [Build recipe](https://github.com/opensoft/openPractice-code/blob/c2c79233d49b32bb353cae200d44d80a295b69d9/deploy/registry/README.md#pinned-bench-and-staff-browser)
