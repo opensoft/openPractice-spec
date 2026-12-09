@@ -771,6 +771,35 @@ Hosted T049 remains pending. The named T050 reviewer still needs to record all
 eight risk dispositions and the deployed diagnostic, data and configuration
 observations. T051 requires release approval.
 
+### T050 review index for the combined registry candidate
+
+The isolated reviewer packet covers combined code tree
+`9db1ca95ea6b874b2df7e055d2729d5709c76909` on
+`apps/frappe-one-bench@sha256:60f851774b1a3fcd9a5d3560734293411324d3a758161aa36c8a2d1a0eeb21af`.
+[Image qualification](quickstart.md#combined-registry-and-standalone-install-candidate)
+records the source pair, fresh install and upgrade rehearsals.
+
+| Risk | Isolated evidence on the exact image |
+| --- | --- |
+| R-PR-01 | HTTPS run `cf8c` verified named Frappe sessions, CSRF, grant scope, API-key denial and idle expiry. The approved registrar registered a synthetic patient and both denial actors were refused. Proxy run `cf8b` refused 21 wrong-site credentials and an unknown host. |
+| R-PR-02 | Run `cf8c` refused raw resource access and verified native Desk, report and import permissions. An unconfirmed audit write returned HTTP 503, and a same-key HTTPS retry anchored the original mutation once. |
+| R-PR-03 | Run `cf8c` limited guarantor reads to the assigned role and audited the related patient. Run `cf8b` served the no-store staff page and exact browser asset. Its diagnostic scan found none of the tested synthetic patient fields, identifiers or credentials in Nginx or Frappe output. |
+| R-PR-04 | Run `cf8c` created one patient under competing MariaDB registrations, held protected guarantor changes for independent review, and refused hard deletion during a concurrent hold. |
+| R-PR-05 | Run `cf8c` verified attributable encrypted audit evidence and an atomic redaction and tombstone that detected restored patient-only values. It verified that the audit key was read from a private file outside the bench sites directory. |
+| R-PR-06 | Run `cf8c` authenticated the AES backup, refused plaintext and kept quarantine through an injected migration failure and retry. Verified release preserved deletion, revocation and held delivery. Run `cf89` restored the original setup and Company in a separate quarantined database. |
+| R-PR-07 | Run `cf8c` accepted trusted TLS 1.2 and 1.3 and refused TLS 1.1, wrong names and untrusted roots. Run `cf8e` followed the existing conversion for three legacy Frappe tables and confirmed active tablespace encryption for all 295 application tables. Redo, temporary data and binary log encryption were enabled. The application container had no database encryption key path. |
+| R-PR-08 | Run `cf8c` verified source-linked outbox commitments, held duplicate-charge corrections for reread and disposition, refused changed 837P bytes as upload evidence, and correlated synthetic reports. Run `cf88` retained the original frozen submission and both synthetic reports after migration replay. |
+
+The proxy replay used the [Tenant Nginx template](https://github.com/opensoft/Opensoft-Tenant/blob/15ff351762c9c50c65102f91de9de0ca2cc2ec48/gitops/azure/practicelab/overlays/qa/shared-nginx.conf.template)
+and [Frappe directory page](https://github.com/opensoft/Opensoft-Tenant/blob/15ff351762c9c50c65102f91de9de0ca2cc2ec48/gitops/azure/practicelab/overlays/qa/frappe-index.html).
+Both files still matched Tenant main `37f36f5` after the runs. Run `cf8d`
+measured the fresh schema before the legacy-table conversion. The passing
+retry used the same image digest and the repository's existing conversion.
+
+Hosted T049 remains pending. The named T050 reviewer still needs to record
+the eight risk dispositions and the deployed diagnostic, data and
+configuration observations. T051 requires release approval.
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.
