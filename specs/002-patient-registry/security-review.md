@@ -745,6 +745,32 @@ Hosted T049 still requires the approved site and running digests. The named
 T050 reviewer records the dispositions and the deployed diagnostics, data and
 configuration observations. T051 still requires release approval.
 
+### T050 review index for published candidate 5c7bec6
+
+Code `5c7bec608b2951344438546973b5573838d78d72` ran in
+`apps/frappe-one-bench@sha256:e61b3a04af86792e9f179aee59fec370df97844b5da00e59cd198ee5fe66dd08`.
+The [exact post-merge bench](https://github.com/opensoft/openPractice-code/actions/runs/48189983484/job/147914954782)
+and [published-image qualification](quickstart.md#published-registry-candidate-5c7bec6)
+provide the isolated evidence below.
+
+| Risk | Exact candidate evidence |
+| --- | --- |
+| R-PR-01 | The bench enforced real Frappe sessions, CSRF, explicit scope and idle expiry and refused API keys. Isolated T049 `cf7u` checked the approved registrar and both denial cases. Five-site restore `cf7t` passed 20 cross-site denials. |
+| R-PR-02 | Raw resource access was denied. An unconfirmed audit write returned HTTP 503, and a same-key HTTPS retry anchored the original mutation once. |
+| R-PR-03 | Guarantor reads disclosed only the assigned role and audited the related patient record. Proxy run `cf7w` mapped seven hostnames to four sites, denied 21 wrong-site credentials and an unknown host, and verified the no-store staff page and exact packaged asset. The diagnostic scan found none of the tested synthetic patient fields, patient ID or credentials. |
+| R-PR-04 | A concurrent hold stopped hard deletion. Protected guarantor changes waited for the named reviewer or an eligible accountant, and dependent history survived. |
+| R-PR-05 | Redaction and the tombstone committed together and detected restored patient-only data. The audit key was read from a private file outside the bench sites directory. |
+| R-PR-06 | Run `cf7v` authenticated the native AES backup, refused plaintext and kept quarantine through an injected migration failure and retry. It refused stale or altered charge work. Authorized isolated release preserved deletion, revocation and held delivery. Run `cf7u` independently restored the original setup, Company and file markers from the source backup. |
+| R-PR-07 | The bench verified 295 migrated InnoDB tables were encrypted. Both the bench and `cf7v` accepted trusted TLS 1.2 and 1.3 and refused TLS 1.1, wrong names and untrusted roots. |
+| R-PR-08 | The outbox commitments followed their source events. Correction and retraction of a duplicate encounter held for reread and void or rebill. Migration replay retained the frozen 837P and both synthetic reports. Run `cf7v` refused altered export bytes and mismatched interchange parties. |
+
+Proxy run `cf7w` used the [Tenant main `4e74de7` Nginx configuration](https://github.com/opensoft/Opensoft-Tenant/blob/4e74de78b25db597ee769514d1a632efe7d7ec61/gitops/azure/practicelab/overlays/qa/shared-nginx.conf.template),
+Git blob `939be0c1ff66d7d6f49bc077fb561d8c58b0e4fb`.
+
+Hosted T049 remains pending. The named T050 reviewer still needs to record all
+eight risk dispositions and the deployed diagnostic, data and configuration
+observations. T051 requires release approval.
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.
