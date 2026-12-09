@@ -349,6 +349,19 @@ tests. All 78 base layers were retained.
   splits and the exact historical 837P with its correlated synthetic 999 and
   277CA survived replay.
 
+- Native openHR staffing run `cf8f` restored the synthetic openHR database
+  from the published `6b88e82` QA source into the combined image. Frappe
+  `15.128.0` and HRMS `15.64.3` used the openHR fork revision
+  `0a54d2c7b8b6043e2705b6f557b6ed65260670dd`. Two qualified RNs were needed
+  for 20 RN-minutes from 09:10 to 09:20. The callout left ten RN-minutes
+  uncovered while the float was pending. Only the manager-submitted native
+  shift closed that gap. Approved 09:12 arrival left a two-RN-minute
+  shortfall from 09:10 to 09:12. The original published roster, revisions
+  and approved attendance projection matched byte for byte before and after
+  the restored scenario. Separate Company data and read-only users could
+  not change the result. Attendance withdrawal and correction also passed.
+  [Earlier published-image T-26 evidence](https://github.com/opensoft/openPractice-spec/pull/160)
+
 Hosted T049, the named T050 risk dispositions, T051 release approval, and
 live Novitasphere acceptance remain pending.
 
