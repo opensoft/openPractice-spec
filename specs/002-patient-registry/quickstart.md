@@ -343,6 +343,17 @@ tests. All 78 base layers were retained.
   quarantined database, and verified the migrated setup, practice, office,
   and clinic through replay. It also verified the independently granted
   registrar, both denial cases, and the independent audit journal.
+- Native transfer run `cf8j` repeated the isolated operator rehearsal on the
+  published `606466c`-based source
+  `sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806`
+  and the combined target `60f8517` above. Synthetic signup saved the linked
+  openHR Company. The source authenticated the database and both native file
+  archives with AES-256. The independent quarantined restore matched the
+  three archives, backup receipt and setup checkpoint against the source
+  checksums before import. It recovered the setup, Company link and both
+  file markers. The target preserved the practice, office and clinic through
+  migration replay and passed named registrar access, both denial cases and
+  the independent audit journal check.
 - Five-site restore run `cf88` verified each database and both file markers,
   denied all 20 cross-site credential attempts, and read the original Teams
   T-13 receipt with its Redis key absent. Both offset-aware clock-change
