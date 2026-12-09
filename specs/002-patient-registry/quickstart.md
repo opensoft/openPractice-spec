@@ -291,6 +291,34 @@ after migration replay. The two and eight RN-minute midnight split and the
 original frozen claim with its correlated synthetic 999 and 277CA also
 survived replay.
 
+#### Published registry candidate 90b4e59
+
+Code `90b4e59de19beecc8fffc13eef62827f140a8766` shows UTC offsets in Session
+Desk staffing rows on local clock-change days. The Frappe browser case
+booked a procedure spanning the fall change and showed `01:55 UTC-06:00` to
+`01:05 UTC-07:00` as ten elapsed RN-minutes. Each of the two half-hour
+buckets retained five RN-minutes. The case also showed the offset for a
+booking inside the repeated hour. The ordinary overlap retained two
+qualified RNs and 20 RN-minutes. [Code PR #85](https://github.com/opensoft/openPractice-code/pull/85) ·
+[Frappe browser acceptance](https://github.com/opensoft/openPractice-code/actions/runs/48198507138/job/147944451007)
+
+Private ACR build `cf7y` published `apps/frappe-one-bench` at
+`sha256:8aff814c30618730a1e8dd311df995d8c516cdf4a6fd5d4b700ef599c74c1c3b`.
+It matched all 366 packaged Git files and 35 staff assets, retained all 75
+base layers, and passed 33 packaged staffing tests. A separate packaged
+check verified elapsed demand and bucket boundaries across both local clock
+changes. The first build `cf7x` rejected a Windows-converted source archive
+before publishing. The successful build used canonical Git bytes.
+
+The exact post-merge Frappe bench passed on `90b4e59`. Migration replay
+preserved the synthetic practice setup, openHR Company link, primary clinic,
+saved T-13 record and original staffing windows. It also retained the original
+frozen claim and both correlated synthetic acknowledgment reports.
+[Post-merge Frappe acceptance](https://github.com/opensoft/openPractice-code/actions/runs/48200066066/job/147949809565)
+
+Hosted T049 remains pending. Its prepared rehearsal still uses the published
+`5c7bec6` target.
+
 ### PracticeLab registry image
 
 Code `c2c79233d49b32bb353cae200d44d80a295b69d9` ran the registry browser suite using the PracticeLab image recipe. The build required the compiled staff assets and installed cryptography 50.0.0. The disposable run verified Frappe 15.128.0, signed-in staff access, audit, ALF registration and booking, and the frozen Colorado claim and synthetic acknowledgment round trip. CI reported local image ID `sha256:289229d194653c79bb15b6cea7a0866cbe793a4698fa37ab73a63221aec17a70`. [Packaged image acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47782651220/job/146505100319) · [Build recipe](https://github.com/opensoft/openPractice-code/blob/c2c79233d49b32bb353cae200d44d80a295b69d9/deploy/registry/README.md#pinned-bench-and-staff-browser)
