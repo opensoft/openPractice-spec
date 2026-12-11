@@ -418,9 +418,10 @@ fix at `ef2042706744d7d6ddc9c418315d4993cbbdc3e9`. It used the published
 `6b88e82` source and a temporary exact-file overlay on published base
 `60f8517`. The runner did not publish another image.
 
-Two procedures booked through the Session Desk API used the same local
-start, with `09:10` and the older stored form `09:10-07:00`. The native
-openHR adapter reported 2 qualified RNs and 20 RN-minutes for 09:10–09:20.
+The fixture booked both procedures for `09:10` through the Session Desk
+API and then set one saved row to the historical `09:10-07:00` form.
+openPractice calculated demand for 2 qualified RNs and 20 RN-minutes
+from 09:10 to 09:20.
 The RN callout left 10 RN-minutes uncovered while the replacement was
 pending. Confirming the qualified float closed planned coverage. Approved
 09:12 arrival left 2 RN-minutes uncovered. The original openHR staffing
