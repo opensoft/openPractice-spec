@@ -386,6 +386,29 @@ exact image pair, site copies and rehearsal admission.
 Hosted T049, the named T050 risk dispositions, T051 release approval, and
 live Novitasphere acceptance remain pending.
 
+#### Isolated T049 on the Session Desk candidate
+
+Private ACR run `cf8q` succeeded on December 11, 2026. It used the same
+published alpha.1 source and published `60f8517` target base listed above.
+The runner built a temporary target with the seven runtime files changed by
+the Session Desk fix and verified each file's SHA-256. The tested code tree
+was `2d337db5af4fb3cbcfd8576b576b61433b119181`, used by local assembly
+preview `6ba75ae05821b438ffc897100a3b1612748efe99`.
+
+Signup sent the synthetic verification email and saved the openHR Company
+link. The database and both file archives authenticated with AES-256. The
+quarantined restore matched five files to the source checksums before
+import and recovered the setup, Company link and both file markers. The
+target preserved the original setup, Company, practice, office and clinic
+through migration and replay. The named registrar passed, setup-only and
+cross-practice access were denied, and the independent audit journal
+verified.
+
+The runner published no target image. Hosted T049 remains open until the
+approved dedicated site runs the exact published images and records the
+running digests and acceptance results. The named T050 dispositions and
+T051 release approval remain pending.
+
 ### PracticeLab registry image
 
 Code `c2c79233d49b32bb353cae200d44d80a295b69d9` ran the registry browser suite using the PracticeLab image recipe. The build required the compiled staff assets and installed cryptography 50.0.0. The disposable run verified Frappe 15.128.0, signed-in staff access, audit, ALF registration and booking, and the frozen Colorado claim and synthetic acknowledgment round trip. CI reported local image ID `sha256:289229d194653c79bb15b6cea7a0866cbe793a4698fa37ab73a63221aec17a70`. [Packaged image acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47782651220/job/146505100319) · [Build recipe](https://github.com/opensoft/openPractice-code/blob/c2c79233d49b32bb353cae200d44d80a295b69d9/deploy/registry/README.md#pinned-bench-and-staff-browser)
