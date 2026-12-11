@@ -291,6 +291,198 @@ after migration replay. The two and eight RN-minute midnight split and the
 original frozen claim with its correlated synthetic 999 and 277CA also
 survived replay.
 
+#### Published registry candidate 90b4e59
+
+Code `90b4e59de19beecc8fffc13eef62827f140a8766` shows UTC offsets in Session
+Desk staffing rows on local clock-change days. The Frappe browser case
+booked a procedure spanning the fall change and showed `01:55 UTC-06:00` to
+`01:05 UTC-07:00` as ten elapsed RN-minutes. Each of the two half-hour
+buckets retained five RN-minutes. The case also showed the offset for a
+booking inside the repeated hour. The ordinary overlap retained two
+qualified RNs and 20 RN-minutes. [Code PR #85](https://github.com/opensoft/openPractice-code/pull/85) ·
+[Frappe browser acceptance](https://github.com/opensoft/openPractice-code/actions/runs/48198507138/job/147944451007)
+
+Private ACR build `cf7y` published `apps/frappe-one-bench` at
+`sha256:8aff814c30618730a1e8dd311df995d8c516cdf4a6fd5d4b700ef599c74c1c3b`.
+It matched all 366 packaged Git files and 35 staff assets, retained all 75
+base layers, and passed 33 packaged staffing tests. A separate packaged
+check verified elapsed demand and bucket boundaries across both local clock
+changes. The first build `cf7x` rejected a Windows-converted source archive
+before publishing. The successful build used canonical Git bytes.
+
+The exact post-merge Frappe bench passed on `90b4e59`. Migration replay
+preserved the synthetic practice setup, openHR Company link, primary clinic,
+saved T-13 record and original staffing windows. It also retained the original
+frozen claim and both correlated synthetic acknowledgment reports.
+[Post-merge Frappe acceptance](https://github.com/opensoft/openPractice-code/actions/runs/48200066066/job/147949809565)
+
+Hosted T049 remains pending. The earlier rehearsal packet uses the published
+`5c7bec6` target. The combined candidate below has a separate local render
+preview for the proposed hosted rehearsal.
+
+#### Combined registry and standalone install candidate
+
+This isolated build combines registry code `90b4e59de19beecc8fffc13eef62827f140a8766`
+with code main `82a5544feb313d789034b9d74bd57ea7fdf77d9b`, which includes the
+standalone install fix. Private ACR build `cf86` verified the local combined
+tree `9db1ca95ea6b874b2df7e055d2729d5709c76909` and published
+`apps/frappe-one-bench` at
+`sha256:60f851774b1a3fcd9a5d3560734293411324d3a758161aa36c8a2d1a0eeb21af`.
+It checked 366 packaged Git files, 35 staff browser assets, and 33 staffing
+tests. All 78 base layers were retained.
+[Standalone install fix](https://github.com/opensoft/openPractice-code/pull/86) ·
+[Assembly baseline](https://github.com/opensoft/openPractice/pull/77)
+
+The separate T049 preview rendered 16 resources per phase with source
+`sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806`
+and the combined target `sha256:60f851774b1a3fcd9a5d3560734293411324d3a758161aa36c8a2d1a0eeb21af`.
+The local render used the QA cluster schema. Server admission and hosted
+execution remain unverified, and the QA operator still needs to approve the
+exact image pair, site copies and rehearsal admission.
+
+- Fresh-install run `cf8a` installed only Frappe and openPractice and migrated
+  the registry without either PracticeLab or Novitas enabled. It confirmed no
+  PracticeLab demo records were seeded and refused the Novitas roster read.
+  The first run `cf87` reached the post-migration probe, which started Frappe
+  outside the bench sites directory. The retry corrected the probe and used
+  the same image digest.
+- Operator run `cf89` verified synthetic email signup and the openHR Company
+  link. It authenticated the AES-256 backup, restored it in a separate
+  quarantined database, and verified the migrated setup, practice, office,
+  and clinic through replay. It also verified the independently granted
+  registrar, both denial cases, and the independent audit journal.
+- Native transfer run `cf8j` repeated the isolated operator rehearsal on the
+  published `606466c`-based source
+  `sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806`
+  and the combined target `60f8517` above. Synthetic signup saved the linked
+  openHR Company. The source authenticated the database and both native file
+  archives with AES-256. The independent quarantined restore matched the
+  three archives, backup receipt and setup checkpoint against the source
+  checksums before import. It recovered the setup, Company link and both
+  file markers. The target preserved the practice, office and clinic through
+  migration replay and passed named registrar access, both denial cases and
+  the independent audit journal check. The isolated encrypted source rollback
+  recovered the original setup, openHR Company link and both file markers in
+  the separate quarantined database.
+- Five-site restore run `cf88` verified each database and both file markers,
+  denied all 20 cross-site credential attempts, and read the original Teams
+  T-13 receipt with its Redis key absent. Both offset-aware clock-change
+  splits and the exact historical 837P with its correlated synthetic 999 and
+  277CA survived replay.
+
+- Native openHR staffing run `cf8f` restored the synthetic openHR database
+  from the published `6b88e82` QA source into the combined image. Frappe
+  `15.128.0` and HRMS `15.64.3` used the openHR fork revision
+  `0a54d2c7b8b6043e2705b6f557b6ed65260670dd`. Two qualified RNs were needed
+  for 20 RN-minutes from 09:10 to 09:20. The callout left ten RN-minutes
+  uncovered while the float was pending. Only the manager-submitted native
+  shift closed that gap. Approved 09:12 arrival left a two-RN-minute
+  shortfall from 09:10 to 09:12. The original published roster, revisions
+  and approved attendance projection matched byte for byte before and after
+  the restored scenario. Separate Company data and read-only users could
+  not change the result. Attendance withdrawal and correction also passed.
+  [Earlier published-image T-26 evidence](https://github.com/opensoft/openPractice-spec/pull/160)
+
+Hosted T049, the named T050 risk dispositions, T051 release approval, and
+live Novitasphere acceptance remain pending.
+
+#### Isolated T049 on the Session Desk candidate
+
+Private ACR run `cf8q` succeeded on December 11, 2026. It used the same
+published alpha.1 source and published `60f8517` target base listed above.
+The runner built a temporary target with the seven changed files in the
+Session Desk overlay and verified each file's SHA-256. The tested code tree
+was `2d337db5af4fb3cbcfd8576b576b61433b119181`, used by local assembly
+preview `6ba75ae05821b438ffc897100a3b1612748efe99`.
+
+Signup sent the synthetic verification email and saved the openHR Company
+link. The database and both file archives authenticated with AES-256. The
+quarantined restore matched five files to the source checksums before
+import and recovered the setup, Company link and both file markers.
+Migration preserved the original setup and openHR Company link. The
+registry practice, office and primary clinic IDs recorded after the
+first migration remained unchanged on replay. The named registrar passed,
+setup-only and cross-practice access were denied, and the independent
+audit journal verified.
+
+The runner published no target image. Hosted T049 remains open until the
+approved dedicated site runs the exact published images and records the
+running digests and acceptance results. The named T050 dispositions and
+T051 release approval remain pending.
+
+#### Native T-26 with mixed-format saved procedures
+
+Isolated run `cf8r` passed on local combined code tree
+`d654eb9c498a26e9d508c02d09bbc1ed0da5dfef`, which includes the Staffing QA
+fix at `ef2042706744d7d6ddc9c418315d4993cbbdc3e9`. It used the published
+`6b88e82` source and a temporary exact-file overlay on published base
+`60f8517`. The runner did not publish another image.
+
+The fixture booked both procedures for `09:10` through the Session Desk
+API and then set one saved row to the historical `09:10-07:00` form.
+openPractice calculated demand for 2 qualified RNs and 20 RN-minutes
+from 09:10 to 09:20.
+The RN callout left 10 RN-minutes uncovered while the replacement was
+pending. Confirming the qualified float closed planned coverage. Approved
+09:12 arrival left 2 RN-minutes uncovered. The original openHR staffing
+projection and both appointment IDs and stored times survived readback.
+
+The separate Chromium smoke restored both selections after reload and
+sent the original appointment IDs to the rehearsal buttons. It covered
+the mixed pair with the new options response and a canonical pair with
+the older response. This evidence covers the isolated native adapter and
+browser fixture. The hosted T049 and release approval requirements remain
+open. The T-28 owner decision remains pending.
+
+#### Packaged isolated T049 for the mixed-format Session Desk candidate
+
+Run `cf8t` rebuilt the package for code tree
+`d654eb9c498a26e9d508c02d09bbc1ed0da5dfef` from published base `60f8517`.
+It verified 367 tracked package files and 35 inherited staff browser assets.
+The source was the published alpha.1 image
+`sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806`.
+
+Synthetic signup delivered its verification email and saved the openHR
+Company link. The database and two native file archives authenticated
+with AES-256. A quarantined source restore matched five files to the
+source checksums and recovered the original setup, Company link and both
+file markers. Migration preserved the setup and Company link. The registry
+practice, office and primary clinic IDs recorded on first migration stayed
+stable on replay. The named registrar passed, the setup-only and
+cross-practice actors were denied, and the independent audit journal
+verified.
+
+The registry runner used a temporary package. Hosted T049 still requires
+the approved published digests, a dedicated QA site and a retained
+recovery checkpoint.
+
+#### Session Desk booking retries and time display
+
+On December 11, 2026, the [isolated upgrade from `606466c` to `ef20427`](https://github.com/opensoft/openPractice-code/actions/runs/48869323668/job/150281243951)
+rebuilt both images from Git. Signup, the synthetic Company link, T-13,
+primary clinic registration, registrar access and both denials passed.
+The upgraded exporter reconstructed the frozen 837P after a roster edit.
+Migration replay preserved the original synthetic 999 and 277CA correlations.
+
+Local tests on [`9b47186`](https://github.com/opensoft/openPractice-code/commit/9b47186c19208d33cc998fa6c69f066697f88e18)
+then verified the following fixes with synthetic data.
+
+- [Session Desk in Chromium](https://github.com/opensoft/openPractice-code/blob/9b47186c19208d33cc998fa6c69f066697f88e18/deploy/practicelab/session_desk_legacy_smoke.py)
+  showed all three appointments after reload. Retrying `09:10` selected
+  the existing `09:10-07:00` appointment. All three stored rows and their
+  histories matched the originals.
+- [Staffing QA in Chromium](https://github.com/opensoft/openPractice-code/blob/9b47186c19208d33cc998fa6c69f066697f88e18/deploy/practicelab/staffing_qa_smoke.py)
+  showed `09:10 Mountain time` for both simulated providers before and
+  after reload, including when the first saved time was `09:10+00:00`.
+  The test also passed against the older booking options response.
+- [Staff client tests](https://github.com/opensoft/openPractice-code/blob/9b47186c19208d33cc998fa6c69f066697f88e18/apps/registry_staff/test/session_test.dart)
+  distinguished a booking conflict from a stale stage. The [session card test](https://github.com/opensoft/openPractice-code/blob/9b47186c19208d33cc998fa6c69f066697f88e18/apps/registry_staff/test/registration_test.dart)
+  showed the clinic minute and labeled the saved offset separately. All
+  31 Flutter tests passed with SDK 3.50.1.
+
+These checks use disposable fixtures. Hosted T049 and live payer acceptance
+remain pending.
+
 ### PracticeLab registry image
 
 Code `c2c79233d49b32bb353cae200d44d80a295b69d9` ran the registry browser suite using the PracticeLab image recipe. The build required the compiled staff assets and installed cryptography 50.0.0. The disposable run verified Frappe 15.128.0, signed-in staff access, audit, ALF registration and booking, and the frozen Colorado claim and synthetic acknowledgment round trip. CI reported local image ID `sha256:289229d194653c79bb15b6cea7a0866cbe793a4698fa37ab73a63221aec17a70`. [Packaged image acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47782651220/job/146505100319) · [Build recipe](https://github.com/opensoft/openPractice-code/blob/c2c79233d49b32bb353cae200d44d80a295b69d9/deploy/registry/README.md#pinned-bench-and-staff-browser)
