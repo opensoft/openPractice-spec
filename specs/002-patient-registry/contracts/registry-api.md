@@ -329,6 +329,10 @@ All three calls include `practice_id` and `office_id` in the request body.
 | `book_session` | `patient_id`, `location_id`, `mode`, `day`, and `time` as HH:MM | One appointment for the selected patient, site, mode, date and time. Supported modes are `in-person` and `telemedicine`. An identical booking returns the same appointment. |
 | `advance_session` | `appointment_id`, current `stage`, and `chart_complete: true` when wrapping up | The same appointment in the next stage. An out-of-date stage gets `session_conflict`. Missing chart confirmation at wrap-up gets `chart_confirmation_required`. |
 
+Booking requests use local wall time in 24-hour `HH:MM` format. Reject an offset in a new request with HTTP 400 `invalid_request`. A retry matches the local minute within the same practice, office, patient, location, mode and day. For example, a request for `09:10` can reuse a saved `09:10-07:00` appointment. The response preserves its original ID and stored time. Display the clinic minute without converting it to another time zone.
+
+If more than one saved appointment matches, return HTTP 409 `session_conflict` and leave the appointments unchanged. Staff should load that day and review matching sessions before booking again. For an `advance_session` conflict, reload the current stage.
+
 Responses contain the opaque patient and appointment IDs and scheduling details. Authorized staff use `read_patient` for protected demographics. `ready_for_billing` becomes true only at wrap-up. Listing, booking and advancing go through the registry audit boundary. Wrong-practice grants receive `permission_denied`, while an out-of-scope appointment or location receives `not_found`.
 
 ### Register an assisted living facility

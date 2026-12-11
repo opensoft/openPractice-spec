@@ -456,6 +456,32 @@ The registry runner used a temporary package. Hosted T049 still requires
 the approved published digests, a dedicated QA site and a retained
 recovery checkpoint.
 
+#### Session Desk booking retries and time display
+
+On December 11, 2026, the [isolated upgrade from `606466c` to `ef20427`](https://github.com/opensoft/openPractice-code/actions/runs/48869323668/job/150281243951)
+rebuilt both images from Git. Signup, the synthetic Company link, T-13,
+primary clinic registration, registrar access and both denials passed.
+The upgraded exporter reconstructed the frozen 837P after a roster edit.
+Migration replay preserved the original synthetic 999 and 277CA correlations.
+
+Local tests on [`158e3ad`](https://github.com/opensoft/openPractice-code/commit/158e3ad18a60b673b98970a9d41e48ef3ec8d4dd)
+then verified the following fixes with synthetic data.
+
+- [Session Desk in Chromium](https://github.com/opensoft/openPractice-code/blob/158e3ad18a60b673b98970a9d41e48ef3ec8d4dd/deploy/practicelab/session_desk_legacy_smoke.py)
+  showed all three appointments after reload. Retrying `09:10` selected
+  the existing `09:10-07:00` appointment. All three stored rows and their
+  histories matched the originals.
+- [Staffing QA in Chromium](https://github.com/opensoft/openPractice-code/blob/158e3ad18a60b673b98970a9d41e48ef3ec8d4dd/deploy/practicelab/staffing_qa_smoke.py)
+  showed `09:10 Mountain time` for both simulated providers before and
+  after reload, including when the first saved time was `09:10+00:00`.
+  The test also passed against the older booking options response.
+- [Staff client tests](https://github.com/opensoft/openPractice-code/blob/158e3ad18a60b673b98970a9d41e48ef3ec8d4dd/apps/registry_staff/test/session_test.dart)
+  distinguished a booking conflict from a stale stage. All 31 Flutter
+  tests passed with SDK 3.50.1.
+
+These checks use disposable fixtures. Hosted T049 and live payer acceptance
+remain pending.
+
 ### PracticeLab registry image
 
 Code `c2c79233d49b32bb353cae200d44d80a295b69d9` ran the registry browser suite using the PracticeLab image recipe. The build required the compiled staff assets and installed cryptography 50.0.0. The disposable run verified Frappe 15.128.0, signed-in staff access, audit, ALF registration and booking, and the frozen Colorado claim and synthetic acknowledgment round trip. CI reported local image ID `sha256:289229d194653c79bb15b6cea7a0866cbe793a4698fa37ab73a63221aec17a70`. [Packaged image acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47782651220/job/146505100319) · [Build recipe](https://github.com/opensoft/openPractice-code/blob/c2c79233d49b32bb353cae200d44d80a295b69d9/deploy/registry/README.md#pinned-bench-and-staff-browser)
