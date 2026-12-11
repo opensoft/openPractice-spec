@@ -390,19 +390,20 @@ live Novitasphere acceptance remain pending.
 
 Private ACR run `cf8q` succeeded on December 11, 2026. It used the same
 published alpha.1 source and published `60f8517` target base listed above.
-The runner built a temporary target with the seven runtime files changed by
-the Session Desk fix and verified each file's SHA-256. The tested code tree
+The runner built a temporary target with the seven changed files in the
+Session Desk overlay and verified each file's SHA-256. The tested code tree
 was `2d337db5af4fb3cbcfd8576b576b61433b119181`, used by local assembly
 preview `6ba75ae05821b438ffc897100a3b1612748efe99`.
 
 Signup sent the synthetic verification email and saved the openHR Company
 link. The database and both file archives authenticated with AES-256. The
 quarantined restore matched five files to the source checksums before
-import and recovered the setup, Company link and both file markers. The
-target preserved the original setup, Company, practice, office and clinic
-through migration and replay. The named registrar passed, setup-only and
-cross-practice access were denied, and the independent audit journal
-verified.
+import and recovered the setup, Company link and both file markers.
+Migration preserved the original setup and openHR Company link. The
+registry practice, office and primary clinic IDs recorded after the
+first migration remained unchanged on replay. The named registrar passed,
+setup-only and cross-practice access were denied, and the independent
+audit journal verified.
 
 The runner published no target image. Hosted T049 remains open until the
 approved dedicated site runs the exact published images and records the
