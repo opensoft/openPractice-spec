@@ -434,6 +434,28 @@ the older response. This evidence covers the isolated native adapter and
 browser fixture. The hosted T049 and release approval requirements remain
 open. The T-28 owner decision remains pending.
 
+#### Packaged isolated T049 for the mixed-format Session Desk candidate
+
+Run `cf8t` rebuilt the package for code tree
+`d654eb9c498a26e9d508c02d09bbc1ed0da5dfef` from published base `60f8517`.
+It verified 367 tracked package files and 35 inherited staff browser assets.
+The source was the published alpha.1 image
+`sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806`.
+
+Synthetic signup delivered its verification email and saved the openHR
+Company link. The database and two native file archives authenticated
+with AES-256. A quarantined source restore matched five files to the
+source checksums and recovered the original setup, Company link and both
+file markers. Migration preserved the setup and Company link. The registry
+practice, office and primary clinic IDs recorded on first migration stayed
+stable on replay. The named registrar passed, the setup-only and
+cross-practice actors were denied, and the independent audit journal
+verified.
+
+The registry runner used a temporary package. Hosted T049 still requires
+the approved published digests, a dedicated QA site and a retained
+recovery checkpoint.
+
 ### PracticeLab registry image
 
 Code `c2c79233d49b32bb353cae200d44d80a295b69d9` ran the registry browser suite using the PracticeLab image recipe. The build required the compiled staff assets and installed cryptography 50.0.0. The disposable run verified Frappe 15.128.0, signed-in staff access, audit, ALF registration and booking, and the frozen Colorado claim and synthetic acknowledgment round trip. CI reported local image ID `sha256:289229d194653c79bb15b6cea7a0866cbe793a4698fa37ab73a63221aec17a70`. [Packaged image acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47782651220/job/146505100319) · [Build recipe](https://github.com/opensoft/openPractice-code/blob/c2c79233d49b32bb353cae200d44d80a295b69d9/deploy/registry/README.md#pinned-bench-and-staff-browser)

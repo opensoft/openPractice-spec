@@ -800,6 +800,29 @@ Hosted T049 remains pending. The named T050 reviewer still needs to record
 the eight risk dispositions and the deployed diagnostic, data and
 configuration observations. T051 requires release approval.
 
+### T050 isolated evidence for the packaged Session Desk candidate
+
+Disposable run `cf8u` rebuilt code tree
+`d654eb9c498a26e9d508c02d09bbc1ed0da5dfef` from published base `60f8517`
+and checked 367 packaged Git files and all 35 inherited browser assets.
+It used separate databases for protected HTTPS recovery and native
+MariaDB encryption. [Same-tree isolated T049 evidence](quickstart.md#packaged-isolated-t049-for-the-mixed-format-session-desk-candidate)
+
+| Risk | Observed isolated evidence from `cf8u` |
+| --- | --- |
+| R-PR-01 | Real named sessions enforced CSRF, explicit grants, scoped reads and idle expiry. The named registrar succeeded. Setup-only and cross-practice actors were denied. |
+| R-PR-02 | Native Desk, reports and imports enforced registry permissions. Raw resource access was refused. An unconfirmed audit write returned HTTP 503 and a same-key retry anchored the original mutation once. |
+| R-PR-03 | Guarantor reads were scoped to the assigned role. Communication instructions remained with the role holder. The separate `cf8s` package probe verified the picker asset on the two expected hostnames through the staged proxy. Deployed diagnostic observations remain pending. |
+| R-PR-04 | Competing registrations created one patient. Concurrent holds prevented hard deletion, and protected guarantor changes waited for independent review. |
+| R-PR-05 | The bench verified an independent encrypted audit trail, tamper detection, and atomic redaction with a tombstone. The journal key resolved from a private file outside the bench sites directory. |
+| R-PR-06 | Encrypted restore preserved revoked access, signed removal and held delivery. An injected migration failure preserved quarantine, then the verified retry allowed only permitted access. |
+| R-PR-07 | Trusted TLS 1.2 and 1.3 passed. TLS 1.1, wrong names and untrusted roots were refused. After the documented conversion of three legacy Frappe tables, all 295 application tablespaces reported active encryption. Redo, temporary data and binary logs were encrypted. The application container had no database encryption key path. |
+| R-PR-08 | The bench verified anchored outbox commitments, scoped approval for duplicate charge corrections, refusal of altered frozen claim bytes, and synthetic 999 and 277CA correlation. Enrolled Novitasphere acceptance remains pending. |
+
+No image was published. The named reviewer still needs to record all eight
+risk dispositions and the deployed diagnostic, data and configuration
+observations. Hosted T049 and T051 release approval remain pending.
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.
