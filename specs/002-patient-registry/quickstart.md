@@ -410,6 +410,29 @@ approved dedicated site runs the exact published images and records the
 running digests and acceptance results. The named T050 dispositions and
 T051 release approval remain pending.
 
+#### Native T-26 with mixed-format saved procedures
+
+Isolated run `cf8r` passed on local combined code tree
+`d654eb9c498a26e9d508c02d09bbc1ed0da5dfef`, which includes the Staffing QA
+fix at `ef2042706744d7d6ddc9c418315d4993cbbdc3e9`. It used the published
+`6b88e82` source and a temporary exact-file overlay on published base
+`60f8517`. The runner did not publish another image.
+
+Two procedures booked through the Session Desk API used the same local
+start, with `09:10` and the older stored form `09:10-07:00`. The native
+openHR adapter reported 2 qualified RNs and 20 RN-minutes for 09:10–09:20.
+The RN callout left 10 RN-minutes uncovered while the replacement was
+pending. Confirming the qualified float closed planned coverage. Approved
+09:12 arrival left 2 RN-minutes uncovered. The original openHR staffing
+projection and both appointment IDs and stored times survived readback.
+
+The separate Chromium smoke restored both selections after reload and
+sent the original appointment IDs to the rehearsal buttons. It covered
+the mixed pair with the new options response and a canonical pair with
+the older response. This evidence covers the isolated native adapter and
+browser fixture. The hosted T049 and release approval requirements remain
+open. The T-28 owner decision remains pending.
+
 ### PracticeLab registry image
 
 Code `c2c79233d49b32bb353cae200d44d80a295b69d9` ran the registry browser suite using the PracticeLab image recipe. The build required the compiled staff assets and installed cryptography 50.0.0. The disposable run verified Frappe 15.128.0, signed-in staff access, audit, ALF registration and booking, and the frozen Colorado claim and synthetic acknowledgment round trip. CI reported local image ID `sha256:289229d194653c79bb15b6cea7a0866cbe793a4698fa37ab73a63221aec17a70`. [Packaged image acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47782651220/job/146505100319) · [Build recipe](https://github.com/opensoft/openPractice-code/blob/c2c79233d49b32bb353cae200d44d80a295b69d9/deploy/registry/README.md#pinned-bench-and-staff-browser)
