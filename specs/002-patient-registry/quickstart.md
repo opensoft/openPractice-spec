@@ -316,8 +316,9 @@ saved T-13 record and original staffing windows. It also retained the original
 frozen claim and both correlated synthetic acknowledgment reports.
 [Post-merge Frappe acceptance](https://github.com/opensoft/openPractice-code/actions/runs/48200066066/job/147949809565)
 
-Hosted T049 remains pending. Its prepared rehearsal still uses the published
-`5c7bec6` target.
+Hosted T049 remains pending. The earlier rehearsal packet uses the published
+`5c7bec6` target. The combined candidate below has a separate local render
+preview for the proposed hosted rehearsal.
 
 #### Combined registry and standalone install candidate
 
@@ -331,6 +332,13 @@ It checked 366 packaged Git files, 35 staff browser assets, and 33 staffing
 tests. All 78 base layers were retained.
 [Standalone install fix](https://github.com/opensoft/openPractice-code/pull/86) ·
 [Assembly baseline](https://github.com/opensoft/openPractice/pull/77)
+
+The separate T049 preview rendered 16 resources per phase with source
+`sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806`
+and the combined target `sha256:60f851774b1a3fcd9a5d3560734293411324d3a758161aa36c8a2d1a0eeb21af`.
+The local render used the QA cluster schema. Server admission and hosted
+execution remain unverified, and the QA operator still needs to approve the
+exact image pair, site copies and rehearsal admission.
 
 - Fresh-install run `cf8a` installed only Frappe and openPractice and migrated
   the registry without either PracticeLab or Novitas enabled. It confirmed no
@@ -353,7 +361,9 @@ tests. All 78 base layers were retained.
   checksums before import. It recovered the setup, Company link and both
   file markers. The target preserved the practice, office and clinic through
   migration replay and passed named registrar access, both denial cases and
-  the independent audit journal check.
+  the independent audit journal check. The isolated encrypted source rollback
+  recovered the original setup, openHR Company link and both file markers in
+  the separate quarantined database.
 - Five-site restore run `cf88` verified each database and both file markers,
   denied all 20 cross-site credential attempts, and read the original Teams
   T-13 receipt with its Redis key absent. Both offset-aware clock-change
