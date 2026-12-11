@@ -464,20 +464,21 @@ primary clinic registration, registrar access and both denials passed.
 The upgraded exporter reconstructed the frozen 837P after a roster edit.
 Migration replay preserved the original synthetic 999 and 277CA correlations.
 
-Local tests on [`158e3ad`](https://github.com/opensoft/openPractice-code/commit/158e3ad18a60b673b98970a9d41e48ef3ec8d4dd)
+Local tests on [`9b47186`](https://github.com/opensoft/openPractice-code/commit/9b47186c19208d33cc998fa6c69f066697f88e18)
 then verified the following fixes with synthetic data.
 
-- [Session Desk in Chromium](https://github.com/opensoft/openPractice-code/blob/158e3ad18a60b673b98970a9d41e48ef3ec8d4dd/deploy/practicelab/session_desk_legacy_smoke.py)
+- [Session Desk in Chromium](https://github.com/opensoft/openPractice-code/blob/9b47186c19208d33cc998fa6c69f066697f88e18/deploy/practicelab/session_desk_legacy_smoke.py)
   showed all three appointments after reload. Retrying `09:10` selected
   the existing `09:10-07:00` appointment. All three stored rows and their
   histories matched the originals.
-- [Staffing QA in Chromium](https://github.com/opensoft/openPractice-code/blob/158e3ad18a60b673b98970a9d41e48ef3ec8d4dd/deploy/practicelab/staffing_qa_smoke.py)
+- [Staffing QA in Chromium](https://github.com/opensoft/openPractice-code/blob/9b47186c19208d33cc998fa6c69f066697f88e18/deploy/practicelab/staffing_qa_smoke.py)
   showed `09:10 Mountain time` for both simulated providers before and
   after reload, including when the first saved time was `09:10+00:00`.
   The test also passed against the older booking options response.
-- [Staff client tests](https://github.com/opensoft/openPractice-code/blob/158e3ad18a60b673b98970a9d41e48ef3ec8d4dd/apps/registry_staff/test/session_test.dart)
-  distinguished a booking conflict from a stale stage. All 31 Flutter
-  tests passed with SDK 3.50.1.
+- [Staff client tests](https://github.com/opensoft/openPractice-code/blob/9b47186c19208d33cc998fa6c69f066697f88e18/apps/registry_staff/test/session_test.dart)
+  distinguished a booking conflict from a stale stage. The [session card test](https://github.com/opensoft/openPractice-code/blob/9b47186c19208d33cc998fa6c69f066697f88e18/apps/registry_staff/test/registration_test.dart)
+  showed the clinic minute and labeled the saved offset separately. All
+  31 Flutter tests passed with SDK 3.50.1.
 
 These checks use disposable fixtures. Hosted T049 and live payer acceptance
 remain pending.
