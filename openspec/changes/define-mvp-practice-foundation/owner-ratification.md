@@ -1,41 +1,75 @@
 # Owner Ratification Record
 
-Status: **PENDING — SPECKIT FEATURE CREATION IS NOT AUTHORIZED**
+Status: **RATIFIED**
 
-This record is the mandatory, durable owner gate for OpenSpec change `define-mvp-practice-foundation`. Creating any Speckit feature before this record is completed exactly as required is prohibited.
+## Required Owner Decision
 
-The decisions this change encodes were made by Brett Heap on 2026-11-14. Making those decisions is not ratification of this artifact. The change was drafted by an agent, and only the owner can ratify the exact revision identified below.
+- Owner identity: Brett Heap
+- Ratification timestamp: 2026-12-12T23:37:19Z
+- Handoff shape: A — ordered multi-feature handoff
+- Decision: APPROVED UNCONDITIONALLY
 
-The ⚑ design calls were ruled by Brett Heap on 2026-11-14 and are recorded in `design.md` under "Owner rulings (2026-11-14)". Ratification still requires the owner to complete this record.
+Brett Heap adopted the required statement for the two exact artifacts below. His recorded selection was “A — ordered multi-feature handoff as previously chosen. I adopt the owner statement and ratify both exact revisions unconditionally.”
 
 ## Required Validation Evidence
 
-- OpenSpec version: _pending_
-- Validation command: `openspec validate define-mvp-practice-foundation --strict`
-- Validation timestamp: _pending_
-- Exact ratified artifact revision or checksums: _pending_
-- Validation exit code: _pending_
-- Validation output or durable evidence reference: _pending_
+- OpenSpec version: 1.3.1
+- Validation command: `openspec validate define-mvp-practice-foundation --strict --no-interactive`
+- Validation timestamp: 2026-12-12T23:35:26Z
+- Exact ratified artifact revision: `8af7ede49fd2360e06f77b43fd52ec71b9b8b88e`
+- Validation exit code: 0
+- Validation output: Change 'define-mvp-practice-foundation' is valid
 
 ## Required Companion-Change Consistency Evidence
 
 - Companion change: `opensoft/openChart-spec`, change `define-openpractice-boundary`
-- Companion artifact revision compared: _pending_
-- Canonical schema digests match (`contracts/SHA256SUMS` in this change against the digests cited in openChart's PL-04): _pending_
-- Contract identifiers match (`openpractice-ehr-patient-link/1.0`, `openpractice-ehr-clinical-facts/1.0`): _pending_
-- Namespaces match (`openpractice` in openChart, `openchart` in openPractice): _pending_
-- Issuer requirements match (openPractice EB-02, openChart PL-03): _pending_
+- Companion artifact revision compared: `cbe03137ebe23dbbe6073714fd392b0d09a6e2ab`
+- Canonical schema digests match: yes, all three pairs recorded below
+- Contract identifiers match: yes, patient-link 1.0 and clinical-facts 1.0 and 2.0
+- Namespaces match: yes, `openpractice` in openChart and `openchart` in openPractice
+- Issuer requirements match: yes, EB-02 and PL-03
 
-## Required Owner Decision
-
-- Owner identity: _pending_
-- Ratification timestamp: _pending_
-- Handoff shape: _pending owner confirmation; must be exactly `A — ordered multi-feature handoff` or `B — split into per-capability changes` (the owner ruled `A` on 2026-11-14 as `design.md` ruling 1 records, and this field still requires his confirmation)_
-- Decision: _pending; must be exactly `APPROVED UNCONDITIONALLY`_
-
-Required owner statement:
+## Required owner statement
 
 > I reviewed the exact OpenSpec artifact revision identified above and ratify `define-mvp-practice-foundation` unconditionally, with the handoff shape recorded above. Under shape A, I authorize the ordered Speckit features listed in `tasks.md` section 2 as a stated exception to the workflow protocol's one-feature handoff, each created only when its own gate is met. Under shape B, I authorize no feature from this change and direct that it be split first. I understand that each feature's plan phase requires a meaningful Constitution Check against constitution v1.0.0 and a documented security review; that customer-detail accounting postings stay disabled for every destination until a verified BAA, or for a practice-operated destination a verified operator attestation (ruling 6), is recorded for it; that runtime work is confined to openPractice unless separately governed elsewhere; and that this change cannot be archived until the implementing work and the assembly pin bump are merged and accepted.
+
+## Owner decision and companion verification
+
+Brett Heap recorded unconditional ratification on 2026-12-12 at 23:37:19 UTC. The owner selected the ordered multi-feature handoff (A) and expressly adopted the complete openPractice owner statement. The technical record transcribes that decision. Each feature retains its own prerequisites. This decision authorizes no runtime activation, peer admission or data migration.
+
+The approved inputs below identify the exact artifacts before the ratification stamps and evidence were added.
+
+| Change | Repository revision | Change tree |
+| --- | --- | --- |
+| `define-mvp-practice-foundation` | `opensoft/openPractice-spec@8af7ede49fd2360e06f77b43fd52ec71b9b8b88e` | `2340003440f32c76fc68998cdc672ba68e92cfdf` |
+| `define-openpractice-boundary` | `opensoft/openChart-spec@cbe03137ebe23dbbe6073714fd392b0d09a6e2ab` | `5d479e6ed613a7cd32aef115654e63b8569b7f17` |
+
+OpenSpec 1.3.1 ran both strict checks from 2026-12-12T23:35:21Z through 2026-12-12T23:35:26Z.
+
+| Command | Exit | Output |
+| --- | --- | --- |
+| `openspec validate define-openpractice-boundary --strict --no-interactive` | 0 | Change 'define-openpractice-boundary' is valid |
+| `openspec validate define-mvp-practice-foundation --strict --no-interactive` | 0 | Change 'define-mvp-practice-foundation' is valid |
+
+All four files in the openPractice `contracts/SHA256SUMS` manifest matched their recorded SHA-256 values. PL-04 and EB-10 agree on the following three EHR entries.
+
+| Contract and version | openPractice SHA-256 | openChart PL-04 SHA-256 |
+| --- | --- | --- |
+| `openpractice-ehr-patient-link/1.0` | `82d87592de7101a5aa0ac4a4c926a4c5ebced906f48508ca4961685905f600a3` | `82d87592de7101a5aa0ac4a4c926a4c5ebced906f48508ca4961685905f600a3` |
+| `openpractice-ehr-clinical-facts/1.0` | `9ae9648bd803f3bae6ee04fc0123409b741b8466a9a013f19d4dd91def07900d` | `9ae9648bd803f3bae6ee04fc0123409b741b8466a9a013f19d4dd91def07900d` |
+| `openpractice-ehr-clinical-facts/2.0` | `716d24015cb1a25455241f54681435ee1b79bad0bc028c3438e1710b4317da73` | `716d24015cb1a25455241f54681435ee1b79bad0bc028c3438e1710b4317da73` |
+
+Both contracts start at 1.0. Clinical-facts 2.0 needs separate bilateral admission and authenticated digest binding. Patient-link stays at 1.0. EB-02 and PL-03 require stable unique configured issuers independent of host paths. Both compare the full issuer, namespace and value triple. openPractice stores `openchart` and openChart stores `openpractice`. The ruling 93 EHR items from openPractice-spec PR #116 landed in `fb20b275914042b5485051f27b32acd5a8a27aff`, an ancestor of the approved openPractice revision.
+
+### Five approved decisions
+
+These decisions settle the proposed calls in the openChart design and the corresponding EB-08 and EB-09 rules. The proposal labels in the reviewed design describe their state before this ratification.
+
+1. Distinguish a previously established link under review from one that has never been confirmed. The latter cannot change the patient record or receive that patient's corrections.
+2. Use neither restrictions nor alternate contact details from a link that has never been confirmed.
+3. At first confirmation apply only the snapshot actually compared and report its version. Under EB-08 (F-24), a valid current confirmation triggers republication of newer data when the applied version is missing or behind. Existing holds still apply.
+4. Revocation and supersession are terminal. Cancel pending holds, discard stale resolutions and require a new link identifier to reconnect.
+5. Under EB-09 (F-22), acknowledge receipt without deciding a correction while identity review is open. If the link ends, close the request unapplied without sending a resolution. Keep the correction visible and submit a new request only through a newly established link to the same issuer.
 
 ## Gate Semantics
 
