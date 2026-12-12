@@ -155,6 +155,12 @@ test locations, scope limits and isolated observations for application tree
 `faf4040` and combined test tree `3671703`. See the [risk evidence](security-review.md#t050-local-registry-and-claim-evidence)
 for checks that still require deployed observations or a named decision.
 
+The [updated scenario map](t050-acceptance.md#corrected-assertion-counts-and-live-owners)
+groups the 23 live obligations by owner and corrects the nested assertion
+count. The [queue paging test](t050-acceptance.md#paging-and-diagnostic-evidence)
+separates the packaged browser checks for PR-15-L364 and PR-15-L412 from the
+pending native rerun.
+
 ## Release and security cases
 
 | Feature requirement or criterion | Case | Test task |

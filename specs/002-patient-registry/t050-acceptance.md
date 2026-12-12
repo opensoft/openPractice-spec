@@ -60,6 +60,71 @@ These observations extend SC-004 and the isolated part of SC-005. Hosted
 T049, the T050 reviewer and data decisions, and T051 release approval remain
 open.
 
+## Paging and diagnostic evidence
+
+On December 12, 2026 UTC, the local test change `548ad0dd568d2fec0181a0123739730a7e307ee0`
+combined with `82a5544` as tree `43be7a4d6fde88cb3aac409c4ea36a51f1ed8a7a`.
+Only `tests/registry/browser_acceptance.py` changed from tree `361c67e`.
+The installed application sources and compiled staff assets match the
+[fresh package](#fresh-package-and-encrypted-recovery).
+
+**Why the test changed.** In the native `89e6bf9` trace, the two queue reloads
+finished before the 26 overdue items were created. The test checked a revoked
+grant on **Load more**, but never followed a valid cursor at line 989.
+The revised test seeds the overdue work first. It compares the complete ordered
+lists across both reloads, checks for missing and duplicate references and
+verifies the first and last entries are visible together.
+
+**Local UI result.** Chromium 159.0.8154.6 ran the compiled Flutter interface
+with intercepted responses. The browser showed 25 items and then two more
+on each reload. A simulated `refresh_search` cleared the stale page. Reload
+showed only the assigned work. Browser storage and service worker checks passed.
+Three negative controls demonstrated that the test rejects overlapping pages,
+a missing overdue item and a repeated cursor. The result file `ui-queue-43be7a4.json`
+has SHA-256 `ad1dfac1fd86b5fb3a341c214102eda2914af42bed7bf1cb8a90dacd7938f8d4`.
+
+**Limits.** The intercepted UI run excludes login, cross-practice authorization,
+server audit and routing. The [earlier native permission check](#change-of-access-between-pages)
+remains separate. The first multi-site setup reused an existing practice owner
+and stopped at the uniqueness check. The corrected setup used an unassigned
+synthetic account. A workstation restart interrupted testing. No final result
+was recovered for the corrected proxy run or the revised native browser run.
+R-PR-03 still needs a nonempty proxy and application log sample for this package
+and separate deployed observations. Hosted T049 and T050 sign-off remain open.
+
+## Corrected assertion counts and live owners
+
+The earlier count attributed nested assertions only to the enclosing test.
+Matching each line to its innermost function in the original `179bd31` trace
+found all 21 in nine helpers. That raises the observed count from 611 to 632.
+The later `d4fbf94` trace had the same 21 plus the unvisited paging guard at
+`browser_acceptance.py:988`.
+
+For `89e6bf9`, the native trace `op-native-0a20daacd85a` and a fresh run of
+36 portable tests cover 649 distinct assertion lines. Of 81 mapped functions,
+80 returned under observation. The remaining server helper,
+`assert_audit_evidence`, has caller evidence only at
+`bench_acceptance.py:8402,8433`. In the directly traced functions only the
+paging guard at line 989 lacked a hit. The map `registry-scope-89e6bf9.json`
+has SHA-256 `778fbf68a1ccbd06aa5640a31b6141c39123d7e24e574ff5eb9db3e006360000`.
+Line execution establishes neither full branch coverage nor owner acceptance.
+
+All 76 IDs, including the original 30, match the [task and owner table](traceability.md).
+**23** rows explicitly assign a live effect to another owner. The previous
+count omitted PR-15-L340, where Feature 1 covers unlinking and the hold while
+Messaging owns the live check. The following groups count each such row once.
+Use the named owner's evidence or an approved disposition for each effect.
+
+| Owner of live evidence | Scenarios | Count |
+| --- | --- | ---: |
+| Messaging or statements | PR-05-L63, PR-05-L67, PR-15-L272, PR-15-L336, PR-15-L340, PR-15-L348 | 6 |
+| EHR link or revenue cycle | PR-11-L147, PR-15-L320, PR-15-L360, PR-15-L368, PR-15-L372, PR-15-L388, PR-15-L392, PR-15-L424 | 8 |
+| Finance or agent authorization | PR-15-L276, PR-15-L280, PR-15-L284 | 3 |
+| Patient gateway and work inbox | PR-15-L288, PR-15-L316 | 2 |
+| Administrative appointments | PR-15-L324, PR-15-L364 | 2 |
+| Agent enrollment | PR-15-L328 | 1 |
+| Revenue cycle finalization | PR-15-L400 | 1 |
+
 ## Change of access between pages
 
 The 2026-12-12 UTC local follow-up to [the future appointment case](#future-appointment-and-duplicate-work)
@@ -154,9 +219,9 @@ missing-material checks. For PR-08-L112 use the two tests at
 `test_patients.py:33,43` described in the [fixture update](t050-fixtures.md#session-desk-and-registry-identity-checks).
 The table below still reports the earlier revision.
 
-Across mapped functions the trace reached 611 distinct assertion lines and
-missed 21. Shared tests can exercise several scenarios. A line hit demonstrates
-execution and does not establish every result or branch. For SC-001, 22 rows
+The [corrected count](#corrected-assertion-counts-and-live-owners) includes
+21 nested assertions for 632 observed lines. Shared tests can exercise
+several scenarios. For SC-001, 23 rows
 still assign live behavior to other owners. For example, PR-15-L364 reaches
 a 409 and a work item for a future appointment. The test ages that booking
 at `bench_acceptance.py:5173`. Staff rebooking or cancellation remains unproved.
