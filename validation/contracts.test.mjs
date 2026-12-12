@@ -191,3 +191,12 @@ test("EB-15 v2.0 read results use the same identifier and version bounds as poin
     }
   }
 });
+
+test("EB-10 historical withdrawals must remain representable after cutover", () => {
+  const clinical1 = compile(clinicalPath("1.0"));
+  for (const target of [condition, { ...condition, id: "" }, { ...condition, version: 2 ** 53 }]) {
+    const payload = { resource_refs: [target], retraction_reason: "withdrawn" };
+    assert.ok(clinical1(retraction("1.0", payload)));
+    assert.equal(clinical2(retraction("2.0", payload)), target === condition);
+  }
+});

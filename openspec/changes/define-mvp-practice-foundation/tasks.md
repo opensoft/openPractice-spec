@@ -16,7 +16,7 @@ Each feature is gated on task 1.2 and is created from the assembly root `opensof
 - [ ] 2.2 **Feature 2: EHR patient link and demographic publication, openPractice side (Slice 0).** Owns EB-01 to EB-12, EB-19 and EB-20. Gate: task 1.2, and Feature 1 merged. Acceptance evidence:
   - contract tests validate every message against the patient-link canonical schema at its recorded digest;
   - the suspension, correction-request and single-resolver paths are covered;
-  - EB-10 cutover runs against a synthetic test peer. Verify authenticated binding, the legacy delivery record and replay eligibility through restore, canceled read isolation, and a new patient-link exchange after clinical-facts `1.0` retirement;
+  - EB-10 cutover runs against a synthetic test peer. Verify authenticated binding, historical and pending fact compatibility before the freeze, a new withdrawal for a historical fact after cutover, the legacy delivery record and replay eligibility through restore, canceled read isolation, and a new patient-link exchange after clinical-facts `1.0` retirement;
   - all tests run against an EHR contract double.
 
   Live interoperation with openChart waits until openChart's change has been ratified and implemented.

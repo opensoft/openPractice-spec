@@ -464,6 +464,7 @@ work through safe pre-activation abort or resumption. The existing `1.0` schema 
 The patient gateway draft embeds the earlier patient-link checksum. The
 reviewed change leaves the nested demographic snapshot and its referenced
 definitions intact. Reconcile the gateway references and qualify the affected
-gateway contracts in the owning change before gateway activation. The openChart
-boundary candidate cites both reviewed digests. Its adoption requires the
-ruling-93 disposition and the exact schema pair on openPractice main.
+gateway contracts in the owning change before gateway activation. OpenChart adoption requires owner review
+and matching PL-04 pins for patient-link 1.0 and both clinical-facts versions.
+Before cutover, apply the EB-10 compatibility check to historical and pending
+facts so a later correction or withdrawal can still name each exact version.
