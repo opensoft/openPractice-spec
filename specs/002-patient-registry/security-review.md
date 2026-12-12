@@ -889,6 +889,33 @@ The local scripts are `verify-grants-766d20a.py` (SHA-256
 `471853b9c9be793f59a5ed83bd0b218f37e1e715d8990f5698298abb297db7aa`). These tests leave both risk dispositions
 open for independent review and deployed evidence.
 
+### Registry error handling and browser privacy
+
+On December 12, 2026, local synthetic checks for R-PR-03 reproduced two
+failures. A diagnostic logger could fail before rollback and expose the
+active exception to a log handler. After access was denied, browser autofill
+could retain three patient fields even after the visible form cleared.
+
+Code `c6df06b183c405284984d0e42c80e37207ff6024` rolls back first and
+logs a bounded diagnostic outside the handler for unexpected exceptions.
+Failures opening or writing to the logger preserve the generic 503 response.
+The protected audit path is unchanged. Tests used a simulated framework,
+seven error paths, a Python logging handler and two failing log sinks.
+
+The diagnostic checks exercised 32 synthetic markers in six representations
+(192 probes). Detection controls covered HTTP and proxy logs, current and
+rotated application logs, site logs and both Error Log fields. All seven
+injected leaks failed the check. The runner reports aggregate counts so that
+empty sources can be distinguished from observed records. These controls
+used temporary files and a simulated Error Log.
+
+Code `3a999c7331094f6b4368672e48f0fadf99f779f0` disables autofill
+on the remaining registry text fields. The [browser evidence](t050-fixtures.md#browser-inputs-after-access-loss)
+covers both denied reads and the Back action. The integrated candidate passed
+744 distinct Python tests and 21 Desk tests. One Unix permission test and four
+live provider tests were skipped. R-PR-03 remains open pending native log
+observations, deployment evidence and independent review.
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.

@@ -6,6 +6,44 @@ outside this check still need review. The runtime operator and security
 reviewer own [R-PR-07](../../security/risk-analysis.md). Record the named data
 reviewer's decision and any remaining exceptions before closing T050.
 
+## Browser inputs after access loss
+
+On December 12, 2026, the local check used Chromium 159.0.8154.6 and the
+release web build from combined tree
+`11492cdd60d1ae40211166087881fdc9f850919d` (`3a999c7` with `82a5544`).
+The synthetic staff context and search succeeded. The next patient read
+returned HTTP 401 in one case and 403 in the other. On the previous build
+(`55ae90d`), three hidden autofill inputs retained given name, family name
+and date of birth after each denial and again after Back.
+
+With the fix, neither denial nor Back exposed the tested values in visible
+text, accessibility labels, titles, inputs or text areas. Search stayed
+disabled on return. The test inspected local and session storage, IndexedDB
+and Cache Storage with service workers blocked. It used intercepted responses
+and did not exercise live authorization, an already open record or an unsaved
+edit. See [registry error handling](security-review.md#registry-error-handling-and-browser-privacy).
+
+The 27-row queue check covered two pages, three invalid paging cases and
+loss of an assignment. Six injected browser diagnostics were detected.
+The queue run inspected 92 URL observations and 19 diagnostic fields with
+no unreadable fields. Synthetic openChart comparison, correction, delivery
+holds and reload passed at widths of 360 and 1,100 pixels. The fixture used
+the earlier `748903b` contract. OpenChart ratification remains pending.
+
+Flutter 3.50.1 analysis was clean and 51 tests passed. The local verifier
+checked 31 input files, 35 web assets and the staged package of 383 app
+files plus web assets and packaging files. No container image or hosted
+acceptance is claimed. The local evidence set includes the following files.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| `before-autofill-55ae90d.json` | `5009db5c754bc347a2c50673514d23520d337ce1814d9a61bf12646e9fd68bf0` |
+| `ui-access-loss-11492cd.json` | `018d505ba589d6323e491d87fa9b0b3d2d16e9f7904857922ee5198042822de8` |
+| `ui-diagnostics-11492cd.json` | `57ba7319481ca8c46025a8499d88a107f56fbcb2bcc32537cecebb463defd7dc` |
+| `ehr-privacy-11492cd.json` | `e42aacafb30f41efa38a00b84f73ad3c54b90470cf86c8c43fbdbe3d312b5823` |
+| `registry-privacy-11492cd.json` | `4936be8f8278f29c5bb6be4958fff2c90fcbb3025b66d37b36e6bfe755c2e7d9` |
+| `verify-registry-privacy-11492cd.py` | `aa6d700f20e9c3e16be56c139988effe43daad4814964a64ec2fd98e725ea7b8` |
+
 ## Session Desk and registry identity checks
 
 On 2026-12-12, local code `d566f19892ae6b9706fe3e069c7ddfec3fc64ce7`
