@@ -916,6 +916,84 @@ covers both denied reads and the Back action. The integrated candidate passed
 live provider tests were skipped. R-PR-03 remains open pending native log
 observations, deployment evidence and independent review.
 
+### Late access loss and retirement approval
+
+December 12, 2026. Local code `3b1fa70` and `3b4aa10` combined with
+`82a5544` produced tree `a7b960b12c6c883ba6a186e08f339158e86ad7b8`.
+The isolated Eagle image
+`sha256:6ded821a3d3bf84cbbc1e00705663b902429957ba69d541555287cac55e6842e`
+matched 383 packaged Git files and 35 rebuilt web assets.
+
+**PR-15.** The first native run on tree `11492cd` refused a future booking
+correctly but then returned HTTP 503 when signing after the hold cleared.
+The local regression reproduced a missing `practice_calendar_day` in the
+approval receipt. Restoring the import preserved the practice date check.
+The test asserts a single handoff, the original receipt on retry, an inactive
+duplicate and an active survivor.
+
+**R-PR-01 and R-PR-03.** The [loaded-record checks](t050-fixtures.md#late-denial-with-a-loaded-record)
+use controlled server responses. They cover navigation timing, retained
+contact and coverage details and cancellation. A separate Chromium run,
+`op-grant-41c3da5c3aea`, used an isolated Frappe site. A named synthetic
+operator revoked only `patient.contact.update` after the registrar loaded
+the record and edited the email. The driver held the write until Back
+and forwarded it unchanged. Frappe returned HTTP 403 with
+`permission_denied` and `no-store`. The workspace cleared the patient,
+contact, coverage and draft. A fresh session could read the original
+revision, contacts and coverage and had no contact edit action.
+
+**T048 and audit recovery.** The first isolated replay reached all 96
+HTTPS markers. Its line monitor expected the opening line of a multiline
+assertion. The corrected monitor checked the two executable comparison
+lines, 940 and 941, under Python 3.11.18. A fresh run on the same image,
+`op-rpr03-aac54095269f`, passed all 96 markers. It verified approval
+after the booking hold cleared, same-key replay, two audit inspections,
+a dated audit check and six tamper controls.
+
+Two native encrypted restores exercised deletion and revocation under
+quarantine. Eight HTTP probes checked quarantine, including recovery
+across a failed migration and retry. The isolated release preserved
+revocation, deletion and held delivery. The installed package matched
+all 418 files before installation, after migration and after recovery.
+
+**T045.** Isolated run `op-handoff-a045b8f9fef7` verified the published
+`606466c` image against 181 source files. Signup created a synthetic setup,
+a Company link through a test connector and a saved T-13 result. Two
+migrations preserved the setup, registry identifiers, primary clinic and
+staffing result. Both preserved booked staffing windows and the 2/8 RN-minute
+split at midnight. A separately granted registrar could register a patient.
+The signup owner and registrar from another practice could not read it.
+
+The old exporter froze a synthetic G0008/Z23 claim. The upgraded exporter
+reconstructed identical bytes after a roster edit. The test correlated the
+synthetic 999 and 277CA to that claim and verified audited downloads after
+replay. The upgrade run removed its containers, volume and network.
+Its local evidence file has SHA-256
+`f3357a0ed34047dd10fe79b085ce35a1906b486e98ee5b2a1313ff07df47f8d6`.
+
+**SC-004.** Chromium drove the restored site through registration,
+guarantor verification and reuse, ALF telemedicine booking, wrap-up,
+duplicate review, retirement and billing. Desk reopened the frozen flu
+claim, downloaded the test file and retained both matching synthetic
+acknowledgments after reload. A second practice could neither list nor
+read the batch. The mixed batch retained 24 accepted claims and one
+rejection. Removing and restoring Billing Evidence changed access to
+the results while preserving the batch.
+
+The runner verified the 418 files again after Chromium. Both isolated
+browser runs scanned nonempty HTTP, bench and site logs for synthetic
+markers. Neither produced proxy output or Error Log entries, so these
+runs provide no content coverage for those two channels. Both sites
+were removed. T050 and T051 sign-off, hosted T049, openChart
+ratification and live payer acceptance remain pending.
+
+| Local evidence | SHA-256 |
+| --- | --- |
+| `op-rpr03-aac54095269f-recovery.json` | `258b89d0343584cda20c6b4c50ff8a1e3205cac654d3e4b752b71b367e0eb9df` |
+| `op-rpr03-aac54095269f-lines.json` | `2d09ef2151c97bfacffde2be48671200abcf17083e369127da3def859066a5d9` |
+| `op-grant-41c3da5c3aea-grant.json` | `3589b20618bf6ebbeb1cc97176db131763d9fd8b3673626b2cf6bce259db977c` |
+| `verify-acceptance-a7b960b.py` | `9e83b03278ef2ee21050290a6ff067e4291c7ac8fc65aac96379760ce58ede5e` |
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.

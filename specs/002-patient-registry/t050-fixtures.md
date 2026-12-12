@@ -6,6 +6,48 @@ outside this check still need review. The runtime operator and security
 reviewer own [R-PR-07](../../security/risk-analysis.md). Record the named data
 reviewer's decision and any remaining exceptions before closing T050.
 
+## Late denial with a loaded record
+
+On December 12, 2026, Chromium 159.0.8154.6 ran the registry release web
+build with synthetic API responses. It loaded a patient, a saved email
+address and a member ID, then entered a revised email. The driver held the
+write response until the selected navigation had finished.
+
+| Scenario | Observed on `a7b960b` |
+| --- | --- |
+| HTTP 401 or 403 with editor open | The denied edit and record cleared. Back offered sign-in. |
+| HTTP 401 or 403 after Back | The workspace removed the selected patient and search controls. |
+| HTTP 403 after reopening the record | The replacement record closed and sign-in was required. |
+| Cancel edit, then switch office | Cancel restored the saved email. The office change cleared the patient. |
+| Back with an unsaved edit, then switch office | The new office offered an empty search. Neither office-switch case sent a write. |
+
+On `11492cd` the same two late denials left the patient selected, and the
+reopened record retained email and coverage after the third denial. The
+corrected build checked visible text, titles, accessibility labels and
+form values for the synthetic markers. Each case also checked browser
+storage with service workers disabled. These checks cannot establish
+whether a deployed server enforces a grant revocation.
+
+Flutter analysis and 57 tests passed, including a delayed read denial
+after leaving both a lifecycle review and its record. Both the local
+code tree and its integration preview passed 745 distinct Python and
+21 Desk tests. Five environment-dependent tests were skipped per tree.
+The test driver at `2af457b` waits for Flutter focus before typing and
+keeps the autofill check. Its combined tree `8c8a101` differs from
+`a7b960b` only in `tests/registry/browser_acceptance.py`. All seven cases
+and the same Python and Desk suites passed with this driver.
+The synthetic chart preview passed at 360 and 1,100 pixels against the
+earlier `748903b` schema. See [native evidence](security-review.md#late-access-loss-and-retirement-approval).
+
+| Local evidence | SHA-256 |
+| --- | --- |
+| `ui-before-record-loss-11492cd.json` | `8ce7f97a42fcd7cfb65ff84463877b8eace9c8010e37ecd9a59bfd08b5aee8f7` |
+| `ui-record-loss-a7b960b.json` | `8969ac0ef1b20ebab5358b247464b96de3add317af37afa25d94f35516c541bf` |
+| `registry-replay-a7b960b.json` | `4e8a49004a578bb4a6afe1dd129cf3370519dc34d92d97fb31b2f11c686c204e` |
+| `ehr-privacy-a7b960b.json` | `d9eaf5338bccf370f9c9c6176bc577028d23ac1555ffe824223afa327f2a6ee9` |
+| `ui-field-entry-a7b960b.json` | `4b2a993eb8f5a90a0cfc741636602d2b966fb761dd634636ee41cba0cda0c35c` |
+| `registry-8c8a101.json` | `763a203c0032390ed7c61c06431ff43b2c3556e71c830c5ebd4abc21eaee12b0` |
+
 ## Browser inputs after access loss
 
 On December 12, 2026, the local check used Chromium 159.0.8154.6 and the
