@@ -276,8 +276,8 @@ and no external payer. The independent data and security decisions remain open.
 ### Roster integrity before freeze
 
 Two regression tests in `src/open_practice/tests/test_billing.py` failed
-on the prior implementation. A caller could change a subscriber after the CSV digest was
-checked. A second export then contained a different address under the same
+on the prior implementation. A caller could change a subscriber after
+the CSV digest was checked. A second export then contained a different address under the same
 approval digest. The roster representation also included the member ID.
 The test exposed a risk to a new export. It did not alter a frozen submission.
 
@@ -320,16 +320,19 @@ their own marker, fixed-format identifiers and the earlier examples.
 ### Isolated execution
 
 Run `cfac` used combined revision `f42ca06`. The installed package passed the
-two roster tests and all 103 baseline checks. The observer reached 521
-assertion locations in 39 mapped functions. The two later changes affected
-only diagnostic tests and the acceptance harness. The package hashes for the 385 source files and 35 browser
-assets matched across both isolated runs.
+101 baseline checks and two additional native query checks. The record
+contains 106 pass markers. Two cover tracing and one confirms both new
+roster tests. The observer reached 521 assertion locations in 39 mapped
+functions. Only the diagnostic tests and acceptance harness changed
+afterward. The same 385 source files and 35 browser assets matched in
+both isolated runs.
 
 Run `cfae` used combined revision `9587076` with the corrected scanner in
 both the Chromium and server tests. All 108 expected checks passed. Desk
 downloaded the frozen test file and retained both matching simulated
 acknowledgments after reload. The mixed 277CA showed 24 accepted claims and
-one rejection. Permission revocation hid the results and blocked access.
+one rejection. Revoking Billing Evidence kept the
+batch readable and denied access to the results.
 
 Chromium collected 1,247 request and navigation entries with no unreadable
 arguments. All 18 handoff controls fired. The scan covered one HTTP source,
