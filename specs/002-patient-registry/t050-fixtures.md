@@ -264,3 +264,85 @@ python -B -m unittest discover -s tests/registry -p test_synthetic_fixtures.py
 
 Keep hosted T049, the independent data and security dispositions, T051
 release approval and openChart ratification open.
+
+## Generated Colorado fixtures and frozen claims
+
+**PR-14-L207, FR-007 and FR-012.** On December 12, 2026 the local review
+covered `3192116..1b1069c` and the identical four-file diff on the combined
+candidate `a85a668..9587076`. The combined code tree was
+`8dc883a4294b446c5743f1aaf3d6fd50b48723c9`. The tests used synthetic data
+and no external payer. The independent data and security decisions remain open.
+
+### Roster integrity before freeze
+
+Two regression tests in `src/open_practice/tests/test_billing.py` failed
+on the prior implementation. A caller could change a subscriber after the CSV digest was
+checked. A second export then contained a different address under the same
+approval digest. The roster representation also included the member ID.
+The test exposed a risk to a new export. It did not alter a frozen submission.
+
+`ApprovedSyntheticRoster` now copies and protects both levels of the mapping
+and omits the rows from its representation. Changing the constructor input
+had no effect. The getter, nested row and outer mapping rejected edits.
+The [approval rules](contracts/registry-api.md#registry-identity-in-a-synthetic-payer-export) still apply to a new
+CSV. A missing digest, a changed CSV under the old digest and a stale case
+under a replacement digest all blocked the corresponding action.
+
+Five synthetic files covered 29 claims. Four single-claim G0008 and Z23 cases
+exercised two place-of-service examples and a roster correction. The other
+file used 25 rehearsal subscribers. Reconstruction from the frozen pair after
+source edits matched every original byte and SHA-256 digest with the current
+segment builder disabled. The redacted record concealed the sensitive values
+in all 209 checked segments. The Meds Rx place of service remains unconfirmed.
+
+### Diagnostic controls and fixture review
+
+The 121-file source inventory contained 125 review entries. All still mapped
+to the same text after the four-file change. Three literal occurrences
+represented two distinct Medicare-format test IDs. The Colorado batch builder
+in `tests/registry/bench_acceptance.py` at line 4820 generated 25 more at
+runtime. Format checks alone cannot establish approval or provenance.
+
+The original scanner missed 332 of 344 targeted probes. After correction it
+rejected all 1,396 expanded probes covering 349 values in plain, URL-encoded,
+twice URL-encoded and escaped forms without echoing them. The tests in
+`tests/registry/test_registry_diagnostics.py` exercise both scans, including
+guarantor dates and shorter rehearsal IDs.
+
+The offline comparison checked 35,046 subscriber occurrences across 361
+corpus files, six sandbox examples and one sample. All matched the synthetic
+generator or its intentional error cases. The private roster loader refused
+all 286 local rehearsal IDs. Eight of the 385 packaged source files contained
+expected markers. None of the 35 rebuilt browser assets matched the searched
+values. A named reviewer still needs to assess split given names that lack
+their own marker, fixed-format identifiers and the earlier examples.
+
+### Isolated execution
+
+Run `cfac` used combined revision `f42ca06`. The installed package passed the
+two roster tests and all 103 baseline checks. The observer reached 521
+assertion locations in 39 mapped functions. The two later changes affected
+only diagnostic tests and the acceptance harness. The package hashes for the 385 source files and 35 browser
+assets matched across both isolated runs.
+
+Run `cfae` used combined revision `9587076` with the corrected scanner in
+both the Chromium and server tests. All 108 expected checks passed. Desk
+downloaded the frozen test file and retained both matching simulated
+acknowledgments after reload. The mixed 277CA showed 24 accepted claims and
+one rejection. Permission revocation hid the results and blocked access.
+
+Chromium collected 1,247 request and navigation entries with no unreadable
+arguments. All 18 handoff controls fired. The scan covered one HTTP source,
+seven bench logs and three site logs. Proxy errors and Frappe Error Log had
+no entries to inspect. The scan covers only the sampled channels and values.
+
+These results leave hosted T049, all eight T050 risk decisions, T051 release
+approval and openChart ratification pending. No Novitasphere upload or payer
+acknowledgment occurred.
+
+| Local evidence | SHA-256 |
+| --- | --- |
+| `roster-evidence-1b1069c.json` | `be3ab32fcfd7d3affc64b92706e1e771811197f4b97a932a1430a19393c30c2b` |
+| `roster-replay-1b1069c.py` | `11d0982ac0d8704a9f690a96b3cd1ff25b72ff721b67438a1baf9d54100c19e9` |
+| `t050-r8-compared.json` | `1b90036c0651f1231fc8962275fc7ed5c6349dcc5cf2a1f67d9ce7247a45b410` |
+| `browser-r6-compared.json` | `dd1db7727930e6386d35b76dc8c1e21b399a1d3dadfbaa2a7cdd427933faa8bc` |
