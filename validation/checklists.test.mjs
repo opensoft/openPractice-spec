@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { globSync, readFileSync, statSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
-import { test } from "node:test";
+import { before, test } from "node:test";
 
 const changes = "openspec/changes";
 const proposals = globSync(changes + "/*/proposal.md");
-assert.ok(proposals.length > 0, "No OpenSpec proposals found");
+before(() => assert.ok(proposals.length > 0, "No OpenSpec proposals found"));
 
 function headingId(heading) {
   return heading.replace(/^#{1,6} /, "").trim().toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, "").replaceAll(" ", "-");
