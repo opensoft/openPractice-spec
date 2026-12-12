@@ -14,8 +14,24 @@ function compile(path) {
   return ajv.compile(schema);
 }
 
+// Discovery alone cannot detect a deleted directory or a schema removed with its checksum.
+const published = {
+  "define-actors-agents-and-work-inbox": ["agent-operations"],
+  "define-mvp-practice-foundation": ["accounting-integration", "ehr-clinical-facts", "ehr-patient-link"],
+  "define-patient-gateway-and-escalation": ["clinical-handoff", "patient-gateway"],
+};
+test("Keep the published 1.0 contracts in the validation inventory", () => {
+  for (const [change, names] of Object.entries(published)) {
+    const directory = join("openspec/changes", change, "contracts");
+    const entries = readdirSync(directory);
+    for (const name of names) {
+      const schema = "openpractice-" + name + "-1.0.schema.json";
+      assert.ok(entries.includes(schema), "Missing published schema: " + join(directory, schema));
+    }
+  }
+});
+
 const directories = globSync("openspec/changes/*/contracts");
-assert.ok(directories.length, "No contract directories found");
 for (const directory of directories) {
   const schemas = readdirSync(directory).filter(name => name.endsWith(".schema.json")).sort();
   test("Contract checksums in " + directory, () => {
