@@ -173,6 +173,12 @@ the scheduling inputs after the comparison. The scheduler owner still verifies
 the staff actions. The [roster checks](t050-acceptance.md#own-record-routing-and-nonhuman-roster-entries)
 separate registry routing from finance, gateway and enrollment evidence.
 
+The [reissued encounter tests](t050-acceptance.md#charges-after-a-split-or-ledger-change)
+cover first arrival after unlinking and recovery of unresolved charge work
+after the ledger changes. The [EHR and revenue cycle evidence](t050-acceptance.md#registry-evidence-for-ehr-and-revenue-cycle-owners)
+maps all nine related cases to earlier isolated observations and the
+remaining owner checks.
+
 ## Release and security cases
 
 | Feature requirement or criterion | Case | Test task |

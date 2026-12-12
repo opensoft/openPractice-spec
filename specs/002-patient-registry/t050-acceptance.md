@@ -225,6 +225,61 @@ The paired orders had identical routing and roster evidence.
 These controls do not exercise financial activity, gateway commands or
 live enrollment. Each owner still needs to verify their operation.
 
+## Reissued facts and unresolved charge work
+
+### Charges after a split or ledger change
+
+On December 12, 2026, four synthetic tests exercised the [charge safeguard](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L228-L234)
+and [duplicate correction rule](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L249-L252).
+The fixture in `tests/registry/test_charge_reconciliation.py` uses the registry
+resolver, SQLite and synthetic Frappe and ledger inputs.
+
+- **PR-15-L320** first receives the old encounter after unlinking, before
+  review. It creates assigned work. Redelivery returns the same work.
+  Early release fails. The test supplies the reviewed pair decision and
+  releases only the named work before checking normal finalization.
+- **PR-15-L372, L392 and L424** distinguish two facts, preserve the earlier
+  filing deadline on retry and escalate only the due item. If the ledger
+  stops listing the charge, a new reference for that date still returns
+  the saved hold or both matching holds. An unrelated day remains clear.
+- **PR-15-L388** follows the original encounter on the staying patient
+  across a changed fact reference and service date. The work calls for a
+  fresh read, void or credit, and rebilling. Another encounter stays clear.
+  A retraction on the inactive duplicate updates pointers only.
+
+Three of the four tests failed against `7793a36`. The handoff returned
+`normal_finalization` where billing still required a hold. The handoff now
+consults the same saved decisions before allowing finalization. The original
+first-arrival check passed on both revisions.
+
+Local code `71626b645adbf93c6194e119bf36f58d73173a45` and its combined
+tree `766d20a5c32ea7cd9d6d82920be91bed589606a3` with `82a5544` each passed
+734 distinct Python tests and 21 Desk tests. The five previous skips
+remained unchanged. The new Frappe assertions in `check_link_boundary_effects`
+and `_verify_billing_holds` compiled. Their isolated execution is pending.
+The local result file `charge-reissue-766d20a.json` has SHA-256
+`3069d8761a4c3324a009aed85100b291c3ed4b47fb0f098d0eb1aaea81e120fd`.
+
+### Registry evidence for EHR and revenue cycle owners
+
+The following observations come from the earlier isolated run
+`op-native-0a20daacd85a` on tree `89e6bf9`. Line numbers refer to that
+version of `tests/registry/bench_acceptance.py`. The local review checked
+the saved trace, both split controls and the portable results above.
+
+| Case | Registry observation | Evidence still owned by the downstream feature |
+| --- | --- | --- |
+| PR-11-L147 | Lines 5351–5431 released Monday's synthetic claim once after a Wednesday death. Thursday remained blocked even with prior approval. | Payer transport and processing of the earlier service. |
+| PR-15-L320, L372, L392 | Lines 5785–5794 and 5820 held same-date facts, including a new reference and a retry after unlinking. The first arrival after unlinking is covered separately above. | The EHR fold, revocation and republication with changed references and service details. |
+| PR-15-L360 | Lines 5795–5810 recorded a conflict between active links, escalated it and refused retirement. A separate local test exercised eight active or pending combinations with matching or different targets. Only active links queued snapshots. Different targets produced one assigned conflict even in reversed order. | Preservation of the real pending request and continued delivery of EHR facts. |
+| PR-15-L368 | Lines 5236–5243 allow retirement with a synthetic claim in flight. | Continued processing of the open claim on its original patient. |
+| PR-15-L388, L424 | Lines 5270–5287 and 5545–5595 recorded the correction and retraction work, retained the hold after escalation and blocked billing. | The EHR read, actual void or credit and subsequent rebill. |
+| PR-15-L400 | Lines 5826–5860 and the isolated controls `op-diag-85b6d3b080c7` and `op-diag-27480c564579` distinguish signed release of named work from restoration of history alone. A separate pair stays protected. | Revenue cycle finalization of the released work. |
+
+All [23 live obligations](#corrected-assertion-counts-and-live-owners)
+remain assigned. These results do not complete the hosted upgrade, openChart
+ratification or the T050 release review.
+
 ## Change of access between pages
 
 The 2026-12-12 UTC local follow-up to [the future appointment case](#future-appointment-and-duplicate-work)
