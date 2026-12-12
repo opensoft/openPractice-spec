@@ -855,6 +855,40 @@ The [risk register](../../security/risk-analysis.md) retains each control owner
 and open disposition. No independent review, data clearance, hosted T049 or
 release approval is recorded by this run.
 
+### Local checks for reviewer independence and charge holds
+
+On December 12, 2026, two local checks used synthetic Frappe inputs and
+verified the tested modules against combined code tree
+`766d20a5c32ea7cd9d6d82920be91bed589606a3` from `71626b6` and `82a5544`.
+
+**R-PR-04.** The coverage approval check varied office scope, active grants,
+account status, shared identities, conflicting roles and agent sponsorship.
+Of 280 combinations, 80 routed to an independent human and 20 allowed a
+one-person decision with an outside accountant. The other 180 waited for
+a reviewer or an accountant. Each one-person notice listed the other roster
+entries and their roles. The test checked acknowledgment separately for an
+assigned notice. Of 280 attempts, 56 passed the accountant eligibility check.
+Removing the grant before acknowledgment prevented a write.
+
+For [separated pairs](contracts/registry-api.md#independent-review-of-separated-pairs),
+the identity checks held the ending signer, a linked identity, both parties
+and an identity linked to one party. One independent identity cleared this
+check. This exercise covers neither the complete office authorization path
+nor a signed release.
+
+**R-PR-08.** The [reissued fact checks](t050-acceptance.md#charges-after-a-split-or-ledger-change)
+also ran with the acceptance ledger reader and SQLite. Across 24 cases, 20
+unavailable, expired or malformed inputs held the work. A matching charge
+created one same-date hold and one void and rebill hold in separate cases.
+Both initially empty histories were clear. All 22 holds escalated just once
+and remained in force after a fresh empty history arrived.
+
+The local scripts are `verify-grants-766d20a.py` (SHA-256
+`04ed9236d4812ea8c645bfbe92f436b56f7bb4bdfb38b3792a5a025e44191f2f`) and
+`verify-ledger-766d20a.py` (SHA-256
+`471853b9c9be793f59a5ed83bd0b218f37e1e715d8990f5698298abb297db7aa`). These tests leave both risk dispositions
+open for independent review and deployed evidence.
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.
