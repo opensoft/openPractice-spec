@@ -1303,6 +1303,15 @@ acting. For a pending proposal, use **Duplicate retirement reviews** and
 move or cancel an appointment. The [isolated browser check](t050-acceptance.md#future-appointment-and-duplicate-work)
 keeps the same saved booking during two reloads.
 
+#### Reload work after a change in access
+
+If **Load more** reports that the list changed or expired, the app clears
+the previous cards and removes the button. Select **Reload work** to see the
+first page with your current permissions. If you lose manager access, you
+may still see your own assignments. A missing card alone does not mean the
+issue was resolved.
+See the [change of access check](t050-acceptance.md#change-of-access-between-pages).
+
 ## Identity link EHR conflict work and snapshot refresh
 
 The ratified PR-15 requires a linked patient's EHR snapshot to refresh when staff record a link or when split review changes the restrictions it carries. Joining records with different EHR targets requires owned review work. The registry preserves both records and their EHR links. [Ratified registry requirements](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L223)

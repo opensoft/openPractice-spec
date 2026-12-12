@@ -12,6 +12,30 @@ PR-13. The original test references below remain tied to their recorded tree.
 The [synthetic fixture inventory](t050-fixtures.md) extends PR-14-L207.
 It identifies the fields still awaiting the data review.
 
+## Change of access between pages
+
+The 2026-12-12 UTC local follow-up to [the future appointment case](#future-appointment-and-duplicate-work)
+used code `0429d90` combined with `82a5544` as tree `89e6bf99e6af56f3e826a81abc30ea4dd49fe76e`.
+The disposable Frappe run `op-diag-b9efefb6b68e` used synthetic staff and bookings.
+The 383 files from Git and 35 staff web assets matched the installed copy.
+The combined file manifest had SHA-256 `9e8f83574640d51d1e0d9a6c15447621992a2b161c54baf8f31ebe3ccd545296`.
+
+1. In `tests/registry/bench_acceptance.py`, the disposable manager seeded
+   26 overdue items for a different reviewer. The booked pair stayed separate.
+2. In `tests/registry/browser_acceptance.py`, `verify_queue_scope_change`
+   checked that the first 25 results included another reviewer's overdue work.
+   The fixture removed the manager grant while retaining retirement access.
+3. **Load more** returned HTTP 409 with `refresh_search`. The previous
+   reference and **Load more** disappeared. **Reload work** showed only
+   assigned work, including the original hold. The fixture restored the grant.
+
+The widget test in `apps/registry_staff/test/identity_reviews_test.dart`
+first reproduced the old reference remaining on screen. It now checks the
+retry omits the old page token. All 50 widget tests and static analysis
+passed. The isolated run passed 96 HTTPS checks, the browser workflow and
+diagnostics. The refresh occurs on a server response. This test does not
+establish immediate removal on an idle screen. [T050](tasks.md) remains open.
+
 ## Future appointment and duplicate work
 
 The local 2026-12-12 UTC run covered FR-010 and the registry side of
