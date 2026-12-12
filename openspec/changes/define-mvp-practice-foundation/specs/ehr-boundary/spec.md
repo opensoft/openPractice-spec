@@ -278,6 +278,8 @@ A corrected clinical fact SHALL arrive as a new version referencing the version 
 
 No code varies with the cause of an encounter-level retraction, because a restricted act in the EHR always withdraws the whole encounter. The contract has no code for a restricted, refuted or superseded fact, so nothing in it lets openPractice infer that a restricted act exists (proposed follow-up call F-1). A retraction without a `retraction_reason` means `withdrawn` (F-3).
 
+**Exact fact identity.** In clinical-facts `2.0`, resource pointers and returned facts SHALL use nonblank identifiers, including encounter references. Fact versions SHALL be integers from 1 through 9007199254740991 inclusive so that peers can distinguish adjacent versions. Peers SHALL preserve the exact version during decoding and comparison. A `clinical_fact.corrected` notification SHALL identify the previous versions in a nonempty `supersedes` list. The sender and receiver SHALL verify that each predecessor belongs to the corresponding corrected fact.
+
 **Retraction target list.** In `2.0`, `resource_refs` SHALL contain every target version and `supersedes` can have no entries. Corrections retain their separate use of `supersedes`. Producers SHALL use the same target field for new `1.0` retractions. For an otherwise valid legacy `1.0` neutral retraction, including an absent or undefined reason, the receiver SHALL take the union of `resource_refs` and `supersedes`. For all retractions the receiver SHALL treat the selected targets as a set keyed by exact resource type, identifier and version. For a legacy `1.0` retraction explicitly coded `entered_in_error`, only the single pointer in `resource_refs` is a target. If `supersedes` has entries on that message the receiver SHALL raise an identifiers-only integration exception for publisher reconciliation.
 
 openPractice SHALL apply billing effects only to facts it received for the authenticated issuer, under the same tenant and `link_id`, and for the same subject as the retraction. A target that matches neither a received fact nor an independently established pending read as described below SHALL raise an identifiers-only integration exception. A retraction's envelope alone SHALL NOT establish provenance for a target known only outside that scope.
@@ -329,6 +331,14 @@ openPractice SHALL commit first acceptance, its stored outcome and all effects a
 #### Scenario: An admitted retraction carries an undefined reason code
 - **WHEN** a retraction carries a well-formed reason code that openPractice does not define
 - **THEN** the message validates, openPractice applies and records it exactly as a `withdrawn` retraction, bills nothing the EHR withdrew, keeps the code's value in no record, log, diagnostic or stored copy, and counts it only in that period's aggregate exception to the integration operator
+
+#### Scenario: A 2.0 correction lacks a predecessor
+- **WHEN** a `clinical_fact.corrected` notification omits `supersedes` or includes an empty list
+- **THEN** the `2.0` schema rejects it before any billing effect
+
+#### Scenario: A 2.0 fact has no exact identity
+- **WHEN** a returned fact or pointer has a blank identifier or a version above 9007199254740991
+- **THEN** the `2.0` schema rejects the message
 
 #### Scenario: A malformed single-fact retraction carries extra pointers
 - **WHEN** a `2.0` retraction, including one coded `entered_in_error`, carries a pointer in `supersedes`

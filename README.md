@@ -41,6 +41,6 @@ The contract tests compile Draft 2020-12 schemas, compare each OpenSpec contract
 
 ### EHR retractions in clinical facts 2.0
 
-The [2.0 schema](openspec/changes/define-mvp-practice-foundation/contracts/openpractice-ehr-clinical-facts-2.0.schema.json) makes `resource_refs` the complete target list for every retraction. Omit `supersedes` or send an empty list. A reason of `entered_in_error` requires exactly one Condition or Procedure. Corrections can still identify a previous version in `supersedes`.
+The [2.0 schema](openspec/changes/define-mvp-practice-foundation/contracts/openpractice-ehr-clinical-facts-2.0.schema.json) makes `resource_refs` the complete target list for every retraction. Omit `supersedes` or send an empty list. A reason of `entered_in_error` requires exactly one Condition or Procedure. Corrections require at least one predecessor in `supersedes`. Both pointers and returned facts require nonblank identifiers and positive, safe integer versions.
 
 The [1.0 schema](openspec/changes/define-mvp-practice-foundation/contracts/openpractice-ehr-clinical-facts-1.0.schema.json) retains its published bytes and accepts extra pointers. [EB-15](openspec/changes/define-mvp-practice-foundation/specs/ehr-boundary/spec.md#scenario-a-legacy-single-fact-retraction-contains-an-extra-pointer) specifies how receivers handle those pointers. Tests cover both versions. Peers continue using 1.0 until they explicitly admit 2.0 under EB-10. Patient-link stays at 1.0.

@@ -67,7 +67,7 @@ test("EHR pins remain fixed even if the checksum manifest is regenerated", () =>
   const pins = [
     [join(ehr, "openpractice-ehr-patient-link-1.0.schema.json"), "82d87592de7101a5aa0ac4a4c926a4c5ebced906f48508ca4961685905f600a3"],
     [clinicalPath("1.0"), "9ae9648bd803f3bae6ee04fc0123409b741b8466a9a013f19d4dd91def07900d"],
-    [clinicalPath("2.0"), "e44a447d757559a7c7bec4080fa9de995f6901f4457bbba6fa9cc0a47874daaf"],
+    [clinicalPath("2.0"), "716d24015cb1a25455241f54681435ee1b79bad0bc028c3438e1710b4317da73"],
   ];
   for (const [path, digest] of pins) {
     assert.equal(createHash("sha256").update(readFileSync(path)).digest("hex"), digest, path);
@@ -135,9 +135,59 @@ for (const version of ["1.0", "2.0"]) {
   test(`EB-10 v${version} requires an exact version and a closed envelope`, () => {
     const message = retraction(version, singleFact);
     assert.ok(validate(message));
-    for (const other of [version === "1.0" ? "2.0" : "1.0", "2.1", "3.0"]) {
+    for (const other of [version === "1.0" ? "2.0" : "1.0", "1.1", "2.1", "3.0"]) {
       assert.equal(validate({ ...message, contract_version: other }), false);
     }
     assert.equal(validate({ ...message, supersedes: [encounter] }), false);
   });
 }
+
+const clinical2 = compile(clinicalPath("2.0"));
+const corrected = {
+  ...retraction("2.0", { resource_refs: [{ ...condition, version: 2 }], supersedes: [condition] }),
+  message_type: "clinical_fact.corrected",
+};
+
+test("EB-15 v2.0 requires a predecessor on corrections", () => {
+  assert.ok(clinical2(corrected));
+  const { resource_refs } = corrected.payload;
+  assert.equal(clinical2({ ...corrected, payload: { resource_refs } }), false);
+  assert.equal(clinical2({ ...corrected, payload: { resource_refs, supersedes: [] } }), false);
+});
+
+test("EB-15 v2.0 rejects blank identifiers on targets and predecessors", () => {
+  for (const id of ["", "   ", "\t"]) {
+    const blank = { ...condition, id };
+    assert.equal(clinical2(retraction("2.0", { ...singleFact, resource_refs: [blank] })), false);
+    assert.equal(clinical2({ ...corrected, payload: { ...corrected.payload, supersedes: [blank] } }), false);
+  }
+});
+
+test("EB-15 v2.0 refuses adjacent wire versions that would round to the same number", () => {
+  const raw = JSON.stringify(retraction("2.0", singleFact));
+  for (const version of ["9007199254740991", "9007199254740992", "9007199254740993"]) {
+    const message = JSON.parse(raw.replace('"version":1', '"version":' + version));
+    assert.equal(clinical2(message), version === "9007199254740991", version);
+  }
+});
+
+test("EB-15 v2.0 read results use the same identifier and version bounds as pointers", () => {
+  const fact = { id: condition.id, version: 1, code: { system: "demo", code: "test" }, encounter_ref: encounter.id };
+  const payload = {
+    result: "facts",
+    encounter: { id: encounter.id, version: 1, status: "finished", period: { start: "2026-01-01T00:00:00Z" } },
+    conditions: [{ ...fact, category: "encounter-diagnosis" }],
+    procedures: [{ ...fact, id: "fixture-p" }],
+  };
+  const message = { ...retraction("2.0", payload), message_type: "facts.result" };
+  assert.ok(clinical2(message), JSON.stringify(clinical2.errors));
+  for (const item of [payload.encounter, ...payload.conditions, ...payload.procedures]) {
+    for (const [key, invalid] of [["id", " "], ["version", Number.MAX_SAFE_INTEGER + 1], ["encounter_ref", ""]]) {
+      if (!(key in item)) continue;
+      const original = item[key];
+      item[key] = invalid;
+      assert.equal(clinical2(message), false, key);
+      item[key] = original;
+    }
+  }
+});

@@ -175,7 +175,7 @@ The canonical schema is `contracts/openpractice-ehr-patient-link-1.0.schema.json
 The canonical schemas in `contracts/` are:
 
 - `openpractice-ehr-clinical-facts-1.0.schema.json`, SHA-256 `9ae9648bd803f3bae6ee04fc0123409b741b8466a9a013f19d4dd91def07900d`;
-- `openpractice-ehr-clinical-facts-2.0.schema.json`, SHA-256 `e44a447d757559a7c7bec4080fa9de995f6901f4457bbba6fa9cc0a47874daaf`.
+- `openpractice-ehr-clinical-facts-2.0.schema.json`, SHA-256 `716d24015cb1a25455241f54681435ee1b79bad0bc028c3438e1710b4317da73`.
 
 Version `1.0` is the initial admitted version. Version `2.0` uses `resource_refs` as the complete retraction target list, while corrections still use `supersedes`. EB-10 defines dual admission and draining old messages during cutover. The companion openChart changes require separate approval. The contract has three parts:
 - pointer-only notifications;

@@ -128,7 +128,7 @@ billable publication remain pending.
 ### Clinical-facts 2.0 review correction
 
 The clinical-facts `2.0` schema has SHA-256
-`e44a447d757559a7c7bec4080fa9de995f6901f4457bbba6fa9cc0a47874daaf`.
+`716d24015cb1a25455241f54681435ee1b79bad0bc028c3438e1710b4317da73`.
 The [contract tests](../../../validation/contracts.test.mjs) pin the published
 clinical-facts and patient-link `1.0` bytes and the new `2.0` artifact.
 They distinguish retractions from corrections and exercise both wire versions
