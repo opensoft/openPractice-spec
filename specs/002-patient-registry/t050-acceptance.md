@@ -12,6 +12,75 @@ PR-13. The original test references below remain tied to their recorded tree.
 The [synthetic fixture inventory](t050-fixtures.md) extends PR-14-L207.
 It identifies the fields still awaiting the data review.
 
+## Scenario execution and final removal receipt
+
+On 2026-12-12 UTC, local code `0c2983bbaba29dcecad64d9f6ffbb4eb4404e8c6`
+combined with `82a5544` as tree `179bd31559f8a4554d76163b2ad371d96400d59f`.
+The source map used spec tree `d631feac31b2523a131e1a8f823e2122c7fefc15`.
+The [earlier 30 scenarios](https://github.com/opensoft/openPractice-spec/blob/de65b804297fc5875ca016a2aceab789e47a0412/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md)
+all have the same titles in the 76 at `748903b`. Five moved from lines
+170, 174, 185, 189 and 196 to 171, 175, 188, 192 and 207 respectively.
+Only the scenario at the original line 189 changed its wording. PR-13-L192
+now requires the final receipt to explain which shared facts were kept and why.
+
+| Scenarios with a mapped assertion reached | Portable only | Isolated site only | Both | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Original titles | 7 | 16 | 7 | 30 |
+| All ratified titles including the original 30 | 9 | 42 | 25 | 76 |
+
+The run matched each ID to its title, task and owner in [traceability](traceability.md).
+Of 78 distinct functions in the updated map, 77 returned under tracing,
+including 36 portable tests. The server helper `assert_audit_evidence` has
+only caller evidence at `bench_acceptance.py:8343,8374`. The separate
+protected-document checks ran nine edit and delete challenges and four
+missing-material checks. For PR-08-L112 use the two tests at
+`test_patients.py:33,43` described in the [fixture update](t050-fixtures.md#session-desk-and-registry-identity-checks).
+The table below still reports the earlier revision.
+
+Across mapped functions the trace reached 611 distinct assertion lines and
+missed 21. Shared tests can exercise several scenarios. A line hit demonstrates
+execution and does not establish every result or branch. For SC-001, 22 rows
+still assign live behavior to other owners. For example, PR-15-L364 reaches
+a 409 and a work item for a future appointment. The test ages that booking
+at `bench_acceptance.py:5173`. Staff rebooking or cancellation remains unproved.
+
+### What the user saw after removal
+
+In `tests/registry/browser_acceptance.py:1150–1168` the signed removal receipt
+matched the refreshed scope. Chromium checked the tombstone reference, removal
+of the patient role and patient audit values, and the backup retention notice.
+The receipt explained that the guarantor role still uses the shared identity
+and that a separate guarantor relationship still needs the account and contact.
+The removed name was absent, its patient lookup returned 404 and the dependent
+kept the same parent as guarantor. This covers PR-13-L192 and part of L196.
+
+The Flutter test at `apps/registry_staff/test/lifecycle_test.dart:285–300`
+checked the receipt after a stale review and a retry. In disposable copies,
+omitting a removed item, a retained item or a reason failed the test each time.
+All 45 widget tests passed before the omissions. After restoring the source,
+the focused receipt test passed again. Static analysis was clean. The staff
+files matched the combined tree.
+
+### Local run and limits
+
+- Isolated run `op-diag-e8f6e19a3dc2` used Frappe 15.128.0 on image
+  `sha256:756d007ab422478680bdfea28c1a736c8e3841c3680c766fa09f5c8302d3beef`.
+  The disposable copy included test changes. All 418 files matched expected
+  hashes before and after the overlay. A fresh install, migration, the claim
+  batch test, 96 HTTPS checks, Chromium and diagnostic checks passed. No
+  disposable containers or networks remained.
+- 717 distinct Python tests passed on Windows and 29 on Linux. One Linux
+  permission test was additional, giving 718 distinct passes. All 21 Desk
+  tests passed. Four live openHR and QuickBooks Time tests were skipped.
+  After isolating the authority test's mock imports, all 24 import orders
+  of the authority, coverage, audit and split-review modules passed.
+- The local line log has SHA-256
+  `5c6b1de413244f81782c4334d1ab1e37c1ba74638a4adeb621e2ded78e733a43`.
+  The scenario index has SHA-256
+  `d67b10fe5c3241f8f867f34c88962045bb90883b45e5f34427f525ef8b59e551`.
+  No live payer submission or hosted upgrade ran. Hosted T049, named T050
+  reviews, T051 and openChart ratification remain pending.
+
 ## Tested revisions and results
 
 | Input | Observed result |

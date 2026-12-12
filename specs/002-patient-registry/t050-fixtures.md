@@ -6,6 +6,37 @@ outside this check still need review. The runtime operator and security
 reviewer own [R-PR-07](../../security/risk-analysis.md). Record the named data
 reviewer's decision and any remaining exceptions before closing T050.
 
+## Session Desk and registry identity checks
+
+On 2026-12-12, local code `d566f19892ae6b9706fe3e069c7ddfec3fc64ce7`
+combined with `82a5544` as tree `23c3a5a079e381f4dcc29b751c3ff3ab5758c9d6`.
+The tests exercise the standalone Session Desk on loopback. The registry
+identity parser, booking service and exporter were unchanged.
+
+| Check | Evidence |
+| --- | --- |
+| Ten booking inputs | In `src/open_practice/tests/test_session_desk.py:38` the helper returns a new record for each input. Both names have a marker. The missing-last-name refusal still omits that field. With the new checks on the previous tree, both saved fields failed the marker check. |
+| Persistence and retry | In a disposable Linux copy, the five Desk tests sent 11 successful booking requests including five retries. Eight requests supplied new-patient data that matched on reopening the database. Individual, home and group paths ran. Ten rejected requests left both tables' projected records unchanged. The group header withheld individual details. |
+| Exact match | `tests/registry/test_patients.py:22–50` preserves display spelling and compares normalized first given name and family name. The unmarked given name failed the new assertion on the previous tree. Accents and punctuation remain significant. Single and structured names with identical display text have different match keys. These two comparison cases replace the older combined test cited in PR-08-L112. |
+| Billing address | The accepted synthetic street contains the word box. The previous street failed the new marker expectation. All eight post-office and lockbox variants still failed address validation. The historical frozen address still reproduced its original bytes and digest. See `src/open_practice/tests/test_billing.py:195–217`. |
+| Other roles | `test_coverage.py:90` uses a distinct marked secondary member. `test_filing_review.py:180` uses a marked changed surname. The tests still choose the original primary versions and reconstruct the already released claim after the live edit. |
+
+The [execution checks](t050-acceptance.md#scenario-execution-and-final-removal-receipt)
+use the later combined tree `179bd31559f8a4554d76163b2ad371d96400d59f`.
+Scanning its 117 scoped paths against spec tree `d631fea` identified
+100 literal occurrences for classification, down from 117. There are ten name fields, seven coverage
+references, and the same 83 scope, recovery and NPI references. The name
+fields include three generated or demo values, one site user, four clinical
+or filing examples and two intentionally unmarked inputs. Two coverage values
+are generated and five are override or refusal inputs. There are no remaining
+unmarked street-address literals found by this scan. The three occurrences of two
+identifier-shaped constants remain for the data reviewer. Provenance still requires independent review.
+
+All 418 package files matched their expected hashes before and after
+applying the test changes to a disposable copy. Five frozen examples retained their bytes and digests.
+The roster reader rejected all 285 locally generated IDs. The image itself,
+the hosted site and all release decisions remain unchanged.
+
 ## ClaimLab example and generated subscribers
 
 The 2026-12-12 local PR-14 and EB-16 checks used code `0a28a4547566358df517788b25280bd92ee57789`
