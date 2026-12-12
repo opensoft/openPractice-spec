@@ -170,9 +170,14 @@ The canonical schema is `contracts/openpractice-ehr-patient-link-1.0.schema.json
 
 **No PHI in diagnostics** (EB-12). Reasons are always codes from the schema.
 
-### 5. The clinical-facts contract: `openpractice-ehr-clinical-facts/1.0`
+### 5. The clinical-facts contract
 
-The canonical schema is `contracts/openpractice-ehr-clinical-facts-1.0.schema.json`, SHA-256 `9ae9648bd803f3bae6ee04fc0123409b741b8466a9a013f19d4dd91def07900d` (it was `6b2071fe61693d144aa91f4fc68e51d0cd7563d66b5cd2086f281a959f7e69ec` before the follow-up of 2026-11-15). The contract has three parts:
+The canonical schemas in `contracts/` are:
+
+- `openpractice-ehr-clinical-facts-1.0.schema.json`, SHA-256 `9ae9648bd803f3bae6ee04fc0123409b741b8466a9a013f19d4dd91def07900d`;
+- `openpractice-ehr-clinical-facts-2.0.schema.json`, SHA-256 `e44a447d757559a7c7bec4080fa9de995f6901f4457bbba6fa9cc0a47874daaf`.
+
+Version `1.0` is the initial admitted version. Version `2.0` uses `resource_refs` as the complete retraction target list, while corrections still use `supersedes`. EB-10 defines dual admission and draining old messages during cutover. The companion openChart changes require separate approval. The contract has three parts:
 - pointer-only notifications;
 - a `capability.result` stating whether the EHR supports billable facts;
 - `facts.result` reads limited to the billing subset.
@@ -442,9 +447,19 @@ Every remaining question is routed in `tasks.md` §3.5 to the feature or gate it
 ## Exact EHR version admission and gateway dependency
 
 EB-03 and EB-10 require both peers to admit the exact wire version and canonical
-schema digest. Version 1.0 is the initial version. Its schema closes the
-top-level message envelope while preserving EB-15's fallback for an undefined
-retraction reason.
+schema digest. Version `1.0` remains the initial version. Both clinical-facts
+schemas close the top-level message envelope and preserve EB-15's fallback
+for an undefined retraction reason. The new major version has its own schema
+and requires the per-peer migration and explicit admission in EB-10. Paired
+implementation planning must qualify a complete encounter withdrawal at the
+largest supported payload and target count against both transport and receiver
+transaction capacity. Any overflow handling must preserve complete withdrawal
+semantics and prevent release of affected billing while the verified scope is
+unresolved. The peers must agree on the supported bounds and recovery behavior
+before activation. Rehearse the cutover at the largest supported pending backlog,
+measuring the pause after fixing the delivery set. Stage the record before the
+freeze where practical, then prove that interrupting installation preserves queued
+work through safe pre-activation abort or resumption. The existing `1.0` schema is unchanged.
 
 The patient gateway draft embeds the earlier patient-link checksum. The
 reviewed change leaves the nested demographic snapshot and its referenced

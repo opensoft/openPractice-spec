@@ -16,6 +16,7 @@ Each feature is gated on task 1.2 and is created from the assembly root `opensof
 - [ ] 2.2 **Feature 2: EHR patient link and demographic publication, openPractice side (Slice 0).** Owns EB-01 to EB-12, EB-19 and EB-20. Gate: task 1.2, and Feature 1 merged. Acceptance evidence:
   - contract tests validate every message against the patient-link canonical schema at its recorded digest;
   - the suspension, correction-request and single-resolver paths are covered;
+  - EB-10 cutover runs against a synthetic test peer. Verify authenticated binding, the legacy delivery record and replay eligibility through restore, canceled read isolation, and a new patient-link exchange after clinical-facts `1.0` retirement;
   - all tests run against an EHR contract double.
 
   Live interoperation with openChart waits until openChart's change has been ratified and implemented.
@@ -32,7 +33,8 @@ Each feature is gated on task 1.2 and is created from the assembly root `opensof
   - summary-journal minimum group size and roll-up (AI-15), and automatic close re-estimates (AI-12);
   - sign-offs per BAB-17: agent sign-off refused when not opted in and at tier 4, and recorded with its openWallet ID when allowed.
 - [ ] 2.4 **Feature 4: clinical-fact consumption for charge capture (Slice 3).** Owns EB-13 to EB-18. It consumes the Thread, because waiting on clinical documentation and the deadline escape are thread conditions. Gate: task 1.2, Feature 2 merged, and the FD-7 Thread contract versioned. The owner may fold this feature into the Slice 3 charge-capture feature, provided ownership is recorded. Acceptance evidence:
-  - contract tests run against the clinical-facts canonical schema at its recorded digest;
+  - contract tests run against the clinical-facts canonical schemas at their recorded digests;
+  - EB-15 runtime tests cover withdrawal ordering, exact fact targeting, and authenticated replay, including revocation or legacy expiry before acceptance or disclosure;
   - manual entry is marked manual while the capability result is false;
   - the deadline escape is tested, including manual entry only after the EB-17 staff attestation and refusal without it.
 - [ ] 2.5 **Feature 5: office onboarding and openHR Company setup (Slice 0).** Owns PO-01 to PO-03. Gate: task 1.2. This feature can proceed in parallel with Features 1 to 4. Acceptance evidence:

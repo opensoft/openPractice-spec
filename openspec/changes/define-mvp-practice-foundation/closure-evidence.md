@@ -24,7 +24,7 @@ This record collects acceptance evidence for OpenSpec change `define-mvp-practic
 - Deactivation semantics, and hard-delete refusal on linked activity and active holds: _pending_
 - Every change and every PHI read audited, with no PHI in logs: _pending_
 - Demographic outbox atomicity, idempotent and version-ordered acknowledgements, and identity review without merge: _pending_
-- Contract tests for `openpractice-ehr-patient-link/1.0` and `openpractice-ehr-clinical-facts/1.0`: _pending_
+- Runtime contract tests for `openpractice-ehr-patient-link/1.0`, the admitted versions of `openpractice-ehr-clinical-facts`, and clinical-facts version cutover: _pending_
 - Contract tests for `openpractice-accounting-integration/1.0` (all operations, replay, indeterminate lookup, batch freeze, release refusals, reconciliation): _pending_
 - openPractice installed and tested with no ERPNext present; ERPNext adapter verified over REST against the remote topology (ruling 8): _pending_
 - Summary-journal no-PHI verification and customer-detail minimum-necessary and recipient-profile verification: _pending_
@@ -97,9 +97,9 @@ The foundation owner record for this draft, the separately approved openChart bo
 
 Ten synthetic schema checks verified the compatibility differences. Both patient-link schemas accepted a valid `1.0` acknowledgment. The ratified openPractice schema refused unadmitted `1.1` and an undeclared envelope field. The ratified clinical-facts schema accepted a coded single-condition retraction, refused `1.1` and an encounter using `entered_in_error`, allowed a generic encounter withdrawal, and refused a reason on a correction. The otherwise valid undefined code passed the wire schema for EB-15 fallback. The earlier schema refused the coded retraction. These checks used contract fixtures.
 
-At ruling-93 PR #7 head `e746f5838b946d25efe7fc1359816fabd8037137`, the clinical-facts digest is the intermediate `3aac773e9e8a8a370e1a78c845e5837d059b60146e411d973e0c54464aad12db`, and the patient-link digest is still `76f465e1…`. OpenChart task 1.4 requires the ruling-93 follow-up and both exact paired schema bytes on openPractice main before adoption. OpenChart task 1.2 awaits its exact-revision ratification. The pinned openChart `7c762a0` public API serves the guarded intake workflow. CF-06 keeps billable publication gated on the separately governed clinician-authored encounter capability. [Ruling-93 follow-up](https://github.com/opensoft/openPractice-spec/pull/7) · [OpenChart checklist](https://github.com/opensoft/openChart-spec/blob/32ef1ede6854784bb4b29d414236a6fedf0f5b99/openspec/changes/define-openpractice-boundary/tasks.md#1-ratification-and-contract-alignment) · [Pinned OpenChart API](https://github.com/opensoft/openChart-code/blob/7c762a0230135a68756e735ab648b74434e4af5f/open_chart/api/v1.py)
+At ruling-93 PR #7 head `e746f5838b946d25efe7fc1359816fabd8037137`, the clinical-facts digest is the intermediate `3aac773e9e8a8a370e1a78c845e5837d059b60146e411d973e0c54464aad12db`, and the patient-link digest is still `76f465e1…`. At that predecessor revision, openChart task 1.4 still pointed to PR #7 for the ruling 93 follow-up. OpenChart task 1.2 awaits its exact-revision ratification. The pinned openChart `7c762a0` public API serves the guarded intake workflow. CF-06 keeps billable publication gated on the separately governed clinician-authored encounter capability. [Ruling-93 follow-up](https://github.com/opensoft/openPractice-spec/pull/7) · [OpenChart checklist](https://github.com/opensoft/openChart-spec/blob/32ef1ede6854784bb4b29d414236a6fedf0f5b99/openspec/changes/define-openpractice-boundary/tasks.md#1-ratification-and-contract-alignment) · [Pinned OpenChart API](https://github.com/opensoft/openChart-code/blob/7c762a0230135a68756e735ab648b74434e4af5f/open_chart/api/v1.py)
 
-### Proposed landing of the reviewed EHR pair
+### December 8 predecessor evidence for the reviewed EHR pair
 
 The two EHR schemas and the requirements for wire admission, reviewed links, and
 clinical retractions come from the owner-reviewed revision
@@ -116,13 +116,27 @@ earlier schema. The 21 billing regression tests passed using the code tree
 published at [4e9f5ca](https://github.com/opensoft/openPractice-code/commit/4e9f5ca2fae9fb87fd81f24f953b7a2896f50724)
 and both the earlier and reviewed clinical-facts schemas.
 
-The exact pair matches [openChart spec PR #10](https://github.com/opensoft/openChart-spec/pull/10).
-Before openChart adoption, confirm the disposition of the EHR portion of
-[ruling-93 PR #7](https://github.com/opensoft/openPractice-spec/pull/7), land the
-paired artifacts, and complete the openChart owner gate. The gateway draft's
+The exact predecessor pair matches [openChart spec PR #10](https://github.com/opensoft/openChart-spec/pull/10).
+The owner-approved openPractice EHR disposition for ruling 93 items 6–8 later
+landed in [openPractice-spec PR #116](https://github.com/opensoft/openPractice-spec/pull/116)
+at `fb20b27`. OpenChart adoption still requires the exact owning schema
+digests and the separate openChart owner gate. The gateway draft's
 earlier snapshot checksum remains tracked in its owning change. This candidate
 provides contract evidence for review. Hosted activation and clinician-authored
 billable publication remain pending.
+
+### Clinical-facts 2.0 review correction
+
+The clinical-facts `2.0` schema has SHA-256
+`e44a447d757559a7c7bec4080fa9de995f6901f4457bbba6fa9cc0a47874daaf`.
+The [contract tests](../../../validation/contracts.test.mjs) pin the published
+clinical-facts and patient-link `1.0` bytes and the new `2.0` artifact.
+They distinguish retractions from corrections and exercise both wire versions
+with synthetic messages. The December 8 results apply to predecessor revisions.
+
+The companion PL-04 changes remain a draft. These schema tests do not establish
+peer ratification, runtime admission, replay safety, read ordering, or hosted
+acceptance. Record paired evidence against exact revisions before activation.
 
 ## Final Validation and Archive Evidence
 

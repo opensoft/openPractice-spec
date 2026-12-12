@@ -39,6 +39,8 @@ npm run check
 
 The contract tests compile Draft 2020-12 schemas, compare each OpenSpec contract directory with its `SHA256SUMS`, and exercise synthetic messages. Keep checksum entries alongside their files. A change to a published contract needs its own review. The staffing provider schema is validated separately and has no published checksum manifest.
 
-### Open EB-15 question
+### EHR retractions in clinical facts 2.0
 
-The [clinical facts 1.0 schema](openspec/changes/define-mvp-practice-foundation/contracts/openpractice-ehr-clinical-facts-1.0.schema.json) constrains `resource_refs` for an `entered_in_error` retraction but also permits an Encounter in `supersedes`. [EB-15](openspec/changes/define-mvp-practice-foundation/specs/ehr-boundary/spec.md#scenario-an-encounter-level-retraction-names-a-cause) calls for rejection. The fixture reports this known discrepancy as a warning until the contract owners resolve the versioning question. Direct Encounter and multiple-target retractions in `resource_refs` must fail validation.
+The [2.0 schema](openspec/changes/define-mvp-practice-foundation/contracts/openpractice-ehr-clinical-facts-2.0.schema.json) makes `resource_refs` the complete target list for every retraction. Omit `supersedes` or send an empty list. A reason of `entered_in_error` requires exactly one Condition or Procedure. Corrections can still identify a previous version in `supersedes`.
+
+The [1.0 schema](openspec/changes/define-mvp-practice-foundation/contracts/openpractice-ehr-clinical-facts-1.0.schema.json) retains its published bytes and accepts extra pointers. [EB-15](openspec/changes/define-mvp-practice-foundation/specs/ehr-boundary/spec.md#scenario-a-legacy-single-fact-retraction-contains-an-extra-pointer) specifies how receivers handle those pointers. Tests cover both versions. Peers continue using 1.0 until they explicitly admit 2.0 under EB-10. Patient-link stays at 1.0.

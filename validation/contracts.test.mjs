@@ -60,13 +60,26 @@ test("A staffing message must include the scheduling interval", () => {
   assert.equal(validate(message), false);
 });
 
-const clinical = compile("openspec/changes/define-mvp-practice-foundation/contracts/openpractice-ehr-clinical-facts-1.0.schema.json");
+const ehr = "openspec/changes/define-mvp-practice-foundation/contracts";
+const clinicalPath = version => join(ehr, `openpractice-ehr-clinical-facts-${version}.schema.json`);
+
+test("EHR pins remain fixed even if the checksum manifest is regenerated", () => {
+  const pins = [
+    [join(ehr, "openpractice-ehr-patient-link-1.0.schema.json"), "82d87592de7101a5aa0ac4a4c926a4c5ebced906f48508ca4961685905f600a3"],
+    [clinicalPath("1.0"), "9ae9648bd803f3bae6ee04fc0123409b741b8466a9a013f19d4dd91def07900d"],
+    [clinicalPath("2.0"), "e44a447d757559a7c7bec4080fa9de995f6901f4457bbba6fa9cc0a47874daaf"],
+  ];
+  for (const [path, digest] of pins) {
+    assert.equal(createHash("sha256").update(readFileSync(path)).digest("hex"), digest, path);
+  }
+});
+
 const condition = { resource_type: "Condition", id: "fixture-c", version: 1 };
 const encounter = { resource_type: "Encounter", id: "fixture-e", version: 1 };
 
-function retraction(payload) {
+function retraction(version, payload) {
   return {
-    contract: "openpractice-ehr-clinical-facts", contract_version: "1.0",
+    contract: "openpractice-ehr-clinical-facts", contract_version: version,
     message_id: "12345678-1111-4444-bbbb-abcdefabcdef", issuer: "test",
     link_id: "12345678-2222-4444-bbbb-abcdefabcdef", issued_at: "2026-01-01T00:00:00Z",
     message_type: "clinical_fact.entered_in_error",
@@ -74,22 +87,57 @@ function retraction(payload) {
       openpractice_patient: { issuer: "test", namespace: "openpractice", value: "demo" },
       ehr_patient: { issuer: "test", namespace: "openchart", value: "demo" },
     },
-    payload: { retraction_reason: "entered_in_error", ...payload },
+    payload,
   };
 }
 
-test("EB-15 restricts entered_in_error to a single Condition or Procedure", () => {
-  for (const resource_type of ["Condition", "Procedure"]) {
-    assert.ok(clinical(retraction({ resource_refs: [{ ...condition, resource_type }] })));
-  }
-  for (const resource_refs of [[], [encounter], [condition, { ...condition, id: "other" }]]) {
-    assert.equal(clinical(retraction({ resource_refs })), false);
-  }
-  assert.ok(clinical(retraction({ resource_refs: [encounter], retraction_reason: "withdrawn" })));
-});
+const singleFact = { resource_refs: [condition], retraction_reason: "entered_in_error" };
 
-// Do not count this known 1.0 discrepancy as passing conformance.
-if (clinical(retraction({ resource_refs: [condition], supersedes: [encounter] }))) {
-  const warning = "EB-15: clinical facts 1.0 still accepts an Encounter via supersedes. See README.md.";
-  console.warn(process.env.GITHUB_ACTIONS === "true" ? "::warning::" + warning : warning);
+for (const version of ["1.0", "2.0"]) {
+  const validate = compile(clinicalPath(version));
+  const validRetraction = payload => validate(retraction(version, payload));
+
+  test(`EB-15 v${version} restricts entered_in_error to a single Condition or Procedure`, () => {
+    for (const resource_type of ["Condition", "Procedure"]) {
+      assert.ok(validRetraction({ ...singleFact, resource_refs: [{ ...condition, resource_type }] }));
+    }
+    for (const resource_refs of [[], [encounter], [condition, { ...condition, id: "other" }]]) {
+      assert.equal(validRetraction({ ...singleFact, resource_refs }), false);
+    }
+  });
+
+  test(`EB-15 v${version} enforces the retraction target list for every reason`, () => {
+    const neutral = { resource_refs: [encounter, condition] };
+    for (const payload of [
+      singleFact,
+      neutral,
+      { ...neutral, retraction_reason: "withdrawn" },
+      { ...neutral, retraction_reason: "future_code" },
+    ]) {
+      assert.ok(validRetraction(payload));
+      assert.ok(validRetraction({ ...payload, supersedes: [] }));
+      for (const pointer of [encounter, { ...condition, id: "other" }]) {
+        // 1.0 admits these bytes. EB-15 separately restricts their application.
+        assert.equal(validRetraction({ ...payload, supersedes: [pointer] }), version === "1.0",
+          `${payload.retraction_reason ?? "absent"} with ${pointer.resource_type} in supersedes`);
+      }
+    }
+  });
+
+  test(`EB-15 v${version} preserves correction pointers without a retraction reason`, () => {
+    const correction = retraction(version, { resource_refs: [{ ...condition, version: 2 }], supersedes: [condition] });
+    correction.message_type = "clinical_fact.corrected";
+    assert.ok(validate(correction));
+    correction.payload.retraction_reason = "withdrawn";
+    assert.equal(validate(correction), false);
+  });
+
+  test(`EB-10 v${version} requires an exact version and a closed envelope`, () => {
+    const message = retraction(version, singleFact);
+    assert.ok(validate(message));
+    for (const other of [version === "1.0" ? "2.0" : "1.0", "2.1", "3.0"]) {
+      assert.equal(validate({ ...message, contract_version: other }), false);
+    }
+    assert.equal(validate({ ...message, supersedes: [encounter] }), false);
+  });
 }
