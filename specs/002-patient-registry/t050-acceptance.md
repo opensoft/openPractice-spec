@@ -125,6 +125,54 @@ Use the named owner's evidence or an approved disposition for each effect.
 | Agent enrollment | PR-15-L328 | 1 |
 | Revenue cycle finalization | PR-15-L400 | 1 |
 
+## Held mail and original guarantor assignment
+
+On December 12, 2026 UTC, local code `8db03889919a6ae41c128234b652801803cbf440`
+combined with `82a5544` as tree `8dba1b8863433c14ed8e7035e9581920917b6541`.
+Six synthetic cases in `tests/registry/test_contact_holds.py` exercise the
+[delivery and review contract](contracts/registry-api.md#party-communication-instructions)
+through the registry resolver. The tests use SQLite for graph queries,
+supply edge and pair states as inputs and substitute Frappe storage and audit.
+The snapshot check reads the registry projection for an active synthetic EHR link.
+
+**Regression.** The tests against `548ad0d` failed once. Review of a letter
+held under implicit self-guarantee accepted a later explicit assignment to
+the same party. The review now returns `action_held` and preserves the
+original work and relationship. A new request uses the current assignment.
+An unchanged implicit assignment still allows review when the recipient
+confirms their own alternate address.
+
+| Ratified cases | Registry result | Evidence still needed |
+| --- | --- | --- |
+| PR-05-L63 and PR-15-L272 | The resolver selected only the confirmed alternate for the patient and self-guarantor. The earlier native check at `bench_acceptance.py:6522` selected that guarantor's alternate for their child's statement. | The statement owner verifies the actual destination and suppression of home mail. |
+| PR-05-L67 | A voicemail request and retry returned the same hold without a destination. A separate voice call remained permitted. | Messaging verifies that the reminder leaves no voicemail. |
+| PR-15-L336 and PR-15-L340 | A linked party's restriction blocked the recipient's home address without sharing the alternate. An incomplete disposition failed. After release, a fresh request used the recipient's own home. The original letter needed its named reviewer's approval. A later restriction reopened it. | Messaging verifies suppression and routing. Independent review of all acts remains separate. |
+| PR-15-L348 | The old and new letters had distinct holds. A disposition missing the new letter returned `incomplete_disposition`. Open and retained protections preserved `no_home_mail`. A separate local instruction carried the same flag without importing an address. | Messaging verifies delivery suppression. The EHR owner verifies EB-06 receipt. |
+
+In the earlier isolated run `op-native-0a20daacd85a` on `89e6bf9`, linked
+postal work was reviewed **before** the split. The split checks used email
+(`bench_acceptance.py:6226–6238, 6275–6277, 6299–6321, 6357–6363`).
+The new postal cases need a fresh native run. No letter, reminder or EHR
+message was sent in the portable tests.
+
+The local and combined code trees each passed 726 distinct Python tests and 21 Desk tests. One Unix
+permission test and four live provider tests were skipped on Windows.
+The local report `contact-holds-8dba1b8.json` has SHA-256
+`994117d3cca9abc696993e3b304bc5e4735b3113e0ae15da20815b0c59eed4ac`.
+The cross-check verified 44 test references across the 23 live obligations
+against the new portable results and the earlier isolated trace. Each live
+effect still needs evidence from its owner or an approved disposition.
+
+### Appointment observations in the earlier isolated run
+
+For PR-15-L324, `bench_acceptance.py:7209–7218, 7248–7265, 7303–7319`
+verified the parent relationship, ordinary booking, retry and progression to
+wrap-up. For PR-15-L364, `browser_acceptance.py:951–975` verified that a
+future booking blocked a pending signature and survived retry. Both records
+stayed active and the same work reference returned. These are observations
+on `89e6bf9`. The scheduler owner still needs to demonstrate cancellation
+or rebooking followed by fresh eligibility checks and confirm live handling.
+
 ## Change of access between pages
 
 The 2026-12-12 UTC local follow-up to [the future appointment case](#future-appointment-and-duplicate-work)

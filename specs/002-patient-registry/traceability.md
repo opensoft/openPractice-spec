@@ -161,6 +161,12 @@ count. The [queue paging test](t050-acceptance.md#paging-and-diagnostic-evidence
 separates the packaged browser checks for PR-15-L364 and PR-15-L412 from the
 pending native rerun.
 
+The [held mail tests](t050-acceptance.md#held-mail-and-original-guarantor-assignment)
+add portable resolver evidence for all six Messaging cases and a regression
+for changes to an implicit guarantor assignment. The [appointment observations](t050-acceptance.md#appointment-observations-in-the-earlier-isolated-run)
+identify the native checks for PR-15-L324 and PR-15-L364. The live owners
+and the ratified inventory above are unchanged.
+
 ## Release and security cases
 
 | Feature requirement or criterion | Case | Test task |
