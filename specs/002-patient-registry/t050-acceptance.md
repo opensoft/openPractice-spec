@@ -12,6 +12,51 @@ PR-13. The original test references below remain tied to their recorded tree.
 The [synthetic fixture inventory](t050-fixtures.md) extends PR-14-L207.
 It identifies the fields still awaiting the data review.
 
+## Future appointment and duplicate work
+
+The local 2026-12-12 UTC run covered FR-010 and the registry side of
+[PR-15-L364](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L364-L366)
+and [PR-15-L412](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L412-L414).
+Local code `f2a2efdb4bd1eaa7366e440025af387396c80133` combined with `82a5544`
+as tree `d4fbf940ec29ba2ce1fa44c566e81f9e2dcfb84d`.
+See [staff instructions](quickstart.md#find-a-blocked-retirement-after-reloading).
+
+| Check | Observed result |
+| --- | --- |
+| Competing booking | In `tests/registry/browser_acceptance.py:916–975` an independent signer compared and confirmed the records. The registrar then saved a 09:10 appointment for the duplicate. Approval returned 409 with `future_appointment` and a work reference distinct from the relationship review. |
+| Retry and reload | Reloading the comparison returned no signing proof or decision controls. A new proposal was refused with the same work reference. Both records stayed active with unchanged revisions and parties. The saved appointment matched the original response, including its patient and time. |
+| Queue scope | In the same file at lines 978–1008 the proposer reloaded the workspace twice. The work reference, reason, owner and due time agreed across both reads. Only the seven allowed work fields were present. A different practice ID and an unauthorized caller each produced 403. |
+| Protected audit | In `tests/registry/bench_acceptance.py:1839` the server fixture found one open hold, one saved appointment and two attributable refusal events. No retirement event existed for the duplicate. The practice audit verified. |
+| Recovery | A separate in-memory exercise refused changes to either participant, practice, owner, reason, type, state and due time, plus a missing item and an extra unsigned item. The earlier snapshot stayed quarantined. The intact snapshot verified twice with the same checkpoint. |
+
+Before the change the three granted Flutter cases could not find the queue.
+The updated view passed the 49-test suite and static analysis. Four queue
+checks also passed at 360 × 740 with long references. Removing revocation
+clearing, pagination continuity or the read-only guard in temporary copies
+failed the corresponding test. The restored tests passed.
+
+The isolated Frappe 15.128.0 run `op-diag-9b62a4ccb235` used the same base
+image as the receipt run below. The pinned Flutter build changed two of the
+35 web assets. All 418 files matched their expected hashes before and after
+applying the build and test files to the disposable copy. The install,
+migration, 96 HTTPS checks, Chromium and diagnostics passed. The run removed
+its temporary containers and network. The portable runs passed 718 distinct
+Python tests and 21 Desk tests. Four live provider checks remained skipped.
+
+The 76-row index adds both browser functions to L364 and L412. Of 80 mapped
+functions, 79 returned under tracing. The audit server helper still has
+caller evidence only. The trace reached 625 assertion lines and missed 22,
+including the queue's extra-page guard. A separate Flutter test covered
+pagination using two synthetic pages. The index has SHA-256
+`113560bfba5213e87f74540050ccd5c093b04fb7846238678347ce9b09bfb73b`.
+
+The earlier approval exercise still ages a different booking at
+`bench_acceptance.py:5202`. The new case leaves its booking intact.
+Cancellation and rebooking remain with the administrative appointment owner.
+The older Desk **Cancel** button only closes the booking form. Hosted T049,
+independent T050 decisions, release approval and openChart ratification
+remain open.
+
 ## Scenario execution and final removal receipt
 
 On 2026-12-12 UTC, local code `0c2983bbaba29dcecad64d9f6ffbb4eb4404e8c6`

@@ -1285,6 +1285,24 @@ The first pinned run found that an office reader with a practice retirement gran
 
 The staff approval portion of T037 passed on the isolated registry bench. T032 and T036 cover the remaining dependency effects and acceptance.
 
+### Find a blocked retirement after reloading
+
+From the registry workspace, select the practice and office, then choose
+**Duplicate record work**. Match the full work reference from the refusal.
+The card shows the recorded reason and due time. A past-due item is marked
+**Overdue**. Use **Load more** if the reference is on a later page.
+
+The [work list](contracts/registry-api.md#duplicate-retirement) is read-only.
+It shows assigned open work, including scoped EHR conflicts for identity
+reviewers. The practice manager can also see overdue work. No patient name,
+birth date or patient identifier appears in the list.
+
+The reason describes why the work opened. Check the current records before
+acting. For a pending proposal, use **Duplicate retirement reviews** and
+**Compare records**. A future appointment blocks approval. The queue cannot
+move or cancel an appointment. The [isolated browser check](t050-acceptance.md#future-appointment-and-duplicate-work)
+keeps the same saved booking during two reloads.
+
 ## Identity link EHR conflict work and snapshot refresh
 
 The ratified PR-15 requires a linked patient's EHR snapshot to refresh when staff record a link or when split review changes the restrictions it carries. Joining records with different EHR targets requires owned review work. The registry preserves both records and their EHR links. [Ratified registry requirements](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L223)
