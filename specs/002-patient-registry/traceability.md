@@ -167,6 +167,12 @@ for changes to an implicit guarantor assignment. The [appointment observations](
 identify the native checks for PR-15-L324 and PR-15-L364. The live owners
 and the ratified inventory above are unchanged.
 
+The [same-day booking regression](t050-acceptance.md#same-day-retirement-check)
+covers PR-15-L364 and PR-15-L412 using the practice clock. The test changes
+the scheduling inputs after the comparison. The scheduler owner still verifies
+the staff actions. The [roster checks](t050-acceptance.md#own-record-routing-and-nonhuman-roster-entries)
+separate registry routing from finance, gateway and enrollment evidence.
+
 ## Release and security cases
 
 | Feature requirement or criterion | Case | Test task |

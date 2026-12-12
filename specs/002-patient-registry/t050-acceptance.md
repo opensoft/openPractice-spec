@@ -173,6 +173,58 @@ stayed active and the same work reference returned. These are observations
 on `89e6bf9`. The scheduler owner still needs to demonstrate cancellation
 or rebooking followed by fresh eligibility checks and confirm live handling.
 
+### Same-day retirement check
+
+The portable follow-up on December 12, 2026 UTC tested PR-15-L364 and
+[PR-15-L412](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L412-L414).
+Local code `7793a36936c82d34d8d0bfb6cf88cd93ca12ea8a` combined with `82a5544`
+as tree `c1c063a69fb65839243465c7de8e9c4c0f2306f1`.
+
+Two regression cases failed against `8db0388`. The query looked only at days
+after the practice date. At 18:00 in Denver, both an 18:01 booking and a
+legacy 19:10 booking with an offset were missed. The corrected check uses
+one clock reading for the practice date, local time and dependency evidence.
+
+- After a booking appeared between comparison and signature, the comparison
+  no longer offered a decision. Submitting the earlier comparison returned
+  `future_appointment`. The work request named the proposer. Both records
+  stayed active without a gateway handoff.
+- A refreshed scheduling fixture placed the booking on the staying record.
+  Review became available. A separate uncharged visit still blocked retirement.
+  With a cancelled future booking absent from the fixture, an earlier slot
+  alone did not block review.
+- The check treats an unreadable same-day slot as blocking. For a repeated
+  or skipped wall minute, the check uses the later possible instant. A local
+  UTC timeline check covered every minute on March 8, March 13 and November 1
+  in Denver using both plain and offset minute formats. All 46,080 comparisons
+  and 48 invalid-slot checks passed.
+
+The four new tests are in `tests/registry/test_decline_retirement.py`.
+Both local and integrated trees passed 730 distinct Python tests and 21
+Desk tests. The five skips matched the [held mail run](#held-mail-and-original-guarantor-assignment).
+The report `booking-retirement-c1c063a.json` has SHA-256
+`33a79e70b966b969f1269b4ec1b25eaaba25ccb976c8add9c134aa887a9a140c`. The test supplied scheduling
+rows and intercepted work creation. Native database locking, durable work
+creation on this revision and staff cancellation or rebooking remain open.
+
+### Own-record routing and nonhuman roster entries
+
+The local `verify-roster-routes-c1c063a.py` check used the same
+`registry/authority.py` bytes as the earlier isolated run. It tested 60
+synthetic rosters in both orders. Twenty selected an independent human,
+six selected the one-person route with an eligible outside accountant,
+18 waited for an accountant and 16 waited for independent review.
+The paired orders had identical routing and roster evidence.
+
+| Cases | Registry evidence | Remaining owner check |
+| --- | --- | --- |
+| PR-15-L276, PR-15-L280 and PR-15-L284 | Neither an alias nor an agent sponsored by that identity supplied independence. A missing or conflicted accountant kept the one-person route closed. | Finance and agent authorization verify write-offs, refunds and their final audit. |
+| PR-15-L288 and PR-15-L316 | The check excluded an affected reviewer or accountant. In the earlier isolated `bench_acceptance.py:6669–6730` coverage case the proposer waited for a peer or the one-person route. An eligible accountant saw and acknowledged the notice. | The patient gateway and work inbox verify the actual address proposal, representative decision and role audit. |
+| PR-15-L328 | In the earlier isolated `verify_nonhuman_roster` check at lines 340–384, adding sponsored agent and integration fixtures left the party set unchanged. Their human grants failed and attempts to attach a party failed. | The actor service verifies enrollment through its own entry point. |
+
+These controls do not exercise financial activity, gateway commands or
+live enrollment. Each owner still needs to verify their operation.
+
 ## Change of access between pages
 
 The 2026-12-12 UTC local follow-up to [the future appointment case](#future-appointment-and-duplicate-work)
