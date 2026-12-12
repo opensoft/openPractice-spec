@@ -848,6 +848,9 @@ controls and the signed redaction receipt to R-PR-02 and R-PR-05. The
 [historical results](t050-audit.md#historical-workflow-results) distinguish
 failed workflows from the specific server observations recorded within them.
 
+The [PR-14 source inventory](t050-fixtures.md) records the browser preflight,
+remaining fixture exceptions and limits of the local scan for R-PR-07.
+
 The [risk register](../../security/risk-analysis.md) retains each control owner
 and open disposition. No independent review, data clearance, hosted T049 or
 release approval is recorded by this run.

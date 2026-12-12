@@ -9,6 +9,9 @@ decision remains open under [T049 through T051](tasks.md).
 The [protected audit checks and CI history](t050-audit.md) extend PR-10 and
 PR-13. The original test references below remain tied to their recorded tree.
 
+The [synthetic fixture inventory](t050-fixtures.md) extends PR-14-L207.
+It identifies the fields still awaiting the data review.
+
 ## Tested revisions and results
 
 | Input | Observed result |
