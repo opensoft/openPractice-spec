@@ -12,6 +12,54 @@ PR-13. The original test references below remain tied to their recorded tree.
 The [synthetic fixture inventory](t050-fixtures.md) extends PR-14-L207.
 It identifies the fields still awaiting the data review.
 
+## Fresh package and encrypted recovery
+
+On December 12, 2026 UTC, the local T045 and T048 checks used the same
+candidate for a [published-source upgrade](quickstart.md#fresh-registry-package-on-the-published-signup-baseline)
+and a fresh installation. Both runs used disposable synthetic services.
+
+| Input | Verified value |
+| --- | --- |
+| Code | `0429d901e1fd272644669702e791883d726ff4fc` combined with `82a5544feb313d789034b9d74bd57ea7fdf77d9b` as Git tree `89e6bf99e6af56f3e826a81abc30ea4dd49fe76e` |
+| Local image | `sha256:5a0c429d1d4b7860930c2521d7ae4f51bc9500ab66e4c3351b3da3d5c6f3b537` |
+| Installed files | 383 Git files and 35 compiled staff assets. The sorted file-to-SHA-256 map had digest `9e8f83574640d51d1e0d9a6c15447621992a2b161c54baf8f31ebe3ccd545296`. |
+| Upgrade | `op-handoff-7b64e4efb3a2` verified the package before and after both migrations. The run record had SHA-256 `2c7e1fb4a9ad5eac19290b3d070d6addfe2fd01f074ce118889181936ea6f230`. |
+| Fresh installation | `op-native-0a20daacd85a` ran Frappe 15.128.0 and openPractice. The test probe stayed outside the application directory. No ERPNext installation, external EHR or live integration was needed. |
+| Recovery | The recovery record had SHA-256 `e7ac71551428dd7b703d49544136f3330b5b09d6e16aef4932b53dae67117b83`. |
+
+The following controls ran in `tests/registry/bench_acceptance.py` from that tree.
+
+- **Binding** — `verify_setup_binding` (L588) and `verify_registrar_provisioning`
+  (L854) checked migration replay, one primary clinic, explicit approval and
+  idempotent grants. `check_bound_patient` (L7187) exercised registration,
+  readback and denials for the other two users.
+- **Restore** — `check_backup_replay` (L2977) authenticated two encrypted database
+  backups and refused plaintext. The first encrypted file retained its exact
+  hash after import. Eight quarantine probes returned HTTP 503. A forced
+  post-schema failure and successful retry left quarantine in place. The
+  worker probe was refused until release.
+- **Replay** — The older backup required one signed removal and two protections.
+  Replaying the same checkpoint a second time applied none. Unsigned legacy
+  charge work, stale checkpoints and altered held work blocked readiness.
+  The second restore used a current backup. Missing practice coverage and
+  altered evidence each prevented release.
+- **Isolated release** — A synthetic operator approval restored access for
+  the granted user. The removed record returned 404, the revoked permission
+  remained denied, and the dependent retained the parent guarantor. Delivery
+  and charge work stayed held. The worker probe then ran once.
+
+The staff site passed 96 HTTPS checks and the Chromium workflow, including
+the [role change between pages](#change-of-access-between-pages). The
+installed files agreed before installation, after migration, after recovery
+and after the browser checks. The diagnostics checks found zero Frappe Error Log entries. Proxy log
+output was empty. The runner removed the test containers and network. The
+execution trace had SHA-256
+`bb1ce6d4a40501b3d1e3f7be10879e3538a6236220428641f6dfb0cbfe307fc2`.
+
+These observations extend SC-004 and the isolated part of SC-005. Hosted
+T049, the T050 reviewer and data decisions, and T051 release approval remain
+open.
+
 ## Change of access between pages
 
 The 2026-12-12 UTC local follow-up to [the future appointment case](#future-appointment-and-duplicate-work)

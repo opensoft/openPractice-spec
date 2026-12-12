@@ -119,6 +119,45 @@ The published source verified the synthetic prospect's work email and saved the 
 
 The separate post-merge CI at `3cf7652` passed on attempt 2, including both recovery restores, Chromium and the Frappe and Nginx diagnostics scan. The first attempt stopped when Frappe did not create the encrypted database backup, and the verification rejected it. The rerun used the same code revision. [First attempt](https://github.com/opensoft/openPractice-code/actions/runs/47882992348/attempts/1) · [Passing post-merge job](https://github.com/opensoft/openPractice-code/actions/runs/47882992348/job/146857536169)
 
+#### Fresh registry package on the published signup baseline
+
+On December 12, 2026 UTC, isolated T045 run `op-handoff-7b64e4efb3a2`
+used the [published source](#rehearsal-with-published-image-digests) at
+`606466c36947509fe1b96d357788ad969f83a2f3` and the local
+[registry package](t050-acceptance.md#fresh-package-and-encrypted-recovery).
+The source repository digest was
+`sha256:ee4794e9f7c5d0b643a678f1bc63aa19e08246b5ee4e68ca7f2a3e0dba87885c`.
+The registry manifest identified the same configuration digest as the
+December 7 runner's image ID.
+
+The initial source check stopped before signup. The Linux Git archive had
+different line endings in 162 files. A Windows Git archive of the same
+revision with `core.autocrlf=true` and `core.eol=crlf` matched all 181
+published files byte for byte. The target was checked separately against
+the LF archive of the combined tree and the compiled web assets.
+Neither image was edited during the test.
+
+- The signup fixture redeemed a synthetic work-email link, saved the practice
+  and connected a Company through a mock openHR connector. It saved a T-13
+  result and froze a G0008/Z23 claim on the source.
+- The source container stopped before migration. The target reused the sites
+  volume and database. Both migrations preserved the setup, Company link and
+  saved T-13 result. The practice, office, organization and primary clinic
+  identifiers stayed stable on replay. Booked and legacy AP-10 windows survived
+  a definition change. The midnight case retained its 2 and 8 RN-minute split.
+- The upgraded exporter reproduced the original 837P bytes and SHA-256 after
+  the roster changed. Replay correlated the simulated 999 and 277CA with the
+  submission, portal reference and outbound digest. Three reconstructions
+  were attributed to the biller. No file went to a payer.
+- A separately granted registrar registered and read a patient. Both the
+  setup owner and a registrar at another practice were denied search and
+  read access. The protected practice audit verified.
+
+The runner used the `seed`, `migrated`, `replay` and `handoff` phases in
+`tests/registry/practicelab_upgrade.py`. The test containers, volume and
+network were removed. Hosted T049 still needs a dedicated site and a real
+Company binding on the approved images. This run did not contact Teams.
+
 #### Isolated T049 rerun on published images
 
 On December 8, 2026, Azure Container Registry Task `cf6f` passed on Linux amd64
