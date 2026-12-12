@@ -69,7 +69,7 @@ The slicing in [`ideation/brainstorm/openpractice-small-practice-beta-scope-and-
   - identity review with a single resolver, where revocation wins;
   - demographic publication under `openpractice-ehr-patient-link/1.0`, with a link-level suspension while the EHR holds an update;
   - correction requests from the EHR;
-  - clinical facts under `openpractice-ehr-clinical-facts/1.0`, including a capability result;
+  - clinical facts under an explicitly admitted `openpractice-ehr-clinical-facts` version, initially `1.0`, including a capability result and a governed migration to `2.0`;
   - manual charge entry, marked manual, while no billable facts are available;
   - the FD-5 deadline escape, where manual entry for a visit under identity review needs a staff attestation that identity was verified and documentation is final and signed;
   - no PHI in diagnostics, and no direct database access;

@@ -19,9 +19,10 @@ Each openPractice deployment, and each EHR deployment that links to openPractice
 - **THEN** openPractice holds two distinct links, distinguished by their openChart issuers, and never treats them as the same patient
 
 ### Requirement: EB-03 Each EHR contract version has one canonical schema identified by digest
-The canonical message schemas SHALL be these two files in this change's `contracts/` directory:
+The canonical message schemas SHALL be the following files in this change's `contracts/` directory:
 - `openpractice-ehr-patient-link-1.0.schema.json`
 - `openpractice-ehr-clinical-facts-1.0.schema.json`
+- `openpractice-ehr-clinical-facts-2.0.schema.json`
 
 Each SHALL be identified by the SHA-256 digest of its bytes. Each peer SHALL select the canonical schema by the exact admitted contract name and wire version (EB-10) and validate the complete message against that schema before applying or retaining its content. A digest mismatch, an unavailable schema, or a field outside the selected schema SHALL be a validation failure. Both owning changes SHALL record matching schema digests before either side uses a version. When this change is archived, the files move to the spec repository's `contracts/` directory with their digests intact.
 
@@ -164,11 +165,19 @@ A correction request that arrives through a link openPractice holds in identity 
 - **THEN** the item is raised to the owner's cover and to the controller as any other is, the review not having paused its clock, and still no one can accept or decline the request until the review resolves the link
 
 ### Requirement: EB-10 Peers admit exact EHR wire versions and schema digests
-The `openpractice-ehr-patient-link` and `openpractice-ehr-clinical-facts` contracts SHALL carry a `MAJOR.MINOR` wire version. Version `1.0` is initially the only admitted version of each contract. For every peer, each side SHALL record the enabled contract name, exact version and verified canonical schema digest. Send only a version with a matching digest explicitly admitted by both peers. The version and digest pairing may be configured for the authenticated peer. A matching MAJOR alone gives no admission.
+The `openpractice-ehr-patient-link` and `openpractice-ehr-clinical-facts` contracts SHALL carry a `MAJOR.MINOR` wire version. Version `1.0` is initially the only admitted version of each contract. For every peer, each side SHALL record the enabled contract name, exact version and verified canonical schema digest. Send only a version with a matching digest explicitly admitted by both peers. Except during the explicit predecessor transition below, each exchange SHALL bind the selected contract, version and actual validation schema digest to the authenticated sending and receiving peers. The sender SHALL derive that digest from the schema bytes it verified for this message. The receiver SHALL verify the authenticated selection against its per-peer admission and its own schema bytes. The binding MAY use authenticated transport metadata or an authenticated negotiation that binds the selected schema to each exchange. For a requested read the binding also SHALL tie the response to the request's admitted version and digest. The binding lives outside the closed JSON envelope. A matching MAJOR alone gives no admission.
 
-The receiver SHALL authenticate the peer, select the agreed version and digest before applying or retaining the message content, and validate the whole message under EB-03. It SHALL refuse a structurally valid version marker with an unsupported MAJOR as `unsupported_major_version`. A malformed marker, unadmitted MINOR of a supported MAJOR, missing or mismatched digest pairing, or invalid payload SHALL be refused as `schema_invalid`. Refusals SHALL produce no domain effect or retention of rejected clinical content. An open value in an otherwise valid, admitted version, such as EB-15's `retraction_reason`, follows that field's documented fallback and does not admit any new wire version.
+For each existing peer, enable authenticated binding on both directions of the patient-link and clinical-facts `1.0` paths in a coordinated transition. Until both peers confirm enabled binding for a specific `1.0` pairing, an authorized transition record MAY retain that predecessor's verified exact pin through authenticated per-peer configuration. Any binding that is supplied SHALL match the authenticated peer and verified pin. Once both peers enable strict binding for the pairing, a missing binding SHALL fail admission. Clinical-facts `2.0` SHALL always require binding. An upgraded sender MAY add the binding to a queued `1.0` exchange after verifying its original schema, while keeping its original JSON bytes and message ID.
 
-An additive change SHALL introduce a new MINOR and a newly pinned schema. A breaking change SHALL introduce a new MAJOR, a newly pinned schema and a documented migration path. Keep the mutually admitted old version available for continuity until both peers explicitly admit a replacement, including the ability to send the older admitted retraction shape where it conveys the same withdrawal safely.
+The receiver SHALL authenticate the peer, select the agreed version and digest before applying or retaining the message content, and validate the whole message under EB-03. It SHALL refuse a structurally valid version marker with an unsupported MAJOR as `unsupported_major_version`. A malformed marker, unadmitted MINOR of a supported MAJOR, missing or mismatched digest pairing, missing required authenticated binding, or invalid payload SHALL be refused as `schema_invalid`. The receiver SHALL check version and digest admission before applying an open-code fallback or keeping any payload. Refusals SHALL produce no domain effect or retention of rejected clinical content. An open value in an otherwise valid, admitted version, such as EB-15's `retraction_reason`, follows that field's documented fallback and does not admit any new wire version.
+
+An additive change SHALL introduce a new MINOR and a newly pinned schema. A breaking change SHALL introduce a new MAJOR, a newly pinned schema and a documented migration path. Clinical-facts `2.0` SHALL use its own pin and per-peer admission. The sender SHALL continue to use mutually admitted `1.0` during transition when it can represent the required facts and retractions safely. Once both peers have verified and explicitly admitted `2.0`, a coordinated per-peer cutover SHALL select it for new messages. A failed `2.0` delivery SHALL follow the governed delivery process for that version.
+
+**Historical fact compatibility.** Before fixing the delivery set, both peers SHALL verify that every fact still subject to correction or withdrawal can be referenced exactly under `2.0`. Include facts already delivered, facts under ended links, and facts that outstanding reads or pending `1.0` deliveries could introduce. Finish or cancel outstanding reads and serialize the final check with the freeze so no unchecked identity can enter the set. If either peer cannot prove compatibility, both SHALL defer cutover, retain the authorized `1.0` path and reconcile the affected facts under their original identities. Never round, truncate or substitute an identifier or version. Repeat the check before proceeding. After cutover, new corrections and withdrawals of compatible historical facts SHALL use `2.0` even if the facts were originally delivered under `1.0`.
+
+Before clinical-facts cutover, both peers SHALL record the pending clinical-facts `1.0` deliveries still eligible for delivery or redrive. The sender SHALL stop creating new clinical-facts `1.0` messages for that peer when it fixes the recorded set, and SHALL queue new work for `2.0`. The receiver SHALL install the recorded set before either side enables new `2.0` traffic. Changing the admission mode or installing the recorded set SHALL require cutover authority on both peers, distinct from ordinary integration delivery credentials. Each peer SHALL verify the authenticated approval of the same record for the ordered peers, tenant and schema pair before activating it. Membership SHALL become immutable at activation. Subsequent authorized updates may only record disposition or expire an existing entry. The record SHALL bind the ordered sender and receiver identities, receiving tenant, contract, version, schema digest, message ID and expected validated content. For a retraction the content binding SHALL use the sanitized representation defined by EB-15. The record SHALL retain only the scoped identifiers and the minimum comparison data, with the integration access limits of EB-15. A previously dispatched message SHALL keep its original version, digest, envelope, payload and message ID on retry. In-flight clinical-facts `1.0` read exchanges SHALL finish or be canceled before cutover. A canceled read MAY be requested afresh under the `2.0` admission.
+
+After clinical-facts cutover, the receiver SHALL admit clinical-facts `1.0` only for an exact match to a still-eligible entry in the recorded set. This covers queued messages it has never received. It SHALL refuse an expired or unrecorded `1.0` delivery, or one with different bound content, as `schema_invalid` with no application effects. For retractions, the bound content comparison uses the sanitized representation. Both peers SHALL keep the exact `1.0` schema available while those deliveries or replays remain eligible. Before cutover, the peers SHALL reconcile any pre-upgrade delivery that might already have applied without durable acceptance evidence. They SHALL use the original identity and known evidence to resolve it without applying effects again or assigning a new ID. Both peers SHALL record the disposition of the eligible deliveries before retiring clinical-facts `1.0` admission. Patient-link `1.0` SHALL remain admitted for new exchanges under its separate per-peer binding. Restore and upgrade SHALL preserve the cutover state and the eligibility and disposition of recorded deliveries. A restored peer SHALL verify both peers' agreement against a durable current cutover record before resuming clinical-facts exchange. A restored site snapshot alone SHALL NOT be sufficient to re-enable retired admission or replay eligibility.
 
 #### Scenario: An unsupported major version arrives
 - **WHEN** a peer sends `2.0` and the receiver supports only MAJOR 1
@@ -181,6 +190,50 @@ An additive change SHALL introduce a new MINOR and a newly pinned schema. A brea
 #### Scenario: A peer version lacks matching schema bytes
 - **WHEN** the version marker is supported but the authenticated peer has no matching admitted digest or the canonical bytes fail their digest check
 - **THEN** neither side uses that pairing, and an incoming message is rejected as `schema_invalid` before domain processing
+
+#### Scenario: An existing 1.0 peer is upgraded in stages
+- **WHEN** one peer still uses the predecessor's authenticated exact pin for patient-link or clinical-facts `1.0` under an agreed transition
+- **THEN** an exact valid predecessor exchange remains usable during that transition
+- **AND** after both peers enable binding enforcement an upgraded sender can deliver the same stored JSON and message ID with the required authenticated metadata, while an unbound delivery is refused
+
+#### Scenario: The peer cutover has a stale clinical-facts pin
+- **WHEN** two clinical-facts `2.0` requests carry identical schema-valid JSON, and the authenticated sender binds one to the admitted digest and the other to a different digest
+- **THEN** the receiver can process the first under the admitted schema and rejects the second as `schema_invalid` before any payload fallback, retention or billing effect
+
+#### Scenario: A legacy fact may need withdrawal after cutover
+- **WHEN** a previously accepted fact or a fact in a pending `1.0` delivery has version `9007199254740992` or a blank identifier
+- **THEN** cutover waits for reconciliation and proof that every remaining obligation is representable in `2.0`
+- **AND** a new withdrawal after cutover for a compatible historical fact names its exact original identity under `2.0` and needs no fresh `1.0` delivery
+
+#### Scenario: Only recorded legacy deliveries drain after cutover
+- **WHEN** new traffic uses `2.0` and the receiver sees a recorded but previously undelivered `1.0` message, a `1.0` message with different sanitized content reusing the recorded identity, and a fresh `1.0` message ID
+- **THEN** only the recorded message can apply, under its original schema and current authorization
+
+#### Scenario: Patient-link 1.0 continues after clinical-facts cutover
+- **WHEN** an authorized peer sends a fresh bound patient-link `1.0` message after clinical-facts `2.0` starts and legacy clinical-facts admission is restricted
+- **THEN** the receiver evaluates it under the patient-link admission without consulting the legacy clinical-facts delivery record
+
+#### Scenario: The response to a canceled clinical-facts read arrives during its replacement
+- **WHEN** a canceled clinical-facts `1.0` read's late response arrives while its replacement bound `2.0` read is pending and eligible legacy retractions can still drain
+- **THEN** the late response completes neither read and contributes no billable facts
+
+#### Scenario: A publisher tries to amend the cutover record
+- **WHEN** ordinary integration delivery credentials try to install or add a delivery to the recorded set, or one peer verifies a different record
+- **THEN** installation or amendment is refused and nothing new becomes eligible
+
+#### Scenario: Restore recovers the current admission and replay state
+- **WHEN** the receiver is restored and one legacy entry has expired while another remains eligible
+- **THEN** clinical-facts exchange resumes only after verification of current peer agreement, the expired entry stays refused at admission and the eligible original can drain without any repeated effect
+- **AND** a restored replay of a still-admitted previously accepted retraction has no new effect
+
+#### Scenario: An earlier delivery has no reliable acceptance evidence
+- **WHEN** a pre-upgrade `1.0` withdrawal could have applied and a lost response leaves the peers without reliable acceptance evidence
+- **THEN** cutover waits for reconciliation under the original identity, and the reconciliation creates no duplicate billing effects
+
+#### Scenario: An earlier retraction is retried after cutover
+- **WHEN** the peers select clinical-facts `2.0` for new messages while an earlier `1.0` retraction remains eligible for retry
+- **THEN** the sender retries the original `1.0` bytes and message ID, and the receiver uses the retained `1.0` pin and the existing acceptance record through EB-15
+- **AND** the peers retire `1.0` admission only after they reconcile the remaining deliveries and close eligibility for replay
 
 #### Scenario: A pinned version gains an unrecognized field
 - **WHEN** an admitted `1.0` retraction contains an extra envelope or payload field outside its canonical schema
@@ -201,10 +254,10 @@ Logs, error messages, diagnostic bundles and every coded reason exchanged under 
 - **THEN** the error log and the `rejected` acknowledgement carry the `message_id`, `link_id` and a coded reason, and no demographic value
 
 ### Requirement: EB-13 Clinical facts for charge capture come from the EHR through a FHIR R4-compatible contract
-openPractice SHALL obtain the clinical facts it needs for charge capture only from the linked EHR, under contract `openpractice-ehr-clinical-facts/1.0`, in three forms:
-- pointer-only notifications, which carry no clinical content;
-- a capability result stating whether the EHR supports billable facts;
-- authenticated reads of FHIR R4-compatible resources, limited to linked patients and the billing purpose. A retraction after a link ends is the one exception to the active-link limit (EB-15, ruling 88).
+openPractice SHALL obtain the clinical facts it needs for charge capture only from the linked EHR, under the exact mutually admitted version of `openpractice-ehr-clinical-facts` (EB-10), in three forms:
+- pointer-only notifications, which carry no clinical content. After a link ends, only the pointer-only retraction in EB-15 is permitted (ruling 88).
+- a capability result stating whether the EHR supports billable facts.
+- authenticated reads of FHIR R4-compatible resources, limited to patients with active links and the billing purpose.
 
 The reads SHALL be limited to:
 - Encounter: identifier, status, type, period, location and participating practitioners;
@@ -232,15 +285,29 @@ A corrected clinical fact SHALL arrive as a new version referencing the version 
 
 No code varies with the cause of an encounter-level retraction, because a restricted act in the EHR always withdraws the whole encounter. The contract has no code for a restricted, refuted or superseded fact, so nothing in it lets openPractice infer that a restricted act exists (proposed follow-up call F-1). A retraction without a `retraction_reason` means `withdrawn` (F-3).
 
-openPractice SHALL apply a retraction only to facts it received under the same `link_id` and for the same subject that the retraction names. A reference to a fact it received under another link, for another subject, or not at all SHALL change nothing and SHALL raise an integration exception that holds only identifiers. This holds for every retraction, on an active link or an ended one, so a retraction can never withdraw another patient's charges.
+**Exact fact identity.** In clinical-facts `2.0`, resource pointers and returned facts SHALL use nonblank identifiers, including encounter references. Fact versions SHALL be integers from 1 through 9007199254740991 inclusive so that peers can distinguish adjacent versions. Peers SHALL preserve the exact version during decoding and comparison. A `clinical_fact.corrected` notification SHALL identify the previous versions in a nonempty `supersedes` list. The sender and receiver SHALL verify that each predecessor belongs to the corresponding corrected fact.
 
-openPractice SHALL treat both codes alike. For each retraction it SHALL record a dated event citing the EHR as its source, stop using every referenced fact for any new charge, hold any unfinalized charge built from them as work owned by a Roster entry, and, for a claim already submitted with them, make a corrected-claim or voided-claim action available to staff, who decide which applies (F-4). It SHALL drive any corrected or voided claim through its own claim workflow, and MUST NOT edit the frozen copy of a claim as submitted. For the two defined codes only, it SHALL keep the code as given and show `withdrawn` as "withdrawn by the EHR" with no reason. It MUST NOT infer, record or show a cause the code does not state. An undefined value is never kept: it SHALL appear in no record, log, diagnostic or stored copy of the message, and where openPractice keeps a copy of a received message, `withdrawn` replaces the undefined value before the copy is kept.
+**Retraction target list.** In `2.0`, `resource_refs` SHALL contain every target version and `supersedes` can have no entries. Corrections retain their separate use of `supersedes`. Producers SHALL use the same target field for new `1.0` retractions. For an otherwise valid legacy `1.0` neutral retraction, including an absent or undefined reason, the receiver SHALL take the union of `resource_refs` and `supersedes`. For all retractions the receiver SHALL treat the selected targets as a set keyed by exact resource type, identifier and version. For a legacy `1.0` retraction explicitly coded `entered_in_error`, only the single pointer in `resource_refs` is a target. If `supersedes` has entries on that message the receiver SHALL raise an identifiers-only integration exception for publisher reconciliation.
 
-`retraction_reason` is an open code: an otherwise valid message in an admitted wire version may carry a schema-valid code outside the two defined values. A code openPractice does not define for that version SHALL be applied as `withdrawn`, never refused or dropped, and the retraction SHALL be recorded exactly as a `withdrawn` one, so nothing marks which retraction carried it (F-2, PROPOSED). Such a message validates against the pinned schema, so openPractice never applies a message that fails it, and EB-03 keeps no exception. Refusing the retraction would leave openPractice billing a fact the EHR has withdrawn, while `withdrawn` has the same billing effect as every other code and reveals nothing. The schema still refuses `entered_in_error` on a retraction that names an Encounter or more than one resource.
+openPractice SHALL apply billing effects only to facts it received for the authenticated issuer, under the same tenant and `link_id`, and for the same subject as the retraction. A target that matches neither a received fact nor an independently established pending read as described below SHALL raise an identifiers-only integration exception. A retraction's envelope alone SHALL NOT establish provenance for a target known only outside that scope.
 
-**Undefined codes are reported in aggregate (F-2, PROPOSED).** openPractice SHALL raise one integration exception for each period in which it received at least one undefined code. The exception SHALL hold only the period and the number of such retractions: no message, patient, link, encounter or fact identifier, and not the code's value, so it cannot single out the encounters whose retractions carried the code. It SHALL be routed only to the integration operator, the person the practice names to run its EHR integration, and never to a staff work queue, a patient record or a report. It means the publisher is sending codes outside the contract. The operator checks the publisher's use of the admitted code set. A later MINOR, if applicable, may be adopted only by the explicit paired version and digest admission in EB-10. The period is a policy value, PROPOSED as one calendar day.
+**Withdrawal during a read.** On first acceptance, openPractice SHALL set one withdrawal guard per distinct, in-scope target version. A received fact qualifies when its stored provenance matches the authorized scope. A target absent from that scope qualifies only through a read started before the retraction whose recorded issuer, tenant, link, subject and requested fact or encounter bind the exact target to that scope. For a read that requests an encounter, the receiver SHALL use the authenticated response's encounter association to establish target membership before it applies any provisional guard. Knowledge of a matching identifier under another link or subject is insufficient. A known foreign target with no independent matching read or fact raises an exception and gets no guard. A provisional guard can suppress only a verified member of a matching read. If multiple matching reads are pending, openPractice SHALL keep the provisional guard until membership is established or all matching reads have ended without establishing membership. It SHALL contain no clinical content or reason.
 
-**Companion expectation.** The publisher, openChart under `opensoft/openChart-spec` change `define-openpractice-boundary`, SHALL send only the two defined codes until a governed MINOR version defines another, and never a code that states a cause. It adopts this when it re-pins to this contract's digest.
+The retraction, read and charge or claim release paths SHALL serialize changes to eligibility for the authorized scope and exact fact version. When a read response commits, openPractice SHALL recheck current read authorization and the withdrawal guard before it accepts facts for billing. It SHALL keep a confirmed guard effective while that exact version can still be received or used for billing in scope. An authorized final version with its own provenance and no guard can become billable. A guard SHALL NOT affect any other link, subject, issuer or tenant. On a terminal link the existing prohibition on reads applies.
+
+openPractice SHALL treat both codes alike. For each retraction it SHALL record a dated event citing the EHR as its source, stop using every in-scope target fact for any new charge, hold any unfinalized charge built from them as work owned by a Roster entry, and, for a claim already submitted with them, make a corrected-claim or voided-claim action available to staff, who decide which applies (F-4). It SHALL drive any corrected or voided claim through its own claim workflow, and MUST NOT edit the frozen copy of a claim as submitted. For the two defined codes only, it SHALL keep the code as given and show `withdrawn` as "withdrawn by the EHR" with no reason. It MUST NOT infer, record or show a cause the code does not state. An undefined value is never kept: it SHALL appear in no record, log, diagnostic or stored copy of the message, and where openPractice keeps a copy of a received message, `withdrawn` replaces the undefined value before the copy is kept.
+
+`retraction_reason` is an open code: an otherwise valid message in an admitted wire version may carry a schema-valid code outside the two defined values. A code openPractice does not define for that version SHALL be applied as `withdrawn`, never refused or dropped, and the retraction SHALL be recorded exactly as a `withdrawn` one, so nothing marks which retraction carried it (F-2, PROPOSED). Such a message validates against the pinned schema, so openPractice never applies a message that fails it, and EB-03 keeps no exception. Refusing the retraction would leave openPractice billing a fact the EHR has withdrawn, while `withdrawn` has the same billing effect as every other code and reveals nothing. Both schemas require exactly one Condition or Procedure in `resource_refs` for `entered_in_error`. Clinical-facts `2.0` permits no entries in `supersedes` for any retraction.
+
+**Clinical retraction retries.** The publisher SHALL retry with the original message and `message_id` under EB-10. After authentication and exact schema validation, and before a replay lookup, openPractice SHALL verify the sender's current entitlement for the receiving tenant, billing purpose, sender role and subject. It SHALL bind the authenticated issuer to the envelope and the authoritative link record. On a revoked or superseded link it SHALL require a current pointer-only retraction entitlement for that exact historical link and subject. A denial SHALL reveal no prior outcome or prior acceptance. openPractice SHALL recheck current entitlement and current EB-10 admission at the replay disclosure decision or first-acceptance commit, whichever applies. It SHALL serialize that decision with entitlement revocation, changes to admission, and the disposition or expiry of any applicable recorded legacy entry. If the delivery is no longer authorized or eligible at that decision, openPractice SHALL withhold any stored outcome and refuse first-acceptance effects.
+
+Within the receiving tenant, openPractice SHALL apply an accepted retraction at most once per authenticated issuer and `message_id`. For comparison, including EB-10's cutover binding, it SHALL use the validated envelope and payload with an absent or undefined reason normalized to `withdrawn`. It SHALL retain neither the original undefined code, a fingerprint of unsanitized content, nor a flag distinguishing it from `withdrawn`. A reuse of the key with a different link, subject or sanitized message SHALL be refused without applying another retraction. An authorized equivalent retry SHALL get the original outcome while it is eligible for retry or redrive. A later equivalent delivery that still passes EB-10 admission SHALL receive a coded retired outcome and have no effect. A failure at EB-10 admission ends processing before replay lookup. No retry creates an event, charge hold, claim action or aggregate count. Diagnostics SHALL carry only identifiers and a coded reason under EB-12.
+
+openPractice SHALL commit first acceptance, its stored outcome and all effects atomically, including any withdrawal guard. It SHALL keep the minimal acceptance identity and sanitized comparison data across compaction, restore and upgrade, for as long as that authenticated issuer and contract can still deliver a message that could be applied under that identity. It SHALL retain the outcome needed for exact replay while retry or redrive is eligible. Planning SHALL coordinate outcome retention with the sender's durable delivery policy. If retention of the acceptance identity ends, an enforced boundary SHALL first make it impossible for a delivery under that identity to be applied again.
+
+**Undefined codes are reported in aggregate (F-2, PROPOSED).** openPractice SHALL create the period's integration exception on the first successful acceptance of a retraction with an undefined code during that period. It SHALL count each independently accepted retraction with an undefined code once, in its first acceptance period. A repeat delivery, refusal or aborted transaction SHALL neither create an exception nor increase the count. The exception SHALL hold only the period and the number of such retractions: no message, patient, link, encounter or fact identifier, and not the code's value, so it cannot single out the encounters whose retractions carried the code. It SHALL be routed only to the integration operator, the person the practice names to run its EHR integration, and never to a staff work queue, a patient record or a report. It means the publisher is sending codes outside the contract. The operator checks the publisher's use of the admitted code set. A later MINOR, if applicable, may be adopted only by the explicit paired version and digest admission in EB-10. The period is a policy value, PROPOSED as one calendar day.
+
+**Companion expectation.** The publisher, openChart under `opensoft/openChart-spec` change `define-openpractice-boundary`, SHALL send only the two defined codes until a governed MINOR version defines another, and never a code that states a cause. The publisher adopts these rules upon owner-approved alignment and explicit per-peer admission under EB-10.
 
 **After a link ends (ruling 88).** openPractice SHALL accept and apply, as pointers only, a retraction of a fact it received under a link that has since ended `revoked` or `superseded`. This is the one exception to the active-link limit of EB-13 and of the contract's `link_id` note. openPractice SHALL request no read on such a link, and none is served.
 
@@ -261,7 +328,7 @@ openPractice SHALL treat both codes alike. For each retraction it SHALL record a
 - **THEN** openPractice stops billing that procedure, and the encounter's other facts stay billable
 
 #### Scenario: An encounter-level retraction names a cause
-- **WHEN** a retraction that names an Encounter carries `retraction_reason` `entered_in_error`
+- **WHEN** a retraction includes an Encounter in `resource_refs` and carries `retraction_reason` `entered_in_error`
 - **THEN** it fails the canonical schema, because every encounter-level retraction carries `withdrawn`
 
 #### Scenario: A retraction arrives after the link was revoked
@@ -272,13 +339,84 @@ openPractice SHALL treat both codes alike. For each retraction it SHALL record a
 - **WHEN** a retraction carries a well-formed reason code that openPractice does not define
 - **THEN** the message validates, openPractice applies and records it exactly as a `withdrawn` retraction, bills nothing the EHR withdrew, keeps the code's value in no record, log, diagnostic or stored copy, and counts it only in that period's aggregate exception to the integration operator
 
+#### Scenario: A 2.0 correction lacks a predecessor
+- **WHEN** a `clinical_fact.corrected` notification omits `supersedes` or includes an empty list
+- **THEN** the `2.0` schema rejects it before any billing effect
+
+#### Scenario: A 2.0 fact has no exact identity
+- **WHEN** a returned fact or pointer has a blank identifier or a version above 9007199254740991
+- **THEN** the `2.0` schema rejects the message
+
+#### Scenario: A malformed single-fact retraction carries extra pointers
+- **WHEN** a `2.0` retraction, including one coded `entered_in_error`, carries a pointer in `supersedes`
+- **THEN** the canonical schema refuses the retraction before openPractice applies any billing or audit effect
+
+#### Scenario: A legacy neutral withdrawal lists targets in both pointer fields
+- **WHEN** an admitted `1.0` retraction with reason `withdrawn`, no reason, or an undefined reason includes the same exact pointer in both lists and a second only in `supersedes`
+- **THEN** the receiver applies each authorized target at most once and normalizes an absent or undefined reason to `withdrawn`
+
+#### Scenario: A legacy single-fact retraction contains an extra pointer
+- **WHEN** an admitted `1.0` retraction explicitly coded `entered_in_error` has a Condition or Procedure in `resource_refs` and another pointer in `supersedes`
+- **THEN** the receiver applies the single authorized target and raises an identifiers-only exception for the extra pointer, without applying billing effects to it
+
+#### Scenario: A 2.0 withdrawal repeats an exact target
+- **WHEN** a valid `2.0` neutral message lists one fact version twice and another fact version once
+- **THEN** each in-scope target gets one guard and one set of billing effects
+
+#### Scenario: A read returns a fact after its exact version was withdrawn
+- **WHEN** an authorized read starts before a matching retraction and returns the withdrawn version after first acceptance, even when the authorized pending read had not yet returned that in-scope fact at first acceptance
+- **THEN** openPractice cannot create a new charge from that version, and an authorized final version with a different fact version remains eligible
+
+#### Scenario: Provisional withdrawal guard covers multiple pending reads
+- **WHEN** two matching reads are pending and the first ends without confirming the target but the second independently confirms it
+- **THEN** the provisional guard survives the first response and the verified withdrawn version never becomes billable
+- **AND** if every matching read ends without confirming the target, the provisional guard clears and an otherwise eligible later read does not inherit it
+
+#### Scenario: Read authorization ends before the response commits
+- **WHEN** an active authorized read returns after the link or read scope was revoked and no withdrawal guard applies
+- **THEN** the result contributes no billable facts
+
+#### Scenario: A clinical retraction is retried across aggregate periods
+- **WHEN** openPractice accepts a retraction with an undefined reason and the authenticated publisher retries the same message after the period rolls over
+- **THEN** openPractice returns the first outcome and keeps one dated event, one set of billing effects and one aggregate count in the first acceptance period
+- **AND** the later period gets no new exception from that retry, and no message copy, replay record or diagnostic retains the undefined reason
+
+#### Scenario: An equivalent retry gives an explicit or omitted neutral reason
+- **WHEN** openPractice first accepts a retraction carrying an undefined reason and the authenticated publisher later sends otherwise identical retries with `withdrawn` and with no reason
+- **THEN** each authorized retry receives the original outcome with no additional effect or aggregate count, and stored comparison data reveals no original code
+
+#### Scenario: A replay outcome has expired
+- **WHEN** the full outcome is compacted and the issuer sends an identical message and then a message with the same ID and different sanitized content
+- **THEN** the receiver returns a coded retired outcome for the duplicate and refuses the conflicting reuse, with no additional event, claim effect or aggregate count
+
+#### Scenario: Concurrent deliveries race and one attempt aborts
+- **WHEN** equivalent retractions race, one attempt aborts, and the publisher retries after an ambiguous delivery
+- **THEN** exactly one successful acceptance commits the replay record, the withdrawal guard, and its billing and aggregate effects
+
+#### Scenario: The publisher's scope is revoked before replay
+- **WHEN** a credential for the same issuer loses the applicable scope or cannot bind to the historical link and subject before retry
+- **THEN** the receiver refuses access before using the receipt and reveals no original outcome
+
+#### Scenario: Entitlement is revoked during retraction processing
+- **WHEN** revocation takes effect after the first authorization check but before the acceptance commit or replay disclosure decision
+- **THEN** openPractice commits no new effect and discloses no previous outcome
+
+#### Scenario: A legacy retraction expires during processing
+- **WHEN** a recorded clinical-facts `1.0` retraction passes initial admission and its legacy entry expires before the acceptance commit or replay disclosure decision
+- **THEN** openPractice applies no effect and returns no prior outcome
+
+#### Scenario: A publisher reuses the retraction message identifier
+- **WHEN** the same authenticated issuer repeats an accepted `message_id` with a different link, subject or sanitized message
+- **THEN** openPractice refuses the retry, leaves the first outcome intact and reports only identifiers and a coded cause
+
 #### Scenario: A publisher sends an undefined code only when an encounter is withdrawn
 - **WHEN** a faulty publisher sends an undefined code, such as one that states a cause, only on some Encounter retractions
 - **THEN** each retraction is recorded as `withdrawn` like every other, the period's exception holds only a count, and no record, log or exception shows which encounters carried the code
 
 #### Scenario: A retraction names another link's fact
-- **WHEN** a retraction on one `link_id` references a fact openPractice received under another link or for another subject
-- **THEN** that reference changes nothing, and an integration exception with identifiers only is raised
+- **WHEN** a retraction on the current link names a fact known only on another link or for another subject, with no matching provenance or pending read in the current scope
+- **THEN** openPractice raises an identifiers-only exception and creates no guard or billing effect for the reference
+- **AND** a later authorized read of the fact in its own scope remains governed by EB-14
 
 ### Requirement: EB-16 openPractice keeps references and submitted copies, not clinical truth
 openPractice SHALL store references to EHR clinical facts, and SHALL freeze only the copies that a third party will judge, namely the claim as submitted. The EHR SHALL remain the source of truth for every clinical fact. openPractice MUST NOT present a stored copy as the current clinical record.
