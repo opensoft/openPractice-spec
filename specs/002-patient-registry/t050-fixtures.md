@@ -6,6 +6,42 @@ outside this check still need review. The runtime operator and security
 reviewer own [R-PR-07](../../security/risk-analysis.md). Record the named data
 reviewer's decision and any remaining exceptions before closing T050.
 
+## ClaimLab example and generated subscribers
+
+The 2026-12-12 local PR-14 and EB-16 checks used code `0a28a4547566358df517788b25280bd92ee57789`
+combined with `82a5544` as tree `d2fa1830f76d49a872a156338e69bbcdeee46770`.
+The source inventory used spec input tree `aa94a91d6907ba61d889a9fa5c83ed43b63ea514`.
+Only the CLI sample, its README and three test files changed. The exporter,
+roster loader, production settings and prior frozen format were unchanged.
+
+| Check | Local result |
+| --- | --- |
+| Bundled example | The new check at `src/claimlab/test_x837p.py:24` failed against `385c43c`. The example now uses the first ClaimLab demo subscriber in `src/claimlab/synthetic.py`, example addresses and a test contact. CLI build and generic validation passed with ISA15 set to T. The sample has a generic receiver. |
+| Separate rosters | All 260 ClaimLab members passed the local claim simulator. The openPractice rehearsal uses 25 different IDs. With the site configuration stubbed, `src/open_practice/site.py:20` and the actual CSV reader refused all 285 IDs individually even with matching file digests. Unknown mode, missing approval, missing file, stale file and stale case also stopped processing. The configured reference and digest bind bytes to a local decision. They cannot verify who authorized it. |
+| Frozen pairs | The previous and revised CLI samples, 260-member simulation, 25-case mock chart rehearsal and Meds Rx flu example each reconstructed from two serialized records with the exporter disabled. All five matched their own original bytes and SHA-256. No subscriber ID appeared in the redacted records. The flu example used a local format-only CSV, G0008 and Z23. Replacement of the CSV invalidated the old case approval. Removal of the CSV and clearing the live rows left the original submission reproducible. See also `src/open_practice/tests/test_billing.py:155`. |
+| Package | The read-only `faf4040` image and a temporary copy with the five candidate files were checked against 418 expected hashes each, before and after the tests. The base image was unchanged. Of the five old identifier-shaped literals in three packaged sources, one remains at `src/open_practice/tests/test_billing.py:24`. The Frappe test now imports that format-only constant. None of the 56 selected markers appeared in the 45 public files. The disposable container had no network and was removed. |
+| Regression | 716 distinct Python passes on Windows, 29 on Linux with one additional permissions test, 717 distinct overall. All 21 Desk tests passed. Three live openHR tests and one live QuickBooks Time test were skipped. This run did not repeat the Frappe site lifecycle test. |
+
+### Source classifications for independent review
+
+The scan covered 117 paths. The following 117 literal matches are separate
+from the three identifier-shaped constants found across the full source set.
+Counts describe locations and uses. They cannot prove that a number is
+unassigned or that a test value has no connection to a person.
+
+| Fields | Uses to examine |
+| --- | --- |
+| 25 name fields | Three demo or generated fields, ten Session Desk booking inputs, one bench user, five clinical or filing inputs, four normalization checks and two deliberately unmarked inputs. Review split fields in `test_session_desk.py:566–759`, `test_patients.py:15–65` and `test_filing_review.py:180` even when an adjacent field carries a marker. |
+| Eight coverage fields | Two generated IDs, five ignored or refused inputs and one secondary coverage example in `test_coverage.py:90`. |
+| One address | `test_billing.py:205` accepts a street containing the word box after rejecting PO boxes. Preserve that distinction when marking the address. |
+| 83 references | 67 scope references, seven recovery arguments and nine NPI fields. Review format-constrained values separately from opaque test aliases. |
+| Fixed-format constants | Two in `tests/registry/bench_acceptance.py:49–50` and one in the packaged billing tests. These three literals represent two distinct strings. The 93 email matches used reserved domains. |
+
+The local replay exercised the serializer and loader. It does not establish
+site authorization, an audited read, payer approval, an upload or a correlated
+999 and 277CA. Keep the named data and security decisions, hosted T049, T051,
+openChart ratification, the confirmed POS and the approved test roster open.
+
 ## EHR correction and alternate contacts
 
 On 2026-12-12 UTC the local follow-up tested code commit `385c43c8c7a23daa6605d5b90801d8a168672039`
