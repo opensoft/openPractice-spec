@@ -6,7 +6,58 @@ outside this check still need review. The runtime operator and security
 reviewer own [R-PR-07](../../security/risk-analysis.md). Record the named data
 reviewer's decision and any remaining exceptions before closing T050.
 
-## Scope and source
+## EHR correction and alternate contacts
+
+On 2026-12-12 UTC the local follow-up tested code commit `385c43c8c7a23daa6605d5b90801d8a168672039`
+combined with `82a5544` as tree `56405257d83e9f386a7e1854d8e67c5c9f8b469f`.
+The comparison used spec input tree `ba1fe2a95bea2743186b0ac54d7eb352106073ad`.
+The twelve changed files are test inputs and assertions. The EHR wire contract,
+the registry application and the deployed site were unchanged.
+
+| Check | Evidence |
+| --- | --- |
+| Registry snapshot and pending correction | In `tests/registry/test_ehr_corrections.py` line 69, the same test failed against `c3da5af` for the current name, requested name and alternate postal address. It passed on the new tree. The two given names remain separate. The family name changes only on approval. Line 95 verifies replay, the approved snapshot, its request reference and the decision. |
+| Name comparison | `tests/registry/ehr_link_fixture.py` line 23 supplies fresh fields. The peer retains an independent display string. `test_ehr_link.py` lines 108 and 115 preserve full-width, case, whitespace and accent normalization, explicit confirmation and single-name projection. Preferred names in the publication and resumption cases now carry visible markers. |
+| Staff preview | At 360 and 1100 pixels, Chromium passed comparison, cancel, stale confirmation refusal and a single signed link. It recovered delivery alerts, resumed date-of-birth review, refused stale approval, showed the corrected name after reload, preserved the coded decline and hid the held proposal. See `tests/registry/browser_ehr_link.py` lines 66, 117 and 179. The preview intercepted requests with a synthetic peer and SQLite. It used the patient-link schema at `748903b` with SHA-256 `82d87592de7101a5aa0ac4a4c926a4c5ebced906f48508ca4961685905f600a3`. |
+| Staff build | Locked Flutter 3.50.1 at `ae9b586f34a8443573f82ef57c3bf914a908cbf7` passed offline dependency resolution, analysis and all 45 widget tests. The EHR preview JavaScript SHA-256 was `4ee0f8dbea258db2c266edf6312ee923841a29abb19768aa8e0538af9c6cb12d`. |
+| Registry bench | Disposable site `op-diag-1ab526dc8128` passed 96 HTTPS checks and the full staff browser workflow, including the frozen test 837P and two matching simulated responses after reload. All 39 marker probes detected their inputs. Frappe recorded zero Error Log entries. The proxy emitted zero bytes. All four containers and the temporary network were removed. |
+| Combined suites | Windows passed 698 distinct Python tests and 21 Desk tests. Of 29 Linux tests, the Unix permission case added one distinct pass, for 699 in total. The four live provider tests remain skipped. |
+
+### Inventory and package readback
+
+The local index `registry-ehr-sources.json` covers 117 files including this
+record at its previous revision. Its SHA-256 is
+`6448449ab60d33d4c1579940aa3931bcf57782640d3bf7b63a3a77c1d85bd71f`. Across the twelve changed files, all 67 email
+occurrences and 16 PO box occurrences carry a marker. These counts include
+assertions. The other PO box references are the physical-address refusal in
+`src/open_practice/tests/test_billing.py` line 178, the facility mailing example
+in `test_session_desk.py` line 428 and the previous report's prose.
+
+The isolated image `sha256:756d007ab422478680bdfea28c1a736c8e3841c3680c766fa09f5c8302d3beef`
+matched the expected hashes of 383 application files and 35 rebuilt staff
+assets in a read-only container without network access. The check covered
+`pyproject.toml`, `src/open_practice` and `src/claimlab`. A literal scan
+of the matching bytes found none of the 56 selected fixture values or
+beneficiary-ID patterns in the 35 staff assets and ten other files under
+`src/open_practice/public/`. The same test identifier occurred five times
+across three packaged source files.
+
+- `src/claimlab/fixtures/sample_claim.json` line 26
+- `src/open_practice/tests/test_billing.py` lines 26 and 375
+- `src/open_practice/open_practice/doctype/openpractice_claim_batch/test_openpractice_claim_batch.py` lines 137 and 158
+
+Review those embedded examples and the generated roster separately. File
+placement does not establish route-level access or prove non-assignment of
+any value. The same scan reduced person-field matches needing classification from 64 to
+26 and address-field matches from eight to two. The remaining name matches
+comprise 12 registry, 11 Session Desk or billing and three ClaimLab examples.
+Both address matches are in the billing and ClaimLab sources. The list
+includes deliberate invalid inputs. Separately review the eight coverage,
+one contact and 83 reference matches in the index. The independent
+data and security decisions, live openChart acceptance and hosted T049 remain
+open. The sections below describe the earlier tree.
+
+## Original scope and source
 
 The six lines in [PR-14-L207](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L204-L209)
 match [the MVP baseline](https://github.com/opensoft/openPractice-spec/blob/de65b804297fc5875ca016a2aceab789e47a0412/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md#L193-L198)
@@ -28,7 +79,7 @@ counts and line numbers. It contains no captured patient values.
 | ClaimLab | 24 | Python, JSON, Markdown, HTML and JavaScript under `src/claimlab/`, including the sample claim |
 | Registry requirements and examples | 13 | `specs/002-patient-registry/` and the foundation patient-registry delta in the input tree |
 
-## Source locations for the data reviewer
+## Original source locations for the data reviewer
 
 All references below are relative to the code tree above. These locations
 identify candidates for inspection. A marker alone cannot establish provenance.
@@ -50,7 +101,7 @@ runtime data and unfamiliar fields. Review the generated files and diagnostic
 artifacts in the controlled environment. No payer-approved roster or live
 Novitasphere acceptance is implied.
 
-## Isolated checks
+## Original isolated checks
 
 - The two new tests at `tests/registry/test_synthetic_fixtures.py` lines 52 and 60 failed against `b29f3d4` because the family marker and browser validation were missing. All eight fixture tests passed after the change. The eight mutations cover missing markers, an unapproved domain and reused values. The command-line check passed the clean fixture and refused three changed fields without echoing the inputs.
 - Windows passed 697 distinct Python tests and 21 Desk tests. The network-disabled Linux run passed 29 tests, adding one Unix permissions case for 698 distinct Python passes. Three live openHR tests and one live QuickBooks Time test were skipped.
