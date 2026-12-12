@@ -823,6 +823,29 @@ No image was published. The named reviewer still needs to record all eight
 risk dispositions and the deployed diagnostic, data and configuration
 observations. Hosted T049 and T051 release approval remain pending.
 
+### T050 local registry and claim evidence
+
+The [scenario and implementation trace](t050-acceptance.md) records the exact
+revisions for the 2026-12-12 UTC run `op-diag-de0049e8ebd4`. The application
+tree was `faf4040` and the combined test tree was `3671703`. The observations
+below concern synthetic data on a disposable site. Function names refer to
+`tests/registry/bench_acceptance.py`.
+
+| Risk | Observed control | Still required |
+| --- | --- | --- |
+| R-PR-01 | Named sessions and the migrated setup exercised registrar, setup-only, other-practice and office permissions. `check_frozen_claim_office_scope` checked both reconstruction and evidence access. | Repeat the grants and denials on the hosted upgrade. |
+| R-PR-02 | `check_native_registry_permissions` exercised direct Desk, report and import paths. `check_audit_publication_retry` required HTTP 503 for unconfirmed audit publication and one anchored mutation on retry. | Verify deployed surface restrictions and audit failure handling. |
+| R-PR-03 | Scoped guarantor and contact reads, the payer projection and Chromium marker checks passed. Frappe recorded no Error Log entries. The local proxy emitted no log bytes to inspect. | Inspect actual deployed diagnostics, delivery paths, fixtures and artifacts for the data gate. |
+| R-PR-04 | Registration races, competing holds, a stale retirement decision and two changed-subscriber attempts exercised the protected state checks. | Review the concurrent decisions and the independent authority used for each protected path. |
+| R-PR-05 | `check_audit_boundary` tested tampering and failure. `check_hard_delete_removal` and the practice verifier exercised redaction, tombstone and retained history. | Review audit completeness, retained keys and deployed independent verification. |
+| R-PR-06 | `check_backup_replay` exercised encrypted restore, signed removal, revocation, held delivery, failed migration, retry and controlled release. | Confirm recovery and external checkpoint custody on the accepted release. |
+| R-PR-07 | Loopback TLS, 295 of 295 application tablespaces and the redo, temporary and binary-log encryption checks passed. | Inspect the deployed certificate, storage, caches, key custody and environment separation. |
+| R-PR-08 | The service cutoff and registry binding blocked release before freezing. The restored mapping preserved the original coverage version and bytes. Mixed claim results used simulated reports. | Qualify authoritative EHR identity and payer reports separately. Review dependency holds and deployed integration settings. |
+
+The [risk register](../../security/risk-analysis.md) retains each control owner
+and open disposition. No independent review, data clearance, hosted T049 or
+release approval is recorded by this run.
+
 ## Review and sign-off
 
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.

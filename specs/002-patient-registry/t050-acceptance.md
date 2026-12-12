@@ -1,0 +1,159 @@
+# T050 patient registry acceptance evidence
+
+This local record covers synthetic tests on 2026-12-12 UTC. Match the case ID in
+the table below to the [ratified scenarios, task IDs and owners](traceability.md).
+The source is [the approved registry at 748903b](https://github.com/opensoft/openPractice-spec/blob/748903bb7c7e9de4ca7edd5d827376daae8a0901/openspec/changes/define-mvp-practice-foundation/specs/patient-registry/spec.md).
+All 76 scenarios have a test reference or a partial control below. The release
+decision remains open under [T049 through T051](tasks.md).
+
+## Tested revisions and results
+
+| Input | Observed result |
+| --- | --- |
+| Spec | Registry documentation based on `b96bfc8bbb66ebafc64668fe00daba0ff3745005`. |
+| Installed package | Application tree `faf40400dd549fd42eda198ab03969d61164cd44`. It combines code main `82a5544feb313d789034b9d74bd57ea7fdf77d9b` with local `eac73cf`. Base image `sha256:756d007ab422478680bdfea28c1a736c8e3841c3680c766fa09f5c8302d3beef`. Package manifest SHA-256 `acfa312dcec61c36e9dee04bf23f065d5fcefb26dc921dde16adf7e31d1760e3`. |
+| Tests | Local test commit `bfe2b8ec505d38fe01056ba1fa7a515043827751` on `4d334870bbe3b724a982a36f713c8f81a891d70f`, combined with the same main to produce tree `3671703de598b255d4a66f344970531f808f0e4d`. Only `tests/registry/bench_acceptance.py` differs from the installed tree. Its SHA-256 is `2d363eef9cb2aed2095daa7d55287ea486f1955bf5a168a2380de11683eec0af`. |
+| Portable tests | 695 distinct Python tests and 21 Desk tests passed. Five Python skips covered one Unix permissions check on Windows, three live openHR cases and one live QuickBooks Time case. The suites overlap. The sorted Python test inventory has SHA-256 `d83f4193af3a6ed7ebfc7e871b80fe56307773a733227e6f26e0432516eec0fe`. Historical EHR and draft Thread schemas are test inputs. |
+| Fresh disposable site | `op-diag-de0049e8ebd4` passed migration, 93 HTTPS checkpoints and Chromium 159.0.8154.6. The browser exercised registration, ALF telemedicine, wrap-up, draft reload, download, cross-practice denial, grant revocation and restoration. The mixed result of 24 accepted and one rejected claim used simulated reports. |
+| Diagnostics | The console, page, HTTP and Frappe log checks passed with zero Frappe Error Log records. Proxy output was empty. The marker detector also passed 39 probes and a clean control. The runner verified disposal of the four containers and private network. |
+
+The local portable record is `registry-portable-3671703.json` (SHA-256
+`155508f4b2de78993bf29a370c625a5ed8ac2e2f54a7a4ea2f70ac7c0c06aa2a`). The native runner
+`diagnostic-r50run1.py` has SHA-256
+`56318db14052b8dae05026104587e4aba01c41f7e7a563436c8688626d5406f0`. Its HTTPS output digest is
+`316ced67dafd25fc687fe4e34ab40b0a0ef8521d42fce242870b3b32060d3053`.
+
+## From guarantor verification to release
+
+Paths in this table start at `src/open_practice/` in the combined tree. The
+claim controller is `open_practice/doctype/openpractice_claim_batch/openpractice_claim_batch.py`.
+
+| Decision | Implementation | Acceptance check |
+| --- | --- | --- |
+| Reuse or distinguish a party | `registry/api/v1.py` at 396 and 476, `_register` and `_verify_guarantor` | PR-15-L264 and L268 exercise two named sessions, an exact match with a separate patient, the verifier's evidence, retry and the dependent's unchanged assignment. |
+| Preserve other roles | `registry/lifecycle.py` at 26, 85 and 135, `allows_activity`, `_other_roles` and `_create_role_work` | PR-15-L428 and L432 retain history. The death case leaves separate open guarantor and EHR link reviews. |
+| Check date at preparation and release | `registry/sessions.py` at 271, `prepare_mock_billing`, and `site.py` at 48 and 101, `_registry_link` and `load_site_registry_identity` | PR-11-L147 wraps Monday and Thursday before a retroactive Wednesday death. Only Thursday has prior approval. The retry and release for Thursday fail. Staff can still prepare Monday after deactivation. These are effective service dates. The test does not change the machine clock. |
+| Verify the subscriber again | `billing.py` at 219, `prepare_test_batch`, and the identity lookup above | `_check_subscriber_substitution` (5362) selects a different eligible patient with matching name, birth date and sex. Both submits fail. `_assert_release_refused` (5349) verifies the draft, unchanged binding and absence of a frozen billing record, PHI snapshot, file digest or case link. |
+| Reconstruct and restrict access | Claim controller at 236, 305 and 377, `_can_read_frozen_batch`, `registry_batch_permission_query` and `_read_frozen_pair`. `registry/audit.py` at 694, `verify_practice` | Restoring the original mapping releases the same draft with its own coverage version. Two downloads match byte for byte and match the frozen SHA-256. `check_frozen_claim_pages` (3940), `check_frozen_claim_office_scope` (4001) and `check_mixed_claim_readback` (4852) cover pagination, office grants and mixed results separately. |
+
+The test file contains one G0008 service on 2025-06-02 with Z23 and ISA15
+`T`. The roster and POS 60 are fixtures. Neither establishes a payer rule.
+The test compares the mock chart target with a seeded marker. The separate
+mismatch control showed that the mock can still export with a different
+retirement marker. An authoritative EHR identity check, openChart ratification,
+the approved Colorado inputs, a Novitasphere upload and real correlated 999
+and 277CA reports remain outstanding.
+
+## Reading the scenario table
+
+Test paths start at `tests/registry/`. Unqualified functions are in
+`bench_acceptance.py`. Lines refer to the combined test tree. The inventory
+check matched each case and title to the ratified source, each portable test
+to a passing test ID, and each bench or browser helper to a static call path.
+The native results describe the whole run. A function reference alone cannot
+prove that every branch executed or that every downstream effect occurred.
+
+A separate HTTPS probe `op-diag-f91d4636afc5` ran PR-08-L112 with the same
+package and test inputs. The local runner `diagnostic-r50near1.py` (SHA-256
+`cf360aee7c7480d0743ea3bedba1f6416c798fa3d903a98ecd66b96f4f897983`) used
+`check_distinct_guarantor` (6757) to establish two exact candidates. One
+changed surname letter with the same given name and date of birth returned
+no candidates, score or selection token in either search mode. The exact
+readback, role rows, identity edges, dependent and audit check stayed intact.
+The lookup uses equality on a normalized name key and birth date in
+`registry/patients.py` (197) and `registry/guarantor_registration.py` (17).
+This supplemental case is separate from the 93 checkpoints.
+
+| Case | Test and starting line | Observed scope or remaining boundary |
+| --- | --- | --- |
+| `PR-01-L6` | `check_registry_api` (L7415)<br>`check_bound_patient` (L7102) | A named registrar registers and reads an administrative patient on standalone Frappe. |
+| `PR-01-L10` | `test_patients.py / test_unknown_and_clinical_fields_never_enter_demographic_projection` (L86) | The registry rejects clinical fields at the demographic boundary. |
+| `PR-02-L21` | `check_payer_identity_projection` (L4097) | Staff retain reported identity and pronouns. Payer output excludes both. |
+| `PR-02-L25` | `test_patients.py / test_optional_reported_identity_is_not_inferred_from_administrative_sex` (L58) | Omitted reported attributes remain unset. |
+| `PR-02-L29` | `test_patients.py / test_single_legal_name_and_optional_reported_fields_remain_independent` (L42)<br>`check_registry_api` (L7415) | Single-name storage and registration avoid placeholders. |
+| `PR-03-L36` | `check_payer_identity_projection` (L4097) | Staff read back the Spanish tag. Message rendering belongs to the communication service. |
+| `PR-03-L40` | `test_patients.py / test_unknown_and_clinical_fields_never_enter_demographic_projection` (L86) | The field whitelist refuses sexual orientation and sex assigned at birth. |
+| `PR-04-L47` | `test_contacts.py / test_revised_postal_address_keeps_the_original_version_and_dates` (L37)<br>`check_contact_history` (L7624) | A move retains the previous address and its dates. |
+| `PR-04-L51` | `test_contacts.py / test_second_preferred_phone_splits_the_first_and_audits_both` (L54) | A second preferred phone changes the earlier preference with audit evidence for both. |
+| `PR-05-L63` | `check_confidential_communication` (L6398) | The delivery decision selects the alternate destination. No statement is sent. |
+| `PR-05-L67` | `test_privacy.py / test_prohibitions_outrank_alternates_and_apply_only_to_their_channel` (L59) | Voicemail is refused even with an alternate number. The calling service owns delivery. |
+| `PR-06-L74` | `check_guarantor_assignment` (L6834)<br>`check_guarantor_role_read` (L6902) | Staff see a parent assignment. The role reader receives only the scoped guarantor projection. |
+| `PR-06-L78` | `check_guarantor_assignment` (L6834) | Replacing a parent with self preserves the historical assignment. |
+| `PR-07-L93` | `test_coverage.py / test_overlap_same_priority_on_boundary_is_refused_without_new_data` (L179) | The boundary-day priority conflict fails without inserting coverage. |
+| `PR-07-L97` | `check_claim_coverage_history` (L4340)<br>`_verify_coverage_release` (L4390) | Frozen references retain both prior coverage versions. Stale approval blocks release. |
+| `PR-07-L101` | `test_coverage.py / test_zero_coverage_and_day_boundaries_preserve_self_pay` (L74)<br>`check_coverage_history` (L7744) | The registry accepts zero coverages and preserves the self-pay interval. |
+| `PR-08-L108` | `browser_acceptance.py / verify_inactive_registration` (L1031) | Chromium exposes the inactive candidate. The API refuses missing and invalid reasons before distinct registration. |
+| `PR-08-L112` | `check_registry_api` (L7415)<br>`test_patients.py / test_exact_matching_respects_meaningful_accents_punctuation_and_name_kind` (L31) | The portable and bench controls distinguish name forms and accents. The separate surname probe above covers the one-letter change. |
+| `PR-09-L119` | `check_native_registry_permissions` (L7529) | Native resource, Desk and report requests for registry records fail even when ordinary controls work. |
+| `PR-10-L132` | `check_registry_api` (L7415)<br>`assert_audit_evidence` (L886) | The staff change carries the actor and protected before and after values. |
+| `PR-10-L136` | `check_audit_boundary` (L8305)<br>`test_audit.py / test_chain_rejects_edited_event_or_truncated_database` (L194) | Protected editing is denied and changes outside the command path fail chain verification. |
+| `PR-10-L140` | `assert_audit_evidence` (L886) | Removing the protected value without redaction fails verification. |
+| `PR-11-L147` | `check_prior_visit_release` (L5207)<br>`_check_cutoff_and_subscriber` (L5266) | After Wednesday deactivation, Monday releases once and Thursday fails even with prior approval. No payer transport. |
+| `PR-11-L151` | `check_patient_lifecycle` (L5513) | The open-balance and in-flight claim markers survive. Actual amounts, statement contents and downstream processing need ledger evidence. |
+| `PR-11-L155` | `check_patient_lifecycle` (L5513)<br>`test_lifecycle.py / test_reactivation_preserves_prior_inactive_service_dates` (L21) | Reactivation reopens the same booking while the historical gap stays ineligible. |
+| `PR-12-L171` | `check_hard_delete_removal` (L2821) | A second authorized decision releases the eligible synthetic removal. |
+| `PR-12-L175` | `check_hard_delete_eligibility` (L2702)<br>`browser_acceptance.py / verify_inactive_registration` (L1031) | A historical chart link blocks removal. The browser continues with deactivation. |
+| `PR-12-L179` | `check_hard_delete_eligibility` (L2702) | A concurrent hold wins before commit. The original role and revision remain. |
+| `PR-13-L188` | `check_hard_delete_removal` (L2821)<br>`test_redaction.py / test_signed_redaction_removes_patient_value_and_key_and_keeps_other_role` (L77) | Patient-only values and keys are removed with a signed tombstone. |
+| `PR-13-L192` | `check_hard_delete_removal` (L2821) | The receipt explains backup aging. No early physical deletion is claimed. |
+| `PR-13-L196` | `check_hard_delete_removal` (L2821)<br>`test_redaction.py / test_signed_redaction_removes_patient_value_and_key_and_keeps_other_role` (L77) | The eligible patient role is removed while shared guarantor data remains. |
+| `PR-13-L200` | `test_hard_delete.py / test_missing_unknown_malformed_or_expired_history_stops_removal` (L42)<br>`check_hard_delete_eligibility` (L2702) | Missing or indeterminate lifetime activity prevents deletion. |
+| `PR-14-L207` | `test_synthetic_fixtures.py / test_repository_manifest_passes` (L22)<br>`test_synthetic_fixtures.py / test_rejects_invalid_scope_dates_audit_and_dependency_values` (L25) | Fixture checks reject invalid scope and dependency facts. Human data clearance stays open. |
+| `PR-15-L264` | `check_guarantor_reuse` (L6349)<br>`check_prior_visit_release` (L5207) | Verification reuses the existing party, keeps the dependent relationship and attributes the match to the verifier. |
+| `PR-15-L268` | `check_distinct_guarantor` (L6757)<br>`_check_subscriber_substitution` (L5362) | The coded distinct registration creates another party. Matching demographics do not authorize substituting that patient at release. |
+| `PR-15-L272` | `check_confidential_communication` (L6398)<br>`test_privacy.py / test_restriction_follows_patient_to_guarantor` (L23) | The restriction follows the parent into the guarantor role. The statement owner must verify actual delivery. |
+| `PR-15-L276` | `check_own_coverage_review` (L6559)<br>`test_authority.py / test_another_eligible_human_owns_the_review_even_if_an_accountant_exists` (L71) | A peer decides a protected change. Finance owns write-off execution and its final audit. |
+| `PR-15-L280` | `test_authority.py / test_linked_alias_and_their_sponsored_agent_do_not_supply_independence` (L94)<br>`test_authority.py / test_agents_block_the_alternative_only_with_an_independent_or_unknown_sponsor` (L115) | Neither a linked alias nor a sponsored agent supplies independent authority. Live financial routing stays separate. |
+| `PR-15-L284` | `test_authority.py / test_missing_or_conflicted_accountant_keeps_the_act_held` (L83)<br>`check_own_coverage_review` (L6559) | The one-person path waits without an eligible accountant. Registry commands cannot execute refunds. |
+| `PR-15-L288` | `check_own_coverage_review` (L6559)<br>`test_authority.py / test_missing_or_conflicted_accountant_keeps_the_act_held` (L83) | The review and accountant notice path runs on a coverage proposal. Patient-app proposal execution belongs to the gateway. |
+| `PR-15-L292` | `check_owner_link_recording` (L3680)<br>`test_owner_links.py / test_record_accepts_only_factual_ownership_and_provenance` (L19) | Factual ownership includes provenance and grants no extra staff authority. |
+| `PR-15-L296` | `check_owner_ending_review` (L3407) | A conflicted owner cannot decide an ordinary ending directly. |
+| `PR-15-L300` | `check_owner_link_recording` (L3680) | The first-owner exception is used once across competing writes and later endings. |
+| `PR-15-L304` | `check_owner_ending_review` (L3407) | A dated ending yields scoped notices and accountant acknowledgement. |
+| `PR-15-L308` | `check_owner_error_fallback` (L3543)<br>`check_owner_link_changes` (L3598) | Correcting another owner's link retains independent decisions and acknowledgement work. |
+| `PR-15-L312` | `test_authority.py / test_only_grant_holders_count_but_the_notice_evidence_keeps_everyone` (L75)<br>`check_own_coverage_review` (L6559) | Only qualified grant holders count. The notice retains roster evidence. Actual refunds remain outside the registry. |
+| `PR-15-L316` | `test_authority.py / test_affected_representative_cannot_supply_an_independent_decision` (L123)<br>`check_own_coverage_review` (L6559) | Representative conflicts exclude the actor. The gateway owns the actual representative decision. |
+| `PR-15-L320` | `check_link_boundary_effects` (L5668) | A repeated same-date fact after unlink remains held against the prior charge. |
+| `PR-15-L324` | `check_bound_patient` (L7102) | A staff parent books a routine session with the ordinary scheduling grant. |
+| `PR-15-L328` | `verify_nonhuman_roster` (L314) | Sponsored entries create no party and cannot use human grants. Enrollment belongs to the roster service. |
+| `PR-15-L332` | `check_linked_role_guard` (L5884) | Named comparison, verification and link approval preserve the separate parties. |
+| `PR-15-L336` | `check_linked_safeguards` (L5974)<br>`test_privacy.py / test_inherited_flags_protect_delivery_using_only_the_recipients_alternate` (L37) | Group restrictions apply without borrowing someone else's alternate destination. |
+| `PR-15-L340` | `check_linked_safeguards` (L5974)<br>`check_split_disposition` (L6180) | A mistaken link does not route mail to a different party. Delivery needs a new permitted decision. |
+| `PR-15-L344` | `check_mistaken_retirement` (L4967) | A second reviewer declines retirement. Both roles remain active while the split is protected. |
+| `PR-15-L348` | `check_safe_link_ending` (L6080)<br>`check_split_disposition` (L6180) | Contact restrictions and held work survive the split. Messaging and the EHR own actual receipt. |
+| `PR-15-L352` | `check_duplicate_retirement` (L5065)<br>`check_survivor_billing` (L5382) | An independently retired duplicate leaves the survivor and its link intact. The new mock visit bills once. |
+| `PR-15-L356` | `test_duplicate_retirement.py / test_active_link_precedence_and_pending_withdrawal` (L38)<br>`check_duplicate_retirement` (L5065) | Active-link precedence prevents retiring the linked patient. |
+| `PR-15-L360` | `test_duplicate_retirement.py / test_conflicting_authoritative_targets_are_preserved_for_ehr_review` (L46)<br>`check_link_boundary_effects` (L5668) | Conflicting known targets stay protected for EHR review. The EHR owns actual resolution. |
+| `PR-15-L364` | `test_duplicate_retirement.py / test_current_appointments_uncharged_visits_and_unbilled_charges_block` (L55)<br>`check_duplicate_retirement` (L5065) | A future booking blocks retirement. Live rebooking belongs to the scheduler. |
+| `PR-15-L368` | `test_duplicate_retirement.py / test_in_flight_claim_and_balance_can_stay_on_the_retired_record` (L60)<br>`check_duplicate_retirement` (L5065) | An in-flight claim can remain on the retired role. Subsequent payer processing is outside this decision. |
+| `PR-15-L372` | `check_link_boundary_effects` (L5668)<br>`test_dependency_boundaries.py / test_existing_charge_dates_require_two_record_owners` (L49) | Same-date charges with separate owners create reconciliation work. Live EHR duplicate resolution remains separate. |
+| `PR-15-L376` | `check_linked_role_guard` (L5884)<br>`check_linked_safeguards` (L5974) | Transitive links carry restrictions and own-record conflicts and guard against a second patient role. |
+| `PR-15-L380` | `check_safe_link_ending` (L6080)<br>`check_linked_safeguards` (L5974) | Own-link decisions retain independence and protections. Financial write-offs remain outside the registry. |
+| `PR-15-L384` | `check_linked_role_guard` (L5884) | A second patient role is refused with attributable review work. |
+| `PR-15-L388` | `check_retired_encounter_charge` (L5185)<br>`_verify_billing_holds` (L5460) | A correction or retraction on the original encounter holds charging. Live EHR reread and void or rebill remain external. |
+| `PR-15-L392` | `test_dependency_boundaries.py / test_new_resource_cannot_bypass_same_date_charge` (L59)<br>`check_link_boundary_effects` (L5668) | A new reference on the same date cannot bypass reconciliation. |
+| `PR-15-L396` | `check_safe_link_ending` (L6080)<br>`check_split_disposition` (L6180) | A signed ending creates owned pair review work and retains applicable safeguards. |
+| `PR-15-L400` | `check_split_disposition` (L6180)<br>`check_link_boundary_effects` (L5668) | Independent disposition is scoped to the compared pair and named charge work. |
+| `PR-15-L404` | `test_same_person.py / test_alternate_path_survives_ending_one_edge` (L32)<br>`test_split_reviews.py / test_alternate_path_creates_no_crossing_pairs` (L64) | An alternate path keeps the group connected and creates no crossing pair. |
+| `PR-15-L408` | `check_linked_safeguards` (L5974)<br>`check_safe_link_ending` (L6080) | The linked conflict still governs protected decisions after unlink. |
+| `PR-15-L412` | `check_duplicate_retirement` (L5065)<br>`test_duplicate_retirement.py / test_current_appointments_uncharged_visits_and_unbilled_charges_block` (L55) | Changed activity invalidates the comparison and keeps the role protected. |
+| `PR-15-L416` | `test_split_reviews.py / test_dependency_disposition_requires_every_item_and_ready_history` (L43)<br>`check_link_boundary_effects` (L5668) | An incomplete work inventory or missing charge history cannot release the hold. |
+| `PR-15-L420` | `check_safe_link_ending` (L6080)<br>`check_link_boundary_effects` (L5668) | Overdue reviews appear in the manager queue while restrictions stay in force. |
+| `PR-15-L424` | `check_link_boundary_effects` (L5668)<br>`check_retired_encounter_charge` (L5185) | The filing threshold escalates charge work without automatic release. |
+| `PR-15-L428` | `check_patient_lifecycle` (L5513) | Ordinary departure preserves the dependent account, contact history and relationship. Real balances remain with the ledger. |
+| `PR-15-L432` | `check_patient_lifecycle` (L5513)<br>`_check_cutoff_and_subscriber` (L5266) | Distinct assigned work covers the recorded roles and peer markers. Death does not silently reassign the dependent. |
+
+## Remaining acceptance work
+
+- **SC-001** requires reconciliation of partial controls, original failing and
+  passing test evidence, and downstream owners. The table records current
+  controls. A fixture setup failure does not count as a product regression.
+- **SC-002 and SC-003** have isolated audit, authorization and lifecycle evidence.
+  Keep the [eight risks](security-review.md#t050-local-registry-and-claim-evidence)
+  open for named decisions and the data review.
+- **SC-004** has local staff, encrypted restore and migration recovery evidence.
+  The release owner still needs the exact accepted package and deployed checks.
+- **SC-005** retains the [earlier isolated upgrade](quickstart.md#packaged-isolated-t049-for-the-mixed-format-session-desk-candidate).
+  This fresh installation did not upgrade the hosted signup practice. T049
+  requires the hosted Company binding, registrar grant, denials, migration
+  replay and running digest. T051 still requires release approval and pin checks.

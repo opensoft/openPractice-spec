@@ -148,6 +148,13 @@ the hosted upgrade and the exact running digest. T050 retains deployed
 diagnostics and the named reviewer disposition. T051 retains release
 approval, lockstep pins, and promoted smoke and recovery.
 
+## Local registry acceptance index
+
+The [T050 test map](t050-acceptance.md) pairs the 76 case IDs above with
+test locations, scope limits and isolated observations for application tree
+`faf4040` and combined test tree `3671703`. See the [risk evidence](security-review.md#t050-local-registry-and-claim-evidence)
+for checks that still require deployed observations or a named decision.
+
 ## Release and security cases
 
 | Feature requirement or criterion | Case | Test task |
