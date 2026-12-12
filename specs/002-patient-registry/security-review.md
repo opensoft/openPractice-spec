@@ -842,6 +842,12 @@ below concern synthetic data on a disposable site. Function names refer to
 | R-PR-07 | Loopback TLS, 295 of 295 application tablespaces and the redo, temporary and binary-log encryption checks passed. | Inspect the deployed certificate, storage, caches, key custody and environment separation. |
 | R-PR-08 | The service cutoff and registry binding blocked release before freezing. The restored mapping preserved the original coverage version and bytes. Mixed claim results used simulated reports. | Qualify authoritative EHR identity and payer reports separately. Review dependency holds and deployed integration settings. |
 
+The [subsequent native checks](t050-audit.md#additional-local-acceptance)
+add the Administrator save and delete refusals, four missing-value and key
+controls and the signed redaction receipt to R-PR-02 and R-PR-05. The
+[historical results](t050-audit.md#historical-workflow-results) distinguish
+failed workflows from the specific server observations recorded within them.
+
 The [risk register](../../security/risk-analysis.md) retains each control owner
 and open disposition. No independent review, data clearance, hosted T049 or
 release approval is recorded by this run.

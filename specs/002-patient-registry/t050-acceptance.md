@@ -6,6 +6,9 @@ The source is [the approved registry at 748903b](https://github.com/opensoft/ope
 All 76 scenarios have a test reference or a partial control below. The release
 decision remains open under [T049 through T051](tasks.md).
 
+The [protected audit checks and CI history](t050-audit.md) extend PR-10 and
+PR-13. The original test references below remain tied to their recorded tree.
+
 ## Tested revisions and results
 
 | Input | Observed result |
@@ -86,7 +89,7 @@ This supplemental case is separate from the 93 checkpoints.
 | `PR-08-L112` | `check_registry_api` (L7415)<br>`test_patients.py / test_exact_matching_respects_meaningful_accents_punctuation_and_name_kind` (L31) | The portable and bench controls distinguish name forms and accents. The separate surname probe above covers the one-letter change. |
 | `PR-09-L119` | `check_native_registry_permissions` (L7529) | Native resource, Desk and report requests for registry records fail even when ordinary controls work. |
 | `PR-10-L132` | `check_registry_api` (L7415)<br>`assert_audit_evidence` (L886) | The staff change carries the actor and protected before and after values. |
-| `PR-10-L136` | `check_audit_boundary` (L8305)<br>`test_audit.py / test_chain_rejects_edited_event_or_truncated_database` (L194) | Protected editing is denied and changes outside the command path fail chain verification. |
+| `PR-10-L136` | `check_audit_boundary` (L8305)<br>`test_audit.py / test_chain_rejects_edited_event_or_truncated_database` (L194) | Verification rejects metadata changes and truncation. The [subsequent native test](t050-audit.md#additional-local-acceptance) checks Administrator edit and delete refusals. |
 | `PR-10-L140` | `assert_audit_evidence` (L886) | Removing the protected value without redaction fails verification. |
 | `PR-11-L147` | `check_prior_visit_release` (L5207)<br>`_check_cutoff_and_subscriber` (L5266) | After Wednesday deactivation, Monday releases once and Thursday fails even with prior approval. No payer transport. |
 | `PR-11-L151` | `check_patient_lifecycle` (L5513) | The open-balance and in-flight claim markers survive. Actual amounts, statement contents and downstream processing need ledger evidence. |
