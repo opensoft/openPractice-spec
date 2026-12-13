@@ -225,6 +225,40 @@ The paired orders had identical routing and roster evidence.
 These controls do not exercise financial activity, gateway commands or
 live enrollment. Each owner still needs to verify their operation.
 
+### Own-record authority after the proposer changes roles
+
+On December 13, 2026 UTC, private code `1bf6b14` offered a one-person
+coverage decision after the proposer's role changed from front desk to
+manager. The decision succeeded and created a notice. This contradicted
+the [registry API](contracts/registry-api.md) rule on acting capacity at line 83.
+
+The same five-file correction passed on the standalone registry
+`64fb10b` and combined candidate `edf78b1`. The queue checks signed
+proposal metadata in a batch without opening patient values. The decision
+and retry paths compare the original proposer, role and practice or
+office scope with current authority. The original grant can be restored
+without rewriting the proposal.
+
+A local test exercised 43 registry API calls against each candidate using
+simulated Frappe sessions and synthetic records in SQLite. A changed role
+or a change in either direction between office and practice scope kept
+approval on hold. Without an eligible accountant the request waited.
+After restoration, one coverage proposal recorded the patient and staff
+roles and created one notice. It survived reopening and only the assigned
+accountant acknowledged it. An eligible peer decided the second proposal.
+Replaying both decisions preserved two decisions and one notice. The
+practice audit verified 27 events.
+
+For [PR-15-L288 and PR-15-L316](traceability.md), synthetic
+permissions exercised the routing and decision eligibility functions.
+The only eligible staff member needed an independent outside accountant.
+The affected representative was ineligible to confirm their own authority.
+The qualified peer was eligible. The coverage API refused both unrelated payloads.
+The patient gateway and work inbox still own actual address and proxy
+decisions, provenance, notification and escalation. Neither was activated.
+Native validation of these revisions, hosted T049, all eight T050
+dispositions and T051 approval remain open.
+
 ## Reissued facts and unresolved charge work
 
 ### Charges after a split or ledger change
