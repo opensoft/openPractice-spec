@@ -850,6 +850,9 @@ failed workflows from the specific server observations recorded within them.
 
 The [PR-14 source inventory](t050-fixtures.md) records the browser preflight,
 remaining fixture exceptions and limits of the local scan for R-PR-07.
+The [ClaimLab replay](t050-fixtures.md#claimlab-given-names-and-historical-replay)
+covers individual markers on generated given names. The named data review
+still covers the historical examples and fixed-format identifiers.
 
 The [risk register](../../security/risk-analysis.md) retains each control owner
 and open disposition. No independent review, data clearance, hosted T049 or

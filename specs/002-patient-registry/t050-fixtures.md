@@ -6,6 +6,40 @@ outside this check still need review. The runtime operator and security
 reviewer own [R-PR-07](../../security/risk-analysis.md). Record the named data
 reviewer's decision and any remaining exceptions before closing T050.
 
+## ClaimLab given names and historical replay
+
+The local PR-14-L207 follow-up on December 13, 2026 UTC covered the
+[previously unmarked given names](#diagnostic-controls-and-fixture-review).
+The registry change from `5f0b72b` to `e5f049c` and the integrated change
+from `8d293df` to `c194d97` have the same seven-file diff under
+`src/claimlab`. Each new given name begins with `DEMO-`. The sandbox
+also recognizes each original synthetic member's previous given name
+when the member ID, surname and birth date match.
+
+| Local check | Observed result |
+| --- | --- |
+| Sample, roster, 25-claim example and varied member | All four checks failed on both prior trees with the new assertions. All four passed after the generator, sample and simulator changes. |
+| Original roster | `test_sandbox.py` checks the SHA-256 of the 260 original demographic rows and replays each member. A deliberate name change that the sample tests missed failed this check. |
+| Seed 837 corpus and six sandbox examples | The comparison found 35,045 changed subscriber given names in 367 files. All other bytes matched. The new simulator verified both sets of 361 corpus files against their respective original manifests. All six examples kept the same simulated outcomes. |
+| Demographic comparisons | Both name forms passed for each of 260 members. All 2,080 variations with a changed given name, repeated prefix, changed surname or changed date of birth returned the demographic mismatch code. |
+
+The 35,000 bulk claims produced 24,500 simulated acceptances and 10,500
+rejections. The 15 regression claims produced five acceptances, four
+rejections and six blocked claims. The JSON sample has its own assertion
+in `test_x837p.py` and is separate from the 367 files above.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Original roster rows in `test_original_260_member_roster_still_replays` | `43e4bfe736aaca21a5af426dbd64d9ed3002099a316d02a7935af866da04b02e` |
+| Original seed 837 manifest | `3e5ef08f063407384a097a84cafd3d2561c11a0a7ed18353f0fa81ce9c4906ae` |
+| Revised seed 837 manifest | `8e328839bc108c47f09315327e1c1230944d03f34e8ed2bc5659bbac690a82f1` |
+
+The change leaves the frozen claim implementation and Novitas roster loader unchanged.
+The named data reviewer still assesses the earlier examples, generated
+format-only identifiers and the remaining fixture exceptions. R-PR-07,
+the hosted upgrade and the release decision remain open. The simulations
+provide no evidence of payer approval, upload or actual acknowledgments.
+
 ## Late denial with a loaded record
 
 On December 12, 2026, Chromium 159.0.8154.6 ran the registry release web
