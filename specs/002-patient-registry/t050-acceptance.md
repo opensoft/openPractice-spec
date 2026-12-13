@@ -234,10 +234,11 @@ the [registry API](contracts/registry-api.md) rule on acting capacity at line 83
 
 The same five-file correction passed on the standalone registry
 `64fb10b` and combined candidate `edf78b1`. The queue checks signed
-proposal metadata in a batch without opening patient values. The decision
-and retry paths compare the original proposer, role and practice or
-office scope with current authority. The original grant can be restored
-without rewriting the proposal.
+proposal metadata in a batch without opening patient values. Pending decisions
+and proposal retries compare the original proposer, role and office
+or practice scope with current authority. Restoring the original grant
+requires no change to the proposal. Replaying a completed decision
+under unchanged authority returns the existing summary.
 
 A local test exercised 43 registry API calls against each candidate using
 simulated Frappe sessions and synthetic records in SQLite. A changed role
