@@ -6,6 +6,74 @@ outside this check still need review. The runtime operator and security
 reviewer own [R-PR-07](../../security/risk-analysis.md). Record the named data
 reviewer's decision and any remaining exceptions before closing T050.
 
+## Staff fixture accounts and release files
+
+On December 13, 2026 UTC, the local PR-14 and R-PR-07 review covered
+registry code `0426bba` to `d04df65` and integrated code `6e98f43` to
+`1bf6b14`. Both paths had the same seven changed files. The app and
+Flutter sources stayed unchanged.
+
+### Seeding the isolated sites
+
+The standalone bench, recovery and PracticeLab upgrade use the same user
+helper. It marks the surname as a demo value and requires the manifest's
+synthetic address format even when called directly. A Windows replay
+resolved all 18 existing account inputs from the two callers and ran the
+helper with mocked Frappe writes. The 13 bench and recovery accounts and
+five upgrade accounts retained their addresses and settings. Five supplied
+a role at insertion and one requested an API credential. Welcome emails
+stayed disabled. Eight invalid inputs stopped before credential generation,
+insertion or password setup.
+
+Three new checks failed before the correction. The 21 fixture and diagnostic
+checks passed on both corrected revisions. Browser and server checks caught
+the surname and the full display name alone, including double encoding.
+This exercise checked the inputs to user creation. The hosted upgrade
+still needs real permission and session readback.
+
+### Staff web build and upgrade rehearsal
+
+The previous verifier accepted three local EHR preview scripts in place
+of the release entry script because the generated staff files were outside
+the Git source comparison. The build now checks the Flutter output and
+the staged folder. Upgrade verification scans the packaged staff files too.
+
+| Windows check | Result |
+| --- | --- |
+| Replayed package | The release passed with all 392 Git files matching. Each of the three preview substitutions failed. |
+| Folder command | The saved 35-file release passed. All three preview folders failed. Adding a preview script beneath the release assets also stopped the check. |
+| Regression tests | Three new tests failed on the previous verifier. All nine image source tests passed after correction, including split markers and the existing Windows export behavior. |
+| Separate package inventory | The 427 files included 35 staff assets, ten other public files and 382 remaining files. None of 100 selected markers or the checked MBI pattern appeared in the 45 public files. The private source test `src/open_practice/tests/test_billing.py` contained the expected format-only example. |
+
+The release entry script SHA-256 was
+`180b3b110e7fa308fb416408c3ebce363910ee2a83552b5640b06040f5ef49e7`.
+The package manifest SHA-256 was
+`78a1e7d825c2317068ee33d13fb30bd5436b2d469d43750382a38f2e055d2dea`.
+These are saved assets and temporary archives. The local check reused
+the prior build and checked shell syntax. No Linux build, image pull,
+hosted deployment or native site acceptance ran for this change. The
+built-in check covers six known literal markers. It cannot establish
+artifact provenance or detect arbitrary protected content.
+
+### Remaining fixture decisions
+
+The location scan of 127 selected files used integrated code tree
+`1c6d172` and input spec tree `59f9723`. It found 116 literal matches for
+review. The scope has grown since the earlier 117-file scan. These are
+occurrences, including negative controls and mappings.
+
+| Group | Occurrences | Review focus |
+| --- | ---: | --- |
+| Name fields | 2 | The deliberate refusal inputs in `test_synthetic_fixtures.py`. |
+| Contact fields | 2 | Alternate phone diagnostic controls in `bench_acceptance.py`. |
+| Coverage | 9 | Two local subscriber IDs, five rejection or override inputs and two mock access mappings. |
+| References | 103 | 86 test scope references, seven recovery placeholders, nine NPI fields or negative controls and one generated paging reference. |
+
+The separate format scan still found three occurrences of two MBI-shaped
+examples. All 102 matched email occurrences used reserved domains. The
+reviewer still checks source provenance, aliases and constrained identifiers.
+R-PR-07, the eight T050 dispositions, hosted T049 and T051 remain open.
+
 ## Rehearsal subscriber surnames and saved billing work
 
 The December 13, 2026 UTC local PR-14-L207 check covered all 25
