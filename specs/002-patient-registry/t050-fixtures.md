@@ -6,6 +6,43 @@ outside this check still need review. The runtime operator and security
 reviewer own [R-PR-07](../../security/risk-analysis.md). Record the named data
 reviewer's decision and any remaining exceptions before closing T050.
 
+## Rehearsal subscriber surnames and saved billing work
+
+The December 13, 2026 UTC local PR-14-L207 check covered all 25
+openPractice rehearsal subscribers. The same change runs on registry
+`e5f049c` to `0426bba` and integrated code `c194d97` to `6e98f43`.
+New fallback surnames start with `DEMO-`. The given name remains
+`EXAMPLE`. The browser and server diagnostic checks detected each new
+surname alone in plain and double-encoded text without echoing its value.
+
+| Synthetic case | Local result |
+| --- | --- |
+| Saved cases with no configured roster | The 25-claim batch and both Meds Rx G0008 rehearsals at POS 01 and 60 changed only in the subscriber surname. The redacted records matched. |
+| Configured format-only CSV | The original and revised exports matched byte for byte. Both fallback names and a stale roster digest failed validation. |
+| Frozen pairs | The revised build reconstructed all four original files with live subscriber lookup and the current exporter disabled. All original SHA-256 values matched. Each original and new file correlated with its simulated 999 and 277CA. |
+| Linked batch frozen before an upload | Replaying the prior journal preserved the original bytes through the first simulated upload and both reports. A withdrawn link or changed identity prevented the first upload. An already recorded upload kept its history. |
+| Diagnosis comparison | An unchanged, active link compared against the original roster. Missing batch membership, a different name or a revoked link made the comparison unavailable. |
+| Filing queue | Prior work kept the original cancellation window and released once on the original roster. A change between editions in either direction stopped release. |
+
+The synthetic Desk stores the edition in the charge and batch commitments.
+The filing workflow keeps it with the encrypted review. The previous commitment
+and original journal format identify prior work. Operators must review and
+stage a fresh case for unfrozen linked charges approved under the old edition.
+Changing both the roster and patient together cannot transfer approval.
+These rules apply to the isolated mock workflows only.
+
+| File | Original SHA-256 |
+| --- | --- |
+| 25-claim rehearsal | `a8a021ed5c5b9317442a6e861effc5c764c205c5e36f9c64b253cfe0462c8b27` |
+| Meds Rx POS 01 | `6316a113979ea39950ddec9778a3a3d6b800a1a35dc18725a552f553a9839588` |
+| Meds Rx POS 60 | `e89a7791684cbbf87767302944aa13c0750ce502833f83ef84fa0505fa386f2d` |
+| Format-only CSV | `7a5d34980e5d1f90c1f6eda9b4ccdd97dd0a9f975c07fd9f3f168812bfa99000` |
+
+The named reviewer still assesses fixture exceptions and fixed-format
+identifiers under R-PR-07. This local run leaves hosted T049, release
+approval, the payer-approved roster, actual POS, portal submission and
+payer acknowledgments pending.
+
 ## ClaimLab given names and historical replay
 
 The local PR-14-L207 follow-up on December 13, 2026 UTC covered the
