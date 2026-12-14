@@ -798,7 +798,7 @@ Both files still matched Tenant main `37f36f5` after the runs. Run `cf8d`
 measured the fresh schema before the legacy-table conversion. The passing
 retry used the same image digest and the repository's existing conversion.
 
-Hosted T049 remains pending. The named T050 reviewer still needs to record
+The [hosted rehearsal](quickstart.md#hosted-t049-rehearsal-on-the-selected-image-pair) later confirmed this image pair. The remaining T049 checks stay open. The named T050 reviewer still needs to record
 the eight risk dispositions and the deployed diagnostic, data and
 configuration observations. T051 requires release approval.
 

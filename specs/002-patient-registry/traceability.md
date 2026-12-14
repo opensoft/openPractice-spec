@@ -144,7 +144,7 @@ passed the hosted session cleanup retry checks.
 [Published-image T-26 evidence](https://github.com/opensoft/openPractice-spec/blob/0d57f367288a88d04bc622cd1f222938e5179b70/openspec/changes/add-staff-scheduling-and-hr-integrations/tasks.md#native-openhr-t-26-on-the-published-registry-candidate)
 
 The isolated evidence is ready for review under T050. The [hosted T049 rehearsal](quickstart.md#hosted-t049-rehearsal-on-the-selected-image-pair)
-records both running digests. Hosted Flutter lifecycle and named review evidence remain open. T050 retains deployed
+records both running digests. Flutter lifecycle, case denials, outbound traffic checks and named review evidence remain open. T050 retains deployed
 diagnostics and the named reviewer disposition. T051 retains release
 approval, lockstep pins, and promoted smoke and recovery.
 

@@ -29,7 +29,7 @@ On December 13, 2026, a synthetic Group practice completed the upgrade in isolat
 | Signup and source recovery | `606466c36947509fe1b96d357788ad969f83a2f3` | `sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806` |
 | Registry upgrade | Build `cf86`, local combined commit `f477e48f57ceda107687f4562acf30e35d14a7e4`, tree `9db1ca95ea6b874b2df7e055d2729d5709c76909` | `sha256:60f851774b1a3fcd9a5d3560734293411324d3a758161aa36c8a2d1a0eeb21af` |
 
-The run used spec `0745edb6a49b939dda6a5e3ef2dbfabb6172ee4d`. The build record ties the target to source archive SHA-256 `23d1dbe8744ceac60820b1802ed72a8eccf4ba6592b3aa10c3f4b21c154ea7e7`. An offline comparison matched all 366 packaged source files to the target tree.
+The run used spec `0745edb6a49b939dda6a5e3ef2dbfabb6172ee4d`. The build record ties the target to source archive SHA-256 `23d1dbe8744ceac60820b1802ed72a8eccf4ba6592b3aa10c3f4b21c154ea7e7`. An offline comparison matched all 366 packaged source files in that archive to the target tree. The separate build record is included in the receipt index below.
 
 | Check | Hosted observation |
 | --- | --- |
@@ -39,14 +39,21 @@ The run used spec `0745edb6a49b939dda6a5e3ef2dbfabb6172ee4d`. The build record t
 | Named access | After the synthetic grant, the registrar searched, registered and read the synthetic patient through the API in Chromium (200). Search and read each returned 403 for the setup-only owner and the second practice's registrar. The latter could search their own practice (200). |
 | Audit and disposal | The scope digest stayed constant at sequences 0, 1 and 5. The grant prefix survived. The subsequent cleanup receipt supersedes the initial resource hold. Both namespaces, all three disks and the temporary recovery directory were removed. |
 
-The QA operator can identify the restricted records by run `op-t049-20261213-2320-d8ab` and SHA-256.
+The first two records identify hosted run `op-t049-20261213-2320-d8ab`. The third identifies the earlier `cf86` build.
 
 | Record | SHA-256 |
 | --- | --- |
 | `split-hosted11-results-20261213.json` | `3f5a13575423f2753b350424aaa7d9ba6d0c8a363ccccda1b444b4c59dca0b39` |
 | `split-hosted11-cleanup-20261213.json` | `cc9504c55f2624a6bee8f708bfae536f874fdf94dde53e37f15add9b304c27e1` |
+| `isolated-t051-f477e48/qualification-proof.json` | `a414988bdfbb5beb946fd254f5bd626f5ac198da49f41c135d646a1ffa200e9e` |
 
-**Remaining evidence.** These receipts establish the hosted API rehearsal for this pair only. Keep T049 open for the Flutter search, registration and lifecycle smoke in step 2 and the named operator and security reviewer record in step 3. The synthetic grant carries no release authority. T050 still needs risk dispositions and data review. T051 requires fresh smoke and recovery on the exact promoted assembly before release approval.
+**Remaining evidence.** Keep T049 open. These receipts establish the hosted API rehearsal for this pair only. For the next supervised run, retain the restricted setup, office and Company identifiers and the names of the operator and security reviewer. Record each of the following on the same upgraded site.
+
+1. Search and register through Flutter, repeat the lifecycle smoke and confirm the saved state after reopening.
+2. Use an authorized account to locate and open a synthetic review case. Check that neither the setup-only owner nor the other practice's registrar can discover the case in a list or retrieve it directly. Repeat both patient denials.
+3. Verify that no registry traffic reached live systems throughout the test. Keep the outbound traffic observations and the audit verification with the running image digests.
+
+The synthetic grant carries no release authority. T050 still needs risk dispositions and data review. T051 requires fresh smoke and recovery on the exact promoted assembly before release approval.
 
 ## Initial local build evidence
 
@@ -403,9 +410,9 @@ tests. All 78 base layers were retained.
 The separate T049 preview rendered 16 resources per phase with source
 `sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806`
 and the combined target `sha256:60f851774b1a3fcd9a5d3560734293411324d3a758161aa36c8a2d1a0eeb21af`.
-The local render used the QA cluster schema. Server admission and hosted
-execution remain unverified, and the QA operator still needs to approve the
-exact image pair, site copies and rehearsal admission.
+The local render used the QA cluster schema. The preview did not include
+hosted execution. The later [December 13 hosted rehearsal](#hosted-t049-rehearsal-on-the-selected-image-pair)
+used this image pair on a dedicated synthetic site.
 
 - Fresh-install run `cf8a` installed only Frappe and openPractice and migrated
   the registry without either PracticeLab or Novitas enabled. It confirmed no
@@ -450,8 +457,9 @@ exact image pair, site copies and rehearsal admission.
   not change the result. Attendance withdrawal and correction also passed.
   [Earlier published-image T-26 evidence](https://github.com/opensoft/openPractice-spec/pull/160)
 
-Hosted T049, the named T050 risk dispositions, T051 release approval, and
-live Novitasphere acceptance remain pending.
+The [hosted API rehearsal](#hosted-t049-rehearsal-on-the-selected-image-pair)
+passed on this pair. The remaining T049 checks, named T050 decisions,
+T051 release approval and live Novitasphere acceptance remain open.
 
 #### Isolated T049 on the Session Desk candidate
 
