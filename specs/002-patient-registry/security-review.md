@@ -73,7 +73,7 @@ The pinned fresh-install, packaged-upgrade and exact post-merge runs authenticat
 
 ## Hosted upgrade preflight
 
-The [December 13 hosted rehearsal](quickstart.md#hosted-t049-rehearsal-on-the-selected-image-pair) records the selected image digests, the two access denials, the independent source restore and verified cleanup. Earlier pending entries below describe their own builds. Only synthetic approval was exercised. The implementation review and the eight T050 decisions remain open.
+The [December 13 hosted rehearsal](quickstart.md#hosted-t049-rehearsal-on-the-selected-image-pair) records the selected image digests, four denied requests across two accounts, the independent source restore and verified cleanup. Earlier pending entries below describe their own builds. Only synthetic approval was exercised. The implementation review and the eight T050 decisions remain open.
 
 ### Mounted audit-key acceptance
 
