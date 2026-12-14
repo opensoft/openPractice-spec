@@ -143,8 +143,8 @@ passed the hosted session cleanup retry checks.
 [Regression job](https://github.com/opensoft/openPractice-code/actions/runs/48072636346/job/147499270766) ·
 [Published-image T-26 evidence](https://github.com/opensoft/openPractice-spec/blob/0d57f367288a88d04bc622cd1f222938e5179b70/openspec/changes/add-staff-scheduling-and-hr-integrations/tasks.md#native-openhr-t-26-on-the-published-registry-candidate)
 
-The isolated evidence is ready for review under T050. T049 still requires
-the hosted upgrade and the exact running digest. T050 retains deployed
+The isolated evidence is ready for review under T050. The [hosted T049 rehearsal](quickstart.md#hosted-t049-rehearsal-on-the-selected-image-pair)
+records both running digests. Hosted Flutter lifecycle and named review evidence remain open. T050 retains deployed
 diagnostics and the named reviewer disposition. T051 retains release
 approval, lockstep pins, and promoted smoke and recovery.
 
@@ -187,7 +187,7 @@ remaining owner checks.
 | FR-004, FR-006, SC-002, SC-004 | Protected read and replay evidence, anchoring, truncation, isolated recovery, post-snapshot redactions, revocations and held work | T008, T040, T047 and [T048 isolated release](quickstart.md#authorized-release-of-the-isolated-restore) · [Published candidate recovery](security-review.md#protected-recovery-on-the-published-candidate) |
 | FR-007, FR-012, SC-001, SC-004 | Visibly synthetic standalone install, migration and staff smoke without ERPNext, openHR or EHR installed | T004, T046 |
 | FR-013, SC-005 | Durable setup binding, explicit named registrar, one verified grant receipt and denied setup-only or cross-practice access on the disposable bench | T044, [T045 locked bench](quickstart.md#offline-registrar-provisioning-on-the-migrated-setup) |
-| FR-013, SC-005 | Upgrade of the exact qualified alpha.1 source, registration on the deployed alpha.2 candidate and preserved binding across migration replay | [T045 published-image reconciliation](quickstart.md#rehearsal-with-published-image-digests), [isolated shared-image rehearsal](security-review.md#shared-image-for-registry-candidate-4e9f5ca), T049 |
+| FR-013, SC-005 | Upgrade of the exact qualified alpha.1 source, registration on the deployed alpha.2 candidate and preserved binding across migration replay | [T045 published-image reconciliation](quickstart.md#rehearsal-with-published-image-digests), [isolated shared-image rehearsal](security-review.md#shared-image-for-registry-candidate-4e9f5ca), [T049 hosted API evidence](quickstart.md#hosted-t049-rehearsal-on-the-selected-image-pair) |
 | FR-004, SC-004 | Synthetic registration and record changes with diagnostic checks in Chromium, Frappe and the bench proxy | [T050 standalone diagnostics](security-review.md#synthetic-diagnostics) |
 | FR-004, FR-006–FR-013, SC-002–SC-005 | Exact merged candidate on disposable Frappe, including authorization, explicit grants, attributed audit, recovery, and release safeguards | [T050 published e3d5660 review index](security-review.md#t050-review-index-for-published-candidate-e3d5660) |
 | FR-004, FR-006–FR-013, SC-002–SC-004, partial SC-005 | Exact combined image in disposable services with HTTPS authorization, audit and recovery, Tenant proxy and diagnostics, and MariaDB at-rest verification. The isolated signup and registrar rehearsal contributes to SC-005. Deployed alpha.2 acceptance remains under T049. | [T050 combined candidate review index](security-review.md#t050-review-index-for-the-combined-registry-candidate), T049 |

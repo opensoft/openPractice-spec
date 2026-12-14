@@ -20,6 +20,34 @@ From the pinned code leg, use the registry workflow in `code/.github/workflows/r
 3. Verify a user in the second practice and a setup-only user cannot discover the patient or case. Check no live registry traffic, the audit verifier and the recovery gates. Record both release revisions, code and spec pins, running image digests, smoke and recovery results, operator and security reviewer.
 4. Repeat hosted smoke on the exact promoted assembly `main` candidate before the release owner approves the root alpha.2 tag. Record source package verification separately.
 
+### Hosted T049 rehearsal on the selected image pair
+
+On December 13, 2026, a synthetic Group practice completed the upgrade in isolated AKS QA. The operator used a private HTTPS route. The running image digests below matched the selected images on the backend, proxy and site initializer. The separate recovery backend and initializer ran the source digest.
+
+| Stage | Code | Running image digest |
+| --- | --- | --- |
+| Signup and source recovery | `606466c36947509fe1b96d357788ad969f83a2f3` | `sha256:ebf3921b7c4dd133d1755dde4be20dbf47025f9aed3d960c7ce5ca4bc669a806` |
+| Registry upgrade | Build `cf86`, local combined commit `f477e48f57ceda107687f4562acf30e35d14a7e4`, tree `9db1ca95ea6b874b2df7e055d2729d5709c76909` | `sha256:60f851774b1a3fcd9a5d3560734293411324d3a758161aa36c8a2d1a0eeb21af` |
+
+The run used spec `0745edb6a49b939dda6a5e3ef2dbfabb6172ee4d`. The build record ties the target to source archive SHA-256 `23d1dbe8744ceac60820b1802ed72a8eccf4ba6592b3aa10c3f4b21c154ea7e7`. An offline comparison matched all 366 packaged source files to the target tree.
+
+| Check | Hosted observation |
+| --- | --- |
+| Signup | The owner verified the work email in a private test inbox after a manual queue flush. Reload preserved the connection to one openHR Company. |
+| Recovery | The operator closed the source and verified three encrypted archives. Five transferred checksums matched. A separate database and Redis restored the setup, Company reference and both file markers with maintenance, paused scheduling, muted email and recovery quarantine in force. |
+| Migration replay | The route returned 503 before migration and after the second run. The binding stayed stable across both runs with one practice, one primary office, one matching clinic and the original Company link. |
+| Named access | After the synthetic grant, the registrar searched, registered and read the synthetic patient through the API in Chromium (200). Search and read each returned 403 for the setup-only owner and the second practice's registrar. The latter could search their own practice (200). |
+| Audit and disposal | The scope digest stayed constant at sequences 0, 1 and 5. The grant prefix survived. The subsequent cleanup receipt supersedes the initial resource hold. Both namespaces, all three disks and the temporary recovery directory were removed. |
+
+The QA operator can identify the restricted records by run `op-t049-20261213-2320-d8ab` and SHA-256.
+
+| Record | SHA-256 |
+| --- | --- |
+| `split-hosted11-results-20261213.json` | `3f5a13575423f2753b350424aaa7d9ba6d0c8a363ccccda1b444b4c59dca0b39` |
+| `split-hosted11-cleanup-20261213.json` | `cc9504c55f2624a6bee8f708bfae536f874fdf94dde53e37f15add9b304c27e1` |
+
+**Remaining evidence.** These receipts establish the hosted API rehearsal for this pair only. Keep T049 open for the Flutter search, registration and lifecycle smoke in step 2 and the named operator and security reviewer record in step 3. The synthetic grant carries no release authority. T050 still needs risk dispositions and data review. T051 requires fresh smoke and recovery on the exact promoted assembly before release approval.
+
 ## Initial local build evidence
 
 The registry code branch fast-forwarded from the seed to reviewed code main `99f4f614d6283db9c4bc9d7ccd6e2a9f2dfb1a8b`. Main has staffing and adapter modules and does not yet package an openPractice site app. The first test-first increment adds minimal Frappe app metadata and the internal authorization decision for trusted named staff grants. The [pushed handoff](https://github.com/opensoft/openPractice-spec/commit/60ad5e65e4e87a5a3e1ae8c5f2dd4fcde4b44c0d) continues to govern this work.

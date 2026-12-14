@@ -73,6 +73,8 @@ The pinned fresh-install, packaged-upgrade and exact post-merge runs authenticat
 
 ## Hosted upgrade preflight
 
+The [December 13 hosted rehearsal](quickstart.md#hosted-t049-rehearsal-on-the-selected-image-pair) records the selected image digests, the two access denials, the independent source restore and verified cleanup. Earlier pending entries below describe their own builds. Only synthetic approval was exercised. The implementation review and the eight T050 decisions remain open.
+
 ### Mounted audit-key acceptance
 
 Code PR #47 merged the reviewed tree at `df0b44496d7871ed5d9648676455dda670551357`. The pinned fresh-install, packaged-upgrade and exact post-merge runs read the audit and token key from a private file outside the bench sites directory. Both isolated database restores used the original key through that file and passed replay and protected audit validation. Chromium exercised the registrar flow, and the sampled diagnostics omitted the key and synthetic patient data. The Bench preflight reports the key source and private journal access. The hosted site still needs independent journal persistence and an approved secret mount. [Fresh install](https://github.com/opensoft/openPractice-code/actions/runs/47870957726/job/146809963722) · [Packaged upgrade](https://github.com/opensoft/openPractice-code/actions/runs/47870976323/job/146810041570) · [Exact post-merge run](https://github.com/opensoft/openPractice-code/actions/runs/47874115276/job/146821112634) · [Recovery procedure](https://github.com/opensoft/openPractice-code/blob/df0b44496d7871ed5d9648676455dda670551357/deploy/registry/recovery.md)
