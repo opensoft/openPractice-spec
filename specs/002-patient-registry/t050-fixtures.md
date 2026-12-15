@@ -6,6 +6,29 @@ outside this check still need review. The runtime operator and security
 reviewer own [R-PR-07](../../security/risk-analysis.md). Record the named data
 reviewer's decision and any remaining exceptions before closing T050.
 
+## Isolated QA on 535c0bf
+
+The [December 14 rehearsal](quickstart.md#isolated-qa-on-535c0bf) used code
+`091bca7`. The [PR-14 fixture scenario](traceability.md) still needs a
+named data reviewer. The inventory covers 535 source and evidence files,
+including all 416 packaged Git files. The original review set grew from
+137 to 143 files since `613081d`. The additional sources include changed
+files outside that set. These counts overlap.
+
+| Review area | Result and limits |
+| --- | --- |
+| Source examples | Three occurrences of two Medicare identifier formats remain at `src/open_practice/tests/test_billing.py:26` and `tests/registry/bench_acceptance.py:50–51`. The pattern check cannot establish assignment or provenance. The reviewer should also inspect split name fields, including `tests/registry/site_ehr_link.py:209`, and the remaining flagged contacts, coverage examples, addresses and references. |
+| Packaged web files | The 35 generated staff files and 11 other web files matched the manifest. None contained the 121 selected fixture literals or the checked Medicare identifier pattern. |
+| Retained diagnostics | Of 21 files, 14 had content. The registry HTTP sample included registration. No selected marker matched. The seven empty files and zero Frappe Error Log records supplied no samples. The check included six patient references and five current account references. Six positive controls and one negative control passed. |
+| Local regressions | 19 diagnostic checks, 10 synthetic fixture checks and nine image-source checks passed without skips. These 38 checks ran locally. |
+
+The check covered retained output from the disposable bench, site, proxy,
+signup workers and test runners. It cannot clear every generated value,
+earlier removed account, browser console or external diagnostic destination.
+The [run receipt index](quickstart.md#isolated-qa-on-535c0bf) identifies the
+private inventory `split-b12-r66-data-535c0bf.json`. It records locations
+and aggregate counts without patient or account values.
+
 ## Staff fixture accounts and release files
 
 On December 13, 2026 UTC, the local PR-14 and R-PR-07 review covered

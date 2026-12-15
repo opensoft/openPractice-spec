@@ -20,6 +20,78 @@ From the pinned code leg, use the registry workflow in `code/.github/workflows/r
 3. Verify a user in the second practice and a setup-only user cannot discover the patient or case. Check no live registry traffic, the audit verifier and the recovery gates. Record both release revisions, code and spec pins, running image digests, smoke and recovery results, operator and security reviewer.
 4. Repeat hosted smoke on the exact promoted assembly `main` candidate before the release owner approves the root alpha.2 tag. Record source package verification separately.
 
+### Isolated QA on 535c0bf
+
+**December 14, 2026 Pacific. The technical rehearsal passed. T049 remains open.**
+The run used private assembly `807841dd1c2f2d2a265ec746d5cb885c0f10218f`,
+code `091bca7099d14e3ca68332ce2ff25f44fc5831ce` and spec
+`3dd6e463a301090c3218b7c2f5422c6af0304f4d`. All data was synthetic.
+This run is separate from the December 13 API rehearsal below.
+
+| Stage | Running image digest |
+| --- | --- |
+| Pre-registry signup and recovery | `sha256:85b53a8949d8e83e0239078cc4663e2f8d474784e8f1bf7281a2bb4dc0938e42` |
+| Migration, replay and browser tests | `sha256:535c0bf0e0880f5ac4c0ffd322c046c1a0a477cd259bf39c401235d8b277dd0d` |
+
+The source ran Frappe 16.65.0. Of 181 source application files, 177
+matched `606466c` after normalizing line endings. Four came from QA staging.
+A group practice verified email in the private inbox after a manual queue
+flush and saved one openHR Company binding.
+
+1. **Recover before switching.** QA authenticated three AES-256 archives.
+   All three altered copies failed authentication. With the source offline,
+   a separate database and cache restored the setup, Company reference,
+   saved T-13 result, frozen claim digest and both file markers. Maintenance,
+   quarantine, muted mail and scheduler pause stayed on. QA verified the
+   separate protected configuration and encrypted archives before switching.
+2. **Upgrade twice.** The same bench switched to the published target.
+   The first migration created one registry binding. Replay preserved the
+   practice, primary office, clinic and Company identifiers. The independent
+   registrar grant followed migration. The setup account gained no patient
+   access. All 451 application files and 46 mounted web files matched.
+   The 45 public files matched over HTTPS. The private build marker returned 404.
+3. **Exercise the registry.** Chromium used the Flutter registration,
+   edit, deactivate and reactivate flows. Four browser contexts preserved
+   patient identity, the edited preferred name and both status changes.
+   The assigned reviewer opened a pending case. Patient search, patient read,
+   case list and case detail each returned 403 for the setup-only owner and
+   the other practice's registrar. The second practice's own list returned
+   200 and the unrelated case returned 404 in that scope.
+4. **Reuse the guarantor and run sessions.** Separate staff verified and
+   registered the same party. The parent relationship and account survived.
+   Contact and coverage changes required two additional office grants,
+   both disabled after the test. Exact duplicates required a recorded
+   decision. Clinic and assisted living each ran in person and by telemedicine.
+   All 24 timestamps survived reload. Session end made no billing handoff.
+   Each wrap-up made one and each repeated wrap-up was refused.
+5. **Reopen setup.** The target scheduler delivered five more messages to
+   the isolated inbox. Solo and group owners completed email verification,
+   practice details and review without operator invitations. After the first
+   solo Company write lost its reply, retry found the same request and one
+   Company. The original owner returned through the fixture Keycloak issuer.
+   Provider invitation resumption, switching, sign-out and access-request-only
+   behavior passed. Solo email return preserved the office and Company.
+
+The bench used six namespace policies and no public route. Registry testing
+used loopback HTTPS. Signup used loopback HTTP with a TLS issuer. No
+unexpected destinations appeared in the established TCP samples. Short
+connections can fall between samples. QA stopped the five signup services
+left by the launcher and confirmed the test listeners closed. The final
+audit chain counts were 139 and 5. The session histories and recovery
+files still matched. The journal and key storage were disposable.
+
+| Restricted QA evidence | SHA-256 |
+| --- | --- |
+| `split-b12-r65-hosted-535c0bf.json` | `d7f6ab487ab49b1aa4b2b0f6b5c16b63ff5e177035125be5a28ce7b135a0c383` |
+| Source checkpoint | `402bc188aed5d73242e84f6c0876779064f94d756170cfcbfc31ca43d5e4082e` |
+| [Fixture and diagnostic results](t050-fixtures.md#isolated-qa-on-535c0bf) | `310927c1a5b1dadaac8eb8d754fef04202c90abb2500cffae0429b482cbf9b42` |
+
+QA retained the synthetic setup, office and Company references
+separately under user protection. The release owner still needs to confirm
+the exact source and target. Record the named operator, independent security
+reviewer and cleanup disposition. The [T050 decisions](security-review.md#isolated-qa-on-535c0bf)
+remain open. T051 requires qualification on the promoted assembly.
+
 ### Hosted T049 rehearsal on the selected image pair
 
 On December 13, 2026, a synthetic Group practice completed the upgrade in isolated AKS QA. The operator used a private HTTPS route. The running image digests below matched the selected images on the backend, proxy and site initializer. The separate recovery backend and initializer ran the source digest.
@@ -47,7 +119,7 @@ The first two records identify hosted run `op-t049-20261213-2320-d8ab`. The thir
 | `split-hosted11-cleanup-20261213.json` | `cc9504c55f2624a6bee8f708bfae536f874fdf94dde53e37f15add9b304c27e1` |
 | `isolated-t051-f477e48/qualification-proof.json` | `a414988bdfbb5beb946fd254f5bd626f5ac198da49f41c135d646a1ffa200e9e` |
 
-**Remaining evidence.** Keep T049 open. These receipts establish the hosted API rehearsal for this pair only. For the next supervised run, retain the restricted setup, office and Company identifiers and the names of the operator and security reviewer. Record each of the following on the same upgraded site.
+**Scope of the December 13 run.** These receipts establish the hosted API rehearsal for this earlier pair only. See [the later isolated run](#isolated-qa-on-535c0bf) for the browser checks and remaining review. For the next supervised run, retain the restricted setup, office and Company identifiers and the names of the operator and security reviewer. Record each of the following on the same upgraded site.
 
 1. Search and register through Flutter, repeat the lifecycle smoke and confirm the saved state after reopening.
 2. Use an authorized account to locate and open a synthetic review case. Check that neither the setup-only owner nor the other practice's registrar can discover the case in a list or retrieve it directly. Repeat both patient denials.

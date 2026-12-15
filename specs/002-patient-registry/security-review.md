@@ -71,6 +71,29 @@ The first post-merge run on `3cf7652` stopped when native Frappe did not produce
 
 The pinned fresh-install, packaged-upgrade and exact post-merge runs authenticated the native encrypted snapshots and refused a synthetic plaintext dump. Both restores preserved deletion and revocation, replayed the protected evidence with access and outbound jobs held, and passed the approved isolated release check. Hosted backup custody and recovery verification remain required. [Fresh install](https://github.com/opensoft/openPractice-code/actions/runs/47888286129/job/146871259191) · [Packaged upgrade](https://github.com/opensoft/openPractice-code/actions/runs/47888311360/job/146871360259) · [Exact post-merge run](https://github.com/opensoft/openPractice-code/actions/runs/47891208836/job/146881653492) · [Recovery procedure](https://github.com/opensoft/openPractice-code/blob/cb27357c01b5bbe5dc0aa53c124b9b9645d7ff71/deploy/registry/recovery.md#checkpoint-and-backup)
 
+## Isolated QA on 535c0bf
+
+The [December 14 rehearsal](quickstart.md#isolated-qa-on-535c0bf) and
+[fixture inventory](t050-fixtures.md#isolated-qa-on-535c0bf) supplement the
+[local scenario map](t050-acceptance.md). The private evidence links all 76
+registry scenarios to controls, including indirect checks and identifies 35 local checks across the
+eight risks. Hosted coverage is narrower. All eight [owner decisions](../../security/risk-analysis.md)
+remain open.
+
+| Risk | Observed in isolated QA | Evidence or decision still needed |
+| --- | --- | --- |
+| R-PR-01 | Eight patient and case denials, own-practice controls and removal of scheduling rights passed. | Review the grants, session controls and practice boundaries on the accepted build. |
+| R-PR-02 | The authorized workflow recorded its transitions. | Verify surface restrictions and handling of audit failures on the release configuration. |
+| R-PR-03 | No selected fixture marker appeared in the sampled diagnostics or web assets. | Review the flagged source examples, unsampled outputs, projections and delivery paths. |
+| R-PR-04 | The verifier and registrar were distinct. Retry preserved one Company and stale decisions were rejected. | Review concurrent decisions and independent authority across all protected paths. |
+| R-PR-05 | The audit verifier read both practice chains after signup. | Review completeness, independent retention, key custody and durable verification. |
+| R-PR-06 | The offline source restore held all four restrictions and recovered both file sets. | Confirm external checkpoint custody, held work and recovery on the accepted release. |
+| R-PR-07 | Temporary certificates were renewed, database and issuer TLS verified and isolation policies read back. | Review deployed transport, storage, caches, key mounts, environment separation and the data decision. |
+| R-PR-08 | The synthetic frozen claim and saved staffing result survived the upgrade. | Verify authoritative chart links, integration holds and original payer reports separately. |
+
+The implementation review, data decision and risk dispositions belong to the
+named owners. No release approval follows from this rehearsal.
+
 ## Hosted upgrade preflight
 
 The [December 13 hosted rehearsal](quickstart.md#hosted-t049-rehearsal-on-the-selected-image-pair) records the selected image digests, four denied requests across two accounts, the independent source restore and verified cleanup. Earlier pending entries below describe their own builds. Only synthetic approval was exercised. The implementation review and the eight T050 decisions remain open.

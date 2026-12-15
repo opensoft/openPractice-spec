@@ -36,6 +36,22 @@ the enrolled test transmission and payer acknowledgments.
 [Shared candidate rehearsal](../../../specs/002-patient-registry/security-review.md#shared-image-for-registry-candidate-4e9f5ca) ·
 [Release checklist](../../../specs/002-patient-registry/tasks.md#phase-7--integration-security-and-release)
 
+### Isolated signup and registry evidence on 535c0bf
+
+On December 14, 2026 Pacific, the [synthetic upgrade](../../../specs/002-patient-registry/quickstart.md#isolated-qa-on-535c0bf)
+passed on the isolated target. Both new owners completed the three-step
+workflow and the original practice retained its Company across migration
+and replay. Registration, verified guarantor reuse and four session paths
+passed through the administrative billing handoff.
+
+SL-11 exercised synthetic hits and misses on the running image without
+live CMS requests. The numeric and search controls used a mock registry.
+The internal site was `practicelab.localhost`. The packaged tests also
+covered the `practicelab.opensoft.dev` fixture name. Keep
+[task 2.2](../add-onboarding-npi-lookup/tasks.md) open until the deployment
+owner confirms the intended image for Tenant #645 or its approved replacement.
+The shared QA service and production were outside this run.
+
 ## Governance Evidence
 
 - Exact-revision owner approval: [Shape A ratification record](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md). Governing revision adoption is tracked at landing.
