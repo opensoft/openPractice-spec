@@ -1,0 +1,3 @@
+# QA check
+
+Check out the paired openPractice-code and openChart-code commits in [the verification record](evidence.md). Follow deploy/practicelab/openchart-sso.md in the practice repository. Start the isolated two-site harness with a fresh Keycloak realm. Provision both practices through the owner dashboards. Give one synthetic provider accepted membership in both. Use the sign-in page once, open A, return via the dashboard link, switch to B and open B. Confirm each return selects the same office. Repeat A. Check the current host, role, identity count and number of interactive login screens. Remove membership A, reload A and confirm B remains usable. Dispose of the labeled resources.
