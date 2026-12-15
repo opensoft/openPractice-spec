@@ -1,0 +1,86 @@
+{
+  "schema": "openchart-sso-qa/1",
+  "environment": "isolated-synthetic",
+  "run": "op-public-sso-ed6f1688f6",
+  "source": {
+    "openPractice-code": "086b560a77e885a0f08297bd28e8ccb47b0129e5",
+    "openChart-code": "ceb492c5442128c0e6a0d297ad46262b0dfcc607"
+  },
+  "receipt_sha256": "380b585bfe89eae5cf34e678df3f10d4fcfe3ca85298d685abe900b13e2befdd",
+  "checks": [
+    {
+      "phase": "before-start",
+      "chart_sites": 0,
+      "practices": 2,
+      "provider_start_and_status_refused": true
+    },
+    {
+      "phase": "chart-client-registered"
+    },
+    {
+      "phase": "peer-confirmed",
+      "ready": 1
+    },
+    {
+      "phase": "chart-client-registered"
+    },
+    {
+      "phase": "peer-confirmed",
+      "ready": 2
+    },
+    {
+      "phase": "two-owner-browser",
+      "browser": "156.0.8078.149",
+      "button_clicks": 2,
+      "pending_reloads": 2,
+      "confirmed_reloads": 2,
+      "provider_panel_hidden": true
+    },
+    {
+      "phase": "isolated-sites",
+      "chart_sites": 2,
+      "chart_databases": 2,
+      "matching_workspaces": 2,
+      "separate_integration_users": true,
+      "duplicate_sites": 0
+    },
+    {
+      "phase": "clinical-isolation",
+      "same_local_subscriber": true,
+      "separate_patient_records": true,
+      "wrong_practice_blocked": true,
+      "cross_reads_refused": true,
+      "first_signature_released_only_first": true,
+      "independent_signatures": 2,
+      "claim_batches": 0
+    },
+    {
+      "phase": "provider-fixture",
+      "memberships": 2,
+      "owner_only_denied": true
+    },
+    {
+      "phase": "clinician-sso",
+      "interactive_sign_ins": 1,
+      "silent_launches": 4,
+      "sites": 2,
+      "selected_practice_returns": 2,
+      "repeat_visit": true,
+      "removed_office_denied": true,
+      "second_office_still_available": true,
+      "one_user_per_site": true,
+      "limited_role": true
+    }
+  ],
+  "issuer_tls_verified": true,
+  "practice_regression": {
+    "python": "3.12.0",
+    "count": 175,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3,
+    "success": true
+  },
+  "cleanup_confirmed": true,
+  "passed": true
+}
