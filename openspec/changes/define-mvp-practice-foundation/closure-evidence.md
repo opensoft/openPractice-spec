@@ -41,15 +41,18 @@ the enrolled test transmission and payer acknowledgments.
 On December 14, 2026 Pacific, the [synthetic upgrade](../../../specs/002-patient-registry/quickstart.md#isolated-qa-on-535c0bf)
 passed on the isolated target. Both new owners completed the three-step
 workflow and the original practice retained its Company across migration
-and replay. Registration, verified guarantor reuse and four session paths
-passed through the administrative billing handoff.
+and replay. Registration and verified guarantor reuse passed. All four
+sessions reached `ready_for_billing` once at wrap-up. Repeated wrap-ups
+were refused. The run created no new billing cases.
 
 SL-11 exercised synthetic hits and misses on the running image without
 live CMS requests. The numeric and search controls used a mock registry.
 The internal site was `practicelab.localhost`. The packaged tests also
 covered the `practicelab.opensoft.dev` fixture name. Keep
-[task 2.2](../add-onboarding-npi-lookup/tasks.md) open until the deployment
-owner confirms the intended image for Tenant #645 or its approved replacement.
+[task 2.2](../add-onboarding-npi-lookup/tasks.md) open. Confirm the intended
+image for Tenant #645 or an approved replacement. Record the passing
+deployment checks and running digest, repeat SL-11 on that digest and
+link the results here before closing the task.
 The shared QA service and production were outside this run.
 
 ## Governance Evidence

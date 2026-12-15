@@ -76,8 +76,8 @@ The pinned fresh-install, packaged-upgrade and exact post-merge runs authenticat
 The [December 14 rehearsal](quickstart.md#isolated-qa-on-535c0bf) and
 [fixture inventory](t050-fixtures.md#isolated-qa-on-535c0bf) supplement the
 [local scenario map](t050-acceptance.md). The private evidence links all 76
-registry scenarios to controls, including indirect checks and identifies 35 local checks across the
-eight risks. Hosted coverage is narrower. All eight [owner decisions](../../security/risk-analysis.md)
+registry scenarios to controls. Some checks are indirect. The map identifies
+35 local checks across the eight risks. Hosted coverage is narrower. All eight [owner decisions](../../security/risk-analysis.md)
 remain open.
 
 | Risk | Observed in isolated QA | Evidence or decision still needed |
@@ -85,7 +85,7 @@ remain open.
 | R-PR-01 | Eight patient and case denials, own-practice controls and removal of scheduling rights passed. | Review the grants, session controls and practice boundaries on the accepted build. |
 | R-PR-02 | The authorized workflow recorded its transitions. | Verify surface restrictions and handling of audit failures on the release configuration. |
 | R-PR-03 | No selected fixture marker appeared in the sampled diagnostics or web assets. | Review the flagged source examples, unsampled outputs, projections and delivery paths. |
-| R-PR-04 | The verifier and registrar were distinct. Retry preserved one Company and stale decisions were rejected. | Review concurrent decisions and independent authority across all protected paths. |
+| R-PR-04 | The verifier and registrar were distinct. Four replays preserved the revision. A match retry returned the original result. Both stale requests returned HTTP 409. | Review concurrent decisions and independent authority across all protected paths. |
 | R-PR-05 | The audit verifier read both practice chains after signup. | Review completeness, independent retention, key custody and durable verification. |
 | R-PR-06 | The offline source restore held all four restrictions and recovered both file sets. | Confirm external checkpoint custody, held work and recovery on the accepted release. |
 | R-PR-07 | Temporary certificates were renewed, database and issuer TLS verified and isolation policies read back. | Review deployed transport, storage, caches, key mounts, environment separation and the data decision. |

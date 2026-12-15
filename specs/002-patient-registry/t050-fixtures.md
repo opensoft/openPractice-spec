@@ -17,9 +17,9 @@ files outside that set. These counts overlap.
 
 | Review area | Result and limits |
 | --- | --- |
-| Source examples | Three occurrences of two Medicare identifier formats remain at `src/open_practice/tests/test_billing.py:26` and `tests/registry/bench_acceptance.py:50–51`. The pattern check cannot establish assignment or provenance. The reviewer should also inspect split name fields, including `tests/registry/site_ehr_link.py:209`, and the remaining flagged contacts, coverage examples, addresses and references. |
+| Source examples | Two distinct test values matched the Medicare identifier pattern in three locations at `src/open_practice/tests/test_billing.py:26` and `tests/registry/bench_acceptance.py:50–51`. The pattern check cannot establish assignment or provenance. The reviewer should also inspect split name fields, including `tests/registry/site_ehr_link.py:209`, and the remaining flagged contacts, coverage examples, addresses and references. |
 | Packaged web files | The 35 generated staff files and 11 other web files matched the manifest. None contained the 121 selected fixture literals or the checked Medicare identifier pattern. |
-| Retained diagnostics | Of 21 files, 14 had content. The registry HTTP sample included registration. No selected marker matched. The seven empty files and zero Frappe Error Log records supplied no samples. The check included six patient references and five current account references. Six positive controls and one negative control passed. |
+| Retained diagnostics | Of 21 files, 14 had content. The private check in `split-b12-r66-diagnostics-535c0bf.py` confirmed that the sampled HTTP log included the registration endpoint. No selected marker matched. The seven empty files and zero Frappe Error Log records supplied no samples. The check included six patient references and five current account references. Six positive controls and one negative control passed. |
 | Local regressions | 19 diagnostic checks, 10 synthetic fixture checks and nine image-source checks passed without skips. These 38 checks ran locally. |
 
 The check covered retained output from the disposable bench, site, proxy,

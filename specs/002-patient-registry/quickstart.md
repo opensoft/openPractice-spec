@@ -62,8 +62,9 @@ flush and saved one openHR Company binding.
    Contact and coverage changes required two additional office grants,
    both disabled after the test. Exact duplicates required a recorded
    decision. Clinic and assisted living each ran in person and by telemedicine.
-   All 24 timestamps survived reload. Session end made no billing handoff.
-   Each wrap-up made one and each repeated wrap-up was refused.
+   All 24 timestamps survived reload. Session end left billing on hold.
+   Each wrap-up recorded one `ready_for_billing` transition. All four
+   repeated wrap-ups were refused. No new billing cases appeared.
 5. **Reopen setup.** The target scheduler delivered five more messages to
    the isolated inbox. Solo and group owners completed email verification,
    practice details and review without operator invitations. After the first
@@ -83,8 +84,8 @@ files still matched. The journal and key storage were disposable.
 | Restricted QA evidence | SHA-256 |
 | --- | --- |
 | `split-b12-r65-hosted-535c0bf.json` | `d7f6ab487ab49b1aa4b2b0f6b5c16b63ff5e177035125be5a28ce7b135a0c383` |
-| Source checkpoint | `402bc188aed5d73242e84f6c0876779064f94d756170cfcbfc31ca43d5e4082e` |
-| [Fixture and diagnostic results](t050-fixtures.md#isolated-qa-on-535c0bf) | `310927c1a5b1dadaac8eb8d754fef04202c90abb2500cffae0429b482cbf9b42` |
+| Source checkpoint `recovery/checkpoint.json` for `openpractice-t049-cfc8-qa` | `402bc188aed5d73242e84f6c0876779064f94d756170cfcbfc31ca43d5e4082e` |
+| [`split-b12-r66-data-535c0bf.json`](t050-fixtures.md#isolated-qa-on-535c0bf) | `310927c1a5b1dadaac8eb8d754fef04202c90abb2500cffae0429b482cbf9b42` |
 
 QA retained the synthetic setup, office and Company references
 separately under user protection. The release owner still needs to confirm
