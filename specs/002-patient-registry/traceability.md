@@ -199,6 +199,12 @@ scheduled correction on `1700731` and rejection of stale requests on
 `301c5b6`. The [isolated upgrade](quickstart.md#isolated-qa-on-535c0bf)
 used `091bca7` and contributes separate evidence to SC-005.
 
+The [registry checks on 8516d7c](t050-controls.md#registry-checks-on-8516d7c)
+map all 76 case IDs to the tests on that local revision. The
+[remaining live effects](t050-controls.md#live-effects-by-owner) still need
+separate evidence for 23 cases. Use the
+[hosted run on 535c0bf](quickstart.md#isolated-qa-on-535c0bf) for T049.
+
 ## Release and security cases
 
 | Feature requirement or criterion | Case | Test task |

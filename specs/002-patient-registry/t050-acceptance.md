@@ -493,6 +493,10 @@ and 277CA reports remain outstanding.
 
 ## Reading the scenario table
 
+For the local Frappe 16 run on `8516d7c`, use the
+[updated test locations and results](t050-controls.md#registry-checks-on-8516d7c).
+The table here keeps the earlier locations and the scope of each observation.
+
 Test paths start at `tests/registry/`. Unqualified functions are in
 `bench_acceptance.py`. Lines refer to the combined test tree. The inventory
 check matched each case and title to the ratified source, each portable test
