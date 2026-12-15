@@ -81,11 +81,32 @@ left by the launcher and confirmed the test listeners closed. The final
 audit chain counts were 139 and 5. The session histories and recovery
 files still matched. The journal and key storage were disposable.
 
+**Automatic shutdown, December 14, 2026 Pacific.** At 9:29 p.m. the
+five pods were running with the recorded images. At 9:34 p.m. the same
+pods had reached their four-hour limits. Kubernetes reported
+`Failed / DeadlineExceeded` for each pod. All seven containers had
+terminated, the last at 9:34:07 p.m. The restart counts had not changed
+between the two observations. The deadline ended the temporary runtime
+after the tests had finished.
+
+The namespace and six network policies remained. The resource check found
+no Deployments, ReplicaSets, StatefulSets, DaemonSets, Jobs, CronJobs,
+Services, Ingresses or persistent volume claims.
+The three local encrypted archives and checkpoint still matched their
+recorded SHA-256 digests. Both protected files were present. QA left them
+encrypted and did not repeat the restore after shutdown. The earlier
+restore used disposable storage. Long-term recovery and resource cleanup
+remain unverified.
+
 | Restricted QA evidence | SHA-256 |
 | --- | --- |
 | `split-b12-r65-hosted-535c0bf.json` | `d7f6ab487ab49b1aa4b2b0f6b5c16b63ff5e177035125be5a28ce7b135a0c383` |
 | Source checkpoint `recovery/checkpoint.json` for `openpractice-t049-cfc8-qa` | `402bc188aed5d73242e84f6c0876779064f94d756170cfcbfc31ca43d5e4082e` |
 | [`split-b12-r66-data-535c0bf.json`](t050-fixtures.md#isolated-qa-on-535c0bf) | `310927c1a5b1dadaac8eb8d754fef04202c90abb2500cffae0429b482cbf9b42` |
+| `split-b12-r72-shutdown-535c0bf.json` | `f9d433aee8bf3c9af73e601ba900da8bfbeb99b173c599ac9bd0076dcaa1219b` |
+| `split-b12-r71-fixtures-091bca7.py` | `9705120a6c0122d0410e56b58f632b7c5ddefeaa970190b04874709a616a1aae` |
+| `split-b12-r71-fixtures-091bca7.json` | `87d284a45b4458929982393754cd9703496174bf730bb774a95878c9adff6d00` |
+| `split-b12-r71-results-091bca7.md` | `e18a218a045ce3c69ec0b6f2fe04c94ba7484e78ae43db24822cb7c1a4a8118f` |
 
 QA retained the synthetic setup, office and Company references
 separately under user protection. The release owner still needs to confirm

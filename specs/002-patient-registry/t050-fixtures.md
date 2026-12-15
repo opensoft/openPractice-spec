@@ -29,6 +29,45 @@ The [run receipt index](quickstart.md#isolated-qa-on-535c0bf) identifies the
 private inventory `split-b12-r66-data-535c0bf.json`. It records locations
 and aggregate counts without patient or account values.
 
+### Source attribution and generated examples
+
+A local follow-up on the same application revision checked all 535 inventoried
+files against their recorded digests. The 775 matches span 664 lines in
+86 files. Comparing each line with its Git attribution identified 164
+revisions. Of the matched lines, 104 occur in the packaged source.
+
+| Example on `091bca7` | Earliest occurrence found in the reviewed history | Package |
+| --- | --- | --- |
+| Roster constant at `src/open_practice/tests/test_billing.py:26` and `tests/registry/bench_acceptance.py:50` | `3de9d50`, ClaimLab sample at `src/claimlab/fixtures/sample_claim.json:26` | Only the Python billing test contains this value in the package. |
+| Corrected constant at `tests/registry/bench_acceptance.py:51` | `e094dd2`, registry coverage tests | Outside the package. |
+
+The fixed-value search covered 675 reachable commits and 2,327 text blobs
+of selected types under `src`, `tests`, `deploy` and `apps`. Three name
+examples carry the demo or synthetic marker in a different component.
+Review the components separately at `tests/registry/site_ehr_link.py:209`,
+`src/open_practice/frappe_session_desk.py:57` and
+`src/open_practice/practicelab_smoke.py:19`.
+
+The in-memory check evaluated the roster expressions at
+`tests/registry/bench_acceptance.py:4896–4909` and loaded the CSV through
+the application. The 25 generated member values were distinct and differed
+from both fixed examples. All 25 appeared in the restricted snapshot and
+none in the redacted billing record. With the current exporter and live
+roster lookup disabled after an identity edit, reconstruction reproduced
+all 8,185 bytes and the original SHA-256. The test used mock openChart
+facts and rehearsal POS 60. A simulated accepted 999 returned no
+individual decisions. In six independent 277CA simulations, the parser
+preserved the original order and matched the rejected claims exactly.
+The alternatives rejected none, the first, the thirteenth, the last,
+odd positions or all 25. This exercise ran the local exporter and parser.
+No file went to a payer.
+
+The [private receipt index](quickstart.md#isolated-qa-on-535c0bf) identifies
+the source map and reproduction script. Git attribution cannot establish
+whether an example has ever been assigned. A named data reviewer must
+confirm the source, visible marking and suitability of the examples
+under PR-14. T050 remains open.
+
 ## Staff fixture accounts and release files
 
 On December 13, 2026 UTC, the local PR-14 and R-PR-07 review covered
