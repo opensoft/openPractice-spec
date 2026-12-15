@@ -188,6 +188,11 @@ passed the 34 unit tests cited by the scenario map. The other 42
 scenarios rely on separate HTTP, browser or caller evidence. Original
 test approval and the named risk decisions remain open under T050.
 
+The [combined local run on 1700731](t050-acceptance.md#combined-registry-and-claims-checks-on-1700731)
+adds evidence for scheduled coverage corrections, preservation of frozen
+claim references and claim outcomes read by authorized billers. It leaves
+the hosted upgrade and release decisions unchanged.
+
 ## Release and security cases
 
 | Feature requirement or criterion | Case | Test task |

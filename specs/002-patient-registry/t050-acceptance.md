@@ -590,6 +590,64 @@ This supplemental case is separate from the 93 checkpoints.
 | `PR-15-L428` | `check_patient_lifecycle` (L5513) | Ordinary departure preserves the dependent account, contact history and relationship. Real balances remain with the ledger. |
 | `PR-15-L432` | `check_patient_lifecycle` (L5513)<br>`_check_cutoff_and_subscriber` (L5266) | Distinct assigned work covers the recorded roles and peer markers. Death does not silently reassign the dependent. |
 
+## Combined registry and claims checks on 1700731
+
+On December 15, 2026, the local Frappe 16.65.0 test installed the private
+candidate on a fresh site with synthetic patients and staff. The release
+owner has not selected this revision. The [hosted upgrade on 535c0bf](quickstart.md#isolated-qa-on-535c0bf)
+and recovery results apply to their original image pair.
+
+| Input | Revision or SHA-256 |
+| --- | --- |
+| Code | `1700731fe15efd807d24da8b618d73da14ffb1b7` |
+| Spec under test | `3dd6e463a301090c3218b7c2f5422c6af0304f4d` |
+| Local assembly | `6d6ed7b56af6b7c96b38f96b0d2b54891ae90959` |
+| Source bundle | `00685bf4c9c563989991ada4696092f66a5a4b83cd8aea47f575e1af9a35aefd` |
+| File manifest | `2214f87099faa7c7e229184b30e0aef4d94e12aa29b68c4da963b08150ded88a` |
+
+**Package correction.** An earlier claims API check used a staff build from
+before the scheduled coverage fix. Its results cover the API alone. The
+combined run matched all 417 packaged sources against Git and all 35
+staff files against the build from the unchanged Flutter sources at
+`1c77d63`. The web application and its build marker changed. The verified
+staff JavaScript digest is
+`7dec831dead68aa13daef08bc25c9349982b878255557a3875e5ac9013d38544`.
+
+**FR-002 and PR-07-L97.** A registrar edited a scheduled coverage version
+and reopened the dated view. The correction preserved the current policy,
+the secondary policy and the prior version. A separate synthetic claim
+case retained the original coverage references and frozen file after a
+correction. These tests use different patients.
+
+**Claim results.** The 25-claim fixture included a number shared by two
+accepted claims. One of those claims also had a second reference. Two
+audited HTTPS sessions returned the same 24 acceptances and one rejection.
+Both withheld the conflicting numbers and retained a separate unique
+number. A biller in a different practice received HTTP 403. Replaying the
+simulated 277CA preserved the recorded 999 and 277CA hashes. Desk retained
+the results across reload. Keyboard selection opened the accepted case
+before reload and the rejected case afterward. Removing the evidence
+role hid the results while the batch stayed readable. Restoring the role
+returned the action. Live payer acceptance remains open.
+
+**Test coverage.** Linux passed 1,154 tests. The same four live openHR
+and QuickBooks Time checks remained skipped. The native run passed 103
+standard HTTP checks, the additional claim result check, 32 Chromium
+checks and 18 diagnostic controls. All 196 timed actions completed.
+The slowest took 3.451 seconds.
+
+The 76 registry scenarios still reference 72 controls. All 34 mapped unit
+tests passed. The HTTP, browser and caller records support the remaining
+scenarios to the extent each recorded step ran. The 542-file inventory
+includes one new reconciliation test file. Checks for 125 fixture markers
+and the existing member identifier pattern found no matches in the 46
+web files. The [data review](t050-fixtures.md), independent review,
+eight risk decisions and release approval remain open.
+
+The local evidence index `split-b12-r86-evidence-1700731.json` records
+the underlying receipt hashes and coverage limits. Its SHA-256 is
+`2eb6b47eab1f6344b6ad3af297f06392ab76f8d683317cfce81c8373a328201d`.
+
 ## Remaining acceptance work
 
 - **SC-001** requires reconciliation of partial controls, original failing and
