@@ -648,6 +648,46 @@ The local evidence index `split-b12-r86-evidence-1700731.json` records
 the underlying receipt hashes and coverage limits. Its SHA-256 is
 `2eb6b47eab1f6344b6ad3af297f06392ab76f8d683317cfce81c8373a328201d`.
 
+## Coverage and guarantor reviews on 301c5b6
+
+**December 15, 2026 Pacific. Local synthetic evidence for FR-002 and FR-011,
+tasks T023, T026 and T028.** The [detail flags and decision rules](contracts/registry-api.md#coverage-and-guarantor-review-decisions)
+apply to local code `301c5b610e8bddec65c3733c193a414c70e1f559`, tested with
+spec `3dd6e463a301090c3218b7c2f5422c6af0304f4d` under private assembly
+`079d2b252b59c82fd7d671ecd74a0bf225e39f2e`.
+
+- **Scheduled correction on the earlier `1700731` package.** A staff member
+  proposed a change and a second reviewer approved it. The independent
+  review kept the member identifier masked. Dated reads showed the original
+  coverage before the start, the correction through the end and no coverage
+  the next day. All three versions remained in the history.
+- **Outdated coverage on `301c5b6`.** On `1700731` a competing approval
+  left a stale proposal pending with no way for the assigned reviewer to
+  reject it. The new test in `tests/registry/test_authority.py`,
+  `test_only_current_reviewer_can_dismiss_stale_coverage_without_applying_it`,
+  failed before the fix and passed afterward. On Frappe 16.65.0 a reviewer
+  closed the stale case in Chromium. Two retries returned the same decision.
+  A conflicting approval failed. The audit retained one approval and one
+  rejection. The queue emptied without a change to the patient revision or
+  coverage history. In a separate case, `verify_stale_coverage_rejection`
+  in `tests/registry/browser_acceptance.py` checked the effect of an
+  intervening guarantor approval.
+- **Decision matrix on `301c5b6`.** All 18 authority tests passed. A separate
+  function test covered 21 combinations of coverage or guarantor change,
+  reviewer route and proposal state. Each of the 14 eligible cases
+  recorded one decision across rejection and retry. Seven cases without an eligible
+  accountant or independent reviewer stayed pending. These tests used
+  a synthetic roster and mocked storage, audit and proposal inputs.
+  The native checks above supply the database and browser evidence.
+
+The local receipts below can be verified against their SHA-256 digests.
+
+| Receipt | SHA-256 |
+| --- | --- |
+| `split-b12-r87-scheduled-1700731.json` | `6b50a376b7f507051d4c083965eea0d5fc516d4a5ed750cbbf9a9dea41d15729` |
+| `split-b12-r88-evidence-301c5b6.json` | `a4dde9429f85e389ae5e2a5167d490cf7ac3503b1a565b5fa7377420909f2183` |
+| `split-b12-r89-contract-301c5b6.json` | `bc2f90c323ad6fdb375c57ffc6fe7b07d751fa25dddbc4494c95e829d77c1465` |
+
 ## Remaining acceptance work
 
 - **SC-001** requires reconciliation of partial controls, original failing and
@@ -659,6 +699,8 @@ the underlying receipt hashes and coverage limits. Its SHA-256 is
 - **SC-004** has local staff, encrypted restore and migration recovery evidence.
   The release owner still needs the exact accepted package and deployed checks.
 - **SC-005** retains the [earlier isolated upgrade](quickstart.md#packaged-isolated-t049-for-the-mixed-format-session-desk-candidate).
-  This fresh installation did not upgrade the hosted signup practice. T049
-  requires the hosted Company binding, registrar grant, denials, migration
-  replay and running digest. T051 still requires release approval and pin checks.
+  The [isolated QA run on 535c0bf](quickstart.md#isolated-qa-on-535c0bf)
+  covered the Company binding, registrar grant, denials, source restore,
+  migration replay and running digest. It used code `091bca7`. The later
+  local changes need separate qualification if selected. T049 still needs
+  formal acceptance. T050 and T051 remain open.

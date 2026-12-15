@@ -158,7 +158,7 @@ A named verifier compares an identity document with the prior verified record an
 
 The registry implements `open_review` for `kind: own_record` and `reason_code: request_coverage_change`. The `proposed_action` object holds the usual self-subscriber coverage command, including the patient reference and current patient revision. The practice comes from the enclosing request. The proposer needs the office's `patient.coverage.update` grant and must belong to the patient party's active same-person group. The proposal is validated and retained as protected, authenticated audit evidence. An identical open request returns the existing review, and a direct own-coverage write stays held. Reviewer and outside-accountant eligibility excludes the proposer's group, and sponsored agents are evaluated using the same group.
 
-Use `read_review` with `review_id` to open the case, and `decide_review` with `review_id`, `review_revision` and `decision` of `approve` or `reject`. The staff detail shows the permitted patient name, proposed action, dates, payer, priority and a masked member-ID ending. The decision uses the original stored command. The server rechecks the current grant, roster, recipient and patient revision under the write lock. A second eligible human owns the decision when present. An independently sponsored or unverified eligible agent keeps the one-person alternative unavailable on this named-human route. If nobody else holds the relevant scoped grant, the proposer can approve only while an eligible, distinct outside accountant is available. A successful approval commits the exact coverage update and protects the audit and evidence in the same transaction.
+Use `read_review` with `review_id` to open the case, and `decide_review` with `review_id`, `review_revision` and `decision` of `approve` or `reject`. The staff detail shows the permitted patient name, proposed action, dates, payer, priority and a masked member-ID ending. The decision uses the original stored command. The server rechecks the current grant, roster, recipient and review revision under the write lock. Approval also requires an active patient at the proposed patient revision. A second eligible human owns the decision when present. An independently sponsored or unverified eligible agent keeps the one-person alternative unavailable on this named-human route. If nobody else holds the relevant scoped grant, the proposer can approve only while an eligible, distinct outside accountant is available. A successful approval commits the exact coverage update and protects the audit and evidence in the same transaction.
 
 The staff workspace reuses the coverage editor for permitted own-record proposals. It opens the assigned review queue for the selected office and offers the decision only to the current reviewer. An accountant can access their notices for the office without a patient search grant.
 
@@ -171,6 +171,28 @@ To submit a protected change, call `open_review` with `kind` set to `own_record`
 The server retains the proposal and the affected assignment state in protected audit. It uses the current scoped guarantor grant, the affected parties and their protected links to choose the independent reviewer. If the one-person alternative applies, approval creates an open notice for an eligible outside accountant. The notice identifies the review type and roster evidence and carries no patient or guarantor fields.
 
 Use `list_guarantor_reviews` for the office queue. Use `kind: guarantor_change` with `read_review` and `decide_review` to access an individual case. The detail includes the effective date, relationship and permitted names. The decision takes the review reference, revision and outcome. At approval the service rechecks current grants, the exact patient and assignment revisions, the effective dates, and any existing-party verification. A stale proposal cannot be applied. The assigned reviewer can reject it. Applying a valid approval appends the dated assignment and records the decision and write under the authenticated roles. The same approved decision can be retried without a duplicate assignment. The staff workspace offers the protected proposal and the office's guarantor review queue.
+
+### Coverage and guarantor review decisions
+
+On local code `301c5b6`, open the detail with `read_review` before offering
+an action. The coverage queue reports reviewer eligibility in `can_decide`.
+It does not check the patient revision. The guarantor queue does check for
+stale proposals. Neither queue supplies `can_reject`.
+
+| Detail field | Meaning on a pending review |
+| --- | --- |
+| `stale_proposal` | The patient revision changed, the patient is inactive, or the affected guarantor assignment no longer matches the proposal. |
+| `can_decide` | The caller is the current reviewer on the independent or one-person route and the proposal is current. Offer approval. |
+| `can_reject` | The caller is the current reviewer on the independent or one-person route. Offer rejection even when the proposal is stale. |
+
+Both actions require the exact `review_revision`. A stale approval returns
+`stale_revision`. Rejection closes the request and records the decision
+without applying the proposal or opening an accountant notice. After a
+decision, all three detail flags are false. The original decider can retry
+the same decision with the original review revision to retrieve the result.
+A different decision or revision from that decider returns `stale_revision`.
+The server rechecks authority on pending requests. See the
+[synthetic cases](../t050-acceptance.md#coverage-and-guarantor-reviews-on-301c5b6).
 
 ### Factual owner recording and ordinary endings
 

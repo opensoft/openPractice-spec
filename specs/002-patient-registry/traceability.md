@@ -193,6 +193,12 @@ adds evidence for scheduled coverage corrections, preservation of frozen
 claim references and claim outcomes read by authorized billers. It leaves
 the hosted upgrade and release decisions unchanged.
 
+The [review decision tests](t050-acceptance.md#coverage-and-guarantor-reviews-on-301c5b6)
+connect FR-002 and FR-011 to T023, T026 and T028. They cover an independent
+scheduled correction on `1700731` and rejection of stale requests on
+`301c5b6`. The [isolated upgrade](quickstart.md#isolated-qa-on-535c0bf)
+used `091bca7` and contributes separate evidence to SC-005.
+
 ## Release and security cases
 
 | Feature requirement or criterion | Case | Test task |
