@@ -181,17 +181,22 @@ stale proposals. Neither queue supplies `can_reject`.
 
 | Detail field | Meaning on a pending review |
 | --- | --- |
-| `stale_proposal` | The patient revision changed, the patient is inactive, or the affected guarantor assignment no longer matches the proposal. |
+| `stale_proposal` | The patient revision changed or the patient is inactive. For guarantor proposals, the service also checks for changes in the assignments for today and the effective date, or in the proposed existing guarantor’s party revision or legal name. |
 | `can_decide` | The caller is the current reviewer on the independent or one-person route and the proposal is current. Offer approval. |
 | `can_reject` | The caller is the current reviewer on the independent or one-person route. Offer rejection even when the proposal is stale. |
 
-Both actions require the exact `review_revision`. A stale approval returns
-`stale_revision`. Rejection closes the request and records the decision
-without applying the proposal or opening an accountant notice. After a
-decision, all three detail flags are false. The original decider can retry
-the same decision with the original review revision to retrieve the result.
-A different decision or revision from that decider returns `stale_revision`.
-The server rechecks authority on pending requests. See the
+Both actions require the exact `review_revision`. An eligible reviewer who
+tries to approve a stale proposal receives `stale_revision`.
+Rejection closes the request and records the decision without
+applying the proposal or opening an accountant notice. After a
+decision, all three detail flags are false.
+
+The server checks access and matches the patient to the review’s party
+and office before returning a decision, including on retry. A party or
+office mismatch returns `stale_revision`. An authorized original decider
+can repeat the same decision with the original review revision to retrieve
+the result. A different decision or revision from that decider returns
+`stale_revision`. The server rechecks the route on pending requests. See the
 [synthetic cases](../t050-acceptance.md#coverage-and-guarantor-reviews-on-301c5b6).
 
 ### Factual owner recording and ordinary endings

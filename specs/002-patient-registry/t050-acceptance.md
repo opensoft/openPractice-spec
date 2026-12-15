@@ -673,11 +673,14 @@ spec `3dd6e463a301090c3218b7c2f5422c6af0304f4d` under private assembly
   in `tests/registry/browser_acceptance.py` checked the effect of an
   intervening guarantor approval.
 - **Decision matrix on `301c5b6`.** All 18 authority tests passed. A separate
-  function test covered 21 combinations of coverage or guarantor change,
-  reviewer route and proposal state. Each of the 14 eligible cases
-  recorded one decision across rejection and retry. Seven cases without an eligible
-  accountant or independent reviewer stayed pending. These tests used
-  a synthetic roster and mocked storage, audit and proposal inputs.
+  function test covered 27 combinations of request, route and proposal
+  state. Changing only the proposed guarantor’s party revision or legal
+  name blocked approval while preserving the eligible reviewer’s option
+  to reject. In each of the 18 eligible cases, retries with a different
+  patient party or office failed. Restoring the original values returned
+  the recorded result. Each case retained one decision. Nine cases without
+  an independent reviewer or eligible accountant stayed pending. The test
+  used a synthetic roster and mocked storage, audit and proposal inputs.
   The native checks above supply the database and browser evidence.
 
 The local receipts below can be verified against their SHA-256 digests.
@@ -686,7 +689,7 @@ The local receipts below can be verified against their SHA-256 digests.
 | --- | --- |
 | `split-b12-r87-scheduled-1700731.json` | `6b50a376b7f507051d4c083965eea0d5fc516d4a5ed750cbbf9a9dea41d15729` |
 | `split-b12-r88-evidence-301c5b6.json` | `a4dde9429f85e389ae5e2a5167d490cf7ac3503b1a565b5fa7377420909f2183` |
-| `split-b12-r89-contract-301c5b6.json` | `bc2f90c323ad6fdb375c57ffc6fe7b07d751fa25dddbc4494c95e829d77c1465` |
+| `split-b12-r89-subject-301c5b6.json` | `a6443cb2fed4de84aa8b3f9b9b08ecdaa9aa22b6fd9ca9cf1b3824bd2d39fada` |
 
 ## Remaining acceptance work
 
