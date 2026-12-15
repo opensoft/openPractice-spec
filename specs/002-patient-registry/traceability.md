@@ -179,6 +179,15 @@ after the ledger changes. The [EHR and revenue cycle evidence](t050-acceptance.m
 maps all nine related cases to earlier isolated observations and the
 remaining owner checks.
 
+## Test history for the registry
+
+The [dated failures and later passing jobs](t050-audit.md#dated-registry-test-failures)
+cover parts of T022–T024, T029, T030 and T047. They establish the order
+of recorded outcomes for nine test-only commits. The current candidate
+passed the 34 unit tests cited by the scenario map. The other 42
+scenarios rely on separate HTTP, browser or caller evidence. Original
+test approval and the named risk decisions remain open under T050.
+
 ## Release and security cases
 
 | Feature requirement or criterion | Case | Test task |

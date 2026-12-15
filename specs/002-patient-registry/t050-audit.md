@@ -140,3 +140,82 @@ are partial. Use the later successful jobs for full workflow status.
 | 1396, 1392 | Overlapping grant in test identity | [`f66b2f4`](https://github.com/opensoft/openPractice-code/actions/runs/47718420257) | [`e3b465e`](https://github.com/opensoft/openPractice-code/actions/runs/47719026927) |
 | 1414, 1410 | Simulated aging lacked a signed commitment | [`a2bf9bb`](https://github.com/opensoft/openPractice-code/actions/runs/47722123753) | [`318eb34`](https://github.com/opensoft/openPractice-code/actions/runs/47722758550) |
 | 1422, 1418 | Missing worker context and wrong site routing | [`47b7302`](https://github.com/opensoft/openPractice-code/actions/runs/47724271741), [`7dd9459`](https://github.com/opensoft/openPractice-code/actions/runs/47724888570) | [`b96eadd`](https://github.com/opensoft/openPractice-code/actions/runs/47725609965) |
+
+## Dated registry test failures
+
+On December 14, 2026 Pacific, QA checked 22 original GitHub Actions jobs,
+the local test outcomes and the Git revisions behind nine test-only
+commits. Each commit changed only registry tests. Its immediate child
+changed the application. For seven commits the original job failed
+before that child’s commit time. For two, the local run failed just
+before the test commit. GitHub returned no runs for either of those
+exact test revisions. The local output identifies the test and time.
+It contains no digest of the working source at that instant.
+
+All times below are UTC on December 6, 2026 except the last row,
+which is December 7. Failure times come from job completion or the
+local test output. Implementation times come from Git. The unit column
+links to a run whose portable step passed. The last column links to a
+successful full workflow. Each link identifies the exact job.
+
+| Task | Check | Failure | First implementation | Unit pass | Full pass |
+| --- | --- | --- | --- | --- | --- |
+| T023 | Own-record authority module missing | [`5deee47`](https://github.com/opensoft/openPractice-code/actions/runs/47662909219/job/146124271517) at 14:47:17 | `6652ab7` at 14:49:39 | [`6652ab7`](https://github.com/opensoft/openPractice-code/actions/runs/47663169179/job/146125099948) | [`1e0c5ba`](https://github.com/opensoft/openPractice-code/actions/runs/47664057267/job/146127933056) |
+| T024 | Ownership module missing | [`806c439`](https://github.com/opensoft/openPractice-code/actions/runs/47666472183/job/146135476771) at 15:22:11 | `58a8c43` at 15:23:21 | [`58a8c43`](https://github.com/opensoft/openPractice-code/actions/runs/47666622647/job/146135951679) | [`1230293`](https://github.com/opensoft/openPractice-code/actions/runs/47667034049/job/146137269824) |
+| T024 | Owner ending parser missing | [`364c41a`](https://github.com/opensoft/openPractice-code/actions/runs/47666716848/job/146136248681) at 15:24:35 | `0d71e9a` at 15:25:13 | [`0d71e9a`](https://github.com/opensoft/openPractice-code/actions/runs/47666811834/job/146136552570) | [`1230293`](https://github.com/opensoft/openPractice-code/actions/runs/47667034049/job/146137269824) |
+| T024 | Ownership correction parser missing | [`d7878f8`](https://github.com/opensoft/openPractice-code/actions/runs/47669782304/job/146145968024) at 15:54:52 | `e365ffe` at 15:56:39 | [`e365ffe`](https://github.com/opensoft/openPractice-code/actions/runs/47669983522/job/146146607860) | [`e365ffe`](https://github.com/opensoft/openPractice-code/actions/runs/47669983522/job/146146607860) |
+| T029 | Same-person graph module missing | [`ff9748f`](https://github.com/opensoft/openPractice-code/actions/runs/47676840808/job/146168493616) at 17:04:22 | `8664193` at 17:05:42 | [`8664193`](https://github.com/opensoft/openPractice-code/actions/runs/47677008853/job/146169031616) | [`1b06c3d`](https://github.com/opensoft/openPractice-code/actions/runs/47677605971/job/146170915387) |
+| T022, T023 | Two type errors in linked-party authority and privacy | [`5793a0b`](https://github.com/opensoft/openPractice-code/actions/runs/47680827217/job/146181215112) at 17:43:29 | `ca7b125` at 17:44:52 | [`ca7b125`](https://github.com/opensoft/openPractice-code/actions/runs/47680981879/job/146181716115) | [`3dc9b90`](https://github.com/opensoft/openPractice-code/actions/runs/47681707998/job/146184027224) |
+| T030 | Pair separation function missing | [`690dea6`](https://github.com/opensoft/openPractice-code/actions/runs/47682860449/job/146187675012) at 18:03:39 | `2877c95` at 18:06:46 | [`2877c95`](https://github.com/opensoft/openPractice-code/actions/runs/47683211574/job/146188794650) | [`2877c95`](https://github.com/opensoft/openPractice-code/actions/runs/47683211574/job/146188794650) |
+| T047 | Recovery import failed | Local `67e4c38` at 23:09:28 | `6b142d4` at 23:13:12 | [`6b142d4`](https://github.com/opensoft/openPractice-code/actions/runs/47714881746/job/146288705532) | [`ae53a52`](https://github.com/opensoft/openPractice-code/actions/runs/47715593067/job/146290986489) |
+| T023 | Guarantor proposal returned an API error | Local `e83c302` at 01:21:53 | `70da9a9` at 01:26:45 | [`b139e68`](https://github.com/opensoft/openPractice-code/actions/runs/47729797449/job/146336303231) | [`aaf6e13`](https://github.com/opensoft/openPractice-code/actions/runs/47731342068/job/146341192051) |
+
+Seven of the nine runs in the unit column failed later in the combined
+bench and staff browser step. Only `e365ffe` and `2877c95` passed end
+to end at that point. The last column has eight distinct successful
+jobs because one covered two changes to ownership records.
+
+The T047 fixture initially lacked the state needed to model a restore.
+Local output recorded two errors at 23:10:18 and six passes at 23:10:39.
+The shipped recovery module passed seven tests in CI. For T023, the
+guarantor test file stayed unchanged from `e83c302` to the initial
+implementation `70da9a9`. The portable step at `b139e68` passed after
+further changes.
+
+### What the runs prove
+
+The 31 distinct test names appear as passing in the unit and full
+workflow columns and in the local replay on `091bca7`. Comparing parsed
+Python methods found three changed recovery tests between the test
+commits and CI. One more method, covering representative independence,
+changed by the candidate. Matching method bodies cannot establish that
+fixtures and dependencies stayed identical.
+
+Of 34 unit references in the 76-scenario registry map, 12 cite one of
+these 31 tests. The separate replay of 159 distinct unit tests covered
+all 34 references on the candidate. This is partial scenario evidence.
+The HTTP, browser and live integration checks retain their own scope.
+
+QA also reproduced nine failed assertions using later tests on earlier
+source. The original local output records six by name before their fixes.
+One covers an existing contact hold (`8db0388`), four cover the default
+self-guarantor account (`c1f13cc`) and one covers the disposition of
+retirement work (`9481ae8`). The other three remain retrospective.
+They concern a former self-guarantor’s contact, conflicting account
+reservations and the charge-history check for PR-15-L416.
+
+### Outstanding approval
+
+The nine test-only commits have dated failure evidence across six tasks.
+The test suite can fail on an unavailable import before an assertion runs.
+These records do not establish when implementation started or who
+approved the tests. The review lists on associated code PRs #30, #31
+and #88 were empty at readback. The release owner must locate the
+original approvals and any remaining failure records or record a
+disposition for missing evidence. T049, T050 and T051 remain open.
+
+| Private QA evidence | SHA-256 |
+| --- | --- |
+| `split-b12-r74-original-ci-091bca7.json` | `222e3e3206a201d722654228a8606d5ff58b227cde12d622323bfebcab2133c5` |
+| `split-b12-r74-history-091bca7.json` | `77c2f29eb6099cd746bec79480a005d1a1d907d4d5a2404019873a388d3200c3` |
+| `split-b12-r74-verify-091bca7.py` | `e399e97f8abe5793ad27bcf49e020f25cb1210c3176630cfe93efeb728d82bb5` |
