@@ -26,6 +26,12 @@ code in one repository is reviewed identically.
 
 Topic: `xf-project-openpractice`.
 
+## Release acceptance
+
+The [v0.2.0 Practice MVP plan](releases/v0.2.0.md) defines eight synthetic
+acceptance scenarios and the required release decisions. The schedule lives
+in codeXfactory Releases.
+
 ## Check the specifications
 
 From the spec directory with Node.js 24, run the same checks as GitHub Actions.
