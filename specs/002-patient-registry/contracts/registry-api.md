@@ -350,13 +350,20 @@ Additive response fields within v1 are safe for clients to ignore. Introduce a n
 
 PracticeLab uses the versioned staff transport for registry-linked appointments. The named actor must hold a current `session.schedule` grant for the requested practice and office. A completed practice setup with a connected Company registers its active primary office as a clinic with a stable scheduling ID. Its display label comes from the saved setup. Other locations come from an active directory facility linked to that office or from an assisted living facility (ALF) registered through the staff workspace. A new appointment requires an active registry patient in the same practice and office. The server stores the patient's opaque registry ID on the appointment.
 
-All three calls include `practice_id` and `office_id` in the request body.
+All four calls include `practice_id` and `office_id` in the request body.
 
 | Operation | Additional request fields | Result |
 | --- | --- | --- |
 | `list_sessions` | `day` as YYYY-MM-DD | `locations` and `sessions` for the requested office and day, plus `providers` for the selected practice. Each clinician choice has a `provider_id` and a display `label`. |
+| `session_demand` | `day` as YYYY-MM-DD and optional `coverage_location` with one location ID | `locations` with booked demand. The server chooses the configured provider and roster series. |
 | `book_session` | `patient_id`, `provider_id`, `location_id`, `mode`, `day` and `time` as HH:MM. Optional `visit_type` defaults to `standard`. | One appointment with the selected clinician. Supported modes are `in-person` and `telemedicine`. An identical retry returns the same appointment while the selection remains eligible. |
 | `advance_session` | `appointment_id`, current `stage`, and `chart_complete: true` when wrapping up | The same appointment in the next stage. An out-of-date stage gets `session_conflict`. Missing chart confirmation at wrap-up gets `chart_confirmation_required`. |
+
+### Read staffing demand and coverage
+
+Omit `coverage_location` to read local demand only. Each location with demand includes `location`, `label`, `clock_change`, exact `demand` intervals and `half_hour_demand`. Compare headcount and staff-minutes separately. Two simultaneous qualified RNs for ten minutes require two people and 20 RN-minutes.
+
+Only the selected location can return `coverage`. A null value means the comparison was omitted or unavailable. Keep demand visible. A changed or unreadable mapping requires a fresh check. Each of `published`, `revised` and `approved` lists shortfalls against the original roster, confirmed revisions and approved attendance respectively. An empty array means no gaps for that comparison. A null `approved` means approved attendance is unavailable. Keep it pending and leave `unresolved_attendance_exceptions` unknown. A requested replacement changes coverage only after confirmation.
 
 ### Choose a rendering clinician
 
@@ -367,6 +374,8 @@ The server checks the roster again when saving. The entry must designate a human
 The saved `provider_id` stays with the appointment through every stage, even if the clinician later leaves the roster. Older unassigned appointments return `provider_id` as `null`. Never fill a missing assignment from the current roster.
 
 ### Retry a booking
+
+**Current client behavior.** The Session Desk matches the appointment fields below when retrying a booking. It does not bind the `Idempotency-Key` header to those fields. This is a gap against the general command contract above. After a lost response, reload the original day and check the saved assignment before changing any field. A different minute can create a different visit. A stage transition checks the submitted stage. Re-read a conflict before acting again.
 
 Booking requests use local wall time in 24-hour `HH:MM` format. Reject an offset in a new request with HTTP 400 `invalid_request`. A retry matches the local minute within the same practice, office, patient, location, mode and day. For example, a request for `09:10` can reuse a saved `09:10-07:00` appointment. The response preserves its original ID and stored time. Display the clinic minute without converting it to another time zone.
 
@@ -390,4 +399,4 @@ The newly registered ALF can be booked in person or by telemedicine. Changing th
 
 `prepare_mock_billing` accepts `practice_id`, `office_id` and `appointment_id`. The caller needs the office scheduling and patient-read grants and the OpenPractice Test Biller role. This path runs on a PracticeLab Novitas test site with an approved-synthetic roster configuration. It requires a wrapped in-person appointment and exactly one configured synthetic subscriber link for its patient.
 
-The server resolves the booking and subscriber under the practice lock. The mock openChart encounter uses the saved booking identity and service date. It supplies one signed synthetic flu diagnosis to the new draft. The draft has one example G0008 line. A biller verifies coverage and selects the approved place of service before submission. The operation returns the opaque `billing_case_id`; retrying the same handoff returns that case. The registry audit records the named actor, booking and case. Authorized session-list responses expose the draft reference and the prepare action for the eligible session. The release and acknowledgment stages use the separate frozen submission and restricted evidence.
+The server resolves the booking and subscriber under the practice lock. The mock openChart encounter uses the saved booking identity and service date. It supplies one signed synthetic flu diagnosis to the new draft. The draft has one example G0008 line. A biller verifies coverage and selects the approved place of service before submission. The operation returns the opaque `billing_case_id`. A draft retry rechecks the documentation. If it has become unsigned, return HTTP 409 `action_held`, keep the draft and withhold preparation until a fresh read confirms eligibility. A failed refresh leaves the action unavailable. An eligible retry returns the same case. The registry audit records the named actor, booking and case. Authorized session-list responses expose the draft reference and the prepare action for the eligible session. The release and acknowledgment stages use the separate frozen submission and restricted evidence.

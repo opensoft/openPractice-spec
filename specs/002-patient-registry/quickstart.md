@@ -11,14 +11,18 @@ These are the target commands and evidence sequence for the build handoff. Task 
 
 ## 2. Run evidence suites
 
-From the pinned code leg, use the registry workflow in `code/.github/workflows/registry-qa.yml` and the matching portable commands in `code/deploy/registry/`. Use `bench --site "$REGISTRY_SITE" run-tests --app open_practice` for framework integration tests and run `flutter test` in `code/apps/registry_staff/`. The harness runs the same generated request/response fixtures, paused two-transaction tests and hosted browser cases. Capture the test IDs and RED/GREEN evidence against each [traceability row](traceability.md). Verify T-14 chain commitments, scoped redaction and denial of bypasses. Exercise encrypted backup and failed-migration recovery, then restore a snapshot taken before deletion and revocation. Reconcile the restore feed and authorization before opening access. [Security review](security-review.md)
+For [v0.2.0](../../releases/v0.2.0.md), verify the exact code and spec revisions and match the approved target image digest and installed manifest to the protected QA job. Use `code/.github/workflows/registry-v16-qa.yml` with the v0.1.1 source in `code/deploy/registry/runtime-v16-lock.yml`. The job runs `code/deploy/registry/run-bench-tests.sh --published-v16 "$TARGET_DIGEST" "$APP_MANIFEST"` on the isolated runner. The default `registry-qa.yml` suite covers Frappe 15 separately.
 
-## 3. Rehearse the alpha.1 upgrade
+Use `bench --site "$REGISTRY_SITE" run-tests --app open_practice` for framework integration tests and run `flutter test` in `code/apps/registry_staff/`. The harness runs the same generated request/response fixtures, paused two-transaction tests and hosted browser cases. Capture the test IDs and RED/GREEN evidence against each [traceability row](traceability.md). Verify T-14 chain commitments, scoped redaction and denial of bypasses. Exercise encrypted backup and failed-migration recovery, then restore a snapshot taken before deletion and revocation. Reconcile the restore feed and authorization before opening access. [Security review](security-review.md)
 
-1. In dedicated synthetic QA, use the onboarding session's approved alpha.1 build and exact acceptance artifacts. Sign up and onboard a synthetic practice through its existing workflow; capture the setup, office and verified Company identifiers in restricted QA evidence.
-2. Apply the candidate alpha.2 migration from that build. Prove one registry practice/office binding across reruns, with the same setup and Company connection. Ensure the setup account alone sees no registry data. Grant a named registrar using the approved scoped operator path. Search and register a synthetic patient through Flutter, then repeat the lifecycle smoke.
-3. Verify a user in the second practice and a setup-only user cannot discover the patient or case. Check no live registry traffic, the audit verifier and the recovery gates. Record both release revisions, code and spec pins, running image digests, smoke and recovery results, operator and security reviewer.
-4. Repeat hosted smoke on the exact promoted assembly `main` candidate before the release owner approves the root alpha.2 tag. Record source package verification separately.
+## 3. Rehearse the v0.1.1 upgrade and recovery
+
+1. On a disposable synthetic site, verify a fresh installation. On a separate v0.1.1 source site, complete signup and setup. Record the setup, office and verified Company identifiers in restricted QA evidence. Confirm an encrypted backup and a recovery point before migration.
+2. Apply the selected Frappe 16 candidate and replay the migration. Verify one registry practice and office binding, the same Company link, and stable patient and handoff counts. Verify the configured idle policy after setup and again after replay.
+3. Confirm that setup alone grants no registry access. Grant a named registrar scoped access and repeat search, registration and lifecycle checks in Flutter. Verify denial for an unassigned user and for another practice. Check the audit trail and disabled outbound actions.
+4. Restore the source backup in isolation. Compare the practice, Company link, patients and handoffs with the source. Record the exact revisions and digests, recovery point, operator, independent review, retention decision and release-owner decision. Repeat hosted smoke and recovery on the exact promoted assembly before any approved release. Record source package verification separately.
+
+The alpha.1 to alpha.2 rehearsal and the candidate reports below retain their original release scope. A changed artifact requires fresh qualification.
 
 ### Isolated QA on 535c0bf
 
