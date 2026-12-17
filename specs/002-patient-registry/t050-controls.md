@@ -1,5 +1,5 @@
 # Registry checks on 8516d7c
-
+**Current scope** · [T050 closed for the isolated synthetic MVP on d9c7902](traceability.md#t050-owner-decisions-for-d9c7902). Earlier evidence and pending decisions below describe their recorded revisions. T051 remains on hold.
 **December 15, 2026 · Local synthetic evidence for T050.** Use the case
 IDs in the [registry inventory](traceability.md)
 to find the requirement and assigned test task. The

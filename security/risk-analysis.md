@@ -49,7 +49,10 @@ release status remain in force.
 
 See the [candidate-specific independent reviews](../specs/002-patient-registry/security-review.md#isolated-security-and-data-review-of-d9c7902)
 for the eight registry risks, data locations and operating limits.
-Retain the original candidate decisions and the release hold. The isolated
+On December 17, 2026 Brett [closed T050 for the isolated synthetic MVP](../specs/002-patient-registry/traceability.md#t050-owner-decisions-for-d9c7902).
+The eight implementation decisions and 332 data dispositions retain
+their conditions. Keep all 23 deferred live effects disabled. Prior
+risk ratings, earlier candidate holds and T051 remain unchanged. The isolated
 tests grant no authority over real records, external payers or deployments.
 
 | Private record | SHA-256 |

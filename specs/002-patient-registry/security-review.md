@@ -1092,7 +1092,7 @@ The two independent reviewers were `/root/security_reviewer` and
 332 line dispositions are in the private folder
 `v16-native-2703d97/qualify-d9c7902`.
 
-Both reviewers accepted this digest for configured, isolated synthetic QA only. Security also accepted the technical recovery evidence. Require a 15-minute site policy, restricted downloads, trusted renderer mappings, closed networking and temporary storage. Keep outbound actions disabled. Formal T050 remains open for historical test evidence and approval gaps, with 23 live effects assigned to later owners. Broader use requires evidence of renderer approval history, claim attachment cache controls and durable recovery custody.
+Both reviewers accepted this digest for configured, isolated synthetic QA only. Security also accepted the technical recovery evidence. Require a 15-minute site policy, restricted downloads, trusted renderer mappings, closed networking and temporary storage. Keep outbound actions disabled. Brett closed T050 for the isolated synthetic MVP on December 17, 2026. The [two owner decisions](traceability.md#t050-owner-decisions-for-d9c7902) record the historical evidence exception and defer all 23 live effects to their assigned services. Broader use requires evidence of renderer approval history, claim attachment cache controls and durable recovery custody.
 
 The earlier mapping-free workflow failed at the first intended submission
 in both chart tests. With a pinned synthetic mapping, both wire versions

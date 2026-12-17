@@ -1700,7 +1700,8 @@ hashes. The separate December 16 retention terms still apply.
 T049 is closed for `d9c7902`. The private owner record is
 `v16-native-2703d97/decision-d9c7902/T049-accepted.md`
 with SHA-256 `d3303ae35bdfa3059a05daedda28128246d0ae56d6de968aa4094eba0809f7f2`.
-The T050 owner dispositions and T051 remain open.
+Brett has since accepted both [T050 dispositions](traceability.md#t050-owner-decisions-for-d9c7902)
+for this isolated synthetic MVP only. T051 remains on hold.
 
 | Identity | Value |
 | --- | --- |

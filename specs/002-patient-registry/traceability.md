@@ -264,15 +264,28 @@ has a separate recovery point. No assembly or release pin changed.
 
 The [isolated reviews](security-review.md#isolated-security-and-data-review-of-d9c7902)
 cover the tested digest only. [T049](quickstart.md#isolated-recovery-on-d9c7902)
-is closed. Two release-owner decisions remain pending under T050.
+is closed. **T050 closed on December 17, 2026 for the isolated synthetic
+MVP only.** Brett, the release owner, approved both recommendations for
+`d9c7902` at the image digest recorded in the independent reviews.
 
-1. Supply original test approvals and remaining dated failure records or
-   decide the [historical evidence gaps](t050-audit.md#outstanding-approval).
-   Nine test-only commits span six tasks. Three reproduced assertions
-   have only retrospective evidence. Keep those distinctions in the record.
-2. Supply the assigned owners' evidence or decide the proposed disposition
-   for each of the [23 live effects](t050-controls.md#live-effects-by-owner).
-   The proposal keeps live actions disabled pending separate owner checks.
+1. Brett accepted a candidate-specific exception for the [historical evidence gaps](t050-audit.md#outstanding-approval).
+   The nine test-only commits across six tasks have dated failures and
+   later passes. Missing approvals and implementation start times remain
+   unverified. The three later reproductions concerning former guarantor
+   contact, conflicting reservations and PR-15-L416 charge history remain
+   retrospective. Future work still requires approved tests and recorded
+   failures before implementation.
+2. Brett approved the proposed deferral for each of the [23 live effects](t050-controls.md#live-effects-by-owner).
+   The exercised registry boundaries satisfy the isolated scope of SC-001.
+   Each live action stays disabled until its assigned service provides
+   evidence and receives separate approval. No live result was inferred.
+
+The [independent reviews](security-review.md#isolated-security-and-data-review-of-d9c7902)
+cover SC-002 and SC-003 with the documented operating conditions.
+The [isolated rehearsal](quickstart.md#isolated-recovery-on-d9c7902)
+supports SC-004 and SC-005. T051 retains landing, hosted CI, approval,
+promoted-build verification and publication. A changed build requires
+fresh qualification.
 
 The private map in `v16-native-2703d97/decision-d9c7902` resolves
 76 cases and 78 task assignments to 126 references across 72 current
@@ -281,9 +294,18 @@ The current installed suite supports 37 direct checks and one audit
 helper through its caller. The registry unit receipt is aggregate evidence
 for the 34 mapped methods. See the worksheets for scope and limits.
 
-| Private record | SHA-256 |
+| Original proposal and trace | SHA-256 |
 | --- | --- |
 | `T050-decisions.md` | `6d103b6a6107a2e4a76908a5fd4da4e886463ad96b9cd3db4a735ffe51c1371c` |
 | `T050-history.csv` | `dc08155d93bb32a952efa6efc3c15cce86b3a72f48a6314d6e9fa59ddd76602f` |
 | `T050-live-effects.csv` | `3d00cccb2265f1271c96a22b5fd57cd44707172e9fd11f3f1a84e659c2c1cb77` |
 | `T050-trace.csv` | `6c77cb8ec9fe3126bb434a616900597e6ace61c5c615c27a4c4bb06937875885` |
+
+Brett’s decisions supersede the pending statuses in the original proposal.
+The completed records are in `v16-native-2703d97/t050-closed-d9c7902`.
+
+| Approved record | SHA-256 |
+| --- | --- |
+| `T050-closed.md` | `9697afa25f259277b5c4324860b1c88114b5488a45093f5f14c5b7175e17a038` |
+| `T050-history.csv` | `0283e9de2fa016a29ef5dae60f13f2134b7dea87026560d8c9b0ea7df8b3d636` |
+| `T050-live-effects.csv` | `12d24a170aae6dfac4ffbbdf1a104b95cc4e4670acea254ef8477622554b2e96` |

@@ -210,5 +210,7 @@ The evidence is scoped to the recorded digest and does not authorize promotion.
 The release owner accepted the [T049 recovery point and temporary material disposition](../../../specs/002-patient-registry/quickstart.md#isolated-recovery-on-d9c7902).
 The [implementation and data reviews](../../../specs/002-patient-registry/security-review.md#isolated-security-and-data-review-of-d9c7902)
 and [risk update](../../../security/risk-analysis.md#december-17-isolated-follow-up-on-d9c7902)
-cover configured synthetic QA only. See the [remaining T050 decisions](../../../specs/002-patient-registry/traceability.md#t050-owner-decisions-for-d9c7902).
-T051 remains on hold.
+cover configured synthetic QA only. Brett [closed T050 for that isolated MVP](../../../specs/002-patient-registry/traceability.md#t050-owner-decisions-for-d9c7902)
+on December 17, 2026, accepting the historical evidence exception and
+deferring all 23 live effects. T051 remains on hold. No release, deployment,
+publication or foundation archive is authorized by this decision.

@@ -1,6 +1,6 @@
 # T050 registry fixture inventory
-
-**Data decision pending.** The browser patient now carries a synthetic marker
+**Current scope** · [T050 closed for the isolated synthetic MVP on d9c7902](traceability.md#t050-owner-decisions-for-d9c7902). Earlier evidence and pending decisions below describe their recorded revisions. T051 remains on hold.
+**Earlier inventory, before the independent data decision.** The browser patient now carries a synthetic marker
 in each name field, both email addresses and all three coverage IDs. Examples
 outside this check still need review. The runtime operator and security
 reviewer own [R-PR-07](../../security/risk-analysis.md). Record the named data
