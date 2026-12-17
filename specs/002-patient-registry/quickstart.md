@@ -1668,7 +1668,11 @@ He confirmed his accountability as QA operator and release owner, authorized
 the independent Codex security agent for that technical review subject to
 governance, and retained its three encrypted archives and protected
 configuration through January 16, 2027 with review before disposal. The
-replacement point needs its own release-owner decision. No release or
+release owner subsequently accepted the December 17 point
+`f09a4966dc93ec1c2623e5cb2daeb1a272e8e1d91a2bae7ccfda7cc0ee78b6a3`
+and its ephemeral disposition. The independent security agent accepted the technical
+rehearsal. T049 is closed for this exact digest and point. Retain the sanitized
+receipts. This acceptance does not transfer to another candidate. No release or
 production authorization was requested or granted by this rehearsal.
 
 The private evidence folder `v16-native-2703d97/qualify-t050-1e59089` contains
