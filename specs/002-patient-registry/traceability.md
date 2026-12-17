@@ -230,3 +230,32 @@ separate evidence for 23 cases. Use the
 
 These references preserve the reviewed revisions. Any replacement build
 requires a fresh disposition.
+
+## Installed registry evidence for d9c7902
+
+On December 17, 2026 Pacific, synthetic P01–P08 passed against the image
+identified in [security review](security-review.md#isolated-security-and-data-review-of-d9c7902).
+The [upgrade and Flutter evidence](quickstart.md#isolated-recovery-on-d9c7902)
+has a separate recovery point. No assembly or release pin changed.
+
+| Scope | Implementation and verification |
+| --- | --- |
+| P01–P04 | Onboarding, Keycloak, practice setup and membership. Hosted signup and invitation controls. |
+| P05 | Patient registration, verified reuse, identity isolation and Flutter edits. |
+| P06–P07 | Registry roster eligibility at booking, four concurrent conflicts with one winner each, 16 stale refusals and 24 audited events. |
+| P08 | Session billing holds, clinical review, claim batch freeze and booked renderer checks. Paired services held the stale UI and returned 409 immediately. |
+| Implementation | 276 installed tests, 963 registry and 80 billing source tests. Installed bench emitted 149 pass records. |
+
+| Private record | SHA-256 |
+| --- | --- |
+| `hosted/signup-a-receipt.json` | `d92e9532ddd9f6238a177917c281a2e873eb44d8e4d0f5e049ef9145531aacb4` |
+| `hosted/upgrade-a-invitation.json` | `e855bbc18ae827cc20aec349d7549f823815863aabfe3fc83cda46dd9213a0f1` |
+| `hosted/patient-a-receipt.json` | `e02e75469631c05f9975a2e815ddc162049a1a87a76b8fede8e6172fac6b3615` |
+| `direct.json` | `d41d1c7d3659b7bc406c110ef1d932ba1cce145ae5866add9ee24c6109792dac` |
+| `session.json` | `b2c84f7a6234c2cbd35f83aee4ad40ca33b6b3af865708e5e1d2e0d88add4373` |
+| `hosted/session-a-receipt.json` | `6bb2953ba18b5641f116a6f8580ab77ca040a31e4efa6f675069c03e2507e78f` |
+| `hosted/chart-a-diagnosis.json` | `f02900d5c34c9dabeb3506013e445b6a3994213ce5fb7783c9db90e2555e92be` |
+| `hosted/screen-a-diagnosis.json` | `c0a80a53ecc7ee023053ea77e182ea2d9ff0f0ef4434ba931a0d18622809c9fa` |
+| `hosted/chart-b-receipt.json` | `ec81fb58dfb0201cf6e765bf8b68db0daf5c2d07ee2983a2daa562d8d973ea78` |
+| `hosted/screen-b-receipt.json` | `804aec161c79983dfcd8bf4145b97931e8d147759676e5bef7b8f8fe13fae65b` |
+| `regression.json` | `633011a966fdb872f11c596a53ee68c7bd48b13e8ee3b97a2cbaf03e4fc2a0d3` |

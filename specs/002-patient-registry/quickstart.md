@@ -1684,3 +1684,40 @@ the following sanitized receipts and an offline verification script.
 | `hosted/upgrade-a-pinned-flutter.json` | `0b92c831a2d4a43944764f6ad518f5724f6770b4ed79f8b9cd90e932ad344afd` |
 | `hosted/upgrade-a-final-diagnostics.json` | `70d6440662a5cf4acf105fc0059cb80eac00b3e2ec75239aaa35185ec9bd26ab` |
 | `hosted/scope.json` | `b4d69fd92eb57a7b6ca8c9cf9ed02c2234cfe7cff62a0934fbeaa292431ef4bc` |
+
+## Isolated recovery on d9c7902
+
+On December 17, 2026 Pacific, Codex ran a fresh installation and ten recovery
+steps for Brett on synthetic records. The separate T049 acceptance of
+`f09a4966dc93` on `cd36321` remains closed. This run has its own point.
+It requires a new owner disposition before use as release evidence.
+
+| Identity | Value |
+| --- | --- |
+| Code | `d9c7902a089115a360d38dfc9b405da0248df5d1` |
+| Criteria | `5c2450851ec0818e1912f2697784b9523c5ee9f2` |
+| Source v0.1.1 | `sha256:e28e0ace54c8b75cc7ef4dadb2ea7cb89b862f978ed5ca5890726637dd0b5a69` |
+| Target | `sha256:b9b65ba4ad56e817c138571254dabbe0b20ff5b3e49599c15b18033acaacd9d2` |
+| Recovery point | `8e4f4c5af67fb37e4c05296f2b090ab05ef428a9cae80f8eda8ad6e574da53e3` |
+| Captured | 2026-12-17T14:58:48.140555+00:00 |
+
+The direct upgrade, replay and rollback preserved the Company binding,
+four original patients, two original appointments, claim digest and six
+wrapped stages. Three encrypted archive checks rejected all three modified
+copies. The independent restore used a separate database and cache. Only
+sanitized evidence remains after removal of the isolated namespace.
+
+On the upgraded site, Flutter registered and edited a patient, deactivated
+and reactivated the record, reopened it and signed out. The idle control
+ran for 63 seconds against a temporary one-minute policy. Read and
+write returned 403 after expiry while the active session remained valid.
+The final site check confirmed a 15-minute expiry, CSRF enforcement and
+a verified audit commitment.
+
+| Private record | SHA-256 |
+| --- | --- |
+| `hosted/upgrade-a-recovery.json` | `723f3a11b03c143f68cc58b173b3c6be4af6b70f3be241b4bed203a4c9fbe047` |
+| `hosted/upgrade-a-policy.json` | `2377cbb00a08d46ef2bcb24497911d7276b9bd14a98521ab35cd5a767521b5a6` |
+| `hosted/upgrade-a-pinned-flutter.json` | `0fba35788cbaf878640ac9e4e93fa35da2f42d0b2beb1cb9a846ea6211e2fef7` |
+| `hosted/upgrade-a-final-diagnostics.json` | `928855bf6f6db84a34614b554be5149c127a22614acfd2f1a9e20fe6a313e425` |
+| `hosted/scope.json` | `007c2b5729d8ed00aa723b41e42553786f79847a5e9dd91e8792f2a86a44c761` |

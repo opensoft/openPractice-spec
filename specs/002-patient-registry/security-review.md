@@ -1082,3 +1082,33 @@ nor a synthetic EDI test authorizes payer transmission or live billing.
 | `security-dispositions.csv` | `1f9f50bb5ef79404fde7d72da1ba8a8f3992d7ead941f312c1649bd1d170a572` |
 | `data-decision.md` | `c56f39c933c248ab9220dc3bbec0927b6c63184d99e103e6eb51bab7aa7779c2` |
 | `data-dispositions.csv` | `1e7c675ddeabae3efcbffdba0c1488b4c3b9a71d120bfc4bffd14adfaeb80061` |
+
+## Isolated security and data review of d9c7902
+
+December 17, 2026 Pacific. The isolated image `sha256:b9b65ba4ad56e817c138571254dabbe0b20ff5b3e49599c15b18033acaacd9d2`
+used code `d9c7902a089115a360d38dfc9b405da0248df5d1` with criteria `5c2450851ec0818e1912f2697784b9523c5ee9f2`.
+The two independent reviewers were `/root/security_reviewer` and
+`/root/data_reviewer`. Their full decisions, eight risk dispositions and
+332 line dispositions are in the private folder
+`v16-native-2703d97/qualify-d9c7902`.
+
+Both reviewers accepted this digest for configured, isolated synthetic QA only. Security also accepted the technical recovery evidence. Require a 15-minute site policy, restricted downloads, trusted renderer mappings, closed networking and temporary storage. Keep outbound actions disabled. Formal T050 remains open for historical test evidence and approval gaps, with 23 live effects assigned to later owners. Broader use requires evidence of renderer approval history, claim attachment cache controls and durable recovery custody.
+
+The earlier mapping-free workflow failed at the first intended submission
+in both chart tests. With a pinned synthetic mapping, both wire versions
+refused an incorrect renderer before issuing a number or snapshot. The
+corrected exports used the same drafts and contained one matching renderer.
+The first failure records are retained. Only the external test fixtures changed.
+
+| Private record | SHA-256 |
+| --- | --- |
+| `build.json` | `62ee91be1f4f2cd25c4444762d3ee98e6b8602c20491ea117f0246c3702957a2` |
+| `published.json` | `b0ea4bb7a2d966e44189f43f91558887845f430223f5e9e4859bb94a1d426e50` |
+| `security-decision.md` | `9194a88b335412cb221ca513db727a926ecbabb3a9bbf9bcbc5f75ab49c8be1b` |
+| `security-dispositions.csv` | `02bfd004c9566bd5f3921c0ab0d7a68edbfa5be15fc7de71af9180a1ae52c276` |
+| `data-decision.md` | `d4737954ca68873ed5803bfbefa486652b3a48797f6e540969a633d5d69a2025` |
+| `data-dispositions.csv` | `b049675169c5fcd1b45993b9fa9d6ee217b6d1c4a19daa2a8c33d11fa1922a23` |
+| `current-data.csv` | `8173b260389be79937af9348acf22db816595a29e32331571535edc2d8360cfa` |
+| `clinician.json` | `4c08c07c5ca34b1517ddfd6c0b0bacdede935bf4c2649f6a178b90453ff22fea` |
+| `pair.json` | `b58192d9b13da06b8fff5049da4e8c38f7fa0313283ba915e3ff7ff0138040b0` |
+| `bench.json` | `2fbc426ed8067e8aa1dde79af37e68f62318c19654fb17b5d171e5c7205e32f1` |

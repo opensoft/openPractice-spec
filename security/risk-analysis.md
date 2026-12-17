@@ -44,3 +44,15 @@ apply to the isolated synthetic candidate. Deployment must verify the native
 idle policy, independent recovery and audit custody, external integration
 limits and approval for the selected digest. The prior risk ratings and
 release status remain in force.
+
+## December 17 isolated follow-up on d9c7902
+
+See the [candidate-specific independent reviews](../specs/002-patient-registry/security-review.md#isolated-security-and-data-review-of-d9c7902)
+for the eight registry risks, data locations and operating limits.
+Retain the original candidate decisions and the release hold. The isolated
+tests grant no authority over real records, external payers or deployments.
+
+| Private record | SHA-256 |
+| --- | --- |
+| `security-dispositions.csv` | `02bfd004c9566bd5f3921c0ab0d7a68edbfa5be15fc7de71af9180a1ae52c276` |
+| `data-dispositions.csv` | `b049675169c5fcd1b45993b9fa9d6ee217b6d1c4a19daa2a8c33d11fa1922a23` |
