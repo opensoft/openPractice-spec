@@ -354,13 +354,23 @@ All three calls include `practice_id` and `office_id` in the request body.
 
 | Operation | Additional request fields | Result |
 | --- | --- | --- |
-| `list_sessions` | `day` as YYYY-MM-DD | Clinic and remote facilities registered for the office, plus its scoped appointments on that day. |
-| `book_session` | `patient_id`, `location_id`, `mode`, `day`, and `time` as HH:MM | One appointment for the selected patient, site, mode, date and time. Supported modes are `in-person` and `telemedicine`. An identical booking returns the same appointment. |
+| `list_sessions` | `day` as YYYY-MM-DD | `locations` and `sessions` for the requested office and day, plus `providers` for the selected practice. Each clinician choice has a `provider_id` and a display `label`. |
+| `book_session` | `patient_id`, `provider_id`, `location_id`, `mode`, `day` and `time` as HH:MM. Optional `visit_type` defaults to `standard`. | One appointment with the selected clinician. Supported modes are `in-person` and `telemedicine`. An identical retry returns the same appointment while the selection remains eligible. |
 | `advance_session` | `appointment_id`, current `stage`, and `chart_complete: true` when wrapping up | The same appointment in the next stage. An out-of-date stage gets `session_conflict`. Missing chart confirmation at wrap-up gets `chart_confirmation_required`. |
+
+### Choose a rendering clinician
+
+For every new booking, select a clinician from `providers` and send the exact, case-sensitive `provider_id`. This is the practice’s roster entry ID. Use `label` for display only. If two names match, the labels include the roster IDs so staff can distinguish them. A booking does not establish a rendering NPI or authorize billing.
+
+The server checks the roster again when saving. The entry must designate a human clinician, link to a person in this practice and be the only active roster entry here for that enabled user. Scheduling permission alone is insufficient. A missing or malformed ID returns HTTP 400 `invalid_request`. A well-formed ID that is ineligible, belongs to another practice or was withdrawn after the list loaded returns HTTP 404 `not_found`. Neither failure creates an appointment. Refresh the choices before trying again.
+
+The saved `provider_id` stays with the appointment through every stage, even if the clinician later leaves the roster. Older unassigned appointments return `provider_id` as `null`. Never fill a missing assignment from the current roster.
+
+### Retry a booking
 
 Booking requests use local wall time in 24-hour `HH:MM` format. Reject an offset in a new request with HTTP 400 `invalid_request`. A retry matches the local minute within the same practice, office, patient, location, mode and day. For example, a request for `09:10` can reuse a saved `09:10-07:00` appointment. The response preserves its original ID and stored time. Display the clinic minute without converting it to another time zone.
 
-If more than one saved appointment matches, return HTTP 409 `session_conflict` and leave the appointments unchanged. Staff should load that day and review matching sessions before booking again. For an `advance_session` conflict, reload the current stage.
+The booking key stays the same when staff change the clinician. If a retry selects a different eligible clinician or more than one saved appointment matches, return HTTP 409 `session_conflict` and leave the appointments unchanged. Staff should load that day and review matching sessions before booking again. For an `advance_session` conflict, reload the current stage.
 
 Responses contain the opaque patient and appointment IDs and scheduling details. Authorized staff use `read_patient` for protected demographics. `ready_for_billing` becomes true only at wrap-up. Listing, booking and advancing go through the registry audit boundary. Wrong-practice grants receive `permission_denied`, while an out-of-scope appointment or location receives `not_found`.
 
