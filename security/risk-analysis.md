@@ -36,3 +36,11 @@ Residual-risk decisions require the implementation review and its supporting evi
 | R-PP-05 | A checkout return, wrong-account confirmation or event retry posts an unverified or duplicate payment or receipt. | High | Billing and payment owners | PP-04, PP-05, PP-08. Check authorized zero and unavailable separately. Require owning processor verification before posting. Test a mismatched confirmation and repeated confirmation, and verify a single recorded payment and frozen receipt. Keep card and bank credentials at the processor. | Open. T004 owning interfaces, CR-24 and integrated evidence pending. |
 | R-PP-06 | A guest link grants broader access, replays improperly, or fails when the signed-in portal is disabled. | High | Visit-task and payment owners | PP-08. Test both links in a signed-out browser with portal access disabled and no HealthLinc account. Prove denial after expiry and revocation, denial of wrong-task access, and one completion across retries. Verify the staff-assisted task and absence of a portal session. | Open. T004–T005, T023–T025 and release evidence pending. |
 | R-PP-07 | Disablement or recovery loses records or audit, re-enables revoked access, or interrupts valid guest work. | High | Release operator and portal owner | T027. Disable new invitations and signed-in access, exercise direct requests, verify retained records and audit, and repeat both valid guest paths. Record the runtime revision and recovery steps. | Open. T026–T027 evidence and named reviewer disposition pending. |
+
+## December 17 registry review record
+
+The [eight T050 dispositions for cd36321](../specs/002-patient-registry/security-review.md#t050-evidence-for-cd36321)
+apply to the isolated synthetic candidate. Deployment must verify the native
+idle policy, independent recovery and audit custody, external integration
+limits and approval for the selected digest. The prior risk ratings and
+release status remain in force.

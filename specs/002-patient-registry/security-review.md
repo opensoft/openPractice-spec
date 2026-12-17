@@ -1027,3 +1027,58 @@ ratification and live payer acceptance remain pending.
 - The design review maps the Feature 1 attack surface to controls and implementation evidence. The risk register records each risk as open pending verification.
 - For implementation review, attach the exact spec and code revisions, negative and concurrent test results, audit and recovery verifier output, and sanitized QA configuration evidence. Record the reviewer, disposition and release blockers in the review evidence before merge.
 - Link the implementation security review and risk-analysis diff from the foundation `closure-evidence.md`. Keep release-candidate evidence tied to its tested commit and deployed digest.
+
+## T050 evidence for cd36321
+
+These independent local reviews apply only to the
+[isolated candidate](quickstart.md#isolated-t049-recovery-for-cd36321).
+The private evidence folder is `v16-native-2703d97/qualify-t050-1e59089`.
+The security agent `/root/security_reviewer` reviewed eight risks.
+The data agent `/root/data_reviewer` reviewed 322 locations.
+Both agents accepted the exact candidate for isolated synthetic QA with
+closed networking, ephemeral storage and the verified 15-minute site policy.
+Security accepted the upgraded-site technical rehearsal. Brett's earlier
+owner acceptance applies only to the December 16 point. The booked-clinician
+claim guard on a separate draft and full download cache-header verification
+remain outside the assessed scope.
+
+- Security dispositions included 1 Accept for configured synthetic QA, 5 Accept for isolated synthetic QA, 1 Accept for disposable synthetic QA, 1 Accept for preconfigured synthetic QA.
+- Data dispositions included 64 Clear - no fixture data, 218 Retain - isolated synthetic test, 20 Retain - controlled provider test, 5 Retain - documented format example, 7 Retain - fictional contact, 8 Exclude from tests - historical evidence.
+- Both reviewers recorded the limits of their decisions in the reports.
+  The evidence applies to synthetic tests. The security and release
+  decisions for any promoted assembly remain separate.
+
+A strict comparison checked 419 source files and 35 built Flutter assets.
+The build removed the identified inherited cache entry and verified the
+full inventory again after 276 installed tests. The portable suite passed
+951 registry and 80 billing checks. Four controlled example
+tests failed on the parent and passed on the corrected source. The
+two-worker browser observed stale settings for 44.6 seconds. Billing
+remained held through reload. Premature preparation returned 409.
+
+The external 25-claim assertion failed with an unbound variable. Test
+commit `685a8cf52a811286b079195fcb7accb778908c11` passed the expected
+bindings into that function. No installed byte changed. The repeat used
+the same image for setup, permissions, recovery, export and the staff
+browser. The suite exited 0. The reporting wrapper exited 1 after
+counting another concurrent registry test. The full sanitized console and
+a separate resource inventory support the reconstructed receipt. Only the
+other image's resources remained. The two published example member values cover 25 distinct
+subscriber bindings. They do not establish unique member identifiers.
+Prelinked chart tests share temporary site storage. Neither roster identity
+nor a synthetic EDI test authorizes payer transmission or live billing.
+
+| Private record | SHA-256 |
+| --- | --- |
+| `build.json` | `21266ee4d8962ff973b43cfed22f9aa9d76e7b415cd07abf929dfaaeb945a37e` |
+| `regression.json` | `f76560f810145d625cd27ae327b31803ed419e18df87f6ffc0fdc184110a552d` |
+| `pair.json` | `5f13bbf21a95191e71917fff5d859b6ddfe9357970319d3a0f0158f54c089c65` |
+| `direct.json` | `beab2ca59684dfdc228181194e48a7b1a56139fe0d0a9d8d1e001aac9c35c63e` |
+| `session.json` | `08394c6ae448cbcea5653ea3bca21d9e94052eb82e3d20a99bd6c41c416002d3` |
+| `bench.json` | `d6672090bf765d43a8aa84b1a20eea4a348fab73cce6d7b54dbcfba281f6904b` |
+| `bench-console.txt` | `57442f60e4b0f9cfbde04e43c88b61df113cc2678d30bad02fb6d4d5dcf96331` |
+| `docker-state.json` | `dd247b021a7f2fd10138ee9264e8632280e3d3227454d0fdeef48103d08dfa2e` |
+| `security-decision.md` | `e7c5272b854b3aaf4f0e40c750c971d9c19295ee8996f34881b9a56ca9474ffc` |
+| `security-dispositions.csv` | `1f9f50bb5ef79404fde7d72da1ba8a8f3992d7ead941f312c1649bd1d170a572` |
+| `data-decision.md` | `c56f39c933c248ab9220dc3bbec0927b6c63184d99e103e6eb51bab7aa7779c2` |
+| `data-dispositions.csv` | `1e7c675ddeabae3efcbffdba0c1488b4c3b9a71d120bfc4bffd14adfaeb80061` |

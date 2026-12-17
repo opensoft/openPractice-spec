@@ -219,3 +219,14 @@ separate evidence for 23 cases. Use the
 | FR-004, FR-006–FR-013, SC-002–SC-004, partial SC-005 | Exact combined image in disposable services with HTTPS authorization, audit and recovery, Tenant proxy and diagnostics, and MariaDB at-rest verification. The isolated signup and registrar rehearsal contributes to SC-005. Deployed alpha.2 acceptance remains under T049. | [T050 combined candidate review index](security-review.md#t050-review-index-for-the-combined-registry-candidate), T049 |
 | FR-004, FR-006–FR-013, SC-002–SC-004, partial SC-005 | Packaged Session Desk candidate `d654eb9` on disposable services. Signup, Company binding, encrypted transfer and replay passed in `cf8t`. HTTPS controls, audit, protected recovery and MariaDB encryption passed in `cf8u`. | [Isolated upgrade](quickstart.md#packaged-isolated-t049-for-the-mixed-format-session-desk-candidate) · [T050 evidence](security-review.md#t050-isolated-evidence-for-the-packaged-session-desk-candidate) |
 | SC-001–SC-005 | Security sign-off, all observed acceptance, lockstep pins and exact deployed revision | T050, T051 |
+
+## December 17 isolated registry evidence
+
+| Requirement | Executed control | Evidence |
+| --- | --- | --- |
+| FR-004, FR-006, FR-011, SC-001 through SC-004 | Named grants, permission denials, expiry, audit, protected recovery, exports and data review | [Independent reviews and checksums](security-review.md#t050-evidence-for-cd36321) |
+| FR-013, SC-005 | Fresh site, signup owner, exact application image, upgrade and replay, scoped registrar, Flutter and source recovery | [Running images and recovery point](quickstart.md#isolated-t049-recovery-for-cd36321) |
+| P01 through P08 | Disposable signup, practice and patient isolation, clinician selection at save, session lifecycle and prelinked chart holds | [Qualification evidence](security-review.md#t050-evidence-for-cd36321) |
+
+These references preserve the reviewed revisions. Any replacement build
+requires a fresh disposition.

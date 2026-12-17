@@ -197,3 +197,10 @@ acceptance. Record paired evidence against exact revisions before activation.
 - Archive date and path: _pending_
 
 Until every applicable field is complete, every delta requirement and scenario is reconciled against merged implementation, and final strict validation exits 0, this change must remain active.
+
+## December 17 isolated registry review
+
+See the [risk register](../../../security/risk-analysis.md#december-17-registry-review-record),
+[implementation and data reviews](../../../specs/002-patient-registry/security-review.md#t050-evidence-for-cd36321)
+and [upgrade rehearsal](../../../specs/002-patient-registry/quickstart.md#isolated-t049-recovery-for-cd36321).
+The evidence is scoped to the recorded digest and does not authorize promotion.

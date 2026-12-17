@@ -1624,3 +1624,59 @@ This completes T048 for the isolated registry. T049–T051 track the hosted upgr
 Code `ae53a52795ea1207c1ebd5d57be698fdbf9c6ce2` passed T002 and T046 in an isolated synthetic bench. The runner checked Frappe 15.128.0, Python 3.11.18, Bench 5.31.1, the pinned MariaDB and Redis image digests, and the Flutter SDK commit. The fresh site installed and migrated with only Frappe and openPractice. No live downstream services were configured. [Runtime lock](https://github.com/opensoft/openPractice-code/blob/ae53a52795ea1207c1ebd5d57be698fdbf9c6ce2/deploy/registry/runtime-lock.yml) · [Passing run](https://github.com/opensoft/openPractice-code/actions/runs/47716890611/job/146295169284)
 
 The API and Chromium verified synthetic staff access, registration, administrative session booking and wrap-up, dated contacts and coverage, lifecycle decisions, and protected record access. The standalone checks are complete. T049 tracks the exact hosted upgrade from the qualified alpha.1 build.
+
+## Isolated T049 recovery for cd36321
+
+On 2026-12-17, Codex ran a disposable synthetic rehearsal for Brett in a
+dedicated QA namespace. The source was v0.1.1 at
+`sha256:e28e0ace54c8b75cc7ef4dadb2ea7cb89b862f978ed5ca5890726637dd0b5a69`.
+The target ran code `cd3632193d5d01d19bd575712a7079b00b066278` with
+criteria `5c2450851ec0818e1912f2697784b9523c5ee9f2` at
+`sha256:1f2e350651df54e253519f34965fdb52c8df14ff2f77f552367b2245dd5f0997`.
+The original envelope still reports 0.2.0rc1. Use the digest to distinguish
+this isolated candidate from the earlier RC.
+
+Fresh install, signup, setup, migration and replay retained the practice
+binding, linked Company, four original desk patients, two original visits,
+one pending booking, the six-stage wrapped handoff and original claim bytes.
+The target retained two unassigned legacy visits. An independently granted
+registrar could work in the bound office. Setup-only and foreign users
+could not read the protected record. Case access remained scoped.
+
+Three encrypted archives rejected tampering. An independent, quarantined
+source restore used a separate database and cache before and after replay.
+The checkpoint at 2026-12-17T13:50:58.439673+00:00 was
+`f09a4966dc93ec1c2623e5cb2daeb1a272e8e1d91a2bae7ccfda7cc0ee78b6a3`. Six observations agreed
+on the original records. The pod held ephemeral recovery material only.
+The pod and namespace were removed after the checks.
+
+The upgraded site's native session setting initially read 170 hours. Before
+acceptance, apply the selected site's policy in System Settings and read
+it back in Frappe. Verify fresh and migrated sites separately. This run
+pinned 15 minutes on the disposable upgraded site. In a temporary one-minute
+window both idle requests returned 403 after 63 seconds and the active
+control retained its revision. The setting returned to 900 seconds.
+Chromium exercised the packaged Flutter UI for registration, demographic
+edit, deactivation, reactivation, signed-in reopen and logout. The second
+run advanced the verified audit sequence from 39 to 61. The former session
+could no longer read the record. The diagnostic scan found zero selected
+matches in 21 log files. The Error Log table contained zero rows.
+
+Brett accepted the **December 16** recovery to `7854475` at
+`0e782f079c5acf32aae405ebcfd29cd7acd1c6f687d0708ca7d0de4ebf9aacfe`.
+He confirmed his accountability as QA operator and release owner, authorized
+the independent Codex security agent for that technical review subject to
+governance, and retained its three encrypted archives and protected
+configuration through January 16, 2027 with review before disposal. The
+replacement point needs its own release-owner decision. No release or
+production authorization was requested or granted by this rehearsal.
+
+The private evidence folder `v16-native-2703d97/qualify-t050-1e59089` contains
+the following sanitized receipts and an offline verification script.
+
+| Private record | SHA-256 |
+| --- | --- |
+| `hosted/upgrade-a-recovery.json` | `1b042c1466c2f53d5d70c5da0d400ef78b60959c8bc8d13b948f28f750d9af08` |
+| `hosted/upgrade-a-pinned-flutter.json` | `0b92c831a2d4a43944764f6ad518f5724f6770b4ed79f8b9cd90e932ad344afd` |
+| `hosted/upgrade-a-final-diagnostics.json` | `70d6440662a5cf4acf105fc0059cb80eac00b3e2ec75239aaa35185ec9bd26ab` |
+| `hosted/scope.json` | `b4d69fd92eb57a7b6ca8c9cf9ed02c2234cfe7cff62a0934fbeaa292431ef4bc` |
