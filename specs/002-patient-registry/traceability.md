@@ -259,3 +259,31 @@ has a separate recovery point. No assembly or release pin changed.
 | `hosted/chart-b-receipt.json` | `ec81fb58dfb0201cf6e765bf8b68db0daf5c2d07ee2983a2daa562d8d973ea78` |
 | `hosted/screen-b-receipt.json` | `804aec161c79983dfcd8bf4145b97931e8d147759676e5bef7b8f8fe13fae65b` |
 | `regression.json` | `633011a966fdb872f11c596a53ee68c7bd48b13e8ee3b97a2cbaf03e4fc2a0d3` |
+
+## T050 owner decisions for d9c7902
+
+The [isolated reviews](security-review.md#isolated-security-and-data-review-of-d9c7902)
+cover the tested digest only. [T049](quickstart.md#isolated-recovery-on-d9c7902)
+is closed. Two release-owner decisions remain pending under T050.
+
+1. Supply original test approvals and remaining dated failure records or
+   decide the [historical evidence gaps](t050-audit.md#outstanding-approval).
+   Nine test-only commits span six tasks. Three reproduced assertions
+   have only retrospective evidence. Keep those distinctions in the record.
+2. Supply the assigned owners' evidence or decide the proposed disposition
+   for each of the [23 live effects](t050-controls.md#live-effects-by-owner).
+   The proposal keeps live actions disabled pending separate owner checks.
+
+The private map in `v16-native-2703d97/decision-d9c7902` resolves
+76 cases and 78 task assignments to 126 references across 72 current
+tests and helpers. Eight method bodies changed from the earlier map.
+The current installed suite supports 37 direct checks and one audit
+helper through its caller. The registry unit receipt is aggregate evidence
+for the 34 mapped methods. See the worksheets for scope and limits.
+
+| Private record | SHA-256 |
+| --- | --- |
+| `T050-decisions.md` | `6d103b6a6107a2e4a76908a5fd4da4e886463ad96b9cd3db4a735ffe51c1371c` |
+| `T050-history.csv` | `dc08155d93bb32a952efa6efc3c15cce86b3a72f48a6314d6e9fa59ddd76602f` |
+| `T050-live-effects.csv` | `3d00cccb2265f1271c96a22b5fd57cd44707172e9fd11f3f1a84e659c2c1cb77` |
+| `T050-trace.csv` | `6c77cb8ec9fe3126bb434a616900597e6ace61c5c615c27a4c4bb06937875885` |

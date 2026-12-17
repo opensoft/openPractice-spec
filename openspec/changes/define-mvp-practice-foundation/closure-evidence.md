@@ -204,3 +204,11 @@ See the [risk register](../../../security/risk-analysis.md#december-17-registry-
 [implementation and data reviews](../../../specs/002-patient-registry/security-review.md#t050-evidence-for-cd36321)
 and [upgrade rehearsal](../../../specs/002-patient-registry/quickstart.md#isolated-t049-recovery-for-cd36321).
 The evidence is scoped to the recorded digest and does not authorize promotion.
+
+## December 17 d9c7902 registry evidence
+
+The release owner accepted the [T049 recovery point and temporary material disposition](../../../specs/002-patient-registry/quickstart.md#isolated-recovery-on-d9c7902).
+The [implementation and data reviews](../../../specs/002-patient-registry/security-review.md#isolated-security-and-data-review-of-d9c7902)
+and [risk update](../../../security/risk-analysis.md#december-17-isolated-follow-up-on-d9c7902)
+cover configured synthetic QA only. See the [remaining T050 decisions](../../../specs/002-patient-registry/traceability.md#t050-owner-decisions-for-d9c7902).
+T051 remains on hold.

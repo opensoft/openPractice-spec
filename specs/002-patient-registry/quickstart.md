@@ -1689,8 +1689,18 @@ the following sanitized receipts and an offline verification script.
 
 On December 17, 2026 Pacific, Codex ran a fresh installation and ten recovery
 steps for Brett on synthetic records. The separate T049 acceptance of
-`f09a4966dc93` on `cd36321` remains closed. This run has its own point.
-It requires a new owner disposition before use as release evidence.
+`f09a4966dc93` on `cd36321` remains closed. On December 17, 2026 Pacific,
+Brett, the accountable operator and release owner, accepted this exact
+point and the temporary recovery material disposition. The independent
+security reviewer `/root/security_reviewer` accepted the technical evidence.
+The encrypted temporary backups and configuration ended with the pod.
+No restore copy remains for this point. Retain the sanitized evidence and
+hashes. The separate December 16 retention terms still apply.
+
+T049 is closed for `d9c7902`. The private owner record is
+`v16-native-2703d97/decision-d9c7902/T049-accepted.md`
+with SHA-256 `d3303ae35bdfa3059a05daedda28128246d0ae56d6de968aa4094eba0809f7f2`.
+The T050 owner dispositions and T051 remain open.
 
 | Identity | Value |
 | --- | --- |
