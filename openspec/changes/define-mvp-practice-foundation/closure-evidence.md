@@ -214,3 +214,38 @@ cover configured synthetic QA only. Brett [closed T050 for that isolated MVP](..
 on December 17, 2026, accepting the historical evidence exception and
 deferring all 23 live effects. T051 remains on hold. No release, deployment,
 publication or foundation archive is authorized by this decision.
+
+### T051 · Isolated acceptance and published source for 707396f
+
+On December 18, 2026, the [assembled candidate](https://github.com/opensoft/openPractice/commit/707396f10669bc260c1756d058c790dbd3000c53) passed all eight
+[practice MVP scenarios](https://github.com/opensoft/openPractice-spec/blob/6ec2ed171d51e2d59a2f3d7f6bc8bdc957c7e9b9/releases/v0.2.0.md)
+on a disposable host with synthetic data. The approved run used the merged
+[code #98](https://github.com/opensoft/openPractice-code/pull/98), [spec #175](https://github.com/opensoft/openPractice-spec/pull/175)
+and [assembly #84](https://github.com/opensoft/openPractice/pull/84).
+[Protected Frappe 16 CI](https://github.com/opensoft/openPractice-code/actions/runs/50176695645) and
+[assembly validation](https://github.com/opensoft/openPractice/actions/runs/50199148806)
+passed. The merged trees matched the reviewed trees.
+
+Signup and returning-user checks, practice setup, role boundaries and patient
+identity checks passed. Eight bookings preserved clinician assignments across
+48 stage readbacks. Four lost replies reconciled without duplicate visits.
+The suite passed 69 core checks and 26 additional billing checks. Seven
+recovery comparisons matched. The isolated environment was removed after
+reconciliation. No shared QA or production deployment occurred.
+
+The independent deployment reviewer approved the exact run. The release owner
+accepted the recovery result and disposal of the temporary material, then
+authorized publication of the [source prerelease](https://github.com/opensoft/openPractice-code/releases/tag/v0.2.0-rc.1).
+The package reports `0.2.0rc1`. The release tag points to the [merged code](https://github.com/opensoft/openPractice-code/commit/2ef764a2df2630f9d8aae1999b0845ab04a51fbc).
+The complete archive includes the assembly, code and spec. We downloaded the
+four public assets and verified all 971 files against their individual hashes.
+
+| Release asset | SHA-256 |
+| --- | --- |
+| [openPractice-707396f-source.tar.gz](https://github.com/opensoft/openPractice-code/releases/download/v0.2.0-rc.1/openPractice-707396f-source.tar.gz) | `f987554ca66c64a953931fdceb94a32778ba35db1bbddb4ab48a2b95263dd86b` |
+| [openPractice-707396f-source-manifest.json](https://github.com/opensoft/openPractice-code/releases/download/v0.2.0-rc.1/openPractice-707396f-source-manifest.json) | `5519ad24e65d83a44a44cf33151cd9435e02c49757f60b7f3db34d1bb01045a1` |
+| [openPractice-707396f-source-files.sha256](https://github.com/opensoft/openPractice-code/releases/download/v0.2.0-rc.1/openPractice-707396f-source-files.sha256) | `5095507faaba3cbec4aad8977da3ce7b469ef00c6d9ab171a5bc747e13d314c4` |
+| [SHA256SUMS](https://github.com/opensoft/openPractice-code/releases/download/v0.2.0-rc.1/SHA256SUMS) | `cf7430193df8d88144a18042b642aeafc6d1864b95efa877cfe60afaf820060c` |
+
+This evidence covers the isolated synthetic MVP only. Public signup, live
+mail, claims, payments and a production rollout remain outside this scope.
