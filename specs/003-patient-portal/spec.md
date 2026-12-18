@@ -6,6 +6,8 @@
 
 The source of scope is Brett Heap's December 1 approval of `add-mvp-patient-portal`. This is the single Spec Kit handoff for PP-01 through PP-08. The beta visit-task and payment links retain their independent journeys. [Owner record](../../openspec/changes/add-mvp-patient-portal/owner-ratification.md) · [Beta sequence](../../ideation/brainstorm/openpractice-small-practice-beta-scope-and-sequencing.md)
 
+**Proposed extension.** The [provider website and facility proposal](../../openspec/changes/add-practice-web-portals/proposal.md) adds nonclinical visit history, separate facility logins, service-level splits, practice-controlled disclosure and optional openHealthHub exchange. The [roadmap](../../releases/portal-roadmap.md) keeps facility acceptance separate from the approved patient journeys below.
+
 ## User Scenarios & Testing
 
 ### User Story 1 — Invite and verify a patient
