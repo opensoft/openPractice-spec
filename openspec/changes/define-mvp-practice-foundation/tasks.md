@@ -67,3 +67,5 @@ Each feature is gated on task 1.2 and is created from the assembly root `opensof
 - [ ] 4.3 Land each feature's leg pull requests and the assembly root pin bump. Acceptance evidence: pull-request identifiers, exact heads, check results and review dispositions are recorded.
 - [ ] 4.4 Run final strict validation on the final revision. Acceptance evidence: the command, version, timestamp, revision and output are recorded, with exit code 0.
 - [ ] 4.5 Archive only after 4.1 to 4.4 are complete for Features 1 to 5, and move the canonical schemas to the spec repository's `contracts/` directory with their digests unchanged. Acceptance evidence: the archive date and path, the schema move with matching digests, and the delta-spec sync disposition are recorded.
+
+Test 14 isolated implementation record in `specs/006-native-handoff/spec.md`. Broader landing and publication tasks remain open.
