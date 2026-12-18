@@ -46,7 +46,7 @@ Sixteen portable tests passed against code `ac4536517637c4ebbee93ccaa931ca30371b
 | T-09 | Backfill ranking rejects the wrong qualification, another site, insufficient availability, a conflicting roster assignment, and a matching certification that expires within the requested interval. The live T-26 record also shows the unqualified RN excluded. [Backfill tests](https://github.com/opensoft/openPractice-code/blob/ac4536517637c4ebbee93ccaa931ca30371bb4f7/src/open_practice/tests/test_staffing_variance.py#L90) · [T-26 run](evidence/t-26-denver-session-desk-openhr-live-2026-12-03.jsonl) |
 | T-11 | The MVP REST adapter posts a pending request and reads native openHR roster confirmation and approved attendance. The loopback suite confirms the same conformance and reports interrupted reads as provider unavailable. Live T-26 verifies the submitted Shift Assignment, approved Attendance, and their effect on the frozen baseline, planned coverage and actual shortfall. [Adapter tests](https://github.com/opensoft/openPractice-code/blob/ac4536517637c4ebbee93ccaa931ca30371bb4f7/src/open_practice/tests/test_openhr_adapter.py#L201) · [Native and hosted T-26](#t-26-validation-evidence) |
 
-The complete visit-type resource model, reserve model, resolution ladder, variance analytics, provider-outage workflows and owner ratification have their own open tasks. Live QuickBooks Time v1, ADP and BambooHR acceptance still require their tenant evidence.
+The complete visit-type resource model, reserve model, resolution ladder, variance analytics and provider-outage workflows have their own open tasks. The [T-28 decision](owner-ratification.md) covers the isolated synthetic MVP only. Live QuickBooks Time v1, ADP and BambooHR acceptance still require their tenant evidence.
 
 ### T-05 demand during an openHR outage
 
@@ -76,8 +76,8 @@ The isolated upgrade fixture checks an actual source booking from rebuilt
 `606466c`, a booking made before the definition change on the target, and a
 new booking after the change. It repeats the same checks after migration
 replay. The existing Staffing QA scenarios still read the same booked
-windows and preserve the terminal receipt format. Hosted T049 and the T-28
-owner decision remain pending.
+windows and preserve the terminal receipt format. At the time of that run, hosted T049 and T-28
+were pending.
 [Code PR #77](https://github.com/opensoft/openPractice-code/pull/77) ·
 [Fresh bench](https://github.com/opensoft/openPractice-code/actions/runs/48124404593/job/147683396263) ·
 [Isolated upgrade](https://github.com/opensoft/openPractice-code/actions/runs/48124456323/job/147683593703)
@@ -101,8 +101,8 @@ schemas.
 The fresh Frappe bench, PracticeLab browser and native openHR T-26, and
 isolated upgrade passed on the combined head. The upgrade repeated the 2/8
 RN-minute split after migration and replay, and also kept the frozen 837P and
-its correlated synthetic reports. Hosted T049 and the T-28 owner decision
-remain pending.
+its correlated synthetic reports. Hosted T049 and T-28 were pending
+at the time of that run.
 [Fresh bench](https://github.com/opensoft/openPractice-code/actions/runs/48140256782/job/147739618868) ·
 [PracticeLab](https://github.com/opensoft/openPractice-code/actions/runs/48140266694) ·
 [Combined isolated upgrade](https://github.com/opensoft/openPractice-code/actions/runs/48140257198/job/147739629158)
@@ -1106,7 +1106,7 @@ The on-demand run on the merged default branch passed on December 7, 2026. It ch
   - Confirm an eligible float RN in openHR for 09:10 to 09:20. Read the revised roster through the adapter. Verify the planned gap closes and the as-designed roster shows the original two assignments.
   - Reconcile the original RN's full interval and the replacement's 09:12 arrival in openHR. Read back the approved attendance through the adapter. Verify as-built records the replacement's 09:12 to 09:20 interval and the variance report shows one qualified RN short from 09:10 to 09:12, or two RN-minutes.
 - [x] T-27 Microsoft Partner package evaluation (Core $925/yr) as Shifts/Graph integration testbed tenant. [QA tenant evaluation](#t-27-teams-shifts-qa-tenant-evaluation)
-- [ ] T-28 Owner ratification (`owner-ratification.md`) after strict validation.
+- [x] T-28 [Owner ratification](owner-ratification.md) for the isolated synthetic MVP after strict validation. Live T-12, T-17 and T-18 remain separate.
 
 ### T-26 validation evidence
 
@@ -1217,7 +1217,7 @@ and correction passed.
 
 Read the isolated run with
 `az acr task logs --registry acropensoftxfactoryqa --run-id cf73`.
-The shared QA rollout, hosted T049 and T-28 owner decision remain pending.
+The shared QA rollout, hosted T049 and T-28 were pending at the time of that run.
 [Tenant rollout draft](https://github.com/opensoft/Opensoft-Tenant/pull/690)
 
 #### Native openHR T-26 on published candidate 982ea11
@@ -1241,7 +1241,7 @@ canonical SHA-256 was
 
 Read the isolated run with
 `az acr task logs --registry acropensoftxfactoryqa --run-id cf78`.
-The shared QA rollout and T-28 owner decision remain pending.
+The shared QA rollout and T-28 were pending at the time of that run.
 [Native scenarios](https://github.com/opensoft/openPractice-code/blob/982ea1114ca33c4533ff00c5305bd883d92b78c1/src/open_practice/tests/test_openhr_native.py)
 
 #### Denver Session Desk and native openHR callout
