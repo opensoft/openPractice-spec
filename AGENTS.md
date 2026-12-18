@@ -14,3 +14,7 @@ workflow `@<sha>` for this leg together.
 
 Being the spec leg confers no authority over specifications. The split is
 navigation.
+
+<!-- SPECKIT START -->
+Active implementation handoff for Feature 1 is [Administrative Patient Registry](specs/002-patient-registry/plan.md). The paired code worktree owns runtime work.
+<!-- SPECKIT END -->

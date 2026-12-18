@@ -11,5 +11,7 @@
 
 ## 2. Remaining verification
 
-- [ ] 2.1 Add a server-side test with a mocked registry client. Assert zero outbound CMS calls for both known and unknown synthetic identifiers.
+- [x] 2.1 Add a server-side test with a mocked registry client. Assert zero outbound CMS calls for both known and unknown synthetic identifiers.
 - [ ] 2.2 Confirm the intended QA image for [Tenant #645](https://github.com/opensoft/Opensoft-Tenant/pull/645) or its approved replacement. Record passing deployment checks and the actual image digest, repeat SL-11 on that digest and link the results in [foundation acceptance evidence](../define-mvp-practice-foundation/closure-evidence.md).
+
+**December 14, 2026 · Local verification for task 2.1.** On private code `ed0f4f4b311679afd5e59603f1d4cf1b3bccc277`, all five tests in `src/open_practice/tests/test_onboarding_npi.py` passed. The registered and unknown synthetic identifiers made zero registry calls on both `practicelab.localhost` and `practicelab.opensoft.dev`. A numeric control reached the mocked CMS transport once. The tests also checked a site outside QA, a disabled practice, a scheduler without the administrator role and a user with no roles. The browser and deployment checks on the intended hosted image remain open under task 2.2.

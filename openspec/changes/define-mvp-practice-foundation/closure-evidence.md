@@ -4,18 +4,69 @@ Status: **PENDING — ARCHIVAL IS NOT AUTHORIZED**
 
 This record collects acceptance evidence for OpenSpec change `define-mvp-practice-foundation`. It does not replace the Speckit features' implementation tasks or validation artifacts.
 
+## Feature 1 — Administrative Patient Registry
+
+The Shape A owner record approves the exact foundation revision `748903b`.
+The [registry implementation plan](../../../specs/002-patient-registry/plan.md)
+and [traceability matrix](../../../specs/002-patient-registry/traceability.md)
+identify the governing scenarios and their acceptance owners. The foundation
+main branch still needs adoption of the ratified artifacts. Its proposed
+adoption conflicts in the proposal and task files, which require reconciliation
+while preserving the exact approved revision and later approved changes.
+[Owner ratification](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md)
+
+The candidate `4e9f5ca2fae9fb87fd81f24f953b7a2896f50724` passed the pinned
+post-merge Frappe bench. The [registry quickstart](../../../specs/002-patient-registry/quickstart.md)
+records standalone staff and registry journeys, including verified guarantor
+reuse, restricted reads, redaction, and synthetic recovery. The
+[implementation security evidence](../../../specs/002-patient-registry/security-review.md#observed-implementation-evidence)
+covers the observed controls and their remaining review requirements.
+[Pinned candidate CI](https://github.com/opensoft/openPractice-code/actions/runs/47987416505)
+
+T045 passed the isolated upgrade from the published `606466c` source to
+`3cf7652`. The shared candidate rehearsal in ACR task `cf4s` restored synthetic
+sites onto `4e9f5ca`, preserved the PracticeLab setup, clinic and Company, and
+verified named registrar access and both setup-only and cross-practice denials.
+The same rehearsal recovered the frozen test 837P and checked synthetic
+acknowledgments. Hosted upgrade T049, deployed diagnostics and named security
+reviewer dispositions under T050, and approved landing, pins and promoted
+smoke and recovery under T051 remain pending. Colorado filing still requires
+the enrolled test transmission and payer acknowledgments.
+[Published-source T045](../../../specs/002-patient-registry/quickstart.md#rehearsal-with-published-image-digests) ·
+[Shared candidate rehearsal](../../../specs/002-patient-registry/security-review.md#shared-image-for-registry-candidate-4e9f5ca) ·
+[Release checklist](../../../specs/002-patient-registry/tasks.md#phase-7--integration-security-and-release)
+
+### Isolated signup and registry evidence on 535c0bf
+
+On December 14, 2026 Pacific, the [synthetic upgrade](../../../specs/002-patient-registry/quickstart.md#isolated-qa-on-535c0bf)
+passed on the isolated target. Both new owners completed the three-step
+workflow and the original practice retained its Company across migration
+and replay. Registration and verified guarantor reuse passed. All four
+sessions reached `ready_for_billing` once at wrap-up. Repeated wrap-ups
+were refused. The run created no new billing cases.
+
+SL-11 exercised synthetic hits and misses on the running image without
+live CMS requests. The numeric and search controls used a mock registry.
+The internal site was `practicelab.localhost`. The packaged tests also
+covered the `practicelab.opensoft.dev` fixture name. Keep
+[task 2.2](../add-onboarding-npi-lookup/tasks.md) open. Confirm the intended
+image for Tenant #645 or an approved replacement. Record the passing
+deployment checks and running digest, repeat SL-11 on that digest and
+link the results here before closing the task.
+The shared QA service and production were outside this run.
+
 ## Governance Evidence
 
-- Owner ratification reference: `owner-ratification.md` — _pending completion_
-- Handoff shape ratified (A or B) and the resulting feature or change list: _pending_
-- Constitution version and per-feature Constitution Check evidence: _pending_
-- Per-feature security review records and risk-analysis updates: _pending_
-- Speckit feature identifiers and paths (patient registry; EHR patient link; accounting contract and ERPNext adapter; clinical-fact consumption): _pending_
+- Exact-revision owner approval: [Shape A ratification record](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md). Governing revision adoption is tracked at landing.
+- Shape A governs the ordered feature handoff. Feature 1 is `002-patient-registry` and is planned for alpha.2.
+- Feature 1 Constitution Check against v1.0.0: [implementation plan](../../../specs/002-patient-registry/plan.md#constitution-check). Other features: _pending_.
+- Feature 1 planning-stage [security review](../../../specs/002-patient-registry/security-review.md) and [living risk-analysis entries](../../../security/risk-analysis.md). [Observed standalone controls](../../../specs/002-patient-registry/security-review.md#observed-implementation-evidence) are mapped for review. Hosted implementation review and merge sign-off: _pending_.
+- Spec Kit feature identifier and path for Patient Registry: [002-patient-registry](../../../specs/002-patient-registry/spec.md). Other feature paths: _pending_.
 - Evidence that the Thread contract (FD-7) and reason taxonomy were versioned before the accounting feature started: _pending_
 
 ## Product Acceptance Evidence
 
-- Requirement and scenario traceability for `patient-registry`: _pending_
+- Patient Registry [requirement and scenario traceability](../../../specs/002-patient-registry/traceability.md) links the observed registry evidence and remaining release cases. [Feature 1 evidence](#feature-1--administrative-patient-registry).
 - Requirement and scenario traceability for `ehr-boundary`: _pending_
 - Requirement and scenario traceability for `billing-accounting-boundary`: _pending_
 - Requirement and scenario traceability for `accounting-integration`: _pending_
@@ -146,3 +197,20 @@ acceptance. Record paired evidence against exact revisions before activation.
 - Archive date and path: _pending_
 
 Until every applicable field is complete, every delta requirement and scenario is reconciled against merged implementation, and final strict validation exits 0, this change must remain active.
+
+## December 17 isolated registry review
+
+See the [risk register](../../../security/risk-analysis.md#december-17-registry-review-record),
+[implementation and data reviews](../../../specs/002-patient-registry/security-review.md#t050-evidence-for-cd36321)
+and [upgrade rehearsal](../../../specs/002-patient-registry/quickstart.md#isolated-t049-recovery-for-cd36321).
+The evidence is scoped to the recorded digest and does not authorize promotion.
+
+## December 17 d9c7902 registry evidence
+
+The release owner accepted the [T049 recovery point and temporary material disposition](../../../specs/002-patient-registry/quickstart.md#isolated-recovery-on-d9c7902).
+The [implementation and data reviews](../../../specs/002-patient-registry/security-review.md#isolated-security-and-data-review-of-d9c7902)
+and [risk update](../../../security/risk-analysis.md#december-17-isolated-follow-up-on-d9c7902)
+cover configured synthetic QA only. Brett [closed T050 for that isolated MVP](../../../specs/002-patient-registry/traceability.md#t050-owner-decisions-for-d9c7902)
+on December 17, 2026, accepting the historical evidence exception and
+deferring all 23 live effects. T051 remains on hold. No release, deployment,
+publication or foundation archive is authorized by this decision.
