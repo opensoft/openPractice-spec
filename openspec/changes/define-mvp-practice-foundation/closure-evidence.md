@@ -280,6 +280,39 @@ of its complete hosted receipt is
   downloads matched all four assets below. Extraction verified all 974
   files, their modes, SHA-256 values and Git blob identities.
 
+### Decision records for the successful run
+
+The release operator retains the restricted records under
+`T051-20261219T1500Z-4c2aa19-03`. The isolated run started at 15:00 UTC
+on December 19 and finished testing at 16:25 UTC. The independent reviewer approved
+the deployment at 14:08 UTC. The operator kept v0.1.1 available
+for rollback and removed the disposable environment after verification.
+
+| Record | Decision or result | SHA-256 of the retained record |
+| --- | --- | --- |
+| P01–P08 · `cases020.json` | All six cases passed | `f1f6e2d81f6bce8510f1cde17268dc757b7dceea73fc1e39d04d686f0b8104b9` |
+| T049 · `proof020.json` | Restored point `653ec0ff7a95ccd0ee72adb2524a15b7642e8a16c8aa6b2d73c0ae55581ab14e` and verified the restored records | `9a851ddec8992f7db16f1edd30f93acd40c9aae6a55e58da9733f75656042742` |
+| T050 · `reviews.json` | Independent Codex reviewers `patient_review` (controls) and `colorado` (data) recommended acceptance | `4e116389a4e25168c3d0ecefd10632c07b5a78a507e8b25b634dca40f7eededa` |
+| T051 · `activation-approval.json` | One independently approved isolated run | `5b17a54325ff005f48ec3e63c7098e6ace98374f81a20875cf317498ed8be76c` |
+| T049–T051 · `owner-decision.json` | Codex exercised delegated authority to accept recovery, disposal and both reviews and authorize source publication subject to final checks | `c513e730cd94bcd8d6bbc5ddeadc59faf06f3a0ba2fd25ab53b682b9c59796a0` |
+
+The v0.1.1 restore source used `sha256:e28e0ace54c8b75cc7ef4dadb2ea7cb89b862f978ed5ca5890726637dd0b5a69`.
+The tested image used `sha256:68ac007abbde8768c5213fd66a539ab272c51f08b90b3643be3dd011cb9e6e8e`.
+The corrected offline comparison parent was `sha256:85b53a8949d8e83e0239078cc4663e2f8d474784e8f1bf7281a2bb4dc0938e42`.
+
+The six test runs in `cases020.json` covered all eight scenarios.
+
+| Scenario | Passing runs |
+| --- | --- |
+| P01, P02 and P03 | signup |
+| P04 | signup, direct |
+| P05 | patient |
+| P06 | session, direct, chart |
+| P07 | session, direct |
+| P08 | session, chart, screen |
+
+### Published files
+
 | Stable release asset | SHA-256 |
 | --- | --- |
 | [openPractice-4c2aa19-source-files.sha256](https://github.com/opensoft/openPractice-code/releases/download/v0.2.0/openPractice-4c2aa19-source-files.sha256) | `3e965d9845a17f691c82efe8231ecf17489a7e76256885db256faee12ab052d9` |
