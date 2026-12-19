@@ -851,6 +851,42 @@ This is partial T026 evidence. Physical assistive technology, supported
 native launch, owner service acceptance, hosted verification, independent
 review and T028 release disposition remain open.
 
+## Spoken arrival tasks after refresh
+
+On December 19, 2026 UTC, openPractice code `392392825cb735aa85f254aa42d3afd2f6571c13` ran
+against HealthLinc `8c9b6f8c5d5d1becaa44c7c73dd78a42eb4f8cb5`
+on separate disposable Frappe 16.65.0 sites. The installed application
+manifest matched the earlier two-tab run. Only the test browser and
+its controller used the [speech procedure](quickstart.md#hearing-the-current-arrival-task).
+
+Orca 43.1 with eSpeak and Chromium 156.0.8078.129 at 320 by 740
+CSS pixels matched all 13 speech checks. Before and after a fresh
+request, the link identified the visit time, zone and clinic. Enter
+focused its heading. Down Arrow read the instructions and, on the
+second visit to the task, its saved completion. The first submission
+announced **Acknowledged**. A fresh page offered no repeat action.
+
+The first run matched 12 of 13 speech checks. The full saved phrase
+did not match as a literal string. Two offline line checks of the same
+page code placed “Arrival instructions” and “acknowledged” in consecutive
+utterances. The repeat required “Check in” and “Arrival instructions
+acknowledged” as five consecutive words after following the saved link.
+Orca again split the phrase across two utterances. The match allowed
+punctuation and line breaks. Four formatting variations passed.
+All 133 incorrect phrases failed, including omissions, reordered words and
+an intervening negation. The DOM and ledger checks stayed unchanged.
+
+Each installed run recorded one patient completion and one calendar disclosure.
+The repeat had 8 portal audit events, 17 successful page responses and
+one explicit calendar download. The test checked both phone links and
+returned to the same booking from the signed-out HealthLinc web page.
+The local inbox received one email. No external message or payment
+was sent. All test sites and speech profiles were removed.
+
+This was a virtual keyboard and screen-reader run with synthetic identity.
+The recorded matches describe speech sent to the virtual sink. T026 still
+requires supported device and integrated service evidence. T028 stays open.
+
 ## HealthLinc destination evidence
 
 The previous portal renderer always offered a test address to a signed-in

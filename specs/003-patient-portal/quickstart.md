@@ -1058,10 +1058,10 @@ A signed-in patient acknowledged instructions before any helper.
 The portal correctly recorded one patient completion. The old test
 controller rejected that event because it recognized completions only
 from guests and staff. The corrected controller recognizes the patient
-outcome. Run `--household` on a fresh fixture to exercise the new
-touch regression. After two submissions and revocation of the other
-adult's access, check for one patient completion, no guest completion
-and the original appointment.
+outcome. Run `--household` with two tabs open before the first submission.
+Acknowledge in one tab and submit the earlier form from the other. After
+revoking the other adult's access, check for one patient completion, no
+guest completion and the original appointment.
 
 For a screen-reader rehearsal use a fresh site per row. Use automation for
 setup, supplying synthetic links, external events and checking the
@@ -1075,10 +1075,30 @@ kept by the application.
 | Guest visit | Tab to the visit link field and submit. Read the instructions. Acknowledge, refresh and hear that the task was already acknowledged. Follow the skip link to the scheduling and billing links. One completion persisted. |
 | Guest payment | Read the permitted share of USD 12.75. Pay and refresh while confirmation is pending. Deliver the same synthetic confirmation twice. Refresh and hear that no payment is due. One payment posted. |
 | Patient billing | With billing offline, read the unavailable state and find Call billing. Restore the corrected balance and use Shift+Tab to reach Refresh my record. Pay and verify that the amount stays visible while confirmation is pending. After duplicate confirmation, read USD 0.00 and download the single receipt and corrected statement by keyboard. |
-| Patient visit | Check that Orca reads the appointment time, zone, clinic and instructions. Acknowledge twice. Find both phone links and open the separate signed-out HealthLinc site. Return to the same visit and download a neutral calendar entry. |
+| Patient visit | [Hear the current arrival task](#hearing-the-current-arrival-task), acknowledge once and reopen the visit. Check both phone links, open the signed-out HealthLinc site and return to the same appointment for the calendar download. |
 
 See [speech and event reconciliation](security-review.md#speech-and-event-reconciliation)
 for test limits and the initial differences.
+
+### Hearing the current arrival task
+
+Use the installed synthetic profile and a virtual speech sink. Start with
+a 09:00 Demo clinic booking from the Session Desk, then invite and verify
+the synthetic patient. Use native keystrokes in the patient window.
+
+1. Open the record and Tab to **View visit tasks**. Listen for the time,
+   time zone and clinic. Press Enter. Check that focus moves to the matching
+   visit heading. Use Down Arrow to read the check-in instructions.
+2. Tab to **Acknowledge arrival instructions**. Press Enter once and listen
+   for **Acknowledged**. Fetch the patient page again, follow the same task
+   link and read the instructions and **Arrival instructions acknowledged**.
+   The action should be gone and the ledger should show one patient completion.
+3. Use the practice help link. Check the scheduling and billing links,
+   open HealthLinc in a separate window and stop at its sign-in link.
+   Return to the same visit and request the neutral calendar file.
+
+Use the [two-tab checks](#check-the-current-arrival-task) for a retry from
+an older form. See [installed speech evidence](security-review.md#spoken-arrival-tasks-after-refresh).
 
 ## Site configuration for HealthLinc navigation
 
