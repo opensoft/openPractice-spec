@@ -1,6 +1,6 @@
 # Test 14 · Native chart handoff
 
-**Isolated synthetic verification passed. Owner closure pending.** Brett approved the single-issuer trial as owner of openPractice and openChart. The local revisions below start at openPractice code 8cd1fe5 and openChart code 0af3754. The published assembly 707396f and the active checkout pins are outside this trial.
+**Closed for the isolated synthetic MVP on December 18, 2026 Pacific.** Brett, owner of openPractice and openChart, accepted the exact revisions, issuer pair and four contract digests below. The local revisions below start at openPractice code 8cd1fe5 and openChart code 0af3754. The published assembly 707396f and the active checkout pins are outside this trial.
 
 ## Exact admission
 
@@ -37,4 +37,4 @@ Two clean Frappe 16.65.0 runs used separate chart and practice sites, disposable
 | `op-t14-names-44e8e659d0` | 114 | 40 | `87b9dc1cf62573bc8e5b8a1ad5e226f8feead848d56765e39c8a2887d52a7db5` |
 | `op-t14-forms-dd57a4eef7` | 117 | 41 | `8d656caef3080bb35f791177fd14ea3b706e430caee331b962c13508ba417594` |
 
-Cleanup verified zero trial containers, networks and volumes. Local source refs, build caches and aggregate evidence remain. Live admission, resolving reviewed identities, multiple issuers, operational patient data, payer submissions, deployment, publication, shared QA and production are outside this result. Brett can accept these exact revisions, issuer pair and contract digests for isolated synthetic closure only.
+Cleanup verified zero trial containers, networks and volumes. Local source refs, build caches and aggregate evidence remain. Live admission, resolving reviewed identities, multiple issuers, operational patient data, payer submissions, deployment, publication, shared QA and production are outside this result. The decision covers only this trial. Publication, deployment and live payer submission remain on hold.
