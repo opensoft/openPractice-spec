@@ -1327,6 +1327,31 @@ published ports, no external relay and no persistent mailbox.
 Compare [mailbox and audit counts](security-review.md#invitation-email-results).
 A mismatch fails the run. Never save message content in test results.
 
+## PP-08 guest message delivery
+
+Use the isolated inbox instructions in `tests/patient_portal/installed_browser.md`.
+The earlier [invitation run](#pp-01-and-pp-02-invitation-email-receipt)
+counted only invitations. This version also sends a visit email after each
+successful issue. Payment texts stay in the encrypted test inbox. Use fresh
+synthetic sites for each run. Keep external delivery off.
+
+1. Start with `--account-free`. Only the registrar signs in. Send the
+   visit email and simulated payment text through the staff page.
+   Open each message link in its own signed-out browser. Check that the
+   matching field is visible and no balance or visit instructions appear.
+   Enter the separate code from that message.
+2. Revoke and replace each link. Acknowledge the visit as a guest, repeat
+   with staff assistance and change the instructions. Confirm each version
+   keeps the first person who acknowledged it. Submit the same payment
+   confirmation twice and check for a single payment and receipt.
+3. Repeat with `--contact-window`. Check that contact restrictions prevent
+   replacement messages, that restoring contact permission leaves old
+   links inactive and that expiry prevents reuse. At the 09:00 appointment
+   start the visit task closes while the payment view remains available.
+4. Run `--household` and the installed HealthLinc flow with guest checkout
+   first. Reconcile the [delivery counts](security-review.md#guest-message-results)
+   with the committed actions. Count invitation and visit emails separately.
+
 ## Standalone portal on the registry release
 
 The isolated December 19, 2026 run used local code

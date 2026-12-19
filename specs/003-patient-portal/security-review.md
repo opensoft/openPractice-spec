@@ -1135,6 +1135,47 @@ was at the private handoff, before SMTP. These checks leave real
 provider dispatch, retry handling, HealthLinc sign-in, deployment
 policy and T026 and T028 acceptance open.
 
+## Guest message results
+
+On December 19, 2026 UTC, the [four isolated runs](quickstart.md#pp-08-guest-message-delivery)
+used code `1695a4e440371b455be52ca3f3949b0e488d0523`, input spec `2ed128ae738ff929659215d14057b752da842f6c` and
+Frappe 16.65.0. All sites used synthetic data. The first two had no
+patient accounts and kept protected portal access disabled.
+
+| Run | Invitations | Visit emails | Simulated texts | Audit events | Receipts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Guest without enrollment | 0 | 3 | 2 | 27 | 1 |
+| Contact and expiry | 0 | 3 | 3 | 28 | 0 |
+| Shared address | 2 | 0 | 0 | 20 | 1 |
+| Guest checkout first with invitations | 7 | 2 | 2 | 104 | 1 |
+
+The disposable SMTP inbox received 17 emails. Each arrived once and was
+read twice by message ID. The controller also read each of the seven
+simulated texts twice. Delivery counts matched the committed actions.
+Both guest flows opened a fixed link to the relevant code field.
+The link contained no code or patient identifier. The guest entered
+the code from the message before seeing the permitted information.
+
+The guest and staff each completed one version of the instructions.
+Retries preserved both original actors. Two simulated confirmations
+produced a single posting and receipt on the account-free site.
+The contact and expiry run blocked both replacement deliveries under
+their respective holds and recorded no checkout. The shared mailbox
+required independent verification and preserved the guarantor relationship.
+
+The installed sites and backend suite used tree `c5fb7e2dbcf65c4039466af27b902ac060ad7655`.
+Only `tests/patient_portal/browser_acceptance.py` changed afterwards.
+It assumed every Tab stop after the help shortcut was a button. The
+corrected sequence requires the visit task link after booking and checks
+the focus outline on both the link and buttons. On the same application
+source, Chromium 159 and Firefox 159 each passed keyboard and emulated
+touch checks with enrolled and unregistered patients on the local fixture.
+
+All four benches and their temporary inboxes were removed. All 66 portal
+tests passed. T026 still needs integrated checks with accepted identity,
+delivery and workflow services and supported devices. These checks used
+no external mailbox, mobile carrier or payment processor. T028 remains open.
+
 ## Standalone portal results
 
 The [standalone candidate](quickstart.md#standalone-portal-on-the-registry-release)
