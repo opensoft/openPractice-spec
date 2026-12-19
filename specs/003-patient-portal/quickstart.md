@@ -1327,6 +1327,35 @@ published ports, no external relay and no persistent mailbox.
 Compare [mailbox and audit counts](security-review.md#invitation-email-results).
 A mismatch fails the run. Never save message content in test results.
 
+## T026 guest keyboard regression
+
+In the code repository, install Playwright, Chromium and Firefox. With
+`src` on the Python import path, run
+`python tests/patient_portal/browser_acceptance.py`. The guest
+cases open the two code fragments at 320 × 740 while protected access is
+disabled. For keyboard input, check the focused field **before** filling
+it. Tab once to the matching action. Press Enter, wait for **Skip to
+practice help** to receive focus on the new page, then continue with Tab.
+While a payment is pending, **Pay now** comes before **Refresh**.
+
+Run the installed `--account-free` and `--contact-window` cases using
+the local receiver in `tests/patient_portal/installed_browser.md`. These
+checks observe focus on the delivered links before the action helper runs.
+The browser assertions cannot establish what a screen reader announced.
+
+Repeat the [spoken guest procedure](#t026-spoken-guest-links-and-visit-tasks)
+in reverse order. Close the staff window before the first guest, use a
+separate process and then a fresh context in the original process. Reopen
+staff and repeat those two cases. Record the first Tab in each case.
+For the navigation comparison, keep staff open. Render just the static
+link from the delivered test email in a local message page. Press Tab
+and Enter to open it. In a fresh guest context, open the same destination
+directly. Repeat in reverse order on a fresh site. Keep the code out of
+the URL, the link text and the results. Submit only once at the end of
+each comparison.
+
+See [the keyboard and speech results](security-review.md#guest-keyboard-and-speech-results).
+
 ## T026 spoken guest links and visit tasks
 
 Use the [practice phone settings](#pp-06-practice-phone-settings) and a

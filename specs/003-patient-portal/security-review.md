@@ -1135,6 +1135,64 @@ was at the private handoff, before SMTP. These checks leave real
 provider dispatch, retry handling, HealthLinc sign-in, deployment
 policy and T026 and T028 acceptance open.
 
+## Guest keyboard and speech results
+
+On December 19, 2026 UTC, [the guest keyboard checks](quickstart.md#t026-guest-keyboard-regression)
+used the unchanged application from `558c3a6a198f6b4bae47ed8b7ef51df25dfef841`.
+Test revision `ea9d98ba5a27bb0878f262daf70e64490605636a` checks the initial field before
+filling it and the button reached by Tab before activation. The previous
+loopback test put focus on the button directly. With the visit or payment
+button removed from the Tab order in a temporary fixture, that test
+missed all four cases across Chromium and Firefox. The revised test
+detected all four. A first run also exposed an early Tab after
+acknowledgment. Waiting for focus on the new page's help link resolved
+the race. Two full runs passed in Chromium 159 and Firefox 159 with
+keyboard and emulated touch.
+
+Both installed runs used the same browser script and application as this
+revision. The account-free run preceded the final loopback-only change.
+
+| Frappe 16.65.0 guest scenario | Successful responses | Refusals | Result |
+| --- | ---: | ---: | --- |
+| Account-free links | 49 | 4 | Both link types revoked and replaced, one receipt after two simulated confirmations |
+| Contact and expiration | 52 | 6 | One staff acknowledgment, no checkout, payment or receipt |
+
+Links worked one second before the 24-hour boundary. Expired requests
+failed at the boundary. Restoring contact permission did not restore an
+old link. These tests used a local email inbox and simulated texts with
+no external delivery or payment.
+
+Three separate installed speech runs used the original browser fixture
+from `558c3a6`, Orca 43.1 and Chromium 156. Each opened one visit email,
+checked the first Tab before submission, and saved one acknowledgment that
+survived refresh. The booking remained unchanged. In reverse order all
+four arrangements announced the field and the matching button, including
+the shared process with staff open. That arrangement missed the button
+when tested first in the [earlier comparison](#spoken-task-results).
+
+The other two runs kept staff open and used fresh guest contexts
+in the same browser. Both tested the delivered static destination and
+a local message page containing a keyboard-activated link to it. This
+page did not contain a code. Both runs used 320 × 740, sometimes after
+resizing from 360 × 780.
+
+| First navigation | First button announced | Later button announcements |
+| --- | --- | ---: |
+| Tab and Enter on the message link | Yes | 4 of 4 |
+| Open the destination directly | No | 4 of 4 |
+
+All ten attempts focused the correct field and reached the button in
+one Tab. Orca announced both the destination field and the button in
+all six keyboard link activations. It missed the button on one of four
+direct navigations, the one tested first at a fixed viewport. Neither
+a browser resize nor a shared browser alone explains the difference.
+These results cover the test message and local site only.
+
+The comparison establishes an inconsistent announcement. It does not
+identify a cause. Preserve the first attempt in the regression evidence.
+T026 still needs supported devices and accepted deployed services. T028
+remains open for owner disposition, pin verification and integrated smoke.
+
 ## Spoken task results
 
 On December 19, 2026 UTC, the [spoken task checks](quickstart.md#t026-spoken-guest-links-and-visit-tasks)
