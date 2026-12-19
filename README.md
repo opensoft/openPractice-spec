@@ -32,7 +32,7 @@ The [v0.2.0 Practice MVP plan](releases/v0.2.0.md) defines eight synthetic
 acceptance scenarios and the required release decisions. The schedule lives
 in codeXfactory Releases.
 
-The [v0.2.1 acceptance plan](releases/v0.2.1.md) covers MVP stabilization and the optional native openChart handoff from Test 14. It includes a fresh upgrade and recovery check from v0.2.0.
+The [v0.2.1 acceptance plan](releases/v0.2.1.md) covers MVP stabilization and the optional native openChart handoff from Test 14. It also defines [Test 17](releases/v0.2.1.md#test-17) for staff and clinician Keycloak account linking and SSO, plus an upgrade and recovery check from v0.2.0.
 
 The [proposed roadmap](releases/portal-roadmap.md) continues with [v0.3.0 access, group scheduling and facility planning](releases/v0.3.0.md), [v0.3.1 contracts and reconciliation](releases/v0.3.1.md) and later optional EMR exchange through openHealthHub.
 
