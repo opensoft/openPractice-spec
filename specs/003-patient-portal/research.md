@@ -42,6 +42,18 @@ The [owner record](../../openspec/changes/add-mvp-patient-portal/owner-ratificat
 
 **Decision still needed for the PP-08 visit link.** The approved portal feature needs a single versioned contract for the guest visit task. The owner should select openPractice, a neutral service, or a coordinated openPractice/openChart contract, as listed in the beta design. Record who owns the visit-task identifier and completion, who authorizes issue and revocation, and how staff assist without crossing into clinical intake. Compare options using the smallest administrative beta visit-task scope. The owning workflow must prove access with the portal disabled and no HealthLinc account, including expiry and revocation.
 
+### T005 proposed owner for an administrative guest visit task
+
+Use openPractice as the proposed owner of one synthetic task, acknowledging the practice's published arrival instructions for a booked visit. It already owns the administrative appointment and can keep the task within that visit's practice and office. A neutral service would need an agreed way to resolve that appointment and return a completion. A coordinated openChart workflow would add a clinical-system dependency to an administrative acknowledgment. The product and deploying-practice owners need to confirm the owner and the task before the versioned contract is written.
+
+| Decision | Proposed contract boundary |
+| --- | --- |
+| Task identity and completion | The selected owner issues an opaque task identifier associated with the administrative visit and instruction version. The guest action records one acknowledgment. Retrying after an interrupted response returns the existing completion. |
+| Issue, delivery and revoke | Authorized staff in the owning practice and office can issue and revoke access for the named task. The practice owner confirms the permitted delivery route, applicable contact policy, and expiry. The owner checks task scope, expiry and revocation for every guest read and completion. |
+| Assisted completion | Authorized staff complete the same task from the owning workflow when the patient calls for help. Record that staff actor and the assisted completion source. If the patient follows the link after staff completes it, show the recorded result. |
+
+T023 and T024 must verify the valid signed-out link with portal access disabled and without a HealthLinc account, denial for expired, revoked, and wrong-task links, and one result across guest and staff retries. The guest action grants access only to that task. T005 remains open pending the owner decision. [Approved PP-08](../../openspec/changes/add-mvp-patient-portal/specs/patient-portal/spec.md#requirement-pp-08-both-beta-links-remain-usable-without-an-account) · [Portal acceptance tasks](tasks.md)
+
 **Independent PP-07 evidence.** Test the configured launch and web fallback without patient identifiers or session credentials. Verify that openPractice remains usable when the app or gateway is absent. This check grants no entitlement and provides no account-linking or escalation acceptance.
 
 ## Next decision and handoff
