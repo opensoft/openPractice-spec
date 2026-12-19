@@ -47,11 +47,11 @@ Reject expired or conflicting grants and stale group confirmation. Distinguish m
 ### Functional requirements
 
 - **FR-01** One authenticated person can manage many separately authorized patient and facility relationships. A staff binding is unique in both directions. Customer, payer and staff status alone confer no patient authority.
-- **FR-02** Only verified relationships may authorize scheduling. Recheck the complete group at confirmation and on retry.
-- **FR-03** Preserve separate appointments and one result per request. Protect overlapping capacity and keep each appointment tied to its patient.
-- **FR-04** Collect outstanding needs per practice and site. Preserve demand across capacity limits and distinguish requests from scheduled visits.
-- **FR-05** Show the effect of driving, protected buffer and site time on visits that fit. Respect each site's eligibility and keep the baseline unchanged.
-- **FR-06** Distinguish expected profit, area shortages and price simulations from operational decisions. Use authorized cost and margin assumptions.
+- **FR-02** Only verified relationships may authorize scheduling. Show view-only family members separately from those eligible for scheduling. Recheck the complete group at confirmation and on retry. A changed grant requires a fresh search.
+- **FR-03** Preserve separate appointments and one result per request. Adjacent windows can support consecutive visits when each visit fits an eligible window with the same clinician, site and day. Protect patient, provider and resource capacity.
+- **FR-04** Collect outstanding needs per practice and site. Keep different requests for a resident distinct. Never assign that resident to two providers at the same time. Preserve unmet demand and distinguish requests from scheduled visits.
+- **FR-05** Show the effect of driving, protected buffer and site time on visits that fit. Keep an existing stop visible when its visit duration is unknown. Respect site eligibility and preserve existing visits before fitting additional demand during Rebalance.
+- **FR-06** Scheduling permission alone must not expose labor costs or pricing controls. Require coverage management authority to compare margins and charges. Calculate each quote from the unrounded cost of protected time. Keep recommendations separate from agreements or invoices.
 
 ### Key entities
 

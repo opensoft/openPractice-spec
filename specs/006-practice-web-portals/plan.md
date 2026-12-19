@@ -6,7 +6,7 @@ Use one [specification](spec.md) and one [task list](tasks.md) for the three con
 | --- | --- | --- |
 | Accounts | The identity provider supplies a verified principal. The registry confirms the subject. A trusted reviewer supplies evidence, scope and expiry. | Check the current selection and authorized patient set again at confirmation. |
 | Group scheduling | The practice supplies local day, site, eligible windows and durations. The caller supplies selections and a retry key. | Return separate appointments or no change. Send distinct outstanding needs to planning. |
-| Scheduling intelligence | The practice supplies eligible sites, positive minutes or an unknown duration, dated travel estimates, overhead and protected time. | Compare feasible visit counts and costs. Keep every remaining need visible. |
+| Scheduling intelligence | The practice supplies eligible sites, positive minutes or an unknown duration, dated travel estimates, overhead and protected time. | Compare routes and retain each remaining need. Reserve labor costs and fee simulations for authorized management. |
 
 ## Isolation and sequence
 

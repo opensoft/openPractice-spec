@@ -1,6 +1,6 @@
 # Exercise Feature 006 locally
 
-Use the openPractice-code branch `006-practice-web-portals`. The first integration is `742129fa59439e9f855b138a126a21b72a6d1f8b`. The walkthrough, fixtures and repeatable checks are in `apps/rounds_lab/README.md` in that checkout. The application requires Python 3.10 or later and synthetic data only.
+Use the openPractice-code branch `006-practice-web-portals`. The [walkthrough and repeatable checks](https://github.com/opensoft/openPractice-code/blob/2a92881d029b654ab6dcbdc9bf078f7cdb5cf2ac/apps/rounds_lab/README.md) describe the tested revision `2a92881`. The application requires Python 3.10 or later and synthetic data only.
 
 ```sh
 PYTHONPATH=src python3 apps/rounds_lab/server.py
@@ -18,9 +18,9 @@ Open [the walkthrough](http://127.0.0.1:8030/). Use Sign out to reset the demo o
 
 ## Local development checks on 2026-12-19
 
-- The 62 focused tests passed on Python 3.12. They cover 12 account cases, seven existing calendar cases, 19 group scheduling cases, 17 simulator cases and seven combined cases. The permission change is a test fixture. The browser has no administrative revocation control.
-- Chromium exercised registration, existing grants, family booking, a facility request, route recalculation, pricing and logout at 1280 and 390 pixels.
-- The wider Python suite ran 311 tests including the 17 simulator cases. 307 passed. Three openHR acceptance cases and one QuickBooks Time case skipped because their external environments were unconfigured. The run used the original schema bytes from the two spec revisions pinned in the PracticeLab workflow.
+- All 80 focused tests passed on Python 3.12. They cover 13 account cases, seven existing calendar cases, 25 group scheduling cases, 22 simulator cases and 13 combined cases. Tests simulate changes in permissions and distinguish access to schedule routes from permission to see management costs. The browser has no administrative revocation control.
+- Chromium exercised registration, existing grants, family booking, a facility request, route recalculation, pricing and logout at 1280 and 390 pixels. After adding A4, changing the starting point from home to the office increased pending visits from one to two.
+- The wider Python suite ran 316 tests, including the 22 simulator cases. 312 passed. Three openHR acceptance cases and one QuickBooks Time case skipped because their external environments were unconfigured. The run used the original schema bytes from the two spec revisions pinned in the PracticeLab workflow.
 
 ## Remaining boundaries
 
