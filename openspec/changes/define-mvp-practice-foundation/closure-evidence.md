@@ -249,3 +249,78 @@ four public assets and verified all 971 files against their individual hashes.
 
 This evidence covers the isolated synthetic MVP only. Public signup, live
 mail, claims, payments and a production rollout remain outside this scope.
+
+## Stable v0.2.0 source and isolated acceptance
+
+On December 19, 2026, openPractice published [v0.2.0](https://github.com/opensoft/openPractice-code/releases/tag/v0.2.0).
+The release uses [assembly 4c2aa19](https://github.com/opensoft/openPractice/tree/4c2aa1902f7f32ca44c095eb0912ea1688019b37),
+[code 494867a](https://github.com/opensoft/openPractice-code/tree/494867a8c14ae6d57ec63cb18507cd9025103bc6)
+and [specification 8e1060c](https://github.com/opensoft/openPractice-spec/tree/8e1060cdf03a470fc1214c2f2abb2f00b0febd93).
+The complete source archive includes all three repositories. The automatic
+GitHub source archives contain the code repository alone.
+
+[Protected Frappe 16 CI](https://github.com/opensoft/openPractice-code/actions/runs/50424298042)
+passed. The disposable host verified all 456 installed files against the
+reviewed candidate. The application image was built from `169ae58`.
+The subsequent PracticeLab fixture and regression tests were outside the
+installed application. A corrected offline comparison image allowed a fresh
+run to complete all six cases for [P01 through P08](https://github.com/opensoft/openPractice-spec/blob/8e1060cdf03a470fc1214c2f2abb2f00b0febd93/releases/v0.2.0.md).
+Only that successful run counts toward stable acceptance. The SHA-256
+of its complete hosted receipt is
+`a951611f1b8c27670324cb066ee48bdcbaba1ec5155a59f349a4106733e677c8`.
+
+- **T049** passed seven recovery comparisons and seven checks of the
+  900-second idle limit. The release decision accepted the isolated restore
+  and disposal of temporary recovery material.
+- **T050** passed separate control and data reviews. All 590 checks
+  reconciled, including four signup visits, eight additional visits and
+  48 booking readbacks. The test captured messages locally.
+- **T051** passed independent deployment approval, hosted verification,
+  reconciliation and removal of the disposable environment. Anonymous
+  downloads matched all four assets below. Extraction verified all 974
+  files, their modes, SHA-256 values and Git blob identities.
+
+### Decision records for the successful run
+
+The release operator retains the restricted records under
+`T051-20261219T1500Z-4c2aa19-03`. The isolated run started at 15:00 UTC
+on December 19 and finished testing at 16:25 UTC. The independent reviewer approved
+the deployment at 14:08 UTC. For rollback, the operator isolated
+the run, reconciled its records, removed the disposable environment and
+verified its absence. The v0.1.1 baseline remained available separately.
+
+| Record | Decision or result | SHA-256 of the retained record |
+| --- | --- | --- |
+| P01–P08 · `cases020.json` | All six cases passed | `f1f6e2d81f6bce8510f1cde17268dc757b7dceea73fc1e39d04d686f0b8104b9` |
+| T049 · `proof020.json` | Restored point `653ec0ff7a95ccd0ee72adb2524a15b7642e8a16c8aa6b2d73c0ae55581ab14e` and verified the restored records | `9a851ddec8992f7db16f1edd30f93acd40c9aae6a55e58da9733f75656042742` |
+| T050 · `reviews.json` | Independent Codex reviewers `patient_review` (controls) and `colorado` (data) recommended acceptance | `4e116389a4e25168c3d0ecefd10632c07b5a78a507e8b25b634dca40f7eededa` |
+| T051 · `activation-approval.json` | One independently approved isolated run | `5b17a54325ff005f48ec3e63c7098e6ace98374f81a20875cf317498ed8be76c` |
+| T049–T051 · `owner-decision.json` | Codex exercised delegated authority to accept recovery, disposal and both reviews and authorize source publication subject to final checks | `c513e730cd94bcd8d6bbc5ddeadc59faf06f3a0ba2fd25ab53b682b9c59796a0` |
+
+The v0.1.1 restore source used `sha256:e28e0ace54c8b75cc7ef4dadb2ea7cb89b862f978ed5ca5890726637dd0b5a69`.
+The tested image used `sha256:68ac007abbde8768c5213fd66a539ab272c51f08b90b3643be3dd011cb9e6e8e`.
+The corrected offline comparison parent was `sha256:85b53a8949d8e83e0239078cc4663e2f8d474784e8f1bf7281a2bb4dc0938e42`.
+
+The six test runs in `cases020.json` covered all eight scenarios.
+
+| Scenario | Passing runs |
+| --- | --- |
+| P01, P02 and P03 | signup |
+| P04 | signup, direct |
+| P05 | patient |
+| P06 | session, direct, chart |
+| P07 | session, direct |
+| P08 | session, chart, screen |
+
+### Published files
+
+| Stable release asset | SHA-256 |
+| --- | --- |
+| [openPractice-4c2aa19-source-files.sha256](https://github.com/opensoft/openPractice-code/releases/download/v0.2.0/openPractice-4c2aa19-source-files.sha256) | `3e965d9845a17f691c82efe8231ecf17489a7e76256885db256faee12ab052d9` |
+| [openPractice-4c2aa19-source-manifest.json](https://github.com/opensoft/openPractice-code/releases/download/v0.2.0/openPractice-4c2aa19-source-manifest.json) | `84907f00a7548965cb796395d09dccb60db41a3272d1e1eb7b3443aebafe5abb` |
+| [openPractice-4c2aa19-source.tar.gz](https://github.com/opensoft/openPractice-code/releases/download/v0.2.0/openPractice-4c2aa19-source.tar.gz) | `9c16e59e7d2f9cf906f5639a787b35289469fc2bea567f0956d707d1a6ea4201` |
+| [SHA256SUMS](https://github.com/opensoft/openPractice-code/releases/download/v0.2.0/SHA256SUMS) | `bc0601061f5ffb33fc9439e399d65467dcd84e85f003bbb426e393efed1bb4d8` |
+
+These decisions cover the isolated synthetic MVP and public source release
+only. Shared QA and production stayed unchanged. Live payer submission,
+real patient data and patient or facility portal acceptance remain separate.
