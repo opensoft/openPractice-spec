@@ -32,7 +32,7 @@ The [v0.2.0 Practice MVP plan](releases/v0.2.0.md) defines eight synthetic
 acceptance scenarios and the required release decisions. The schedule lives
 in codeXfactory Releases.
 
-The [patient and facility portal roadmap](releases/portal-roadmap.md) describes proposed milestones after v0.2.0, from provider website links to optional facility EMR exchange through openHealthHub.
+The [proposed roadmap](releases/portal-roadmap.md) covers [v0.3.0 access, group scheduling and facility planning](releases/v0.3.0.md), [v0.3.1 contracts and reconciliation](releases/v0.3.1.md) and later optional EMR exchange through openHealthHub.
 
 ## Check the specifications
 

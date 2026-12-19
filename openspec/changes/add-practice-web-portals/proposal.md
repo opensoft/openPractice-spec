@@ -1,31 +1,34 @@
-# Patient and facility web portals
+# One login, family care and facility rounds
 
-**Proposed for review · 2026-12-18.** [Release roadmap](../../../releases/portal-roadmap.md) · [Design](design.md) · [Acceptance and delivery tasks](tasks.md)
+**Proposed for review, revised December 19, 2026.** [Release plan](../../../releases/portal-roadmap.md) · [Design](design.md) · [Acceptance checklist](tasks.md)
 
 ## Why
 
-A practice serving an assisted living facility (ALF) or a small hospital needs to show each person their visits and bills, while the facility needs a roster and its own accounts. A service location, a patient's guarantor and a person's permission to see an amount answer different questions.
+A mother should be able to register herself and three children and book one trip to the practice. A facility coordinator should be able to select residents who need visits without knowing a provider's schedule. The practice needs to know which visits fit, how much travel they require and what it costs to guarantee coverage even if nobody books.
 
-## What Changes
+## What changes
 
-- Give the provider two links for its website, Patient Login and Facility Login. Use one mobile web app with the provider's branding and the openPractice API. Keep HealthLinc as the patient app.
-- Let verified patients see their own past and upcoming visits, practice contacts, outstanding amounts, issued statements and receipts.
-- Let named facility users see patients served there by this practice. Limit scheduling and finance views independently by role, site, service relationship and dates.
-- Divide charges among the facility, patient or guarantor, and insurance. Keep each balance separate. Let the treating practice choose which additional amounts eligible facility billing staff may see.
-- Define the openHealthHub exchange boundary now. Offer facility EMR connections later, starting with a roster pilot. Both portals work without an EMR connection.
+- **v0.3.0** introduces one practice-branded **Login**, verified registration and **My Accounts** for patients, representatives, facilities and staff. Group scheduling supports consecutive family appointments and flexible rounds. The practice plans routes, reviews weekly Rebalance proposals and evaluates staffing, facility opportunities, profitability and coverage prices.
+- **v0.3.1** turns reviewed terms into dated facility agreements. It covers service allocations, per-round fees or retainers, monthly statements, payment reconciliation and margin monitoring.
+- Ruling 32, [amended December 19](https://github.com/opensoft/openPractice-spec/pull/179), governs both milestones. Use openCRM for patient and facility relationships. Keep access, scheduling, billing and facility onboarding in openPractice.
+- Both portals can operate without a connected EMR. Define the optional exchange now. The first facility roster pilot stays in v0.4.0, with additional approved routes in v0.5.0.
 
 ## Capabilities
 
-### New Capabilities
+### New capabilities
 
-- [practice-web-portals](specs/practice-web-portals/spec.md) adds the two website entries, patient visit history and facility access.
-- [facility-billing](specs/facility-billing/spec.md) defines service allocations, financial visibility and invoices.
-- [facility-exchange](specs/facility-exchange/spec.md) covers the optional openHealthHub connection and responsibility for incoming changes.
+- [practice-web-portals](specs/practice-web-portals/spec.md) covers the shared entry, account switching, family registration and site access.
+- [practice-relationships](specs/practice-relationships/spec.md) applies the Party model and sets openCRM responsibilities.
+- [group-scheduling](specs/group-scheduling/spec.md) covers family appointments, facility demand and individual visit outcomes.
+- [rounds-planning](specs/rounds-planning/spec.md) covers provider capacity, routes, learned estimates and Rebalance.
+- [territory-planning](specs/territory-planning/spec.md) covers recruitment, facility discovery, economics and simulation.
+- [facility-billing](specs/facility-billing/spec.md) covers splits, disclosure, coverage pricing, agreements and invoicing.
+- [facility-exchange](specs/facility-exchange/spec.md) defines the optional openHealthHub interface.
 
-### Modified Capabilities
+### Modified capabilities
 
-None. This proposal extends the [Feature 003 patient journeys](../../../specs/003-patient-portal/spec.md) without changing the approved PP-01 through PP-08 requirements or granting proxy access. Keep one current guarantor per patient under [PR-06](../define-mvp-practice-foundation/specs/patient-registry/spec.md).
+This extension supersedes the earlier two-link design in this proposal. It preserves the [approved Feature 003 journeys](../../../specs/003-patient-portal/spec.md) for a patient acting for themselves. Self-registration and acting for another person are new paths with separate acceptance. Preserve the original signed-off requirements and guest links.
 
 ## Impact
 
-The proposed work affects the web client, provider configuration, patient registry, scheduling, financial records and exchange contracts. Keep one implementation handoff for this extension, coordinated with Feature 003. Retain separate evidence for patient and facility acceptance. Existing release pins, routes, financial authority, [v0.2.0 scope](../../../releases/v0.2.0.md) and approval decisions stay unchanged. This proposal enables no live data, deployment, payments or external traffic.
+One future Speckit handoff coordinates this change with Feature 003. Test 16 evidence covers only the patient journeys exercised. Verify delegation, facility, scheduling, financial and integration behavior independently. The [v0.2.0 acceptance plan](../../../releases/v0.2.0.md), published contracts and assembly pins stay unchanged. No live connector, outreach, billing, clinical action or release is authorized by this proposal.

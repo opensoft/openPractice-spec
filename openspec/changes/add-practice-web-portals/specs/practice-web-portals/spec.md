@@ -1,17 +1,17 @@
-# Practice website portals
+# One login and scoped accounts
 
 ## ADDED Requirements
 
-### Requirement: WP-01 Provider website entries
-A provider SHALL be able to link Patient Login and Facility Login to a mobile and keyboard accessible web app with the provider's name, logo and contact details. The openPractice API SHALL verify the signed-in identity, practice, role and requested record independently of the entry URL. Both journeys SHALL work without HealthLinc installation or an EMR connection.
+### Requirement: WP-01 One entry for every role
+The provider website SHALL offer one **Login** link to a mobile and keyboard accessible app with practice branding and contact details. A new user SHALL be able to register, verify their email and sign in before choosing a role. Neither registration nor email ownership grants practice, patient or facility access. The link SHALL contain no protected identifiers or credentials. HealthLinc and a connected EMR SHALL be optional.
 
-#### Scenario: A provider adds two links to an existing site
-- **WHEN** a visitor follows either link
-- **THEN** the portal shows the correct practice and sign-in path without passing patient data or credentials through the website
-- **AND** switching links alone grants no additional access.
+#### Scenario: First visit without an invitation
+- **WHEN** a new visitor registers and signs in through Login
+- **THEN** My Accounts offers Add Login without requiring an existing patient, employment or facility record
+- **AND** no role or record is inferred from the email domain.
 
-### Requirement: WP-02 Patient visit and account view
-After verification under PP-01 and PP-02, a patient SHALL see only their own practice-scoped past and upcoming visits, dates, local times and zones, provider, location or modality, status, permitted preparation details, calendar action and practice contacts. The portal SHALL offer authorized bills, balances, issued statements, payments and receipts under PP-04 and PP-05. It SHALL preserve the separate HealthLinc link. Both web views SHALL exclude clinical records and private clinical descriptions.
+### Requirement: WP-02 One patient context per operation
+For the current patient and practice, openPractice SHALL show only authorized past and upcoming visits, local times and zones, provider, location or modality, status, preparation, calendar action and practice contacts. Preserve PP-01 through PP-08 including staff invitations, book, reschedule, cancel, balance explanation, approved payment flow, statements, receipts, help, the HealthLinc link and the two independent guest links. Apply each operation's policy and representative permissions. The portals SHALL exclude private clinical descriptions and charts.
 
 #### Scenario: Two patients share an email address
 - **WHEN** one signs in and opens a previous visit and a statement
@@ -44,3 +44,37 @@ The API SHALL enforce the current service period and named membership on every r
 #### Scenario: A facility employee leaves
 - **WHEN** the membership is revoked while the user has an open tab
 - **THEN** the next refresh, export or previously obtained document link returns no protected data and the old view is cleared.
+
+
+### Requirement: WP-05 My Accounts and Add Login
+After authentication, My Accounts SHALL group all active authorized relationships under Patients, Facilities and Staff in any combination. **Add Login** links another verified relationship to the same identity. One identity MAY manage many patients and many facilities. The system SHALL enforce one-to-one binding between a staff identity and a login, including concurrent claims. Keep multiple practice assignments and staff roles on that one staff identity. Hide the staff choice after linking. Staff and facility roles require authorized matching and approval.
+
+#### Scenario: A parent is also an employee and a coordinator
+- **WHEN** the parent selects any of four patients, two facilities or their staff profile without signing in again
+- **THEN** the active practice, site, role and subject are visible and every operation is authorized only in the selected context
+- **AND** a second staff binding fails even by direct request, while authorized practice switching remains available.
+
+#### Scenario: Switch away from staff
+- **WHEN** a user switches from staff to a child's profile while a staff request is pending
+- **THEN** private views and caches clear, the late response cannot populate the new context and staff privileges do not follow the user.
+
+### Requirement: WP-06 Three ways to add patients
+Add Login SHALL offer **Register a new patient**, **Link an existing patient** and **Accept an invitation**. A practice accepting self-registration SHALL support self, dependents or both in one reviewed submission without staff invitations. Permit confirmed reuse of address, contacts, emergency contact, subscriber, plan and guarantor with individual overrides. Keep identity, member ID, consent, confidential contact rules and one current guarantor per patient. Apply registry search-before-create and independent proof per person. A match SHALL NOT disclose, merge or bind a record automatically. Retrying SHALL preserve each person's outcome without duplicates. Practice settings govern new intake, family registration, verification or staff review and direct, request-only or staff scheduling.
+
+#### Scenario: A parent registers four people
+- **WHEN** a verified mother registers herself and three new children and retries after losing the response
+- **THEN** there is one login, four distinct patient records, one reusable guarantor if confirmed and three independently verified or pending parent relationships
+- **AND** the mother can instead register only the children without becoming a patient.
+
+#### Scenario: An existing record needs review
+- **WHEN** one child's identity may match an existing record while two others clear verification
+- **THEN** only that child's request needs resolution, without revealing the existing record, and the other registrations can finish
+- **AND** the practice can verify a link request or issue a scoped, expiring, revocable, single-use invitation under PP-01 and PP-02.
+
+### Requirement: WP-07 Delegation follows the person and purpose
+openPractice SHALL verify and audit the actor, subject, relationship, practice, evidence, effective period and granted operations for every delegated action. Allow multiple representatives per patient. Control viewing, scheduling, intake, documents, balances and payments separately. Review authority at expiry, guardianship change or transition to independent access. Recheck the binding on every use, including downloads. Shared contacts, kinship, guarantor status and household membership SHALL NOT grant access.
+
+#### Scenario: Two representatives have different rights
+- **WHEN** one parent can schedule and another can pay, or a caregiver manages an adult's appointments
+- **THEN** each sees only their permitted operations for that patient and cannot infer other household records or balances
+- **AND** revoking one person's authority stops existing sessions and links for that relationship without revoking the others.

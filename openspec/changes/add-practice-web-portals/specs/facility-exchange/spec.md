@@ -27,3 +27,10 @@ The first connector SHALL handle admissions, transfers and discharges using a so
 #### Scenario: The exchange becomes unavailable
 - **WHEN** the connector stops and staff continue with manual updates
 - **THEN** the portal identifies stale data, withholds any access it cannot confirm and reconciles later events against manual changes before applying them.
+
+### Requirement: FX-03 Limit clinical inputs for scheduling
+For v0.3.0 openPractice SHALL define a versioned scheduling input from openChart or an explicitly authorized connected EHR via openHealthHub. Require a verified patient and practice link, permitted purpose, source, revision, observation time, freshness and units. Accept only approved facts needed for a duration or follow-up window. Keep clinical records with the EHR and appointments with openPractice. Exercise this interface with synthetic data only. Neither an EHR link nor local customer status authorizes export to openCRM or a mapping service.
+
+#### Scenario: A stale duration arrives after an override
+- **WHEN** the provider has specified 30 minutes and the hub returns an older 15-minute estimate
+- **THEN** keep the override and record the conflict. A missing route or uncertain identity sends the estimate for fallback or review without disclosing records or changing the live itinerary.

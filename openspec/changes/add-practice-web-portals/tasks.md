@@ -1,35 +1,27 @@
-# Portal delivery and acceptance
+# Release evidence and handoff
 
-This is proposed work. Track the [patient baseline](../../../specs/003-patient-portal/tasks.md) and the facility scenarios separately. Follow the [milestone dependencies](../../../releases/portal-roadmap.md).
+This checklist tracks decisions and proof for [one proposed change](proposal.md). Keep implementation tasks in one future Speckit handoff and coordinate with [Feature 003](../../../specs/003-patient-portal/tasks.md). Record the candidate, reviewer, date and sanitized result separately for each case. No box is satisfied by a proposal or a simulator alone.
 
-## 1. Decisions and interfaces
+## 1. Dependencies
 
-- [ ] 1.1 Review the [design and visibility matrix](design.md) with the practice, facility, billing and privacy owners. Record allowed roles, fields, service periods, retention and approval authority.
-- [ ] 1.2 Map the existing identity, visit, money and guest-link decisions to this extension. Record the versioned API views and unavailable states without overriding pending decisions.
-- [ ] 1.3 Define synthetic fixtures for two practices, an ALF with two sites, a hospital, a transfer, a shared email address, separate staff roles and a mixed charge.
+- [ ] 1.1 Reconcile the [amended ruling 32](https://github.com/opensoft/openPractice-spec/pull/179) with the [relationship boundary](specs/practice-relationships/spec.md). Verify purpose, directions, identity matching, retries, revocation and offline operation before approving any connector.
+- [ ] 1.2 Confirm the [design](design.md) with practice, facility, workforce, finance and privacy owners. Review representative proof, authority renewal, restricted routing, retention, permitted disclosures, audit and clinical boundaries.
+- [ ] 1.3 Confirm Feature 003 invitation, scheduling, payment and guest-link policies separately. Record the affected versioned interfaces and unavailable states. Use synthetic practices, a multi-site ALF, a hospital, multiple providers and two households sharing a contact.
 
-## 2. Patient portal
+## 2. v0.3.0
 
-- [ ] 2.1 Test and implement WP-01 practice branding, website entry, separate sign-in contexts and accessible mobile navigation.
-- [ ] 2.2 Test and implement WP-02 scoped past and upcoming visits, preparation, calendar, practice help and the independent HealthLinc link.
-- [ ] 2.3 Test and implement authorized balances, statements and receipts. Verify unavailable and zero amounts, restricted documents and revoked access against [the patient scenarios](specs/practice-web-portals/spec.md).
-- [ ] 2.4 Record patient acceptance alongside Test 16. Include the existing Feature 003 dependencies and independent browser checks.
+- [ ] 2.1 [030-01–04](../../../releases/v0.3.0.md#who-can-do-what) Verify [Login and My Accounts](specs/practice-web-portals/spec.md), role isolation, the three enrollment paths, multiple delegates, site transfer, independent invoice access and openCRM ownership. Record Test 16 patient evidence separately from facility and representative acceptance.
+- [ ] 2.2 [030-05–06](../../../releases/v0.3.0.md#can-the-practice-cover-the-requested-visits) Exercise [group scheduling](specs/group-scheduling/spec.md) with contention, partial review, recurrence, over-capacity requests, individual changes and provider closeout.
+- [ ] 2.3 [030-07–08](../../../releases/v0.3.0.md#can-the-practice-cover-the-requested-visits) Check [round capacity and Rebalance](specs/rounds-planning/spec.md) with constrained staff, real interval overlaps, separate endpoints, stale travel, learned observations, protected visits and concurrent edits.
+- [ ] 2.4 [030-09](../../../releases/v0.3.0.md#can-the-practice-cover-the-requested-visits) Compare [territories and financial simulations](specs/territory-planning/spec.md) for new coverage, competing sites and actual versus expected results. Verify no live changes or prospect messages.
+- [ ] 2.5 [030-10–11](../../../releases/v0.3.0.md#financial-and-integration-boundaries) Test [splits, visibility and draft pricing](specs/facility-billing/spec.md) across screens, exports, files and APIs, with all switch combinations and missing grants. Verify [exchange isolation](specs/facility-exchange/spec.md) with synthetic routing and connectors disabled.
 
-## 3. Facility portal and basic billing
+## 3. v0.3.1
 
-- [ ] 3.1 Test and implement WP-03 named memberships, service relationships, authorized sites, roster and calendar views.
-- [ ] 3.2 Test WP-04 discharge, transfer and revoked employee access on open sessions, downloads and historical invoices.
-- [ ] 3.3 Implement FB-01 fixed service allocations for each party and all combinations. Reconcile holds, adjustments and repeated confirmations.
-- [ ] 3.4 Implement FB-03 and FB-04 server-side visibility and audit decisions. Check all 16 switch combinations with and without qualifying user and patient grants.
-- [ ] 3.5 Run [facility billing scenarios](specs/facility-billing/spec.md) across screens, APIs, exports and documents. Verify hidden totals, unchanged guarantor and unchanged payables. Record separate facility acceptance.
+- [ ] 3.1 [031-01–04](../../../releases/v0.3.1.md) Review dated service rules, agreement authority, overlapping compensation, calendar exceptions, zero visits, additional work and failures to cover.
+- [ ] 3.2 [031-05–07](../../../releases/v0.3.1.md) Reconcile invoices, allocations, credits, refunds, retries, account boundaries, original terms and renewal estimates.
 
-## 4. Contracts and consolidation
+## 4. Later exchange
 
-- [ ] 4.1 Implement FB-02 dated contract rules, exceptions and deterministic rounding. Test conflicting rules and rates changing mid-month.
-- [ ] 4.2 Reconcile monthly statements, corrections, credits and payment allocations to each authorized facility account. Verify a site's invoice cannot reveal another site's amounts.
-
-## 5. Optional exchange
-
-- [ ] 5.1 Define FX-01 source mappings, purpose, permissions, supported versions and rollback. Verify both web experiences with all connectors disabled.
-- [ ] 5.2 After separate pilot approval, exercise [FX-02](specs/facility-exchange/spec.md) with synthetic admission, transfer, discharge, duplicate, stale, outage and manual-reconciliation cases.
-- [ ] 5.3 Verify connector-specific isolation, replay, access withdrawal, monitoring and rollback before admitting any additional EMR. Confirm no direct route changed.
+- [ ] 4.1 After separate pilot approval, exercise [FX-02](specs/facility-exchange/spec.md) for admission, transfer, discharge, stale and duplicate events, outage, manual recovery and rollback in v0.4.0.
+- [ ] 4.2 Verify mapping, authorization, replay, monitoring, revocation and recovery independently per additional connection before enabling it in v0.5.0. Keep direct routes unchanged without separate approval.
