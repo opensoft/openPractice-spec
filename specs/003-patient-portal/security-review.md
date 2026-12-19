@@ -1135,6 +1135,39 @@ was at the private handoff, before SMTP. These checks leave real
 provider dispatch, retry handling, HealthLinc sign-in, deployment
 policy and T026 and T028 acceptance open.
 
+## Practice contact results
+
+On December 19, 2026 UTC, two disposable Frappe 16.65.0 sites ran the
+[practice phone checks](quickstart.md#pp-06-practice-phone-settings)
+with the application source from `558c3a6a198f6b4bae47ed8b7ef51df25dfef841`. The original regression
+showed both fixture numbers when no practice contacts were supplied.
+The corrected screen uses the site's public scheduling and billing
+numbers. It shows the supplied formatting and removes spaces, parentheses,
+periods and hyphens for dialing. Each missing or invalid number has its
+own unavailable message.
+
+| Synthetic run | Successful pages | Refused requests | Temporary failures | Phone actions checked |
+| --- | ---: | ---: | ---: | ---: |
+| Guest without enrollment | 49 | 4 | 0 | 106 |
+| Guest checkout first with patient and staff access | 169 | 26 | 11 | 412 |
+
+Every page displayed both configured phone numbers and the expected
+dial targets, including the 41 unavailable pages. No calls were placed.
+The guest run required no patient sign-in. Both runs posted one simulated
+payment and one receipt after two confirmations. Both sites were removed.
+
+On a separate 320-pixel local fixture, Chromium 159 and Firefox 159
+each checked four contact configurations by keyboard and emulated touch.
+The 16 cases kept the available actions and continued to offer booking.
+No missing number produced a dial action.
+
+The installed and browser checks used tree `e65625283089cdbb99fcd63124027ff070ab505f`. The only
+subsequent change supplied explicit fictional numbers to a registry test
+that relied on the old defaults. The full backend rerun passed 1,385 tests,
+including 70 portal tests. Three live openHR tests and one QuickBooks Time
+test remained skipped. Deployment still needs verified practice contacts,
+supported devices and service acceptance under T026. T028 remains open.
+
 ## Guest message results
 
 On December 19, 2026 UTC, the [four isolated runs](quickstart.md#pp-08-guest-message-delivery)

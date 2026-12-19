@@ -1327,6 +1327,27 @@ published ports, no external relay and no persistent mailbox.
 Compare [mailbox and audit counts](security-review.md#invitation-email-results).
 A mismatch fails the run. Never save message content in test results.
 
+## PP-06 practice phone settings
+
+The isolated site presents practice A. Before starting its web workers,
+set `open_practice_scheduling_phone` and `open_practice_billing_phone` to
+the fictional values in `tests/patient_portal/installed_browser.md`.
+Use a separate disposable site for each run. Never place a call.
+
+1. Run `--account-free` with protected patient access disabled. Check both
+   phone numbers on the signed-out visit and payment pages, including
+   when a link has expired or been revoked.
+2. Run `--installed-healthlinc` with guest checkout first. Follow **Skip
+   to practice help** with Enter. Check the two phone actions in order
+   with Tab. Compare the displayed numbers and the dial targets on both
+   normal and unavailable pages. Verify that help persists after revocation.
+3. In the local fixture, omit both numbers, supply only billing, supply
+   scheduling with invalid billing and then supply both. Check that each
+   missing number has an unavailable message and no dial action. Check
+   the working action and appointment choices when the balance is unavailable.
+
+See [the practice contact results](security-review.md#practice-contact-results).
+
 ## PP-08 guest message delivery
 
 Use the isolated inbox instructions in `tests/patient_portal/installed_browser.md`.
