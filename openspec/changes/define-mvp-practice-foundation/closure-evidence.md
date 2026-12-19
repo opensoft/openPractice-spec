@@ -285,8 +285,9 @@ of its complete hosted receipt is
 The release operator retains the restricted records under
 `T051-20261219T1500Z-4c2aa19-03`. The isolated run started at 15:00 UTC
 on December 19 and finished testing at 16:25 UTC. The independent reviewer approved
-the deployment at 14:08 UTC. The operator kept v0.1.1 available
-for rollback and removed the disposable environment after verification.
+the deployment at 14:08 UTC. For rollback, the operator isolated
+the run, reconciled its records, removed the disposable environment and
+verified its absence. The v0.1.1 baseline remained available separately.
 
 | Record | Decision or result | SHA-256 of the retained record |
 | --- | --- | --- |
