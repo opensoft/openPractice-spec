@@ -1,6 +1,6 @@
 # Release evidence and handoff
 
-This checklist tracks decisions and proof for [one proposed change](proposal.md). Keep implementation tasks in one future Speckit handoff and coordinate with [Feature 003](../../../specs/003-patient-portal/tasks.md). Record the candidate, reviewer, date and sanitized result separately for each case. No box is satisfied by a proposal or a simulator alone.
+This checklist tracks decisions and proof for [one proposed change](proposal.md). Track implementation in [Feature 006](../../../specs/006-practice-web-portals/tasks.md) and coordinate with [Feature 003](../../../specs/003-patient-portal/tasks.md). Record the candidate, reviewer, date and sanitized result separately for each case. No box is satisfied by a proposal or a simulator alone.
 
 ## 1. Dependencies
 
