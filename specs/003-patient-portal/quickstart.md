@@ -1,5 +1,17 @@
 # Patient portal quickstart
 
+[T026 scenario evidence](#t026-scenario-evidence)
+
+[T026 database setup and replay](#t026-database-setup-and-replay)
+
+[T026 full idle interval](#t026-full-idle-interval)
+
+[Invitation delivery timeout](#invitation-delivery-timeout)
+
+[PP-07 installed web fallback](#pp-07-installed-web-fallback)
+
+[PP-01 and PP-02 invitation email receipt](#pp-01-and-pp-02-invitation-email-receipt)
+
 ## Independent visit tools
 
 Use the [visit-help contract](contracts/visit-help.md) and a confirmed synthetic appointment. Test the Mountain time zone across daylight-saving transitions, explicit download, a neutral calendar entry, separate scheduling and billing phone actions, and the HealthLinc destination with the app absent. For the test fallback, intercept the configured HTTPS destination and verify the outgoing request and that the original portal remains usable. Use synthetic phone numbers and an opaque calendar UID.
@@ -194,3 +206,1101 @@ session, and a test of the supported installed-app behavior. Capture a
 credential-free request and verify the original portal tab remains usable
 with and without the app. HealthLinc intake and
 gateway account linking remain owned by their separate interfaces.
+
+## Practice disablement and recovery in the isolated fixture
+
+Use the [patient journey contract](contracts/patient-journeys-v1.md) and
+the synthetic SQLite site only. From the code root, run the recovery
+check with Python on a system with IANA time zone data.
+
+```sh
+PYTHONPATH=src python3 -B -m unittest discover -s tests/patient_portal -p test_recovery.py
+```
+
+The test uses a disposable database and a new interpreter for each step.
+It changes only the synthetic practice flag. Keep the site, raw links,
+and simulated processor data inside the fixture.
+
+1. **Establish the baseline.** Confirm both practices are enabled, each
+   has an enrolled patient, and a third patient has valid guest links
+   without an account. Save the visit, calendar, statement, ledger and
+   ordered audit baseline. Keep an invitation awaiting dispatch.
+2. **Pause access for practice A.** Use the fixture's conditional switch
+   from enabled to disabled. Require exactly one changed practice, then
+   reopen the same database. A process exit before commit must leave the
+   prior state intact. Verify practice B remains usable. Practice A must
+   hold sign-in, existing protected requests and new invitations. A
+   queued dispatch attempted now must stop without delivery.
+3. **Continue guest care.** Use the original visit link and acknowledge
+   once. Check the payment link independently. Start checkout, reopen
+   the fixture and check that payment still shows as pending. Supply the
+   matching synthetic processor confirmation once. Expect one receipt.
+4. **Restore practice A.** Interrupt the first enable attempt before commit
+   and verify A is still paused. Commit the scoped enable change and
+   reopen the same site. Sign in again and compare the original visit,
+   calendar details, statement bytes, balances and full prior audit rows.
+   Retry staff assistance and processor confirmation. Confirm the guest
+   actor, single acknowledgment, single receipt, zero guest balance and
+   stopped invitation are unchanged. Do not reissue an invitation as a
+   side effect of enabling access.
+5. **On a mismatch**, stop the rehearsal. Record the revision, failed
+   phase and counts, omit patient details and links, and refer differences
+   to the practice or billing owner before repeating with a fresh fixture.
+   Do not replay a charge or reset an existing site.
+
+This exercise covers the isolated service. A deployed practice needs
+its own accepted operator control and integrated recovery evidence.
+
+## Isolated staff, patient and guest matrix
+
+Brett approved the isolated policies in [Patient journeys 1.0](contracts/patient-journeys-v1.md).
+The December 18 operator run used `68897ca` on `8cd1fe5` and contract
+`77826a2`. Use a temporary synthetic site, Python 3.12 and cached
+Playwright browsers. From the code root, run only on loopback.
+
+```sh
+export PYTHONPATH="$PWD/src:$PWD/tests/patient_portal"
+python3 -B -m unittest test_workflows test_calendar test_recovery
+python3 -B tests/patient_portal/browser_acceptance.py
+```
+
+The executable rehearsal uses `src/open_practice/patient_portal/workflows.py`
+and `views.py`. The fixture and tests are under `tests/patient_portal/`.
+Do not route this adapter to a live service. It has no installed route.
+
+| Cases | What the operator verified |
+| --- | --- |
+| T009–T012 | Staff list and detail share an invitation action. Separate sign-ins, independent identity proof, shared contact, changed destination, expiry, recovery, reissue, revocation and direct denial preserve scope. |
+| T016–T017 | Capacity spans locations and remote visits. A failed move preserves the booking. A declined cancellation remains confirmed. Acknowledgment and calendar reads require the current visit. |
+| T018–T020 | Unavailable balances differ from authorized zero. Only the currently authorized issued version is available. Pending checkout and repeated processor confirmation preserve one payment and one receipt. |
+| T023–T025 | Two purpose-specific guest forms work without enrollment while portal sign-in is off. Staff assistance, refresh, changed details, expiry, revoked access and stale tabs retain the correct task and balance. |
+| T026 partial | Chromium 159 and Firefox 159 each ran keyboard and emulated touch at 320 pixels. Four enrolled and four unregistered journeys covered 224 successful responses, 24 expected refusals and 12 downloads. All 24 contexts closed. |
+| T027 | The separate restart fixture uses two practices and ten fresh processes. Both interrupted changes rolled back. Records, prior audit, one guest acknowledgment and one receipt survived restoration. |
+
+The service suite passed 19 checks. A network-disabled run also passed
+seven calendar checks. A subsequent run with `test_recovery.py` passed 27
+checks. The [security review](security-review.md#isolated-patient-workflows)
+identifies the scope and remaining owner checks. The December 18 browser
+receipt set has SHA-256 manifest
+`ab2fd863ebf657e3f050bad2b2818f5857cd93b9a584d005e7b974837dbf7aca`.
+The restart test has SHA-256
+`4af1355bc31c30ccbb45a449ec2107ee866a7803d14627f9599f40c5cd552340`.
+
+Orca reached 18 control labels and three checked messages, with intermittent
+first-field speech requiring reverse navigation. Guest action messages
+were spoken, but refresh states required line reading. Keep T026 open for
+reliable forward speech, physical devices, supported HealthLinc launch
+and fallback, and the full installed owner matrix. T028 requires reviewed
+release pins and smoke evidence. Facility acceptance is separate.
+
+## Appointment and browser follow-up
+
+On `48f1394` under `8fbc415`, the network-disabled rehearsal passed 31
+tests, including the restart test and four new appointment cases. When
+a selected time fills, staff assistance remains available. After a lost
+slot, the patient sees that the original remains booked only if the
+owner confirmed that state. A pending cancellation stays visible.
+
+The operator repeated the enrolled and guest browser matrix. In each
+of Chromium and Firefox with keyboard and emulated touch, the signed-in
+portal opened an intercepted synthetic HealthLinc URL in a new tab.
+The fixture returned HTTP 200 and then 503. Each time the original
+tab still refreshed the authorized visit. The destination received
+no referrer, opener, cookies, authorization or fixture identity header.
+The calendar action disappeared after revocation and refresh returned 403.
+Both telephone links matched the synthetic practice without dialing.
+No app was installed and no request reached HealthLinc.
+
+A separate Chromium and Orca run produced speech for booking, a move
+conflict, cancellation and help. Further first-field probes still
+showed intermittent focus loss. Some refreshed messages required
+line reading. Keep T026 open until supported device, application,
+accessibility and owning-service checks are complete. This evidence
+does not qualify a facility portal or a release.
+
+### Keyboard help and transport
+
+The isolated run on `a053724` under `8fbc415` passed 34 tests with networking
+disabled. Orca spoke and retained focus on the first field in eight of
+eight trials. The initial announcement omitted the help link label. It
+was spoken when navigating back. Check discoverability on supported devices.
+
+A fresh run on the same code with spec `15bd4ed` verified four combinations
+of Chromium and Firefox with keyboard and emulated touch at 320 pixels.
+In each combination, run one enrolled and one unregistered journey. Activate
+the help shortcut as staff, patient and guest, then return to the form.
+All 12 shortcuts worked. Eight intercepted HealthLinc navigations covered
+success and temporary failure. The original page remained usable, then
+denied access after revocation. No real app or external route was used.
+
+The same eight journeys ran over a test-only Playwright bridge to the
+loopback HTTPS adapter. The Python client verified the certificate, host
+and TLS 1.3 on 36 reads and 212 posts. There were 224 successes, 24 expected
+denials and 12 downloads. Each response carried private no-store and
+same-origin referrer policies. No system trust change was made. T026
+still needs the supported installed owner integrations, browser transport,
+physical accessibility and real app launch, fallback and return. T028
+still requires reviewed pins, integrated smoke and release disposition.
+
+### Registry invitation acceptance
+
+For `28bce16`, the combined run under `15bd4ed` passed 121 tests but
+omitted the portal restart test. Both suites use the name
+`test_recovery.py`. Run them in separate interpreters to avoid loading
+the registry module twice. The separate portal check found a missing
+contact resolver when the fixture reopened an existing database.
+The follow-up run under `485decf` verified the same source archive
+`c861549bd33ddf1c371371b25a4793e8465aa3cbf07cb483e7682c818643c42d`.
+Use both staff entry points. Confirm the destination, then recheck a
+linked hold, a changed contact and a missing patient role. Restore the
+original state after each stop and try again. Verify the patient still
+needs separate staff verification after a fresh invitation.
+
+In four Chromium and Firefox combinations the test-only HTTPS bridge
+carried 80 invitation requests. All 12 retries of stopped attempts were
+refused. Four new invitations reached the in-memory sink, with no
+external messages. The same build repeated the 248-request protected
+and guest matrix with 12 downloads. Only the invitation suite used
+the registry adapter. The standard journeys used their existing synthetic
+email adapter. Preserve both distinctions in T026 and T028 evidence.
+
+### Separate recovery checks
+
+Test-only commit `b2390cb21e9f8b57857f4efc323d5c3484cc7bb5` reuses the
+normal contact resolver on reopen without replacing saved records. The
+application source is unchanged from the independent review on `28bce16`.
+Under `485decf`, separate runs passed 34 portal and 88 selected registry
+tests, including one portal and 17 registry recovery tests. Ten processes
+replayed disablement, re-enablement and interruptions. The final read
+retained 33 audit events, one acknowledgment, one checkout and one payment.
+
+The browser transport replay on the same archive under `3ad94c1` matched
+all 80 invitation requests and 248 standard requests. The same integration,
+device and release exclusions apply. T026 and T028 remain open.
+
+### Account-free registry checks on 405524b
+
+The separate suites under `485decf` passed 34 portal and 102 registry
+tests, including both recovery modules. Reuse the same archive under
+`99f5893` with the portal disabled and no account. Exercise arrival by
+email and payment by text. Change one channel at a time, try the old
+link after restoration and verify that the other channel still works.
+Simulate two processor callbacks and verify one posting and one receipt
+per journey.
+
+Across keyboard and emulated touch in Chromium and Firefox, the registry
+guest run used 132 requests. The invitation regression used 80 and the
+standard matrix used 248. The Python HTTPS bridge verified 420 successes,
+40 expected denials and 12 downloads in total. No external message or
+payment was sent. The help shortcut reached two links for guests and
+three for signed-in patients and staff. The eight intercepted HealthLinc
+returns covered protected access only.
+
+Keep T026 open for installed services, cross-store coordination, real
+browser trust, audit and outage behavior, physical screen readers and
+supported HealthLinc installation and fallback. T028 still requires
+reviewed pins, integrated smoke and release disposition.
+
+### Registry history and local browser trust
+
+The isolated candidate `53721baf7076d906f79a544d49eb4fc1557c2e8a`
+was tested against `dec90991ea07582a37683fa055d08f5a61a6f930`.
+Keep the clinical, facility and live service boundaries separate.
+
+Start with a synthetic patient on the disposable Frappe 16.65.0 registry.
+Confirm an invitation, revoke and restore the staff grant, then verify that
+the original attempt stays stopped. With portal enrollment disabled,
+issue one arrival link by email and one payment link by text. Apply and
+lift the applicable delivery restriction before the next read. Refuse
+the earlier attempt, preserve the other channel and allow a new authorized
+attempt. Confirm a payment twice and verify one posting and one receipt.
+Check the audit anchor again on a new registry connection.
+
+The installed registry used MariaDB. The synthetic portal used SQLite
+in memory. The fixture reported 20 additional registry events, 21 local
+portal audit rows, one acknowledgment, no patient account and no external
+message. All scoped resources were removed. The focused suites passed 35
+portal and 115 registry cases. A separate overlapping backend suite passed
+1,156 checks with no skips. It included the legacy reader regression that
+failed on `c4e04d3`. Run the two recovery modules separately.
+
+Use the static title to identify the first help link. With Chromium and
+Orca on a 320 by 740 virtual display, initial guidance and return to the
+link both succeeded on six entries. Forward navigation announced 21
+controls and five statuses. Guests reached only the two practice phone
+links. Staff and patient views also offered the HealthLinc link.
+
+In a disposable browser home, trust only the temporary test issuer for
+the loopback rehearsal. Require normal certificate checks, TLS 1.3 and a
+secure context. Chromium verified twelve session entries using keyboard
+and emulated touch. A separate HTTPS bridge recorded 420 successful
+requests, 40 expected denials and twelve downloads across Chromium and
+Firefox. These browser results cover the synthetic adapter. The installed
+registry check used a separate Python fixture.
+
+Keep T026 open for installed authenticated routes, coordinated writes,
+recovery and audit through those routes, owner service integration and
+outages, delivery, payments, documents, supported HealthLinc launch and
+fallback and physical accessibility checks. T028 requires the release
+disposition, reviewed assembly pins and an integrated smoke run.
+
+## Installed guest transaction recovery
+
+Use the code leg's `tests/patient_portal/installed_recovery.md` instructions
+on a disposable, seeded Frappe 16 registry bench. Keep the delivery sink
+in memory and use only the two synthetic bills. The site flag and separate
+registry audit anchor must be present. Start each run on a new site.
+
+On 2026-12-19 UTC, code `f5c98bf722cc5fccd6a8ca59d51d9c32a3347f87`
+passed the following checks on Frappe 16.65.0 with MariaDB. The test
+installs 15 InnoDB tables on the temporary site for the fixed portal projections.
+Registry writes and portal commands use the same database connection.
+
+| Interruption | Required result after reconnect |
+| --- | --- |
+| Before committing a held text delivery | The staged registry hold, portal revocation and audit changes all roll back. |
+| After commit, before publishing the registry audit checkpoint | The hold and revocation persist. Detect the unpublished tail. Replay the checkpoint twice and verify unchanged counts on the second replay. |
+| Before committing the simulated payment | The bill retains its full balance. No new posting, receipt or payment audit entry remains. |
+| After commit, before returning the receipt | Retry the same processor event. Return the original receipt with no additional posting, document or audit entry. |
+
+A separate failed commit released no staged visit message. Two
+acknowledgments produced one record. Two distinct bills produced two
+postings and two receipts. All 35 portal and 115 focused registry tests
+passed from the local commit.
+
+These are command-level results. Repeat the interruption and replay
+checks through the installed authenticated routes with owner services
+and delivery connected. T026 and T028 remain open.
+
+## Installed portal browser rehearsal
+
+For local code `faa4e38f48e8b078ba4a7e47f88731c94f88b64b` run
+`tests/patient_portal/installed_browser.md` on a fresh Frappe 16.65.0
+acceptance site. Use the normal Frappe login for the synthetic registrar
+and a different authenticated user for the simulated HealthLinc subject.
+Use separate signed-out browser contexts for arrival and payment.
+
+- Verify the other practice and withdrawn staff authority receive no
+  record. Restore the grant and confirm an invitation. Before commit,
+  interrupt dispatch and check the inbox is empty. After commit, interrupt
+  the response. Read the same sealed delivery twice before acknowledging it.
+- Present the invitation. Check protected data stays unavailable until
+  staff complete the in-person verification step. Book another appointment,
+  request cancellation and check it remains pending until staff decide.
+  Download the calendar for the remaining visit.
+- Apply a text restriction. Check the registry hold and portal decision
+  roll back together on an early interruption and persist together when
+  the confirmation is lost. Lift it, disable the portal and complete the
+  separate guest tasks. Confirm a single acknowledgment after refresh.
+- Check a failed checkout leaves no pending transaction. Recover a
+  committed checkout, observe pending status, then submit the matching
+  simulated processor event twice outside the browser. Check one receipt
+  and one payment. Enable access, download the receipt, then revoke access
+  and verify the independent guest acknowledgment remains visible.
+
+The 2026-12-19 UTC rehearsal checked 42 successful pages, 5
+expected denials and 7 deliberate service interruptions.
+Chromium checked TLS 1.3 using the disposable issuer with normal certificate
+verification. The run used keyboard and emulated touch. A separate site
+passed the four process-interruption checks with the same table adapter.
+
+## Installed Session Desk and patient portal
+
+Use local code `f9e1153f2d3fb13d790dcbc0f5034229de1039b0` with
+`tests/patient_portal/installed_browser.md` and the matching acceptance scripts.
+The isolated bench used the Frappe 16.65.0 image
+`sha256:68ac007abbde8768c5213fd66a539ab272c51f08b90b3643be3dd011cb9e6e8e` with the
+candidate app source installed before migration. The Flutter staff bundle
+`main.dart.js` had SHA-256 `bf359ed4286dcd404b5981bf19827f1d70b7b99e33771806685355b2a0a9cc8f`.
+The test runner adds the temporary portal endpoint only in the test container.
+
+1. Sign in as the synthetic patient and complete staff verification in
+   separate browser contexts. Load the existing booking in the registry
+   staff app. Verify the practice, clinic and clinician.
+2. Withdraw the clinician designation before the patient submits. Confirm
+   refusal without a booking. Restore it, roll back an interrupted booking
+   and retry after losing the success response. Compare the portal thread,
+   linked Desk ID, clinician, date and time after a fresh staff page load.
+3. Interrupt a move before commit. Confirm the original remains. Commit
+   the move to 11:00. Check the same portal thread and the new active Desk
+   occurrence. Retain the old occurrence as cancelled history.
+4. Request cancellation. Verify the appointment still occupies the staff
+   schedule. Withdraw scheduling permission and check approval fails.
+   Restore permission and approve once. Submit the old staff check-in
+   and expect HTTP 409. Reload the staff schedule and confirm only the
+   original 09:00 appointment remains. Check cancelled history in the portal.
+5. Repeat the guest tasks. Verify one acknowledgment, payment and receipt.
+   Use a separate site for the process-exit and audit recovery cases.
+
+The 2026-12-19 UTC local run passed with 48 successful portal
+responses, 7 deliberate refusals and 10 injected
+service interruptions. The staff API checks are separate from these counts.
+The committed source passed 41 portal tests, 1,039 registry tests, 26 Session
+Desk tests, 80 billing tests and 11 staffing checks. The 115 focused registry
+tests overlap the registry suite. No hosted site or external service was used.
+
+## Independent staff bookings and simultaneous moves
+
+Test 16, PP-03 and T026. Use local code `f0e006d7ebda69a3d2216f74b17e254391dbffaf` and follow
+`tests/patient_portal/installed_browser.md` on an empty two-practice bench.
+The disposable site used Frappe 16.65.0 with this app source installed before
+migration and Chromium 156.0.8078.149. Set the pilot practice explicitly
+before starting the two web workers. This check uses standard 15-minute visits.
+
+1. With the registry staff API, book the 09:00 clinic visit and submit the
+   same request again. Expect one occurrence and no portal visit before
+   invitation. Verify the patient and open the schedule. Check that the next
+   appointment, linked record and Flutter staff schedule agree. Repeated
+   reads must create only one link.
+2. Request cancellation of the separate 11:00 visit. Have staff book the
+   same clinician for another patient at 11:05 by telemedicine at North ALF.
+   Expect a conflict while review is pending and success after approval.
+3. Queue a staff booking at 12:05 and a patient move to 12:00 behind the
+   practice lock, in that order. Wait until both requests are blocked.
+   Release the lock. Verify that staff keep 12:05, the portal removes the
+   conflicting offer and the patient's original 09:00 booking remains.
+4. Reverse the order at 13:00 and 13:05. Drop the patient response after
+   commit and repeat the original form. Verify a single 13:00 replacement
+   on the original thread, no 13:05 visit and a conflict on replay of the
+   stale 09:00 staff request.
+
+5. Refresh the original arrival link after the move. Expect HTTP 403. Send
+   a fresh link through the local inbox and verify that it requires a new
+   acknowledgment. Revoke portal access, confirm the protected view is
+   unavailable and complete the current guest task once.
+
+Both orders passed locally. Two portal threads had four history entries.
+The browser recorded 57 successful portal responses. The code
+passed 45 portal, 1,039 registry, 26 Session Desk, 80 billing and 11 staffing
+checks. The 115 focused registry tests are included in the registry suite.
+The other patient's two ALF appointments remained separate. The installed
+recovery suite also passed on a second fresh site. The shared app manifest
+had SHA-256 `4a2da6e22319d9d0cde573008c96fdbaefea19dc4dba9febc9966a2f1f6c5388`. Both temporary sites were removed.
+T026 and T028 remain open.
+
+## Unavailable balances, revised statements and payment confirmation
+
+PP-04, PP-05 and PP-08. Local synthetic code `60a854ba81e133360be64c13edb09a7907f6e567`
+adds acceptance fixtures and browser checks to the application at
+`f0e006d7ebda69a3d2216f74b17e254391dbffaf`. Follow `tests/patient_portal/installed_browser.md`.
+The temporary owner publishes its rows through an updatable MariaDB view.
+It can withdraw the entire feed while retaining both source rows.
+
+1. After verification, check that the portal shows only the authorized
+   $15.40 and its single-patient statement. Download the existing statement
+   twice. Compare the issue record before and after.
+2. Withhold the billing feed while the page is open. Try the old download.
+   Expect refusal. Reload the portal and check that billing offers help
+   without showing a dollar amount. The schedule must still work.
+3. Restore the feed and have the synthetic owner issue a corrected $12.75
+   statement. Use the old download form and both the patient and guest
+   payment forms before issuing a new payment link. Check that all three
+   requests fail and no checkout exists. Download the corrected statement.
+4. With the portal disabled, start guest checkout and interrupt the response.
+   Refresh to see pending. Enable protected access. Confirm the balance is
+   still $12.75, the receipt is absent and the patient action reuses checkout.
+   Confirm the same event twice. Check one posting and one receipt. Verify
+   an authorized $0.00 balance, unchanged statement bytes and issue history.
+
+The isolated Frappe 16.65.0 run passed. Chromium 156.0.8078.149 returned
+68 successful portal responses, 12 expected refusals
+and 11 planned interruptions across the whole journey. The
+independent staff booking and concurrent moves also passed. A second
+installation matched the 400-file application manifest
+`4a2da6e22319d9d0cde573008c96fdbaefea19dc4dba9febc9966a2f1f6c5388` and passed four interruption cases.
+The two temporary sites were removed. T026 and T028 remain open.
+
+## Visit preparation, practice help and HealthLinc fallback
+
+PP-06, PP-07 and PP-08. Local synthetic code `93be4977d5fdc16ce156e734990f2e8ee6535663`
+extends the installed browser checks on the same application source as
+`60a854ba81e133360be64c13edb09a7907f6e567`. Use the disposable Frappe 16.65.0 setup in
+`tests/patient_portal/installed_browser.md`.
+
+1. At a width of 360 CSS pixels, open the verified patient's account.
+   Confirm initial focus on **Skip to practice help** and its description
+   by the status region. Use Enter and Tab to reach the two labeled phone
+   links in order, then **Open HealthLinc**. Verify both telephone targets.
+2. Launch with Enter. Intercept the fixed synthetic URL in the test
+   browser and serve a local web fallback. Repeat with touch, returning a
+   simulated 503. In both cases, keep the original visit and scheduling
+   assistance available. Refresh the schedule and verify the clinic and
+   arrival instructions. Download the existing calendar entry.
+3. Repeat an acknowledged guest task from the patient page. Confirm one
+   completion for the version, the original guest actor and polite status
+   markup. After a move, complete the new version separately. Revoke portal
+   access and repeat the keyboard checks for both practice phone actions.
+
+The run passed with Chromium 156.0.8078.149. It repeated the staff and
+patient booking races, statement correction and payment confirmation.
+Across the complete portal run there were 70 successes,
+12 expected refusals and 11 injected interruptions.
+These counts exclude the intercepted HealthLinc destination. A separate
+install matched the 400-file application manifest
+`4a2da6e22319d9d0cde573008c96fdbaefea19dc4dba9febc9966a2f1f6c5388` and passed the recovery checks.
+Both sites were removed. T026 and T028 remain open.
+
+## Staff invitations and assisted recovery on the isolated site
+
+PP-01, PP-02 and SC-001. Use code `cbdc3995e29b384a456beda5bb68ad3bce909351` with
+`tests/patient_portal/installed_browser.md`. The two invitation entry
+points are in the installed portal's staff list and patient detail view.
+The separate Flutter registry screen supplies appointment readback.
+Delivery goes to a sealed local inbox. Two synthetic patients share an
+email address and authenticate with different test subjects.
+
+1. Select **Invite to portal** from the list. Check the selected patient
+   and masked email before confirming and dispatching. Verify sent status
+   on the list and detail view. Present the invitation as the other member
+   of the household. Without independent verification the record stays closed.
+2. Reissue from the detail view. Verify that neither the prior invitation
+   nor its verification reference can be used. On the replacement, select
+   **Revoke invitation**. Check that both presentation and activation fail.
+3. Freeze the test clock and issue another invitation. Present it at 86,399
+   seconds. At 86,400 seconds expect expired status on both views and refusal
+   of both the pending verification and a new presentation.
+4. Withdraw email permission in the registry after confirmation. Dispatch
+   must stop. A new preview must offer assistance with no additional delivery.
+   Use **Assist in person** and the private test handoff. Require verification
+   before the record opens. Check the used invitation cannot be reused.
+5. Issue and revoke a new invitation while the verified account is signed in.
+   Its existing record remains accessible. Use **Revoke access** separately.
+   The protected record must now be unavailable.
+
+The Frappe 16.65.0 and Chromium 156.0.8078.149 rehearsal passed locally.
+The full run recorded 155 successful portal responses, 24
+expected refusals and 11 injected interruptions. The second
+installation matched all 400 application files in manifest
+`d29c82607013a4b91dd40729062159bd545c73528136f2027a3326ad93291592` and passed four recovery cases. Both
+temporary sites were removed. T026 and T028 remain open.
+
+## Invite from Flutter registry search and the current patient record
+
+Use the synthetic build instructions in `tests/patient_portal/installed_browser.md`
+at code `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375`. Enable `OPENPRACTICE_SYNTHETIC_PORTAL` only for that
+build. The standard registry omits the controls. The disposable Frappe site
+supplies the test handler and inbox. This extends the staff portal checks
+above to the Flutter entry points in T012 and the integrated T026 rehearsal.
+
+1. Search for the synthetic patient. Select **Invite to portal**, check
+   the patient name and masked email, confirm and dispatch. Leave this tab
+   open. Verify the staff portal shows the same sent status.
+2. Open the patient record in a second registry tab. Confirm the same status
+   and issue a replacement. Present the original invitation and expect denial.
+   Try to revoke from the older tab. Expect a refresh prompt and HTTP 409.
+3. Present the replacement. Verify that it awaits identity verification.
+   Revoke from the current record. The replacement must stop working and the
+   staff portal must show the stopped state.
+4. Restrict email through the private registry fixture. Verify that the
+   record offers **Assist in person**, without sending anything. Preview
+   and cancel that handoff. Restore the fixture, reload and search again.
+   Verify the status agrees with the portal.
+5. Withdraw and restore staff authority between confirmation and dispatch
+   for email and in-person handoffs. Confirm that a fresh search with no
+   invitation authority shows the patient without invitation actions.
+   Restoring the grant must require a new confirmation.
+
+## Browser storage and diagnostic checks on the isolated site
+
+Use `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375` and the same Flutter build as the registry invitation
+run. Start with new, isolated Chromium contexts. Attach count-only test
+observers before visiting the staff, patient and guest pages. Sample
+the number of local and session storage entries, IndexedDB databases,
+Cache Storage caches and service worker registrations after each portal
+page response and at the registry invitation status checks.
+
+Compare page and request URLs, console messages and uncaught browser
+errors with a fixed set of synthetic names, addresses, dates, subject
+labels and billing phrases. Keep only counts. Do not record the strings
+observed, cookies, storage contents, request bodies or authorization data.
+The supplementary observer runs in the test harness. The application,
+staff bundle, fixtures and endpoint match the uninstrumented run.
+
+## Screen-reader rehearsal for the Flutter registry invitation
+
+Use the synthetic Flutter build from `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375`. Serve the
+exact bundle in an offline virtual desktop with synthetic registry replies.
+Enable Chromium accessibility, Orca speech and a virtual speech sink.
+Search for one eligible patient. From **Search patients**, press Tab to
+hear the patient selection button and Tab again to hear **Invite to portal**.
+Press Enter once to request a preview. Use Orca's Down Arrow twice to
+read the status, patient and masked email before confirming.
+
+Use Tab and Enter on **Confirm invitation** and then **Dispatch invitation**.
+Listen for the preview, confirmed and sent announcements. Expect one request
+for each action. The changing controls return focus to the patient selection
+button after Enter. Tab reaches the next action. Repeat from the patient
+record. There, focus returns to **Back** and the masked destination is
+reached on the third Down Arrow. Repeat at 390 and 1,200
+pixels wide, each 740 pixels high, without delivering an external message.
+
+## End-of-run diagnostic check on the disposable bench
+
+Run local code `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375` with the same Flutter build and test
+harness. Leave the proxy access log off. For this rehearsal only,
+add a temporary Gunicorn access log with format `%(m)s %(U)s %(s)s`.
+This records the method, path and status. Exclude request bodies, query
+strings, headers and cookies. Sample counts just before the browser
+starts and after the browser and synthetic fixture controller exit.
+
+Read the bench and site log files, Gunicorn output and test status log.
+Count proxy diagnostic output before teardown. Apply the same 15 fixed
+synthetic markers as the browser observation, case-insensitively after
+URL form decoding. Verify the matcher with each uppercase and URL-encoded
+marker and a clean control. Retain aggregate counts only. Reconcile the
+response totals by route before accepting the result. Remove the disposable
+site, access log and browser profile. Keep the additional observer out of
+hosted configurations.
+
+## PP-07 · Two-site web handoff without the native app
+
+Use openPractice `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375` and HealthLinc
+[`8c9b6f8`](https://github.com/opensoft/HealthLinc/tree/8c9b6f8c5d5d1becaa44c7c73dd78a42eb4f8cb5).
+Run two fresh, isolated Frappe sites with different databases, the
+openPractice pilot on one and the signed-out HealthLinc intake page on
+the other. Check the installed file digests for both applications and
+the HealthLinc contract directory. Use loopback for browser traffic on the internal
+test network. Publish no ports. Trust the test issuer in a disposable
+browser profile and leave certificate validation enabled. Do not change system DNS or a shared site.
+
+1. Configure the test browser to resolve `healthlinc.example.test` to
+   the local TLS proxy. Map the installed synthetic portal's fixed
+   `/app` destination to `/intake` with a 302 on that origin. Serve the
+   HealthLinc page from Frappe. Never substitute a successful page
+   response in these two checks. Keep the simulated outage separate.
+2. Verify a synthetic patient through the staff workflow. Use the
+   keyboard shortcut to reach practice help. Capture the URL including
+   `#practice-help` and compare the visit before launch and after return
+   in memory. Use Enter and repeat with a touch action. Check the GETs,
+   status, TLS, signed-out heading and sign-in link. Close the new tab
+   without following the sign-in link. Refresh the original visit.
+3. Run the patient Flutter fixture from the assembly directory in a
+   separate browser context while both sites are active. Configure only the synthetic destination in the fixture as
+   `https://healthlinc.example.test/intake`. Exercise calendar retry,
+   keyboard activation of **Open HealthLinc**, a direct response with no
+   redirect and return to practice help. Test missing configuration.
+4. Compare HealthLinc user, intake draft and telemetry counts before and
+   after. Check the openPractice invitation, booking, guest and billing
+   outcomes. Save counts and source digests. Remove disposable resources.
+
+### Checkout from either entry point and portal audit
+
+On December 19, 2026 UTC, two fresh local fixtures exercised the same
+openPractice application at `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375`.
+The test-only changes are at `05d67cf6f7503b807e86d2324e16e07b1e539e1e`.
+The input spec was `45cf24cc473b324b8015f2be970da69c820029aa`. Both runs used
+Frappe 16.65.0, Chromium 156.0.8078.149 and TLS 1.3. The registry had two
+synthetic practices. Each run used its own database and internal network.
+
+Use `tests/patient_portal/installed_browser.md` in the test revision
+with the synthetic staff build. Run the bridge once with the default
+arguments and once on a clean site with `--patient-first`.
+
+| First checkout | Retry from | Portal audit entries | Checkout / posting / receipt |
+| --- | --- | ---: | --- |
+| Guest payment link | Verified patient | 104 | 1 / 1 / 1 |
+| Verified patient | Guest payment link with protected access disabled | 102 | 1 / 1 / 1 |
+
+In each direction an interruption before commit left no checkout. After
+a lost reply following commit, both screens showed the pending balance.
+The retry preserved the original role and created no second checkout.
+Neither screen established payment. The first matching synthetic
+confirmation posted the payment. Repeating it produced no additional
+posting or receipt. Both screens then showed no amount due and the
+authorized patient could download the receipt.
+
+The [audit evidence](security-review.md#portal-audit-and-checkout-replay)
+describes the scope and limitations. T026 and T028 remain open.
+
+### Guest tasks before the first patient sign-in
+
+On December 19, 2026 UTC, local code `abe02573aebf8c249eaa8921a29fab3b3de4c703`
+used input spec `dd0c9c0e0c51b31aa3183ec3cf46d24394e3cbd6` and the approved isolated
+profile. Start a fresh fixture with `--account-free` as the final argument
+to the T026 bridge in `tests/patient_portal/installed_browser.md`. This run
+omits both patient logins and disables protected access before the first
+booking. Only the registrar signs in. Staff use the published clinic
+appointment on the native Session Desk.
+
+1. Book the same 09:00 appointment twice with one request key. Open staff
+   detail twice. Confirm one appointment, one visit thread and one history
+   entry. Staff can send an arrival link without inviting or enrolling the
+   patient.
+2. Revoke the first link. A fresh link allows a guest to acknowledge the
+   instructions. A staff retry keeps the guest as the first actor.
+3. Change the instructions. The old link stops working. Staff record the
+   revised acknowledgment. The guest retry preserves the staff actor.
+   Both acknowledgments leave the visit scheduled with no checkout.
+4. Revoke a payment link. Use the replacement to pay through the synthetic
+   adapter. The balance stays pending before confirmation. Deliver the
+   same confirmation twice and verify one payment and receipt.
+5. Mark the patient available on the staff desk. Verify that the two
+   pre-visit actions disappear and the prior visit link no longer works.
+
+All five steps passed. Two other clean fixtures repeated the enrolled
+patient and guest checkout tests. See the [three browser results](security-review.md#guest-visit-scope-before-enrollment).
+The release and integrated service gates remain open.
+
+### Guest contact restrictions and exact deadlines
+
+Use the test bridge in `tests/patient_portal/installed_browser.md` at
+`2c9f33b8bbd208d3806223c28c62db4106f7596c`. On a fresh synthetic site,
+pass `--contact-window`. Leave both patient accounts absent and protected
+access disabled. The private test controller advances only the portal clock.
+
+1. Book at 09:00 in Denver. Issue the arrival and payment links 25 hours
+   before the visit. Both views remain usable through the last second of
+   their 24-hour lifetime. At expiry, the open forms must produce no
+   acknowledgment or checkout.
+2. Issue a new arrival link and restrict email in the registry. Verify
+   staff cannot send a replacement but can record the task in person.
+   Restoring email must leave the old link unusable.
+3. Issue a payment link and restrict text delivery. Attempt a replacement,
+   then restore permission. The old payment form must still be refused.
+4. Revise the instructions and issue both links one hour before the booking.
+   Verify staff and guest actions just before 09:00. At 09:00 neither open
+   form may complete the new task. The independent payment view remains
+   available. Confirm the Session Desk still shows the original booking.
+
+The [combined browser results](security-review.md#guest-deadlines-on-the-v020-release-trees)
+record this exercise beside the three checkout journeys. This procedure
+does not change any real patient contact preference or any host clock.
+
+### Replacement visit and billing rehearsal
+
+On a fresh disposable Frappe 16 site, follow the setup in
+`tests/patient_portal/installed_browser.md` and run the bridge with
+`--claim-rehearsal`. Keep the test network internal and use only the
+bundled synthetic Meds Rx and mock chart inputs.
+
+1. Activate the portal account and move one clinic appointment from
+   10:00 to 11:00. Check for one current visit and a shared thread.
+2. From the signed-in staff session, attempt to prepare each slot before
+   service. Advance the replacement in the Desk. Try to wrap once without
+   chart confirmation and then with confirmation. Verify unsigned
+   documentation prevents preparation even after wrap.
+3. Finalize the mock documentation and prepare twice. Check that both
+   responses identify the same case for the replacement. Submit the local
+   batch and reconstruct the file after recording the simulated reports.
+   Compare the digest, restricted snapshot pointer and per-claim result.
+
+See [isolated evidence](security-review.md#portal-rebooking-and-a-frozen-test-claim)
+for the limits of this check.
+
+### Retrying a cancellation on the same visit thread
+
+Use a new disposable site following `tests/patient_portal/installed_browser.md`.
+Run `timeout 540 python3 -u t026_bridge.py "$bench" "$browser" --cancellation`
+with the synthetic staff and patient accounts on the internal network.
+
+1. Book 10:00 and request cancellation. Leave the request open in two
+   staff tabs. Decline it in a third tab.
+2. Move the visit to 11:00 and request cancellation again. From the
+   original tabs submit one approval and one decline. Both must explain
+   that the request changed and show the current visit. The new request
+   must stay pending without a fee decision.
+3. Approve the current request and interrupt the response after commit.
+   Retry from the other refreshed tab. Check that the patient sees the
+   cancellation, the 11:00 slot is free again and there is one approved
+   no-fee disposition. No checkout, payment or receipt should be created.
+
+See [PP-03 cancellation evidence](security-review.md#staff-decisions-on-a-repeated-cancellation-request).
+
+### Checking the journal for protected portal responses
+
+Use the disposable setup in `tests/patient_portal/installed_browser.md`.
+Use a fresh site for each run. Run the standard journey, repeat with
+`--patient-first`, then run `--account-free`. Only the disposable adapter
+writes these entries.
+
+1. Compare the controller's `disclosures` and `viewers` counts before and
+   after each action. A second process verifies the registry journal
+   against the separate checkpoint before checking the entries.
+2. When the household shares an address, the staff list includes both
+   patients. Opening the first record must narrow the subject to that
+   patient. Opening the record after a second activation must use a new
+   activation reference. Earlier entries must still verify after revocation.
+3. A denied booking, a stale statement, a refused payment or an interruption
+   before commit must add no prepared response. Losing the reply after
+   booking commit leaves one prepared record view. A retry adds one more
+   view while retaining one booking.
+4. Match each prepared download to its business audit count. In the
+   account-free run check six arrival views and four payment views across
+   five distinct guest grants. No patient activation should appear.
+
+See [the isolated journal results](security-review.md#prepared-portal-responses-in-the-registry-journal).
+
+### Two patient accounts sharing a mailbox
+
+Start from a fresh disposable Frappe site as described in
+`tests/patient_portal/installed_browser.md`. Run
+`timeout 540 python3 -u t026_bridge.py "$bench" "$browser" --household`.
+Use the private synthetic inbox. No message leaves the fixture.
+
+1. Activate the first adult and book a clinic visit at 10:00. Give both
+   adult patients the same email address. A separate registry verifier
+   checks the existing spouse. The registrar records the spouse as
+   guarantor and retries the assignment. Expect one current assignment.
+2. Withdraw the first patient's balance projection. An earlier download
+   must fail, billing help must remain available, and no balance or payment
+   action should appear. Opening the spouse's record must require a second
+   invitation and independent identity verification.
+3. The spouse should see a personal zero balance, their own statement and
+   no appointment. Release a $12.75 share to the first patient. Recheck
+   the spouse's statement before, during and after checkout. Confirm the
+   payment twice. Only the first patient should see the new receipt.
+4. Revoke the spouse's portal access and reload both records. Expect one
+   active binding, the first patient's original appointment and receipt,
+   and the same guarantor assignment in the registry.
+
+See [the household results](security-review.md#two-activated-patients-and-one-guarantor-assignment).
+
+## Appointment focus and spoken cancellation status
+
+On 2026-12-19 UTC, the isolated portal change at `83e61f6a06c48968f1e1d4e5f0524b942a1da583` ran
+with release code `494867a8c14ae6d57ec63cb18507cd9025103bc6` in tree
+`8111209aaa30b5be76fc9fdfe28160198f80c7bf`. Use a disposable Frappe 16.65.0 site and
+a synthetic patient with independently verified access. Run
+`tests/patient_portal/browser_acceptance.py` for the separate loopback
+keyboard and touch checks. The keyboard regression traverses the patient
+buttons before and after booking and checks the full focus outline.
+
+On the installed test site with Chromium 156.0.8078.129, Orca 43.1 and a
+320 by 740 viewport, start on the practice help link after verification.
+
+1. Tab to **Open my record** and press Enter. Book the 10:00 Demo clinic
+   visit, then move it to 11:00. Verify both times are spoken and both
+   submissions announce confirmation. The first slot is released.
+2. Request cancellation. Orca announces that the request is pending.
+   Confirm the 11:00 booking remains scheduled with no fee decision.
+3. Have staff approve the current request. Tab to **Refresh my record**
+   and press Enter. Read forward to hear that no upcoming visit remains,
+   then the time and cancelled status in history. This run took 7 Down
+   Arrow presses. Check one cancellation, one no-fee disposition and
+   renewed availability of 11:00.
+
+The old page clipped the keyboard outline at the viewport edge. After the
+scroll padding change, all 22 button positions passed at six viewport
+sizes in both Chromium and Firefox. The installed run checked five focused
+controls, three automatic messages and the refreshed history. See the
+[scope of the speech evidence](security-review.md#appointment-speech-on-the-installed-synthetic-site).
+
+## Seven scenarios on one installed build
+
+On 2026-12-19 UTC, all seven T026 browser modes ran on fresh synthetic sites
+with one source manifest. The local preview combined the portal and
+native openPractice handoff changes with main. The one
+overlapping code path was `src/open_practice/registry/sessions.py`.
+Applying the changes in either order produced the same trees.
+
+| Source | Code | Spec |
+| --- | --- | --- |
+| Merged main | `a57e845481878de3b6a757d30fb26afe5656b403` | `fe36d0866cbab835060124c7c862fadc516820c8` |
+| Portal | `83e61f6a06c48968f1e1d4e5f0524b942a1da583` | `3aafbc7f9aeb9b7b421c93794a8aaf453883546e` |
+| Native handoff | `7a9c6febc60ae3314c5d97f6f374080c4d488b53` | `dfe757e83a2ca8d89392c8a3763ad00bd26dfe09` |
+| Combined Git trees | `29591a96ccefc2307c28b419947a70e159f5ca70` | `6c9a8f44e4d18f5d55d0fa09b9df5e622e392ae2` |
+
+Use the isolated Frappe 16.65.0 procedure in
+`code/tests/patient_portal/installed_browser.md`. Run the bridge once
+per fresh two-practice fixture. Keep external delivery and payment off.
+
+| Bridge mode | What passed |
+| --- | --- |
+| Default and `--patient-first` | Search and detail invitations, identity checks, competing bookings, appointment changes, statement correction and checkout in either order. Both paths waited for confirmation and produced one payment and receipt per site. |
+| `--account-free` | Without portal enrollment, a guest completed the current visit task. Staff handled revised instructions. One simulated payment was confirmed. |
+| `--contact-window` | Email and text holds, restored permission, expiry and visit start kept obsolete requests closed. No checkout was created. |
+| `--household` | Two distinct patients sharing one mailbox required separate verification. The spouse kept their guarantor relationship after access ended. |
+| `--cancellation` | Earlier decisions could not resolve a new request. Losing the approval reply and retrying left one cancellation and one no-fee decision. |
+| `--claim-rehearsal` | Only the 11:00 replacement produced a billing case after mock chart finalization. One frozen Colorado 837P and one restricted snapshot matched the two simulated acknowledgments. No upload occurred. |
+
+The native handoff code was present. Nine separate offline booking tests
+substituted the chart response, including explicit unsigned status and
+silence. The installed billing run used the mock chart. The two-site openChart pair retains its earlier
+separate acceptance.
+See [integrated response accounting](security-review.md#integrated-response-accounting).
+
+## Spoken visit and billing journeys
+
+On 2026-12-19 UTC, the installed T026 sites used synthetic Frappe 16.65.0
+records, Chromium 156.0.8078.129 at 320 by 740 CSS pixels and Orca 43.1.
+The application source matched the [seven-scenario rehearsal](#seven-scenarios-on-one-installed-build).
+The guest payment run used the original harness. The follow-up at
+`d6c9a5f6f5a9c62268192d7f0931b4e5492158c6` changed two test files. The combined
+tree was `097c3cde74e26cf3d5c68eb46a11f2ac41f61955`, with spec input
+`827f8f5aef6d9895b224ce6440b89a751d4fae19`.
+
+A signed-in patient acknowledged instructions before any helper.
+The portal correctly recorded one patient completion. The old test
+controller rejected that event because it recognized completions only
+from guests and staff. The corrected controller recognizes the patient
+outcome. Run `--household` on a fresh fixture to exercise the new
+touch regression. After two submissions and revocation of the other
+adult's access, check for one patient completion, no guest completion
+and the original appointment.
+
+For a screen-reader rehearsal use a fresh site per row. Use automation for
+setup, supplying synthetic links, external events and checking the
+browser and ledger.
+Keep the guest sites free of patient accounts and use the controlled
+inbox to supply the two guest links. Check spoken output, keyboard focus and the records
+kept by the application.
+
+| Path | Steps and observations |
+| --- | --- |
+| Guest visit | Tab to the visit link field and submit. Read the instructions. Acknowledge, refresh and hear that the task was already acknowledged. Follow the skip link to the scheduling and billing links. One completion persisted. |
+| Guest payment | Read the permitted share of USD 12.75. Pay and refresh while confirmation is pending. Deliver the same synthetic confirmation twice. Refresh and hear that no payment is due. One payment posted. |
+| Patient billing | With billing offline, read the unavailable state and find Call billing. Restore the corrected balance and use Shift+Tab to reach Refresh my record. Pay and verify that the amount stays visible while confirmation is pending. After duplicate confirmation, read USD 0.00 and download the single receipt and corrected statement by keyboard. |
+| Patient visit | Check that Orca reads the appointment time, zone, clinic and instructions. Acknowledge twice. Find both phone links and open the separate signed-out HealthLinc site. Return to the same visit and download a neutral calendar entry. |
+
+See [speech and event reconciliation](security-review.md#speech-and-event-reconciliation)
+for test limits and the initial differences.
+
+## Site configuration for HealthLinc navigation
+
+On 2026-12-19, local portal commit `552afa77dd22f9d2a77f7793d93258ab98d071a4` ran in the combined preview
+`2fe82bcf8de2e27b026337c6e7b38abe0b2e2da0` on Frappe 16.65.0. The site setting is
+`open_practice_healthlinc_url`. Supply a fixed HTTPS address for the
+site. Keep patient, appointment and return information out of the URL.
+Guest pages omit the link. The disposable Frappe adapter reads this
+setting when it renders the portal.
+
+Use `tests/patient_portal/installed_browser.md` and a new isolated site for
+each case. These example hosts resolve only inside the test network.
+
+| Setting | Exercise and expected result |
+| --- | --- |
+| Unset or `/intake` | Run `--no-healthlinc` once for each setting. Open HealthLinc is absent. Call scheduling and Call billing remain available. Move the 10:00 visit to 11:00 and confirm the same appointment after refresh. |
+| `https://healthlinc.example.test/intake` | With the test address mapped to a separate installed HealthLinc site, open the signed-out intake page by keyboard and emulated touch. Close it, refresh the original visit, then move that visit and refresh again. The local direct-link probe used no redirect. |
+| `https://healthlinc.example.test/app` | Run the default and `--patient-first` cases. Test both available and unavailable responses, then the installed redirect to intake. Close the new tab and confirm the same visit. Each checkout order produces one simulated payment and one receipt. |
+
+All five cases passed in Chromium. See [destination evidence and limits](security-review.md#healthlinc-destination-evidence)
+for the source verification and remaining T026 checks.
+
+## Portal idle expiry on Frappe
+
+Use the `--idle` mode in `tests/patient_portal/installed_browser.md`
+on a fresh disposable registry site. Test commit `06f0dfbd8d312ab0fecdc9540d62076fd0d96f8f` uses the
+registry's System Settings helper to shorten the Frappe interval from
+15 minutes to one minute, and to restore the original policy on exit.
+Keep the portal view lifetime at 900 seconds. This isolates expiry of the
+underlying authenticated session.
+
+1. Activate one synthetic patient, book the 10:00 clinic appointment and
+   open the two guest tasks in separate browsers.
+2. Leave the staff list, the patient acknowledgment form and the same
+   patient's calendar form inactive in separate browsers.
+   Refresh a separate signed-in control after 39 seconds.
+3. After at least 63 seconds, request the staff detail, acknowledge
+   preparation and request a calendar download from the idle views.
+   Each must show an unavailable response with help. Check the guest
+   landing on reload and verify the booking and journal are unchanged.
+4. Refresh the active patient, acknowledge as the guest, refresh the
+   independent payment view and sign in again as patient and staff.
+   Require the same appointment and a single completion by the guest.
+   Confirm the original policy has been restored.
+
+See [idle expiry evidence](security-review.md#installed-portal-idle-expiry)
+for the result and scope.
+
+## T026 scenario evidence
+
+On December 19, 2026 UTC, the local synthetic checks covered all 18
+[approved scenarios](../../openspec/changes/add-mvp-patient-portal/specs/patient-portal/spec.md).
+**T026 and T028 remain open.** See the [audit checks and limits](security-review.md#t026-disclosure-checks)
+before using these results for an acceptance decision.
+
+Repeat the [seven browser modes](#seven-scenarios-on-one-installed-build)
+on fresh disposable sites with Frappe 16.65.0. The recorded run used
+Chromium 156.0.8078.149, the synthetic inbox and payment processor,
+and a second, signed-out HealthLinc web site at `8c9b6f8`.
+External delivery and payment stayed off. Use the [configured destination](#site-configuration-for-healthlinc-navigation)
+and compare each portal result with its owning record after reload.
+
+| Requirement | Checks to repeat | Browser test lines |
+| --- | --- | --- |
+| PP-01 | Invite from search and detail. Confirm the masked destination. Check blocked delivery, assisted recovery and denial outside the practice. | 567, 650, 666, 702 |
+| PP-02 | Verify each adult independently despite a shared mailbox. Check expiry, replacement, single use, access revocation and invitation revocation. | 708, 709, 786, 830, 1532 |
+| PP-03 | Keep the next visit on one thread. Race an office booking against a move, preserve capacity during cancellation review and replay a lost response. | 275, 282, 298, 321, 1304, 1444 |
+| PP-04 | Start checkout in each order. Keep the balance pending until confirmation. Replay confirmation and verify one posting and receipt. Distinguish zero from unavailable and withhold the guarantor balance. | 1145, 1179, 1555, 1577 |
+| PP-05 | Read the issued statement and receipt. Refuse a replaced version and withhold a family statement containing another person’s visit. | 438, 449, 450, 479, 1203 |
+| PP-06 | Download the neutral calendar event, move the visit and require a fresh acknowledgment. Reach scheduling and billing help by keyboard and touch. | 505, 525, 1102, 1213 |
+| PP-07 | Use the signed-out web fallback. Return to the same visit and retain practice help if the destination is unavailable. | 526 |
+| PP-08 | With portal access disabled, complete the guest visit and payment tasks independently. Check staff assistance, changed instructions, restricted contact, expiry and revocation. | 855, 937, 1003, 1106 |
+
+The line numbers refer to `tests/patient_portal/t026_browser.py` at the
+test correction below. Service tests also check direct document requests.
+The seven runs used the same 429 application files. The two checkout
+orders ran again after the test correction. The five other modes and the
+backend suite used the original test code.
+
+| Local input | Git revision or tree |
+| --- | --- |
+| Portal code and spec | `06f0dfbd8d312ab0fecdc9540d62076fd0d96f8f` and `e02c4f7a3b1298885d41c586b87e3921da16f220` |
+| Combined code and spec used by the seven modes | `515cab5bd624cda20fdd1c452d43511042e2cd32` and `5aaec45d8a07f64b44f84515f2e8ebccb75a44f5` |
+| Browser test correction and its combined code tree | `325f4598fe2fff03c03be74f68e11de56295cee9` and `eab174d9b0e70149901388a6a91c9242b8cdca52` |
+
+The claim rehearsal used the mock chart. Cancelled, scheduled and unsigned
+cases stayed on hold. One finalized Meds Rx visit produced one frozen
+Colorado 837P and one restricted snapshot. The simulated 999 and 277CA
+both matched and accepted it. No file went to Novitasphere.
+
+The backend suite passed 1,385 tests, including 53 portal tests. Three
+openHR checks and one QuickBooks Time check had no live target and were
+skipped. The [Orca speech checks](#spoken-visit-and-billing-journeys)
+and [idle expiry run](#portal-idle-expiry-on-frappe) have their own
+recorded revisions and environments.
+
+## T026 database setup and replay
+
+December 19, 2026 · Isolated synthetic acceptance only
+
+Use the instructions in `tests/patient_portal/installed_browser.md` at
+local code `53f393e929e9d419fbabc1e676941679e6589be9`. The tested tree
+`9f101f6404ac3d164c74f3abccea194c0e18bedb` combines the portal with base
+`494867a8c14ae6d57ec63cb18507cd9025103bc6`. Application files and Flutter
+sources match the previous rehearsal. The changes affect only test code
+and the test instructions.
+
+Run `--account-free`, `--household` and `--claim-rehearsal` on separate,
+fresh Frappe 16.65.0 sites. Use the registry storage setup before seeding.
+On a fresh, unconverted site, the controller's storage check must stop
+with no portal tables created. After setup, repeat the check and run the
+browser. Preserve the separate HealthLinc database and use a read-only
+check for both schemas after the browser exits.
+
+| Journey | HTTP 200 | Expected HTTP 403 | Downloads | Final audit position |
+| --- | ---: | ---: | ---: | ---: |
+| Guest without an account | 49 | 4 | 0 | 56 |
+| Two adults with one mailbox | 38 | 6 | 5 | 47 |
+| Replacement appointment to mock billing | 14 | 1 | 0 | 22 |
+
+The two adults verified separately. Revoking access left the guarantor
+relationship intact. Cancelled and scheduled appointments and unsigned
+documentation stayed on hold. Repeated preparation after finalization
+left one synthetic Meds Rx 837P and one restricted snapshot. Replaying
+the simulated 999 and 277CA twice left exactly two correlated reports.
+There were no uploads or external deliveries.
+
+See the [database observations](security-review.md#t026-database-observations)
+for the scope of this evidence. T026 and T028 remain open.
+
+## T026 full idle interval
+
+On December 19, 2026, the local browser checks used portal code
+`8be0aac65405f9123c11dfc0ad263a7c07255bc4` in the combined tree
+`120bc32a1928338d34fca4a9644eacb376873221`. The change covers the test harness and its
+instructions. It leaves application code unchanged.
+
+Run each mode on a fresh synthetic site following
+`tests/patient_portal/installed_browser.md`. Allow 1,200 seconds for the
+`--idle-default` relay. Keep System Settings at 900 seconds in that run.
+
+1. Book the 10:00 clinic appointment. Open separate staff, patient,
+   calendar, guest arrival and guest payment views. Keep a second patient
+   session active by refreshing it at nine minutes.
+2. At 903 seconds, try opening patient details, acknowledging as the
+   patient, downloading the calendar entry, acknowledging as the guest
+   and refreshing the guest balance. All five actions must return help.
+   Reopen the landing page in each browser and check that the forms for
+   entering a link return without visit details or amounts.
+3. Confirm the active patient still sees the booking. Use the original
+   guest links again. Complete one acknowledgment, check that only
+   USD 15.40 appears and leave checkout untouched. Sign in again as
+   patient and staff. Require the same booking and one active grant.
+
+The [observed results](security-review.md#t026-idle-results) include a
+separate `--idle` run that shortened only the Frappe session interval.
+That run restored the 15-minute setting before teardown.
+
+## Invitation delivery timeout
+
+Run `--delivery-timeout` as described in
+`tests/patient_portal/installed_browser.md` on a fresh disposable site.
+The December 19, 2026 run used local code `bc7a73e8143bd1fd8492a60e62a1599badf273cd`
+and combined tree `dd39b698f4997992df914acadcccee66449ec97d`.
+
+1. In patient detail, preview and confirm an email invitation. Have the
+   private test controller interrupt the inbox write before commit.
+   Check that staff see practice help and the invitation is stopped
+   when the list reloads.
+2. Start a new invitation from Flutter registry search. Interrupt the
+   same handoff. Check that the row offers assistance, removes dispatch
+   and still shows the stopped state after a new search. Verify two
+   stopped attempts, no email, no pending identity and no patient access.
+3. Preview and confirm a fresh in-person handoff. Present it in the
+   patient browser. Check that the record stays unavailable until staff
+   verify identity, then reopen it and verify one active grant.
+
+Repeat the standard guest-first browser run on a second fresh installation.
+The [audit results](security-review.md#invitation-handoff-results) distinguish
+a failed local handoff from a lost reply after commit.
+
+## PP-07 installed web fallback
+
+The two-site check now runs from `tests/patient_portal/installed_browser.md`
+using the repository's browser, relay and companion files unchanged.
+The December 19, 2026 local run used portal code `ef1fe985a8e080b44615440afb216b35a4e591e7`
+in tree `2701e956a528188a3c224fd3eaf923717d7e6ba7` with HealthLinc `8c9b6f8c5d5d1becaa44c7c73dd78a42eb4f8cb5`.
+
+1. Prepare a disposable Frappe bench and verify the 37 HealthLinc
+   application and contract files. Create the second site before web
+   workers start. Keep the browser routes and both databases isolated.
+2. Run `--installed-healthlinc`. On another fresh bench repeat with
+   `--installed-healthlinc --patient-first`. The ordinary one-site mode
+   still simulates the destination. Only the two-site mode checks the
+   installed page. Its only simulated launch is the 503 outage.
+3. Check the signed-out heading and the sign-in link on the real
+   destination. Close it without signing in. Verify the original visit
+   and help fragment after keyboard and touch launches. Compare the
+   companion's counters before and after the full workflow.
+
+See the [two-site results](security-review.md#installed-web-return-results)
+for scope and evidence.
+
+## PP-01 and PP-02 invitation email receipt
+
+The December 19, 2026 isolated run used portal code `683b8e2528991633350ffb327b1cc6ada7dc66c1`
+in combined tree `e394a1205976f4b217b0f37a3e345c03df9f38f9`. Follow the disposable SMTP
+inbox instructions in `tests/patient_portal/installed_browser.md` on
+a fresh bench for each run. Keep the receiver on loopback with no
+published ports, no external relay and no persistent mailbox.
+
+1. Run the installed HealthLinc workflow in each checkout order.
+   Interrupt the first dispatch before commit. The mailbox must
+   remain empty. Lose the next response after commit. One invitation
+   must arrive and staff must see its sent status after reload.
+2. Confirm the same recipient and masked preview in the list and
+   detail views. Verify each new invitation with the code read from
+   the received plain text. Reissuing must retire the earlier code.
+3. Run `--household` to verify two adults independently despite
+   sharing a destination. Revoking one patient's access must preserve
+   the other patient's access and the guarantor relationship.
+4. Run `--delivery-timeout` to interrupt the private handoff from
+   each staff surface. Check the empty mailbox and complete the
+   in-person workflow without sending an invitation.
+
+Compare [mailbox and audit counts](security-review.md#invitation-email-results).
+A mismatch fails the run. Never save message content in test results.
+
+## Standalone portal on the registry release
+
+The isolated December 19, 2026 run used local code
+`82a71959f4f02c65065ddfc722ee7e255b9f4df1`. Its parent `a57e845`
+has the v0.2.0 source tree. The candidate carries portal changes
+through `683b8e2` and leaves the separate openChart changes out.
+The portal remains outside the published release. The explicit
+unsigned-chart hold from the native chart branch requires that
+separate integration. This candidate retains the registry billing clock.
+
+Use the synthetic staff build and the [disposable inbox](#pp-01-and-pp-02-invitation-email-receipt).
+Run the guest checkout first on one fresh site and patient checkout
+first on another. After a booking retry, check for one appointment.
+Download its calendar file and verify it contains one event and omits
+the preparation and billing text. Reload after cancellation and
+confirm the appointment remains cancelled. Verify the second checkout
+reuses the first and a receipt appears only after simulated confirmation.
+
+On separate disposable sites, repeat the interrupted transaction
+and simultaneous request checks. Reconnect to MariaDB before comparing
+the ledger and receipts. Compare the [standalone results](security-review.md#standalone-portal-results)
+before considering the candidate for integrated acceptance.

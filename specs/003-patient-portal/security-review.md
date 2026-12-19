@@ -1,5 +1,17 @@
 # Patient portal security review
 
+[T026 disclosure checks](#t026-disclosure-checks)
+
+[T026 database observations](#t026-database-observations)
+
+[T026 idle results](#t026-idle-results)
+
+[Invitation handoff results](#invitation-handoff-results)
+
+[Installed web return results](#installed-web-return-results)
+
+[Invitation email results](#invitation-email-results)
+
 ## Independent visit tools
 
 The review scope is the calendar renderer, practice-contact controls and HealthLinc browser navigation. The synthetic Flutter fixture serves a fixed synthetic appointment projection and uses controlled phone numbers and a browser-intercepted HTTPS destination. The fixture has no production route. [Code at dd5c3b5](https://github.com/opensoft/openPractice-code/commit/dd5c3b55b7d25d5b4df66cc7ccf654d218872aef) · [Visit-help contract](contracts/visit-help.md)
@@ -35,4 +47,1034 @@ Track invitation and identity proof, cross-practice access, browser and diagnost
 | T027 disablement and recovery | Record the operator steps and test evidence for disabling signed-in access and new invitations. Verify direct access denial, retained records and audit, and both permitted guest paths in a signed-out browser. Repeat the affected checks when access is restored. |
 | T028 release | Link the accepted security disposition and runtime results to the reviewed assembly pins. Record the promoted digest and the smoke and recovery evidence against it. |
 
-T008 remains open pending a named integrated reviewer and accepted owning designs. The integrated acceptance tasks and hosted registry T049 remain separate checklist items. [Portal tasks](tasks.md) · [Owning decisions](research.md)
+## Isolated patient workflows
+
+**T008 accepted for synthetic use only.** On December 18, 2026 at 23:37 UTC,
+independent reviewer `patient_review` (Codex) reviewed the service, web
+handlers and browser test source for openPractice code
+`68897caf2f62871c0c7be8e9b2055b7211104ca2`, tree
+`5e9f1b39dc33c0377c85e1ffc9b8696f43a42aae`. The reviewed
+[patient journey contract](contracts/patient-journeys-v1.md) is from spec
+`77826a2bf77c76b204dac243291433da8f5146e0`, SHA-256
+`9f86716d7dc9bd3e1925a0a86c8f8fa5696d4ff4b9658247bc71bad34e8c6c30`.
+Brett approved the local spec and risk record update as product, practice
+and billing owner. The independent reviewer reran all 19 service and view
+checks against temporary SQLite databases. No cases skipped.
+
+The first review required masked contact previews, a final destination
+check, terminal invitation handling, current issued documents, payment
+eligibility, and invalidation when instructions change. The second
+required forms bound to the guest grant that rendered them, correct
+display of a declined cancellation retry and staff detail limited by
+granted role. The reviewer verified those fixes on the revision above.
+The separate browser operator ran the [journey matrix](quickstart.md#isolated-staff-patient-and-guest-matrix).
+Browser execution and independent code review are distinct evidence.
+
+### Risk disposition
+
+- **R-PP-01** · Masked preview, permission revision at confirmation and dispatch, one-use proof, 24-hour expiry, revocation and recovery passed. Verify real identity and delivery adapters.
+- **R-PP-02** · Practice and patient checks, revoked access, reassigned responsibility and current issued versions passed. Verify installed owner projections and storage policy.
+- **R-PP-03** · Guarded loopback, private downloads and limited audit fields passed. Verify hosted TLS, diagnostics, browser storage, live app association and external handoff.
+- **R-PP-04** · Slot contention, retry, original booking retention and declined cancellation display passed. Verify scheduling and financial dispositions on the owning services.
+- **R-PP-05** · Processor event matching and repeated confirmation produced one posting and receipt. Verify actual processor admission and accounting reconciliation.
+- **R-PP-06** · Task, grant revision and stale-tab checks passed for both disabled-portal guest journeys. Verify real link delivery and deployed task authorization.
+- **R-PP-07** · Disablement and restoration retained records, guest actions and audit rows. Verify installed recovery, operator roles and release evidence.
+
+The [risk register](../../security/risk-analysis.md#feature-003--patient-portal)
+keeps installed risks open. R-PP-03 is limited to the guarded loopback
+test adapter. The fixture supplies identities, destination permission,
+appointment ownership, document versions, guest grants and offline
+processor events. It neither configures an installed route nor admits
+real people, money, messages or facility access. Recheck changed
+interfaces against the owning systems before operational acceptance.
+T026 and T028 remain open. [Portal tasks](tasks.md) · [Owning decisions](research.md)
+
+### Appointment follow-up · December 18, 2026 Pacific
+
+Independent reviewer `patient_review` (Codex) accepted local code
+`48f139408f691c902662438401f0af8b1c1b77fa`, tree
+`270364399fd741195d05a5dd8777d94d23d78d5a`, against the recorded
+spec `8fbc415e415b74289af2305bd28cd5db6adc6f35` at 23:54 UTC.
+The intervening `1ef4533` added only a recovery test. Four new tests
+covered an unavailable initial slot, a competing move, a stale move,
+and the next visit while cancellation is pending. Six additional checks
+covered practice and office scope, slot eligibility, pending capacity,
+staff override and revocation. A declined retry retained one history
+record and no cancellation disposition. No blocking findings remain
+for this synthetic change. All seven risk decisions retain their scope.
+
+The operator independently reproduced the browser matrix, including
+return from the controlled external destination after a simulated outage.
+The [follow-up results](quickstart.md#appointment-and-browser-follow-up)
+leave installed owner, assistive technology and release gates open.
+
+### T008 follow-up on keyboard entry and refresh
+
+On 2026-12-19 UTC the independent patient portal reviewer accepted the
+synthetic UI change from `48f1394` to `a053724ad735cad90c93571f215a912ddb362b9c`
+against spec `15bd4ed2a0f55f91ddd3aa5be4ecdf3304287e81`. The view and
+keyboard tests were the only changes. All three keyboard and refresh cases
+and four appointment cases passed. The initial focus target is a local help
+link outside the forms. Each explicit guest refresh reads current state.
+Five stale requests left account, invitation, acknowledgment, checkout and
+payment state unchanged.
+
+R-PP-01 through R-PP-07 retain their existing synthetic scope. The
+[transport rehearsal](quickstart.md#keyboard-help-and-transport) used a
+test adapter with scoped synthetic identity. Installed routes, native
+browser trust, owning service authorization and physical devices remain open.
+No facility acceptance or release decision follows from this review.
+
+### T008 registry invitation review
+
+The independent reviewer accepted the six-file change from `a053724` through
+`28bce16ddc83869e85f37a9c48d612efae1abe64` against spec `485decf` on
+2026-12-19 UTC for isolated synthetic invitations. This supersedes the
+narrower review of `28da730`. The earlier adapter could leave an attempt
+confirmed when the registry could no longer return the patient.
+
+The reviewer reproduced the old behavior and passed 13 invitation tests
+on the correction. Missing roles at preview, confirmation and dispatch
+each stopped the old attempt with one scoped audit event. Restoration
+could not reactivate it. Only a new attempt could deliver once in memory.
+The four 24-hour expiry boundaries and 20 cases of changing authority
+or contact destination also passed. The registry store and grants were
+fixtures. Cross-store coordination, installed dispatch and both guest-link
+delivery integrations remain open.
+
+### T008 registry guest links
+
+The independent reviewer accepted the seven-file delta from `28bce16`
+through `405524bbee95a0d1d1350e9bf48c452b33ac99eb` for synthetic guest
+links only on 2026-12-19 UTC. All 14 guest, 13 invitation and seven
+contact-hold tests passed. Eight further checks covered dated permission,
+practice changes, temporary outage and exact expiry for arrival email
+and payment text. The single-process recovery review was separate from
+the ten-process fixture run.
+
+The registry adapter kept arrival and payment permission separate.
+Restoring a destination could not revive a stopped link. A fresh link
+was required. The guest view retained two practice contact links and
+offered no external application link. Synthetic owner records, in-memory
+delivery and simulated processor callbacks limit this evidence to the
+isolated profile. Installed transaction boundaries and owner-service
+authorization remain open.
+
+### T008 · Contact history and help on 53721ba
+
+The independent implementation reviewer accepted the isolated synthetic
+controls on `53721baf7076d906f79a544d49eb4fc1557c2e8a` against
+`dec90991ea07582a37683fa055d08f5a61a6f930` on 2026-12-19 UTC.
+This local evidence review covered the four-file change through
+`c4e04d3` and the subsequent single-file compatibility correction.
+It did not grant authority for a hosted or live service.
+
+- Relevant effective contact and restriction history contributes to the
+  portal delivery binding. A lifted restriction cannot revive an old
+  invitation or affected guest link. Future restrictions and unrelated
+  guest channels remain separate. Fresh authorized attempts can proceed.
+- Non-portal projections use the existing current-only call. Portal reads
+  explicitly load history even when the caller starts with an empty list.
+  The prior failing peer restriction projection passed on this revision.
+- The synthetic page title describes the help link without naming the
+  patient or disclosing activity. Guest help remains limited to practice
+  calls. The independent review covered source and recorded evidence.
+- The [isolated evidence](quickstart.md#registry-history-and-local-browser-trust)
+  includes a real registry and separate synthetic browser runs. The portal
+  database and simulated callbacks do not establish cross-store atomicity
+  or live financial authority. T026 and T028 remain open.
+
+## T026 guest transaction evidence
+
+The [disposable recovery run](quickstart.md#installed-guest-transaction-recovery)
+on code `f5c98bf722cc5fccd6a8ca59d51d9c32a3347f87` covers a narrow
+part of R-PP-07. The previous split-store rehearsal could persist a registry
+hold while losing the associated portal audit change. The new fixture
+commits both in one MariaDB transaction under the practice lock. A crash
+after database commit may still leave the independent audit checkpoint
+behind. Verification detected that state and the registry replayed the
+valid tail without duplicating records.
+
+The test uses fixed portal projections, a simulated processor and an
+in-memory delivery sink. It does not exercise a durable outbound queue,
+concurrent edits to the projections, authenticated HTTP recovery or live
+money movement. Independent review of the earlier code remains scoped to
+that revision. No risk disposition or release approval changes.
+
+## Installed browser evidence for T026
+
+[The browser rehearsal](quickstart.md#installed-portal-browser-rehearsal)
+on `faa4e38f48e8b078ba4a7e47f88731c94f88b64b` used a test-only Frappe method,
+synthetic authentication fixtures and the installed registry. The method
+checked the office grant and the registry's current patient record.
+The browser carried an opaque handle. The isolated inbox committed a
+sealed message with the issuing command and cleared the payload after
+acknowledgment. No message left the test.
+
+Chromium sent a null origin on a form submission under `no-referrer`.
+A separate loopback comparison reproduced the refusal. With the existing
+`same-origin` policy, the browser sent the expected origin and fixed route
+on same-site form posts. The origin check remained in force.
+
+The fixture provided the appointments, financial projections, processor
+and synthetic HealthLinc identity. The run does not establish live service
+admission, a production transport, physical accessibility or independent
+approval. T026 and T028 remain open.
+
+## Portal and Desk booking boundary
+
+The [installed scheduling rehearsal](quickstart.md#installed-session-desk-and-patient-portal)
+on `f9e1153f2d3fb13d790dcbc0f5034229de1039b0` exercised the practice roster
+and native Desk appointment persistence. A patient received no staff grant.
+The browser supplied a published choice. The server resolved the practice,
+patient, office, clinician and location. The installed practice lock covered
+the portal command, appointment and binding. Replayed confirmation retained
+one appointment. A stale check-in after cancellation could not advance it.
+
+The synthetic publication policy covers standard 15-minute, in-person clinic
+visits in Denver. Patient changes use the linked native occurrence. Staff
+adjudicate pending cancellations in the portal staff view and read the
+active schedule in the registry app. The run does not establish staff-side
+capacity enforcement across channels, import of unrelated staff bookings,
+live identity, billing or delivery integrations, or physical accessibility.
+T026 and T028 remain open. No release or facility approval follows from this run.
+
+## Shared booking capacity in the isolated practice
+
+At `f0e006d7ebda69a3d2216f74b17e254391dbffaf`, two authenticated browser sessions submitted
+competing requests for the same roster clinician at different sites in
+different modes. The controller observed both requests waiting at the
+practice row before each release. The staff and patient paths both checked
+committed occurrences under that lock. A losing move kept the original
+booking and disclosed no ALF details in the patient view. A losing staff
+request returned HTTP 409. The committed move survived a lost response
+and replay without another visit or history entry. The old guest link
+returned 403 after the move. A new link required an independent acknowledgment
+and worked after protected access was revoked. Pending cancellation
+kept capacity occupied until staff approval.
+
+The patient schedule read checked current access before attaching the
+published staff visit. Matching used practice, office, patient, clinician,
+location, mode, time and visit details. Ambiguous publications did not link.
+The synthetic run recorded one staff appointment link and verified the practice audit chain
+after reconnect. Local tests also checked midnight boundaries and disabled
+scope. The browser observed 8 protected refusals and
+11 interrupted responses over TLS 1.3.
+
+This is evidence for the temporary published schedule and synthetic accounts.
+It does not establish hosted transport, live service integration, physical
+accessibility, release approval or facility access.
+
+## Patient billing scope and statement replacement
+
+Using local code `60a854ba81e133360be64c13edb09a7907f6e567`, the browser showed neither
+the restricted guarantor balance nor a multi-patient statement. With no
+owner rows available, the signed-in patient still had schedule access,
+saw billing help and had no payment or statement action. A document
+requested from an already open page returned 403.
+
+After the owner revised the amount, the old statement form, patient payment
+form and guest payment link each returned 403. No checkout had been created.
+The old guest link was tested before the practice issued a replacement.
+Five successful document reads were audited. The original and corrected
+statement issue records retained their respective digests.
+
+The two browser contexts shared a single pending checkout. The isolated
+processor confirmed the event twice. The database held one payment and one
+receipt, and the authorized zero appeared only after confirmation. These
+results cover the synthetic view and simulated confirmation. They do not
+establish integration with a live billing owner or processor, external
+delivery, production authorization or hosted acceptance.
+
+## Help navigation on the installed synthetic profile
+
+At `93be4977d5fdc16ce156e734990f2e8ee6535663`, only explicit keyboard and touch activations
+opened the test destination. The browser intercepted both GETs for the
+exact synthetic HTTPS URL, without a query, fragment, cookie or referrer.
+The fallback and outage pages had no opener. No request reached a real
+HealthLinc service. The patient's schedule remained usable in the original
+tab. After revocation, the refusal page kept both phone actions and had no
+HealthLinc link.
+
+The status region used polite live markup. Repeating a guest acknowledgment
+from the protected patient view preserved the original actor and completion.
+This run verifies browser behavior only. Physical screen-reader output,
+a supported installed app, association on an approved domain and live
+fallback remain separate acceptance checks. It grants no live access or
+release approval.
+
+## Distinct invitation and access revocation
+
+At `cbdc3995e29b384a456beda5bb68ad3bce909351`, the practice checked the exact pending
+attempt before revoking it. Reissue and revocation retired pending verification
+references. The local service tests rejected a stale staff action against
+a replacement and confirmed that stopping an invitation preserves the
+existing verified binding. The separate full revocation closed protected
+access. The browser tested both sides of the 24-hour boundary and denied
+record access to the second synthetic subject using the same inbox.
+
+The practice's no-email instruction stopped confirmed delivery and held the
+next preview. The in-person substitute delivered no email or text. Its sealed
+handoff was collected once and required staff verification. The check matched
+audit entries to the actor, patient, channel, time and outcome. The run ended
+with no active access, pending verification, unread delivery or waiting handoff.
+
+The synthetic identity provider, private handoff and delivery sink remain
+test substitutes. This evidence does not qualify native Flutter invitation
+controls, real delivery, live identity, hosted diagnostics or release approval.
+
+## Flutter staff invitation evidence for PP-01 and PP-02
+
+Local code `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375` on Frappe 16.65.0 and Chromium
+`156.0.8078.149` passed both registry entry points with synthetic data.
+The Flutter SDK was `ae9b586f34a8443573f82ef57c3bf914a908cbf7`. The isolated build and the served
+`main.dart.js` matched SHA-256 `e8a41836c7e19aba579852c4cf557f1e8709ea7eeb0b20806f6e0ab10256c010`.
+The default setting, delayed response on a patient switch, separate
+confirmation, and loss of access were covered in the 144 staff tests.
+
+The two tabs and staff portal used the same portal invitation service.
+The office read contained three visits. The selected patient had one clinic
+visit. The other patient's two ALF telemedicine visits stayed out of that view.
+The registry request resolved the signed-in staff member and practice
+under the registry lock. The UI received a masked destination and a
+revision for the selected patient. An outdated revocation returned 409.
+The replacement still reached pending verification and became unusable
+once revoked from the current record. Both invalid presentations returned
+403. The restricted email and assisted preview produced zero additional
+deliveries. Reload showed the stopped state.
+
+Withdrawing assisted authority left the email confirmation in place.
+Withdrawing invitation authority hid the action without removing registry
+access. Restoring authority did not revive either the email or assisted
+confirmation. Both outdated dispatch requests returned 409 with no delivery.
+
+Browser checks required TLS 1.3, no-store caching, same-origin referrers,
+frame denial, content type enforcement and a restrictive content security
+policy on portal pages. The two Flutter tabs added three email previews,
+three email confirmations and two email sends. Two assisted previews and
+one assisted confirmation produced no additional handoff. All channel
+entries matched the staff member, patient and a positive timestamp.
+
+The entire rehearsal ended with 11 local inbox deliveries,
+7 emailed invitations, 4 targeted revocations,
+104 portal audit rows and registry anchor 60. No active
+access, pending verification, unread delivery or uncollected handoff remained.
+The scheduler and issued document references were unchanged during these steps.
+The focused rerun passed 162 cases, the backend suites passed 1,156 and
+the separate installation passed four interruption checks. The two sites
+were removed. T026 and T028 remain open for integrated acceptance and release.
+
+## T026 browser storage and diagnostic observations
+
+On local code `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375`, the isolated Frappe 16.65.0 site ran
+Chromium `156.0.8078.149` with the same staff bundle. The replay
+checked 202 portal page responses, including refusals and
+planned interruptions, and 21 registry invitation states.
+The highest observed entry count for each of the five storage categories
+was zero. None of the 15 synthetic markers appeared in
+223 page URL checks, 397 request URLs,
+62 console messages or 0
+uncaught browser error events.
+
+A mid-run diagnostic sample found no matches in five application server
+log lines. The proxy had access logging disabled and no diagnostic lines
+were available. This sparse sample gives no assurance about full server logs.
+
+The portal audit, dispatch and revocation counts matched the earlier
+run. The site sent no external messages and its disposable resources
+were removed. These checks cover the sampled states and listed markers.
+Full server and provider diagnostics, browser history, downloaded files,
+cookies and transient writes between samples remain outside this observation.
+The physical accessibility and owner acceptance gates remain open.
+
+## Orca speech for the Flutter search result and patient record
+
+Local code `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375` used the same Flutter JavaScript digest as
+the integrated site. In isolated Chromium 156.0.8078.129 with Orca, eSpeak
+and native keyboard events, the patient, invite, confirm and dispatch buttons
+each received focus and were spoken separately. Orca spoke preview,
+confirmed and sent. Both the 390- and 1,200-pixel checks read the patient
+name and masked email on the second Down Arrow after preview. The destination
+required explicit navigation. The changing buttons did not retain focus.
+The detail view at both widths also announced each action and state.
+After Enter, focus moved to **Back**. Three Down Arrows read through the
+patient name and status to the confirmation and masked address.
+The additional desktop run without Down Arrow verified labels and status
+announcements only.
+
+These checks used the compiled UI with fixed synthetic registry responses.
+They cover both entry points in the virtual desktop. The separate installed
+browser run checks real staff requests on the disposable site. Physical
+devices and independent T026 acceptance remain open.
+
+## T026 end-of-run diagnostics on the isolated site
+
+On code `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375` against spec `bd3fa9b014e15a28759e9222375f0fc424282522`, the two-practice run used
+Frappe 16.65.0 and Chromium 156.0.8078.149 over loopback TLS 1.3.
+The same Flutter bundle and application manifest were used. The matcher
+recognized all 30 positive controls and ignored the clean control.
+
+| Source | Lines before browser | Lines after browser | Final lines with a marker |
+| --- | ---: | ---: | ---: |
+| Bench logs | 9,037 | 9,123 | 0 |
+| Site logs | 9,006 | 9,092 | 0 |
+| Gunicorn output | 5 | 5 | 0 |
+| Test-only Gunicorn access log | 1 | 320 | 0 |
+| Proxy diagnostics | Not sampled | 0 | No lines to check |
+
+Each Frappe log group grew by 86 lines. The groups can contain the
+same events. Neither group contained any of the 15 fixed markers.
+The 320 access entries included one readiness request. Of these entries,
+208 reached the portal screen. They match the 165 successful pages, 26
+expected refusals, 11 planned interruptions and six downloads checked by
+the browser. The downloads were four statements, one calendar entry and
+one receipt. The staff invitation route recorded 45 successes, three
+conflicts and one unavailable record. The remaining entries covered 11
+staff page requests and 52 other requests including readiness. Browser
+request totals include static assets served by the proxy, so they are
+counted separately.
+
+The browser observed 202 portal pages, 21 registry
+invitation states and 396 requests. All five sampled browser
+storage counts stayed at zero. The final readback retained 104
+portal audit entries and 11 synthetic inbox entries.
+There were no external messages. The runner verified cleanup.
+
+The proxy had access logging disabled. Zero output from a source means
+there was no text there to assess. This exercise covers only the listed
+files, time window and markers. It cannot establish hosted transport,
+provider logging, coverage of unlisted fields or independent T026 acceptance.
+
+## PP-07 · Signed-out HealthLinc web return on isolated Frappe sites
+
+On December 19, 2026 UTC, openPractice `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375` against spec `f64e0ea622d687c13963c821ec9657a5348270ae` used
+two Frappe 16.65.0 sites on the same disposable bench. The separate
+HealthLinc site's 37 app and contract files matched
+`8c9b6f8c5d5d1becaa44c7c73dd78a42eb4f8cb5`. Chromium 156.0.8078.149 reached the installed page over TLS 1.3.
+
+| Entry point | Observed result |
+| --- | --- |
+| Verified synthetic portal session at 360 CSS pixels | Enter and emulated touch each followed the local test alias to a 200 signed-out page. The portal kept the same URL, including the practice help fragment, and the same visit after each return. Refresh showed the clinic and instructions. |
+| Patient Flutter fixture at 320 CSS pixels | The configured direct GET returned 200 without a redirect. The browser returned to practice help after keyboard activation. Analysis and all seven widget tests passed. |
+
+Neither path supplied an identifier or credential in the URL. No
+authorization header, referring page or opener was present. The first
+installed navigation and the fresh Flutter navigation sent no cookies.
+The repeat touch check allowed the destination's own guest state. The
+landing page was non-cacheable and offered sign-in. It provided no intake
+form to the signed-out visitor. User counts stayed unchanged, with no
+additional website users, intake drafts or telemetry events.
+
+The installed browser run included 204 portal page checks and six
+downloads. The final readback retained 104 portal audit entries, one
+confirmed payment and one receipt. No external messages were sent.
+The separate 503 outage simulation and the return from the installed
+page both left the portal usable. The runner verified teardown.
+
+The test alias and the direct destination were local. Sign-in to
+HealthLinc, account linking, gateway routing, the deployed domain and
+native iOS or Android association were outside this run. Physical-device
+acceptance, independent review, T026 and T028 remain open.
+
+## Portal audit and checkout replay
+
+The December 19, 2026 UTC [browser runs](quickstart.md#checkout-from-either-entry-point-and-portal-audit)
+used the unchanged application at `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375`
+and test revision `05d67cf6f7503b807e86d2324e16e07b1e539e1e`. The protected
+controller checked every observed portal row against the selected patient,
+practice and office. It matched staff actions to the fixture roster binding,
+checked the allowed actor, action and result combinations, and checked
+timestamps against the test and database clocks. At each snapshot it
+compared all prior event fields and their multiplicities, including repeated
+events within one second. The audit summary contains only known event
+labels and counts.
+
+| First checkout | Staff | Patient | Guest | Schedule | Processor | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Guest | 63 | 17 | 22 | 1 | 1 | 104 |
+| Patient | 63 | 18 | 19 | 1 | 1 | 102 |
+
+The guest-first route read the guest balance twice more when reloading
+after the two interrupted requests. The pending checkout changed actor
+with the starting screen. All other event counts matched.
+
+Both runs verified that booking rollback, a retry of the committed booking,
+a refused cancellation decision and stale billing requests added no
+business events at those checkpoints. The staff cancellation approval
+was recorded once. Each run retained two guest completions, four statement
+reads, one receipt read and one payment posting. Replaying the confirmation
+preserved the receipt and event counts. The separate registry journal
+verified through sequence 60 in each fixture.
+
+These checks cover synthetic roles and the portal business audit. Patient
+and guest labels identify roles only. The registry anchor covers its own
+journal. This exercise does not establish independent retention of the
+portal audit, logging of every refusal, or hosted transport. Delivery and
+payment used local adapters. Both fixtures were removed without external
+messages or real payments. Integrated owner acceptance, physical device
+verification and release disposition remain open.
+
+## Guest visit scope before enrollment
+
+At `05d67cf`, linked desk visits first appeared when a signed-in patient
+opened the schedule. The regression fixture could not offer staff an
+arrival link for a new patient without a portal account. On
+`abe02573aebf8c249eaa8921a29fab3b3de4c703`, staff detail checks for a scoped scheduling,
+assistance or visit-link grant before reconciling an existing, uniquely
+published appointment. The scheduling owner retains the mapping. The
+application still checks the grant for each individual action. The
+regression test checked that the patient list and payment-only detail
+do not initiate reconciliation. All 48 local portal tests passed.
+
+Three primary synthetic runs on Frappe 16.65.0 and Chromium 156.0.8078.149
+used the same application tree and TLS 1.3. The
+[account-free procedure](quickstart.md#guest-tasks-before-the-first-patient-sign-in)
+covers a patient without an invitation, sign-in, pending proof or active
+portal access. The enrolled runs retain the earlier verified patient
+and independent guest journeys.
+
+| Scenario | Portal page responses | Portal audit records | Payments | Receipts |
+| --- | ---: | ---: | ---: | ---: |
+| Never enrolled | 53 | 27 | 1 | 1 |
+| Enrolled, guest pays first | 204 | 104 | 1 | 1 |
+| Enrolled, patient pays first | 204 | 102 | 1 | 1 |
+
+The new fixture verified a single guest acknowledgment and a single staff
+acknowledgment for different instruction versions on the same visit. The
+corresponding retries each retained the original actor. Staff arrival
+ended the pre-visit actions. On the smaller desktop the first run could
+not locate the action before scrolling. A separate 1200 × 780 replay
+confirmed staff could reach and use it with one scroll. An earlier
+guest-first run stopped during a staff page reload for an undetermined
+reason. A fresh run passed with the same assertions. The table includes
+only completed primary runs. Each used simulated payment confirmation
+and a local inbox. All temporary sites were removed. No external message
+or real payment was sent.
+
+This evidence adds to PP-08 under T026. Live identity, dispatch,
+processor admission, hosted audit and transport, supported device tests
+and independent review remain separate. T026 and T028 stay open.
+
+## Guest deadlines on the v0.2.0 release trees
+
+On December 19, 2026 UTC, isolated Frappe 16.65.0 and Chromium 156.0.8078.149
+used the v0.2.0 files recorded by assembly `2727a5ee27d67940014d6a9dade9915932dffa32`.
+Its two gitlinks were code `494867a8c14ae6d57ec63cb18507cd9025103bc6`
+and spec `8e1060cdf03a470fc1214c2f2abb2f00b0febd93`. The temporary combined
+code tree `4f3d529a67413d3dfd56fc1cfc5e3be672bee770` added portal
+`abe02573aebf8c249eaa8921a29fab3b3de4c703`. Its companion spec tree
+`cbbe0d5cacab141bcd7d290d4d9fb5bddc5b5868` included local portal evidence
+through `ea2006a7eb9ce50082dfb0a7c5544facf5b0f4fc`.
+
+| Browser journey | Portal responses | Portal audit rows | Posted payments | Receipts |
+| --- | ---: | ---: | ---: | ---: |
+| No patient account | 53 | 27 | 1 | 1 |
+| Enrolled, guest starts checkout | 204 | 104 | 1 | 1 |
+| Enrolled, patient starts checkout | 204 | 102 | 1 | 1 |
+| Contact holds and expiry | 58 | 28 | 0 | 0 |
+
+The first three runs matched the earlier response and business event counts.
+Each recorded one pending checkout, one posting and one receipt despite
+duplicate synthetic confirmation. The fourth used the same installed
+application files and added only the [deadline fixture](quickstart.md#guest-contact-restrictions-and-exact-deadlines)
+from `2c9f33b8bbd208d3806223c28c62db4106f7596c`. The test tree with the release
+files was `14ddd1df11d71584d73599d2d1a3a524cb6fb58b`.
+
+The registry held both attempted replacements. Neither added a delivery
+and neither prior link became usable when permission returned. The only
+completion belonged to staff during the email restriction. After the
+instructions changed, the visit deadline stopped both submitted forms
+while the payment view stayed available. The booking remained scheduled.
+
+Each run used a fresh local inbox, a simulated processor and an isolated
+network. Browser traffic used TLS 1.3. All fixtures were removed. These
+observations cover synthetic activity in the local portal and registry.
+They do not establish live delivery, payment authority, independent audit
+retention, hosted transport or physical device acceptance. The combined
+trees were temporary. T026 and T028 remain open.
+
+### Portal rebooking and a frozen test claim
+
+On December 19, 2026 UTC the [replacement visit rehearsal](quickstart.md#replacement-visit-and-billing-rehearsal)
+ran on disposable Frappe 16.65.0. The test-only code was
+`e9af28f4a585a1d02e6efec4aa93fcc2369a3167` on `2c9f33b8bbd208d3806223c28c62db4106f7596c`. The temporary
+tree `9b55da843e348fbd2515c75b2a6bf0efc632b558` included release source
+`494867a8c14ae6d57ec63cb18507cd9025103bc6`. The application source was unchanged.
+Chromium 156.0.8078.149 recorded 15 portal responses over
+TLS 1.3. The one 403 was the expected denial before identity verification.
+
+The patient moved a clinic booking from 10:00 to 11:00 on one appointment
+thread. The cancelled slot kept its original ID in the Desk.
+The installed Session Desk API returned three holds for the cancelled
+slot, the scheduled replacement and the wrapped visit with unsigned mock
+documentation. It declined wrap without confirmation. No case or batch
+existed before mock finalization. Two preparation calls returned the same
+case for the replacement.
+
+The local Meds Rx batch contained one test claim with G0008 and Z23. Its
+opaque reference selected one restricted snapshot. A second download
+after commit matched SHA-256
+`aff78bc915365472b44274e93e775ccc76a755dd59b40f0dfb2affdc02b32af0`.
+The simulated 999 left the batch waiting for the 277CA. Both reports
+read back as accepted. Replay left two reports tied to the same upload
+reference and digest. No patient payment was posted. The regression
+matrix passed 1377 tests and skipped 4 live provider checks.
+
+The mock chart, local roster, POS 60, upload reference and payer reports
+were synthetic. No claim left the test site. This does not establish the
+real place of service, native chart delivery or payer acceptance.
+T026 and T028 remain open.
+
+### Staff decisions on a repeated cancellation request
+
+Two tests failed on `e9af28f4a585a1d02e6efec4aa93fcc2369a3167`. An earlier staff approval
+could cancel a replacement booking, and an earlier decline could dismiss
+a repeat request for the same slot. Both tests passed on local code
+`7f6e80a57e10e36111f473816e4a6a4dc8ac3658`. The staff form carries the visit version
+that was displayed. The scheduling operation rechecks the staff grant, the
+pending state and that version in the same transaction. A changed request
+returns the current detail view without applying either decision.
+
+On 2026-12-19 UTC the [installed cancellation check](quickstart.md#retrying-a-cancellation-on-the-same-visit-thread)
+used Chromium 156.0.8078.149, Frappe 16.65.0 and TLS 1.3.
+The combined local tree was `90952fe3e827729df6efeba2bac96778be12c5cf`. The release
+source was `494867a8c14ae6d57ec63cb18507cd9025103bc6`.
+
+The two older forms left the replacement pending with its original audit
+counts. Staff approved the current request once. After the simulated loss
+of that response, a second submission left one cancellation, one no-fee
+disposition and no payment. The released slot appeared as bookable again.
+Across both requests the protected fixture recorded two requests, one
+decline and one approval on one thread.
+
+Separate fresh sites verified ordinary cancellation and guest checkout
+(204 page checks, six downloads and 104 portal audit entries) and the
+replacement visit through the frozen Meds Rx test claim. The
+processor and payer responses were synthetic. The backend matrix passed
+1,379 checks and skipped four live provider tests. No hosted service,
+real account or release pin changed. T026 and T028 remain open.
+
+### Prepared portal responses in the registry journal
+
+The disposable T026 adapter records one entry per prepared, protected
+portal response under the same practice lock as its business operation.
+The separate controller verifies the journal and its checkpoint outside
+the site database. Each entry records UTC time, practice, office, subjects,
+the patient portal origin, a unique request reference and the type of view
+or download. Staff use their roster reference. Patient views use a
+pseudonym for the verified activation. Guest views identify the link grant
+without its secret. A grant identifies the authority used for the read.
+It cannot establish the identity of the person holding the link.
+
+On 2026-12-19 UTC the [browser checks](quickstart.md#checking-the-journal-for-protected-portal-responses)
+ran on Frappe 16.65.0 with Chromium 156.0.8078.149 over TLS 1.3.
+Local test commit `1c987ea4210146254b1d368659b663f375ceb5d9` was combined with
+release code `494867a8c14ae6d57ec63cb18507cd9025103bc6` in tree
+`8898aa179ace17a9a0eb5b5a5fa23f3fa1004239`. The application source stayed unchanged.
+
+| Synthetic journey | Prepared responses | Staff | Patient | Guest |
+| --- | ---: | ---: | ---: | ---: |
+| Guest checkout first | 188 | 140 | 33 | 15 |
+| Patient checkout first | 188 | 140 | 35 | 13 |
+| No patient account | 44 | 34 | 0 | 10 |
+
+Each signed-in journey checked four statements, one receipt and one
+calendar file. The two activations remained distinguishable after
+revocation. Both patients appeared in the staff list after the second
+patient was added. The detail view covered one patient. The account-free
+journey recorded ten guest views and no patient activation. Each site
+posted one simulated payment and issued one receipt.
+
+The outcome `prepared` means the response was ready at commit. The
+interrupted booking test distinguishes it from confirmed receipt by the
+browser. The denied booking, stale requests and pre-commit interruptions added no
+prepared entries. A lost reply after commit left one entry. Retrying
+produced a new view without duplicating the booking.
+
+The checkpoint protects this journal while the disposable site exists.
+The five-field business log stays separate. This run did not verify
+hosted retention, a complete refusal log, live delivery or independent
+owner acceptance. T026 and T028 remain open.
+
+### Two activated patients and one guarantor assignment
+
+On 2026-12-19 UTC the [shared mailbox check](quickstart.md#two-patient-accounts-sharing-a-mailbox)
+ran against local test commit `67482ef5e6bd6a8e9a2e73a64c370c97083e4791` combined
+with release code `494867a8c14ae6d57ec63cb18507cd9025103bc6` in tree
+`92148efd6207d58920a07a523a9fe0110fead476`. Chromium 156.0.8078.149 used TLS 1.3
+on a disposable Frappe 16.65.0 site.
+
+For PP-02, a registry verifier confirmed the second adult's existing party.
+A different staff member assigned that person as the first patient's spouse
+and guarantor. The journal tied the two staff actions to the same verification
+evidence. Replaying the assignment left one current relationship. Neither
+the shared address nor the relationship opened the second record. A second
+invitation and simulated in-person verification were required.
+
+For PP-04 and PP-05, the billing fixture withheld the first patient's
+projection. The old statement was refused and billing help remained
+available. The second patient's personal zero balance remained visible.
+The fixture then issued a $12.75 share for the first patient. Replaying
+the processor confirmation left one payment and one receipt. The spouse
+downloaded the same personal statement three times. The spouse’s portal
+showed neither the first patient’s appointment nor the receipt. Revoking the spouse's portal
+access preserved both the first patient's access and the registry relationship.
+
+The run checked 42 portal page responses, five downloads and seven
+successful registry API responses. The registry relationship, audit
+checkpoint and scheduling reads used the installed app. The sign-in
+identities, inbox, billing projections and processor were synthetic.
+This exercise did not authorize proxy access, external delivery or a live
+payment. T026 and T028 remain open.
+
+## Appointment speech on the installed synthetic site
+
+The [appointment keyboard run](quickstart.md#appointment-focus-and-spoken-cancellation-status)
+used a virtual Linux desktop with native Tab, Enter and Down Arrow events.
+The synthetic staff, enrollment and verification steps used browser
+automation. Only the patient appointment sequence used the screen reader.
+The harness compared expected phrases in Orca output to eSpeak inside
+the disposable browser and kept match results and geometry outside it.
+The refreshed history required navigation. It was not an automatic
+announcement of staff approval.
+
+The HTTPS route and browser agreed on 18 successful screen responses.
+The fixture verified the registry checkpoint, nine business events and
+five patient record disclosures. One visit retained two history entries.
+No payment, external message or real patient identity was involved.
+The temporary test sites, browser profile and virtual desktop were removed.
+
+This is partial T026 evidence. Physical device accessibility, supported
+identity and delivery services, hosted review and release disposition
+remain open. T028 and facility approval are unchanged.
+
+## Integrated response accounting
+
+For the [seven isolated runs](quickstart.md#seven-scenarios-on-one-installed-build),
+Chromium 156.0.8078.149 observed 606 portal page responses with TLS 1.3.
+These comprised 513 successes, 70 expected refusals and 23
+deliberately interrupted responses. The screen endpoint logged 623
+responses. The difference was 17 downloads, six in each checkout order
+and five on the household site. The counts exclude separate registry
+and sign-in routes.
+
+The journal checks compared protected disclosures and business events
+with the separate registry checkpoint. Both checkout orders refused
+a revoked portal session, stale documents and payments against the
+wrong billing revision. The signed-out HealthLinc web fallback returned
+to the same visit by keyboard and touch. The account-free and contact-window
+runs had no patient enrollment. The browser and sampled diagnostic checks reported
+no fixture marker matches. Sampling does not cover hosted log retention.
+
+The disposable sites, networks and volumes were removed. T026 still
+needs independent review, accepted owner services, supported device
+accessibility, native app launch and hosted evidence. T028 requires
+owner disposition, reviewed pins and smoke verification. Assembly
+and facility approval remain unchanged.
+
+## Speech and event reconciliation
+
+The [installed speech checks](quickstart.md#spoken-visit-and-billing-journeys)
+used a virtual Linux desktop and eSpeak. The four final runs together
+matched 51 speech checks. The HTTPS screen endpoint accounted for 49
+page responses plus 3 explicit downloads. The controller compared
+business events with the registry checkpoint. The two selected payment sites
+each recorded one posting and one receipt after two identical simulated
+confirmations. No real funds, outgoing messages or live patient data
+were involved.
+
+The first guest visit run focused the entry button without capturing
+its complete label. A repeat using Tab to reach the field before filling
+the synthetic link captured both labels. On the billing outage page,
+literal matching missed “Call billing for help” even though all words
+were present.
+The repeat required all six consecutive words in order, allowing only
+non-word separators. Amounts and the two downloaded documents were
+checked separately. Static details required heading and line navigation.
+The harness checked outcome announcements after Enter independently.
+
+An initial HealthLinc navigation timed out because the screen-reader
+browser lacked the local test hostname mapping. With that mapping,
+the separate HealthLinc site returned a redirect and a signed-out page
+over TLS 1.3. The test stopped before sign-in. The disposable sites and
+browser profiles were removed. Only match results, counts, word offsets and control positions
+were retained from the speech checks.
+
+This is partial T026 evidence. Physical assistive technology, supported
+native launch, owner service acceptance, hosted verification, independent
+review and T028 release disposition remain open.
+
+## HealthLinc destination evidence
+
+The previous portal renderer always offered a test address to a signed-in
+user even when the site had no destination. The new test reproduced this
+on `d6c9a5f`. In `552afa77dd22f9d2a77f7793d93258ab98d071a4` the site supplies the destination. A missing
+setting, a relative path or a rejected value leaves practice help and
+scheduling available. The focused suite passed seven tests, including
+17 invalid values, on the portal branch and the combined preview.
+
+On 2026-12-19 five disposable Frappe 16.65.0 installations ran with
+synthetic records and separate HealthLinc databases at `8c9b6f8c5d5d1becaa44c7c73dd78a42eb4f8cb5`.
+Chromium 156.0.8078.149 observed 461 portal responses. The server also
+recorded 12 document downloads. The two checkout orders each exercised
+the installed redirect and signed-out landing by keyboard and emulated
+touch. The direct route returned 200 twice. The browser sent no
+authorization header or referring page to the destination. The original
+visit survived the return. No HealthLinc sign-in, real delivery or live
+payment took place. The separate HealthLinc database checks stayed
+unchanged. All five environments were removed.
+
+The original patient-first report labels its tree `29591a9`. That
+inherited field points to the earlier baseline. The runner selected
+`2fe82bcf8de2e27b026337c6e7b38abe0b2e2da0` for the source archive and browser inputs. Independent
+reconstruction matched the archive, all 21 input digests and the
+429-file installed manifest across all five runs. The manifest SHA-256
+was `207d77adacb9d21de373eb823782c076fe32cfcf25c9d9c186d18f46ce7e5dc9`. The earlier baseline and the preceding test-only
+change both produced a different manifest. The original report is
+retained with the corrected attribution in the local evidence.
+
+An unrelated working tree change interrupted recording after the first
+backend run. A fresh run of the same preview passed 1,385 tests including
+53 portal tests. Four live staffing checks were skipped.
+
+These are local PP-07 web checks. Deployed fallback, supported native
+launch, physical accessibility, owner integration acceptance, independent
+review and release disposition remain open. T026 and T028 stay unchecked.
+
+## Installed portal idle expiry
+
+On 2026-12-19 the local combined preview `515cab5bd624cda20fdd1c452d43511042e2cd32`
+ran the [portal idle check](quickstart.md#portal-idle-expiry-on-frappe)
+on Frappe 16.65.0 and Chromium 156.0.8078.149. Code `06f0dfbd8d312ab0fecdc9540d62076fd0d96f8f`
+changed only the disposable browser tests, controller, relay and instructions.
+The installed application manifest matched the preceding HealthLinc run.
+
+An initial test expected the revised USD 12.75 balance before any statement
+revision. The fresh fixture issues USD 15.40. The rerun verified that
+original amount before and after the idle window and excluded the
+restricted family balance.
+
+The active patient refreshed after 39 seconds. At 63 seconds,
+the idle staff detail, patient acknowledgment and calendar request all
+returned 403 with practice assistance. The calendar produced no download.
+The registry audit sequence stayed at 26 and disclosure counts,
+portal business events, the appointment, existing access, delivery and
+payment state were unchanged. The active patient continued after the
+original deadline. Separate valid guest views allowed one acknowledgment
+and the permitted balance refresh. Fresh patient and staff sign-ins
+worked without a second invitation. The registry journal verified
+through sequence 33 after these successful actions.
+
+There were 43 successful portal responses and four expected
+denials, including one before identity verification. Browser and server
+counts agreed. The run verified the original 15-minute Frappe policy
+after the shortened interval and removed the disposable environment.
+This one-minute exercise used real elapsed time. It did not time the full
+15-minute interval, qualify an external identity provider, test the separate
+guest view timeout or establish hosted behavior. T026 and T028 remain open.
+
+## T026 disclosure checks
+
+The [seven local runs](quickstart.md#t026-scenario-evidence) on December 19,
+2026 UTC recorded 608 page responses over TLS 1.3. There were 515 successes,
+70 expected denials and 23 simulated interruptions or unavailable responses.
+The portal route count on the server was 625 including 17 downloads.
+The repeats below are excluded from those totals.
+
+| Mode | Page responses | Downloads | Last verified journal sequence |
+| --- | ---: | ---: | ---: |
+| Default | 204 | 6 | 248 |
+| `--patient-first` | 204 | 6 | 248 |
+| `--account-free` | 53 | 0 | 56 |
+| `--contact-window` | 58 | 0 | 56 |
+| `--household` | 44 | 5 | 47 |
+| `--cancellation` | 30 | 0 | 28 |
+| `--claim-rehearsal` | 15 | 0 | 22 |
+
+Each sequence belongs to its own site. The six non-claim runs recorded 292
+portal business events. The journal also records prepared reads. A staff
+invitation status lookup can increase the sequence without changing an
+appointment.
+
+The first guest-first run stopped when disclosure counts changed around
+a denied booking. The response was 403 and the original visit was intact.
+That run did not identify the changed field. The unchanged retry passed.
+Waiting for just one staff response still failed in a separate patient-first
+trial. On a fresh site, four status lookups each added one `portal_invitation`
+entry. With the staff view closed, two denied bookings added none.
+
+Test commit `325f459` checks the denial and interrupted write before
+loading the Flutter staff view. It still compares every disclosure, verifies
+the original appointment in the staff view and checks the committed retry.
+Both checkout orders passed again with 204 page responses, six downloads
+and a verified journal sequence of 248 per site. The guest-first run
+recorded 104 business events and the patient-first run recorded 102.
+Both counts matched the earlier completed runs. No application code changed.
+
+The browser and sampled application, site and proxy diagnostics showed
+no matches for the synthetic markers. Sampling does not establish hosted
+retention or transport behavior. The delivery and payment services were
+simulated. Keyboard and emulated touch reached the signed-out HealthLinc
+web fallback and returned to the same visit. Native launch, deployed web
+fallback, physical accessibility, accepted owning services, independent
+review and remaining audit and transport evidence are still required.
+T028 also needs release owner disposition, reviewed pins and an integrated
+smoke check.
+
+## T026 database observations
+
+The [three local replays](quickstart.md#t026-database-setup-and-replay)
+closed a gap in fixture setup. Early runs checked only the initial portal
+tables and left three legacy Frappe tables outside InnoDB. On each fresh
+site the new check rejected the legacy tables before portal seeding.
+It passed after the standard registry conversion. No conversion ran
+during the final observations.
+
+The application connection reported TLS 1.3. The controller checked the
+session, forced table encryption, secure transport and the base-table
+engines before seeding. Before browser access and again at exit it also
+required the full 24-table portal inventory and the `t026_money` view.
+The controller needed no additional database privileges.
+
+The independent registry metadata check found all 374 openPractice and
+295 HealthLinc base tables on InnoDB. All 387 and 308 dictionary entries,
+respectively, had active encryption and a positive key version. Every
+portal table had a distinct encrypted tablespace. The separate inventory
+also verified 14 practice tables including the billing case, claim batch,
+restricted snapshot and acknowledgments.
+
+These observations apply to the disposable databases. They do not
+establish hosted transport, backup or cache encryption, audit retention,
+identity or provider integration, payer acceptance or independent release
+approval. The earlier [disclosure checks](#t026-disclosure-checks) retain
+their original code and test scope.
+
+## T026 idle results
+
+The [full interval exercise](quickstart.md#t026-full-idle-interval) ran
+on two disposable Frappe 16.65.0 sites with Chromium 156.0.8078.149.
+Browser and server counts agreed over TLS 1.3.
+
+| Frappe interval | Active refresh | Idle actions checked | Idle denials | Portal responses |
+| --- | --- | --- | --- | --- |
+| One minute | 39 s | 63 s | Three signed-in actions | 43 successful, 4 denied |
+| Fifteen minutes | 540 s | 903 s | Three signed-in and two guest actions | 47 successful, 6 denied |
+
+Each total includes one earlier denial during enrollment. Across the idle
+actions the disclosure journal stayed at 26, audit counts and the booking
+were unchanged, and no calendar file was downloaded. The refreshed
+patient retained access. In the short run both guest views still worked.
+In the full run reopening the valid links generated four additional read
+events and two additional disclosures compared with the short run.
+Each link was checked and read again to render its page. Both runs ended
+with one guest acknowledgment, one confirmed appointment, no checkout,
+no payment and no receipt. Fresh patient and staff sessions worked.
+
+This measures the first request after inactivity. It leaves automatic
+screen clearing untested. The signed-in timers coincide at 15 minutes,
+so that run cannot attribute each denial to a single timer. Both sites
+used synthetic identities and local delivery. T026 and T028 remain open.
+
+## Invitation handoff results
+
+Before the fix, an interrupted synthetic handoff left the invitation
+confirmed. Retrying it after the service returned sent a message. The
+[corrected exercise](quickstart.md#invitation-delivery-timeout) rolls
+back the partial inbox write and provisional success, then records the
+stop under the same practice lock. The registry response retains its own
+transaction. Email and assisted retries both stayed stopped in the service
+comparison. A fresh confirmation worked. An unrelated patient's invitation
+and the guest visit link rollback retained their original behavior.
+
+On Frappe 16.65.0, the two interrupted emails produced two stops, zero
+successful sends and zero inbox rows. One new assisted handoff, one
+verified identity and one grant followed. The run recorded 11 workflow
+events and a final registry journal sequence of 25. Chromium and the
+server agreed on 18 successful portal responses, two expected denials
+and five successful registry invitation responses over TLS 1.3. The first
+test build omitted practice and office in the status helper and returned
+503. Both browser runs used fresh sites after that correction.
+
+The guest-first regression matched the earlier 204 portal page responses,
+six downloads, 104 workflow events and registry journal sequence of 248. One simulated
+payment posted and one receipt remained. This verifies a local inbox that
+participates in the transaction. External delivery, uncertain acceptance
+by a remote sender, deployed identity and release approval remain open.
+T026 and T028 are unchanged.
+
+## Installed web return results
+
+Both [installed runs](quickstart.md#pp-07-installed-web-fallback) used
+the committed test scripts without inserting browser checks at runtime.
+Both checkout orders passed. Each simulated outage left practice help
+and visit refresh available. Across four successful launches the
+loopback alias redirected to the installed signed-out page over TLS 1.3.
+The GETs carried no referrer or authorization header. The first launch
+in each fresh browser also checked for an absent cookie header. Each
+patient returned to the same visit and help fragment. The companion
+retained its original user count and zero patient accounts, intake
+drafts and telemetry rows.
+
+Each run matched 204 portal page responses and six downloads with
+server counts. Guest-first recorded 104 workflow events and
+patient-first recorded 102. Each journal reached sequence 248. Each
+simulated checkout posted one payment and retained one receipt.
+Neither run contacted an external sender or payment provider.
+
+The application and deployment files were unchanged. These results
+cover local web navigation only. Supported native launch, hosted web
+fallback, actual identity and delivery services, and T026 and T028
+acceptance remain open.
+
+## Invitation email results
+
+The [four email checks](quickstart.md#pp-01-and-pp-02-invitation-email-receipt)
+used Frappe 16.65.0 to build each invitation and send it by SMTP after
+commit. A disposable Mailpit inbox on loopback received the messages.
+The browser used the code from the received text. Each second read
+returned the same code without another delivery.
+
+| Fresh site | Messages | Reads | Observed outcome |
+| --- | ---: | ---: | --- |
+| Guest checkout first | 7 | 14 | Both invitation entry points sent mail. A lost response did not duplicate it. |
+| Patient checkout first | 7 | 14 | Earlier codes stopped working after reissue or revocation. |
+| Shared address | 2 | 4 | Each patient required a separate practice verification. |
+| Interrupted private handoffs | 0 | 0 | Both attempts stopped. In-person assistance succeeded. |
+
+Message counts matched committed email events. Checks covered the
+recipient, sender, subject, unique message ID and plain-text body.
+No external recipient was contacted. The four temporary inboxes and
+the test benches were removed.
+
+The test inbox accepts invitations in the application transaction.
+The SMTP step checks receipt after that acceptance. The interruption
+was at the private handoff, before SMTP. These checks leave real
+provider dispatch, retry handling, HealthLinc sign-in, deployment
+policy and T026 and T028 acceptance open.
+
+## Standalone portal results
+
+The [standalone candidate](quickstart.md#standalone-portal-on-the-registry-release)
+ran on Frappe 16.65.0 using synthetic data. Each checkout order used
+a fresh service pair and a local inbox. Each run recorded one calendar
+download, one simulated payment posting and one receipt.
+
+| Checkout started by | Portal audit events | Journal position | Local emails | Inbox reads |
+| --- | ---: | ---: | ---: | ---: |
+| Guest | 104 | 248 | 7 | 14 |
+| Signed-in patient | 102 | 248 | 7 | 14 |
+
+Both runs refused stale payment and document requests and withheld
+access after revocation. Each verified 24 encrypted portal tables.
+Keyboard and simulated touch opened the HealthLinc web sign-in page
+and returned to the same visit. No email left the local receiver.
+
+Four interruptions preserved rollback and replay behavior after
+reconnection. Three pairs of simultaneous requests ran in distinct
+workers. Repeated payment confirmation produced one receipt.
+All run-specific sites, inboxes, volumes and networks were removed.
+
+These runs used synthetic identity and billing services. T026 still
+requires the accepted owning revisions, hosted and native checks and
+supported device evidence. T028 requires reviewed pins, an integrated
+smoke check and release owner disposition.
