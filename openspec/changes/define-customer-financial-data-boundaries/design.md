@@ -14,17 +14,19 @@ assembly constitution records v1.0.0, ratified 2026-08-24; the separate
 reimbursement-control design's placeholder-constitution statement is stale
 and is not adopted by this change.
 
-## Owner rulings that govern this change (2026-11-14)
+## Owner rulings that govern this change
 
-Source: **Brett Heap, 2026-11-14, authoring session.** The full table is in
-`define-mvp-practice-foundation` design.md; these rows govern this change.
+Brett Heap issued the original rulings on 2026-11-14 in the
+[foundation design](../define-mvp-practice-foundation/design.md).
+On 2026-12-19 he amended ruling 32 for this draft, superseding the restriction
+to membership and retail buyers. The medical billing rules remain unchanged.
 
 | # | Ruling | Governs here |
 |---|---|---|
 | 25 | Medical-billing customers may carry name and billing contact in a destination only after its BAA gate, in `customer-detail` mode only. Additional fields need a versioned recipient profile. | customer-role-boundaries |
 | 26 | `define-mvp-practice-foundation` owns posting mechanics. This change owns customer and party roles, offering routes, obligation ownership and purpose-bound views. | financial-domain-routing, design §4 |
 | 28 | `summary-journal` is the default; `customer-detail` is a per-destination opt-in behind the BAA gate. | design §4 |
-| 32 | One Party with roles. "Customer" is a party role only for membership and retail buyers; a medical-billing accounting customer is derived from the guarantor or payer role. | customer-role-boundaries, design §1 |
+| 32 | **Amended 2026-12-19.** Every patient is a customer, but not every customer is a patient. Use openCRM for both patient and facility relationships. | customer-role-boundaries, design §1 |
 | 33 | FD-5 governs sign-offs. A named human, or an opted-in named AI agent with an openWallet ID, may sign; tier 4 stays human-only. | customer-role-boundaries, financial-domain-routing, design §5 |
 
 ## Goals / Non-Goals
@@ -41,10 +43,17 @@ marketing or money movement, amend the constitution, or enlarge beta acceptance.
 
 ### 1. Extend the party register with role-specific links
 
-The customer role applies only to membership and retail buyers (ruling 32). For
-medical billing, an accounting-side customer (a guarantor account or payer, in
-`customer-detail` mode only) is derived from the guarantor or payer role and is
-not a separate party role.
+Within each practice, the same Party holds both the patient and customer roles
+even when someone else pays. Membership and retail buyers can be customers
+without becoming patients. A facility the practice serves is an organizational
+customer. In medical billing, `customer-detail` posting still derives the
+accounting customer from the guarantor or payer without adding another role.
+
+[openCRM](https://github.com/opensoft/openCRM) manages patient and facility
+relationship contacts, follow-ups and the facility sales pipeline. openPractice
+owns registration, facility onboarding, service relationships, scheduling and
+medical billing. The EHR owns clinical records. A local customer role does not
+by itself authorize export to openCRM, marketing, portal access or chart access.
 
 Person identity, customer, patient, member, payer and representative are distinct
 concepts. Keep effective dates, evidence, legal-entity scope and domain identifiers
@@ -201,7 +210,7 @@ payment must be reconciled before a non-idempotent retry.
 
 ## Open Questions
 
-- Which accounting, subscription, payment and CRM providers instantiate these contracts first?
+- Which accounting, subscription and payment providers instantiate these contracts first?
 - Which exact fields and contact-update directions does each selected connector require?
 - Which membership benefits and approved insurance interactions are in the first deployment's catalog?
 - Which membership/retail and analytics scenarios enter the first release under a separate sequencing decision?
