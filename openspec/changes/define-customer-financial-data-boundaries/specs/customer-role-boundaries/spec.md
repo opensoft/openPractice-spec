@@ -8,7 +8,12 @@ separating patient, member, payer and representative roles and clinical access.
 ## ADDED Requirements
 
 ### Requirement: Parties have distinct effective roles
-The system SHALL distinguish person identity, customer, patient, membership subscriber, membership beneficiary, insurance subscriber, payer/guarantor and representative relationships. Each relationship SHALL preserve its authority, provenance, effective dates and organizational scope. Customer creation SHALL NOT require clinical patient creation. The customer role SHALL apply only to membership and retail buyers (ruling 32). For medical billing, an accounting-side customer (a guarantor account or payer, in `customer-detail` mode only) SHALL be derived from the guarantor or payer role and SHALL NOT be a separate party role.
+The system SHALL distinguish person identity, customer, patient, membership subscriber, membership beneficiary, insurance subscriber, payer/guarantor and representative relationships. Each relationship SHALL preserve its authority, provenance, effective dates and organizational scope. Within each practice, every patient SHALL have the customer role on the same Party (ruling 32, amended 2026-12-19). Customer creation SHALL NOT require clinical patient creation. For medical billing, an accounting-side customer (a guarantor account or payer, in `customer-detail` mode only) SHALL be derived from the guarantor or payer role and SHALL NOT be a separate party role.
+
+#### Scenario: A parent pays for a child's care
+- **WHEN** the practice registers a child whose parent is the guarantor
+- **THEN** the child's Party holds both patient and customer roles
+- **AND** the parent remains the guarantor without becoming a patient
 
 #### Scenario: Retail purchaser has no patient relationship
 - **WHEN** a person purchases a retail product without an established patient relationship
@@ -17,6 +22,18 @@ The system SHALL distinguish person identity, customer, patient, membership subs
 #### Scenario: Membership purchaser and beneficiary differ
 - **WHEN** a subscriber pays for a membership benefiting another person
 - **THEN** the system records their separate roles and does not grant the subscriber general access to the beneficiary's clinical or purchase history
+
+### Requirement: openCRM manages patient and facility relationships
+The system SHALL use openCRM for patient and facility relationship management, including contacts, follow-ups and facility opportunities. Each facility served by the practice SHALL be an organizational customer. Customer status alone SHALL NOT authorize disclosure to openCRM, marketing, portal access or clinical access.
+
+#### Scenario: An authorized patient relationship is linked
+- **WHEN** the practice authorizes a patient contact for a specific follow-up in openCRM
+- **THEN** only the permitted fields are shared for that purpose under the verified Party link
+- **AND** the link grants no access to the patient's chart
+
+#### Scenario: A prospective facility becomes a customer
+- **WHEN** openPractice confirms a service relationship for a facility tracked as a lead in openCRM
+- **THEN** the practice links the facility's organizational customer to its openCRM relationship without creating a patient or granting access to residents
 
 ### Requirement: Cross-system identity links are controlled
 The system SHALL preserve a controlled mapping between operational party and domain-specific customer or patient identifiers. Linking and correction SHALL require verified matching evidence and attributable authority, preserve prior financial history, and restrict visibility of sensitive links. Any approval, release decision or attestation this change requires SHALL follow the FD-5 tier of its action under `define-mvp-practice-foundation` BAB-17 (ruling 33): a named AI agent identified by an openWallet ID MAY sign only an action type opted in for agent signing, and tier-4 actions, including record merges and refunds leaving the practice, SHALL be signed by a named human only. A shared contact detail alone SHALL NOT authorize a merge.
