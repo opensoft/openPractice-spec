@@ -1327,6 +1327,40 @@ published ports, no external relay and no persistent mailbox.
 Compare [mailbox and audit counts](security-review.md#invitation-email-results).
 A mismatch fails the run. Never save message content in test results.
 
+## T026 spoken guest links and visit tasks
+
+Use the [practice phone settings](#pp-06-practice-phone-settings) and a
+fresh isolated site for each journey. Keep the local SMTP inbox, simulated
+text delivery and payment processor inside the fixture. Use fictional
+contacts. Supply each synthetic code separately from its link.
+
+1. At 320 × 740, open each guest link in Chromium and Firefox with a
+   keyboard and with touch emulation. Check that the visible, focused
+   field matches the link. The visit link ends in `#visit-code` and the
+   payment link ends in `#payment-code`. One Tab from the field must
+   reach the matching action.
+2. With Orca and Chromium, leave patient sign-in disabled for both guest
+   tests. Open the visit email. Listen for **Visit link code** before
+   filling it. Press Tab and listen for **See arrival instructions**.
+   Compare the first Tab with the next attempt after Shift+Tab.
+   Use a separate guest browser process and also repeat in a new
+   context in the staff browser. Keep staff and guest sessions separate.
+   Read the check-in directions, acknowledge once and refresh. Confirm
+   the saved status and both practice phone actions.
+3. Open the simulated payment text. Listen for **Payment link code**,
+   then enter the code. Check the permitted amount, pending status and
+   post-confirmation balance. Repeat the processor confirmation and
+   check for exactly one posting and one receipt in the fixture. Guests
+   must have no receipt download action.
+4. Separately, use the signed-in fixture. Check the due and saved
+   instructions, practice contacts, return from the HealthLinc web page
+   and explicit calendar download. Compare the booking before and after.
+
+Compare the spoken words in order. Preserve the literal comparison when
+checking a label that Orca splits across lines. Record match flags and
+counts without copying messages, codes or spoken content into the report.
+See [spoken task results](security-review.md#spoken-task-results).
+
 ## PP-06 practice phone settings
 
 The isolated site presents practice A. Before starting its web workers,

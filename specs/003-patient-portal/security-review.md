@@ -1135,6 +1135,82 @@ was at the private handoff, before SMTP. These checks leave real
 provider dispatch, retry handling, HealthLinc sign-in, deployment
 policy and T026 and T028 acceptance open.
 
+## Spoken task results
+
+On December 19, 2026 UTC, the [spoken task checks](quickstart.md#t026-spoken-guest-links-and-visit-tasks)
+ran on openPractice `558c3a6a198f6b4bae47ed8b7ef51df25dfef841`. Both guest links
+focused the right field in all eight local cases across Chromium 159
+and Firefox 159 with keyboard and emulated touch at 320 × 740. All
+four keyboard cases reached the corresponding action in one Tab.
+
+On disposable Frappe 16.65.0 sites, Orca 43.1 and Chromium 156 produced
+these results at the same viewport. Each step checked one or more spoken
+labels or status messages against the expected action.
+
+| Journey | Steps matched | Portal pages | Saved result |
+| --- | ---: | ---: | --- |
+| Signed-in patient | 13/13 | 17 | One acknowledgment and one neutral calendar download |
+| Guest visit via local email, first two attempts | 9/10 each | 8 each | One acknowledgment per visit after refresh |
+| Guest visit with longer pause or direct text insertion | 9/10 each | 8 each | Unchanged booking and one acknowledgment each |
+| Guest visit after Shift+Tab, subsequent attempt | 10/10 | 8 | One acknowledgment |
+| Guest visit with sequential keystrokes | 9/10 | 8 | One acknowledgment |
+| Guest visit in a fresh browser process | 10/10 | 8 | One acknowledgment |
+| Guest payment via simulated text | 12/12 | 8 | One posting and one receipt after two identical confirmations |
+
+On the first two installed visit journeys, one Tab from **Visit link
+code** focused **See arrival instructions**. The speech sent to the
+synthesizer did not include that button label. Comparing the words
+with whitespace normalized did not resolve the mismatch. The comparison
+itself accepted 27 spacing variants and rejected 22 altered or incomplete
+labels. Waiting 3.5 seconds instead of 1.5 seconds after filling the field
+and using direct text insertion in a separate run each reproduced the miss.
+The field name, directions, saved state and both phone actions matched.
+
+Sequential typing also missed the first announcement. In a separate
+test, the first Tab on the empty field reached the button without
+announcing its name. Shift+Tab announced **Visit link code**. Each
+subsequent Tab announced the button name and role. A fresh guest browser
+announced both on the first Tab and completed all ten steps.
+
+A final comparison used one local visit email and four guest contexts on
+the same site. Each context opened the link and received the same code.
+Only the fourth submitted it. The first three checks left the booking
+and acknowledgment count unchanged.
+
+| Staff window | Guest process | Code field announced | Button label announced on first Tab |
+| --- | --- | --- | --- |
+| Open | Shared | Yes | No |
+| Open | Separate | Yes | Yes |
+| Closed | Shared | Yes | Yes |
+| Closed | Separate | Yes | Yes |
+
+The final submission recorded one acknowledgment, which survived refresh.
+The first setup produced one utterance for Tab and none for the button.
+The other three produced the button name and role. The fixed run order
+limits causal conclusions. Keep the separate browser as the patient
+journey and the concurrent, shared browser as a regression check.
+
+In two standalone experiments the same renderer announced the correct
+button and role in all 12 cases. These checks used local HTML and
+synthetic strings without submitting a code. Keep the first-Tab issue
+open for T026 until the installed workflow is repeatable on supported
+devices. Neither guest journey required a patient account.
+
+The guest payment remained at USD 12.75 while pending. Confirmation
+changed the displayed balance to USD 0.00. The guest could not download
+the receipt. The signed-in journey opened a separate local HealthLinc
+sign-in page and returned to the original visit without changing it.
+The fixture created no HealthLinc portal user.
+
+All ten installations used TLS 1.3 and encrypted all 24 portal tables.
+The monitored logs contained none of the 15 synthetic markers. Cleanup
+removed each run's containers, volumes and networks. No external
+messages, calls or payments were made.
+
+These are isolated desktop results. T026 still needs accepted services,
+hosted evidence and supported device checks. T028 still needs release
+owner disposition, reviewed pins and integrated smoke results.
+
 ## Practice contact results
 
 On December 19, 2026 UTC, two disposable Frappe 16.65.0 sites ran the
