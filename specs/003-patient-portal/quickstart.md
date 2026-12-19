@@ -1327,6 +1327,27 @@ published ports, no external relay and no persistent mailbox.
 Compare [mailbox and audit counts](security-review.md#invitation-email-results).
 A mismatch fails the run. Never save message content in test results.
 
+## T026 return after a visit moves or access ends
+
+Run both payment orders from `tests/patient_portal/installed_browser.md`
+on fresh synthetic sites. Use the two practice phone settings in
+[PP-06](#pp-06-practice-phone-settings).
+
+1. Have the guest acknowledge the current instructions. Start checkout
+   with one actor and retry with the other. Verify one posting and one
+   receipt after the simulated confirmation.
+2. Move the visit. Refresh the old guest task. The page should offer
+   **Return to portal** and both practice phone numbers without showing
+   visit data.
+3. Send a fresh link. Return to the portal and enter the new code.
+   Check that the changed instructions still need acknowledgment.
+4. Revoke the patient's access, then let the patient open the portal.
+   Use the keyboard to reach both phone links. Return to the portal.
+   Check that it offers sign-in and does not resume the revoked session.
+   Let the guest complete the separate task.
+
+See [local results](security-review.md#combined-portal-recovery-results).
+
 ## T026 guest keyboard regression
 
 In the code repository, install Playwright, Chromium and Firefox. With

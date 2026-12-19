@@ -1135,6 +1135,40 @@ was at the private handoff, before SMTP. These checks leave real
 provider dispatch, retry handling, HealthLinc sign-in, deployment
 policy and T026 and T028 acceptance open.
 
+## Combined portal recovery results
+
+The isolated run on code `813656bfc3335d5b263d97898783d52af3bdecdd` combined the local review fixes
+(`33057dc`) with guest delivery, phone settings and keyboard checks
+(`ea9d98b`). The test used spec `a1c329afa73d6a836e6b60bb0ba1817c4a52f3fe`.
+[Reproduction steps](quickstart.md#t026-return-after-a-visit-moves-or-access-ends)
+cover the two ways to return to the portal.
+
+The two fresh Frappe 16.65.0 sites used opposite checkout orders. On
+each, the guest needed a fresh code after the visit moved. The patient
+could reach practice help after revocation and returned to sign-in.
+Each order produced one posting and one receipt. Per site the local
+inbox received seven invitations and two guest visit emails. Two
+payment messages stayed in the simulated text inbox. No external
+message was sent. All 24 portal tables were encrypted on each site.
+
+The first local report incorrectly expected the invitation counter to
+include visit emails. The reruns on fresh sites verified the two counts
+separately and checked their sum against the nine inbox messages.
+The application tree stayed unchanged. All four disposable environments
+were removed.
+
+The portable Chromium and Firefox checks passed with keyboard and touch.
+Eight separate rendering checks combined two response statuses with
+both practice numbers, each alone and neither. The return link remained
+available and only configured numbers were shown. The offline suite
+passed 1,414 cases, including all 99 portal tests. Four live staffing
+checks stayed skipped.
+
+These results cover the isolated adapters. The [speech observation](#guest-keyboard-and-speech-results)
+still needs supported-device testing. T026 remains open for integrated
+acceptance on the owners' service revisions. T028 requires release
+approval, verification of the reviewed pins and another integrated smoke test.
+
 ## Guest keyboard and speech results
 
 On December 19, 2026 UTC, [the guest keyboard checks](quickstart.md#t026-guest-keyboard-regression)
