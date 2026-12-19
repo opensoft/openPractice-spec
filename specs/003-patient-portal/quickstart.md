@@ -914,6 +914,23 @@ After approval, try the earlier page before refreshing. It must offer
 no file. Refresh and confirm the cancelled visit has no download
 action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-moves).
 
+### Check the current arrival task
+
+1. On the isolated installed profile, open the confirmed clinic visit in
+   two patient tabs. Follow **View visit tasks** by keyboard and touch.
+   Focus must land on the heading for that appointment. Check the date,
+   time zone, clinician, location and instructions.
+2. In the household run, acknowledge the instructions as the patient.
+   Submit the earlier form from the second tab and refresh the record.
+   Both views should show **Arrival instructions acknowledged** with
+   no repeat button. Expect one patient completion.
+3. In the guest run, have the guest complete the task first. Refresh one
+   patient tab and retry from the earlier form. Check the polite response
+   and confirm that the original guest still owns the single completion.
+   Move the appointment and verify that the new instructions are due.
+
+See [PP-06 arrival task results](security-review.md#arrival-tasks-for-the-current-visit).
+
 ### Checking the journal for protected portal responses
 
 Use the disposable setup in `tests/patient_portal/installed_browser.md`.

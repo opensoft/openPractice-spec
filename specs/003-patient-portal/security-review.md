@@ -675,6 +675,32 @@ left one cancellation and one no-fee decision. The test deleted each
 file and retained aggregate outcomes. This covers the isolated browser
 workflow. Supported device and integrated acceptance remain open.
 
+### Arrival tasks for the current visit
+
+On December 19, 2026 UTC, the isolated profile on code
+`392392825cb735aa85f254aa42d3afd2f6571c13` ran two installed Frappe 16.65.0
+browser checks with synthetic patients. The task link uses a local
+numbered fragment. It carries no visit identifier or guest credential.
+
+| First completion | What the signed-in patient saw | Recorded outcome |
+| --- | --- | --- |
+| Patient | Keyboard and touch moved focus to the visit heading. The earlier tab accepted a retry. A fresh page showed completion and no repeat button. | One patient completion. The second adult at the same address retained separate access. |
+| Guest | The refreshed patient page showed completion. Submitting the earlier form returned a polite confirmation. After the move the task was due again. | One guest completion for each of the two visit versions. The patient retry left the original actor intact. |
+
+A separate Chromium check rendered two synthetic appointments with
+SQLite and local form handling at widths of 320, 360 and 1200 pixels.
+The first visit was already complete through staff assistance. Editing
+the second visit's instructions advanced their revision to 2. Each link
+focused the right visit. Tab reached the only outstanding action. After
+submission and refresh, both completions retained their respective actors.
+
+All four new cases failed before the change. All 63 portal tests then
+passed, including independent visits, staff assistance, revised instructions,
+empty instructions and pending cancellation. The browser checks used
+local inboxes and sent no external messages. The disposable sites were
+removed. T026 still needs accepted services and device coverage. T028
+still needs release disposition and an integrated smoke test on reviewed pins.
+
 ### Prepared portal responses in the registry journal
 
 The disposable T026 adapter records one entry per prepared, protected
