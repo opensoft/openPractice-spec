@@ -1,11 +1,14 @@
-# Patient access, facility rounds and contracts
+# MVP stabilization, chart handoff and portals
 
-**Proposed for review, December 19, 2026.** [codeXfactory Releases](https://codexfactory.opensoft.dev/portfolio/#/releases/openpractice) owns scheduling and promotion decisions. These milestones leave the [v0.2.0 Practice MVP](v0.2.0.md), its three gates and its source candidate unchanged.
+**Proposed for review, December 19, 2026.** [codeXfactory Releases](https://codexfactory.opensoft.dev/portfolio/#/releases/openpractice) owns scheduling and promotion decisions. These milestones leave the [v0.2.0 Practice MVP](v0.2.0.md), its three gates and its published source unchanged.
 
-A practice adds one **Login** to its website. People choose their authorized accounts after signing in. Facilities identify residents who need a visit. The practice finds eligible providers and routes and compares the cost of guaranteeing coverage. The next milestone applies approved agreements to actual services.
+[v0.2.1](v0.2.1.md) stabilizes the MVP and adds the optional native openChart handoff from Test 14. The first portal milestone remains [v0.3.0](v0.3.0.md).
+
+In v0.3.0 a practice adds one **Login** to its website. People choose their authorized accounts after signing in. Facilities identify residents who need a visit. The practice finds eligible providers and routes and compares the cost of guaranteeing coverage. The next milestone applies approved agreements to actual services.
 
 | Proposed version | What becomes usable | Evidence for a release decision |
 | --- | --- | --- |
+| [v0.2.1](v0.2.1.md) | Stabilize onboarding, staffing, booking and billing. Let authorized staff link a new or existing openChart patient and recover lost replies. Keep the connection off by default. | Rerun P01–P08 and verify upgrade and recovery from v0.2.0. Repeat Test 14 with both applications. Hold billing until signature, create one draft per eligible visit and send no claims. |
 | [v0.3.0](v0.3.0.md) | One login for patients, representatives, facilities and staff. Register families, book groups and plan ALF rounds from rosters. Use openCRM for patient and facility relationships. Route with learned times and weekly Rebalance. Model territories, recruitment, unserved ALFs, profitability and coverage fees. | Verify delegation, transfers, split billing and disclosure limits without an EMR. Fit multiple providers, test the openHealthHub interface and simulate fees at zero visits. |
 | [v0.3.1](v0.3.1.md) | Activate approved dated rates, percentages and exceptions. Bill guaranteed coverage per round or by monthly retainer. Consolidate facility invoices, allocate payments, correct charges and monitor actual margins against contract terms. | Reconcile zero visits, missed rounds, a mid-month change, payment retries, credits and refunds. Prevent duplicate coverage and clinical charges. Keep renewals subject to approval. |
 | v0.4.0 | One approved facility EMR pilot through openHealthHub for roster synchronization. | Verify identity matches, admissions, transfers, discharges, duplicate and out-of-order messages, outage recovery and route rollback. |
@@ -13,6 +16,7 @@ A practice adds one **Login** to its website. People choose their authorized acc
 
 ## Scope and sequencing
 
+- Test 14 established the native handoff on one isolated synthetic pair. Requalify the actual v0.2.1 pair before release. The direct connection works without openHealthHub. Facility EMR pilots remain a later milestone.
 - [Ruling 32](https://github.com/opensoft/openPractice-spec/pull/179) assigns patient and facility relationship management to openCRM. A prospect can remain a lead. Every patient and every serviced facility is a customer of the practice. Registration, grants, onboarding, operational scheduling and billing remain in openPractice.
 - v0.3.0 includes core group scheduling, standing and on-demand rounds, itinerary and capacity planning, territory and recruitment recommendations, ALF discovery and internal pricing simulations. v0.3.1 requires accepted agreement terms and actual delivery evidence before invoicing. Neither milestone activates a live exchange.
 - The first portal milestone depends on the [Feature 003 decisions](../specs/003-patient-portal/tasks.md) relevant to the exposed journeys. Keep Test 16 patient evidence and facility acceptance separate. The patient portal retains its existing scheduling, payment and guest-link requirements. Those actions require their own accepted interfaces and tests.
