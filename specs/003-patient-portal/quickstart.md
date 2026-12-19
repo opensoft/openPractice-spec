@@ -906,6 +906,14 @@ with the synthetic staff and patient accounts on the internal network.
 
 See [PP-03 cancellation evidence](security-review.md#staff-decisions-on-a-repeated-cancellation-request).
 
+In the same run, download the calendar by keyboard and touch at 10:00.
+Use touch after moving the visit and the keyboard during the pending
+request at 11:00. Compare each file with the Desk day, start, duration
+and public location. Verify that the calendar UID survives the move.
+After approval, try the earlier page before refreshing. It must offer
+no file. Refresh and confirm the cancelled visit has no download
+action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-moves).
+
 ### Checking the journal for protected portal responses
 
 Use the disposable setup in `tests/patient_portal/installed_browser.md`.

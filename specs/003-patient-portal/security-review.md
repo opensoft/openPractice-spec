@@ -654,6 +654,27 @@ processor and payer responses were synthetic. The backend matrix passed
 1,379 checks and skipped four live provider tests. No hosted service,
 real account or release pin changed. T026 and T028 remain open.
 
+### Calendar after a visit moves
+
+On December 19, 2026, [the cancellation scenario](quickstart.md#retrying-a-cancellation-on-the-same-visit-thread)
+ran on local code `bba2e6ca8f7a5b10a51b7d33996726fcaa78ab0b`, with the
+same application source as `82a7195`. Chromium 156.0.8078.149 used a
+360-pixel viewport, keyboard and emulated touch on an isolated Frappe
+16.65.0 site over TLS 1.3.
+
+All four downloads were named `appointment.ics`. Each contained one
+**Appointment** event for Demo clinic, the expected 15-minute UTC
+interval and the corresponding Denver time. The two downloads at
+10:00 and the two at 11:00 shared one calendar UID. The last came
+while the cancellation request was pending. The registry journal
+and portal audit each recorded four calendar disclosures.
+
+After approval the earlier view received HTTP 403 and downloaded
+nothing. Refresh removed the action. Retrying the interrupted approval
+left one cancellation and one no-fee decision. The test deleted each
+file and retained aggregate outcomes. This covers the isolated browser
+workflow. Supported device and integrated acceptance remain open.
+
 ### Prepared portal responses in the registry journal
 
 The disposable T026 adapter records one entry per prepared, protected
