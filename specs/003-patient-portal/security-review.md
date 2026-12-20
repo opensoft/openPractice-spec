@@ -2898,3 +2898,45 @@ renders a guest view on sign-out.
 T026 remains open for supported phone evidence and owner acceptance.
 T028 still requires review, release approval, verified assembly pins
 and smoke testing on the approved revisions.
+
+## HealthLinc return and appointment continuity
+
+On December 20, 2026, four isolated Frappe runs exercised guest-first and
+patient-first checkout before and after the phone spacing change. The
+baseline test tree was `0d16340`. Both corrected runs used `e66db22` with
+HealthLinc `8c9b6f8` on a separate site. Local follow-up `28b2b86` builds
+on `9185723` and adds the installed appointment assertions. Its only
+difference from `e66db22` is the standalone browser test. All 546 installed
+archive entries and the separate installed browser driver matched.
+
+- In Chromium 156, the simulated 503 and two successful tab launches per
+  run preserved the 09:00 Demo clinic booking. After closing the tab and
+  refreshing, both stored references, one linked appointment, one history
+  entry and the complete displayed visit matched the original. Fourteen
+  deliberately changed examples failed the comparison as expected.
+- The installed destination returned a redirect and a 200 response over
+  TLS 1.3. It offered sign-in. There was no opener, referrer or authorization
+  header. Its user, draft and telemetry counts stayed unchanged. Each
+  corrected run measured 128 CSS pixels below the last link with both
+  keyboard and touch after scrolling to the end. This is a layout measure.
+- Each run completed four portal and two staff Keycloak
+  callbacks. An assigned facility saw one resident. Unassigned, withdrawn
+  and other-practice requests returned 403. Two simulated payment callbacks
+  produced a single checkout, posting and receipt. No external messages
+  went out. The harness removed all four isolated environments.
+- On `28b2b86`, Chromium and Firefox 159 passed the standalone keyboard
+  and touch journeys on Windows and Linux. Python 3.10, 3.12 and 3.14
+  each passed 248 portal tests. A temporary compatibility check with
+  code main `31b5204` passed 299 portal tests on each interpreter. No
+  main-branch feature was added to this candidate.
+
+On the full Samsung fixture at `92de09a`, Brett confirmed that TalkBack
+announced **Your health intake** and **Sign in to start your intake, link**.
+He saw all three help links and the whole **Open HealthLinc** link above
+Undo on return. The view source matches `28b2b86`. This device used a
+local preview and a separate West clinic appointment. Its speech evidence
+does not cover the installed sites, refresh, sign-out or iPhone VoiceOver.
+
+T026 and T028 remain open for the outstanding device checks, acceptance
+of the owning revisions, review, release disposition and a smoke run
+against approved assembly pins.

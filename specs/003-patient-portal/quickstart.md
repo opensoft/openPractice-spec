@@ -2503,3 +2503,30 @@ cannot establish continuity across sessions.
 
 See the [Samsung observations](security-review.md#samsung-talkback-observations-on-a49f63f)
 and the separate [browser and installed site checks](security-review.md#supplemental-portal-checks-on-8363703).
+
+## Verify the appointment after returning from HealthLinc
+
+Use the local code candidate `28b2b86` and the instructions in
+`tests/patient_portal/installed_browser.md`. Use separate, disposable sites
+for guest-first and patient-first checkout. Use synthetic records only.
+
+1. Before any visit changes, check **Next appointment** against Session Desk.
+   Expect one linked visit and one history entry. Match the seeded day,
+   09:00 America/Denver, Synthetic Visit Clinician, Demo clinic and Confirmed.
+   Keep both appointment and visit references for comparison.
+2. Check the simulated unavailable destination, then open the installed
+   companion by keyboard and by touch. Close its tab without signing in.
+   The practice tab should retain its address, including the help fragment.
+   Scroll to the end. On the 360 × 780 test viewport leave at least 102 CSS
+   pixels below **Open HealthLinc** for a 96-pixel notice and the focus ring.
+3. Compare the appointment again, choose **Refresh my record**, then repeat
+   the comparison. The appointment and visit references, status and full
+   card must match the original. A matching clinic alone is insufficient.
+   The separate keyboard test goes back through both telephone links with
+   Shift+Tab to **Refresh my record**, then activates it.
+4. On the Samsung use the West clinic fixture and record spoken output
+   separately. Check the return with Undo visible, the appointment after
+   refresh and the signed-out view before and after reopening. Use the
+   device and fixture actually tested for each observation.
+
+See [December 20 results](security-review.md#healthlinc-return-and-appointment-continuity).
