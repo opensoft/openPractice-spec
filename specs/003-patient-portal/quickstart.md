@@ -1191,6 +1191,33 @@ action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-m
 
 See [PP-06 arrival task results](security-review.md#arrival-tasks-for-the-current-visit).
 
+### Open the installed portal screen
+
+Use the isolated browser setup in `tests/patient_portal/installed_browser.md`.
+The worker must opt in with `OPEN_PRACTICE_PORTAL_SCREEN=1` and the disposable
+site must set `open_practice_portal_screen` to integer 1. Provide
+`open_practice.portal_site.screen_controller()` for the configured HTTPS
+origin. This adapter supplies practice authorization, owner transactions,
+facility membership and private view storage.
+
+1. Open `/api/method/open_practice.patient_portal.web.screen`. Check that
+   forms post to this route. Guest messages target the visit or payment
+   field by fragment. A grant code belongs only in the separate message
+   text and the submitted form.
+2. Run `--account-free` using a staff-only realm. Leave patient sign-in
+   off at both worker and site. Inspect the destinations requested by each
+   guest browser context. Only the installed screen should appear. Across
+   two tabs, confirm one acknowledgment per instruction version, one
+   checkout and a receipt only after processor confirmation.
+3. With [portal sign-in](#use-the-packaged-portal-callback) enabled, use
+   the same screen as the fixed landing for the guest-first, linked
+   administrator and interrupted sign-in journeys. Recheck the current
+   patient or facility grant on every request. Verify the staff invitation
+   screens and compare the disclosure counts with the previous rehearsal.
+
+See the [screen results](security-review.md#installed-portal-and-guest-screen).
+Only these isolated sites use the synthetic binding.
+
 ### Use the packaged portal callback
 
 Use a fresh synthetic site for each run. Follow the worker and site setup

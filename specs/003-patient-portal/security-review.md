@@ -701,6 +701,36 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Installed portal and guest screen
+
+On December 20, 2026 UTC, four [isolated browser runs](quickstart.md#open-the-installed-portal-screen)
+used the application screen on Frappe 16.65.0 with Keycloak 26.8.2.
+Code `d5343fa140fe135f290f951eb1c5185c7849f68c` contains the installed source. A unit test
+fixture was corrected after the sites started. The installed application,
+browser scripts and adapter files were unchanged. Both builds produced
+the same wheel. The wheel excludes the disposable site binding.
+
+| Run | Result |
+| --- | --- |
+| Sign-in disabled for patients | Five guest contexts made 26 requests to the packaged screen and none elsewhere. Three visit emails and two payment texts stayed in the test environment. A guest and a staff member each completed one acknowledgment. Retrying across tabs preserved one checkout and one receipt after two simulated confirmations. |
+| Guest checkout followed by patient access | A retry kept the booking. Search and detail shared the invitation state. The prior 100 audit events, disclosure counts and nine local messages matched. |
+| Practice administrator, patient and facility representative | The administrator reopened New Practice. The unverified patient received 403. The facility roster returned 403, then 200 with one resident, then 403 after withdrawal. |
+| Assisted recovery | An interrupted sign-in added no view or permission. A fresh sign-in created a view. A separate staff verification activated access. |
+
+The worker registers no screen by default. Site and worker activation
+are separate from patient sign-in. The screen checks the HTTPS origin
+and accepts GET and POST. It prepares disclosures and private view state
+in the owner transaction before returning a new view cookie. Each run
+checked all 24 encrypted portal tables and TLS 1.3. No external messages
+were sent. The backend suite passed 1,615 tests including 207 portal tests.
+Four live staffing checks were skipped.
+
+These checks cover the packaged screen and callback. The site supplied
+synthetic service bindings and test registrar access. T026 still needs
+accepted owning services and policies, the hosted identity configuration,
+and supported-device and screen-reader evidence. T028 still needs final
+review, release disposition, approved pins and integrated smoke.
+
 ### Application-owned portal callback
 
 On December 20, 2026 UTC, three [isolated browser runs](quickstart.md#use-the-packaged-portal-callback)
