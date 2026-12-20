@@ -2698,6 +2698,42 @@ This evidence supplements the selected T026 pair `a49f63f`
 and `992ec19`. It does not change device selection, approve a
 hosted binding or authorize release.
 
+## Portal test discovery and site checks
+
+[The local test steps](quickstart.md#run-the-complete-portal-test-suite)
+now discover every portal test on Python 3.10. The earlier file list
+would have omitted 49 tests in four modules after integration. Full
+discovery initially failed because the test setup used
+`TestCase.enterContext` and the job lacked the registry dependencies.
+The tests now clean up through `ExitStack` and `addCleanup`. The 3.10
+job installs its own pinned wheels. The 3.12 job is unchanged.
+
+| Local code | Portal tests | Portal tests after temporary merge |
+| --- | ---: | ---: |
+| `69f3a2fc1ff4aaa38fd592f0499e5133bfe7d79e` based on `a49f63f` | 243 | 285 |
+| `768445ad0f016b5244456f0d1a8d8b0b23f00fe7` combining `14694c0` and `7c266fe` | 248 | 290 |
+
+The passing test names matched on Python 3.10, 3.12 and 3.14 for
+each tree. Both previews included all 79 portal tests from
+`ef83349b1e77a0de041a7dc41cd75e5a0f4c189f`. Python 3.12 and 3.14 also passed
+34 portal registry tests on each tree. These local comparisons did
+not change main, the selected phone build or release pins.
+
+Three disposable Frappe sites on `768445a` used the same 444 installed
+application files as [the seven workflows](#site-registration-results).
+Two sites tested an absent HealthLinc destination and a relative
+destination. Both kept the phone links available by keyboard and
+moved one visit from 10:00 to 11:00 on its original thread. No
+HealthLinc account was created.
+
+On the third site a patient refreshed at 39 seconds. At
+63 seconds the idle staff read, patient change and download
+were refused. The active patient retained the appointment. Staff and
+patient signed in again. The runner restored the 15-minute interval.
+The full 900-second results belong to [the previous run](#native-inactivity-results).
+The three sites recorded four staff and six patient Keycloak returns
+in total and were removed. Phone speech and release approval are separate.
+
 ## Samsung TalkBack observations on a49f63f
 
 On December 20, 2026 UTC the [supported phone check](quickstart.md#supported-phone-observations)

@@ -67,6 +67,31 @@ database fixture against the same source revision.
 
 See the [site registration results](security-review.md#site-registration-results).
 
+### Run the complete portal test suite
+
+On Linux x86-64 use local code `69f3a2f` for the selected application's
+test fix or `768445a` for the combined site checks. Follow the two Python
+test steps in `.github/workflows/portal-visit-tools.yml` from the code leg.
+Set `PYTHONPATH=src`. Use a separate temporary environment for each version
+and install the listed wheels with `--only-binary=:all: --require-hashes`.
+
+| Python | Requirements under `deploy/practicelab/` | Suites |
+| --- | --- | --- |
+| 3.10 | `portal-py310-requirements.txt` | Entire patient portal directory |
+| 3.12 | `regression-requirements.txt` | Entire patient portal directory and the registry’s portal tests |
+
+Run `python -m unittest discover -s tests/patient_portal -v` in each
+environment. On 3.12 also run
+`python -m unittest discover -s tests/registry -p 'test_portal_*.py' -v`.
+
+Compare the test names across Python versions. Repeat on a temporary
+merge with the target branch. Every portal test from the target branch
+should still run. On the combined branch also run both missing destination
+cases under [practice help](#native-staff-recovery-and-practice-help)
+and the short [inactivity check](#native-sign-in-after-inactivity).
+Compare each site's public configuration with the intended Keycloak
+client before running. See [the results](security-review.md#portal-test-discovery-and-site-checks).
+
 ### Select the portal host on an isolated site
 
 Run `bash t026_host.sh "$bench"` from `tests/patient_portal` after the
