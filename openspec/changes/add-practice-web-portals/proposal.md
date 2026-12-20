@@ -31,4 +31,4 @@ This extension supersedes the earlier two-link design in this proposal. It prese
 
 ## Impact
 
-One future Speckit handoff coordinates this change with Feature 003. Test 16 evidence covers only the patient journeys exercised. Verify delegation, facility, scheduling, financial and integration behavior independently. The [v0.2.0 acceptance plan](../../../releases/v0.2.0.md), published contracts and assembly pins stay unchanged. No live connector, outreach, billing, clinical action or release is authorized by this proposal.
+[Feature 006](../../../specs/006-practice-web-portals/spec.md) coordinates implementation with Feature 003. Test 16 evidence covers only the patient journeys exercised. Verify delegation, facility, scheduling, financial and integration behavior independently. The [v0.2.0 acceptance plan](../../../releases/v0.2.0.md), published contracts and assembly pins stay unchanged. No live connector, outreach, billing, clinical action or release is authorized by this proposal.
