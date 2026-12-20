@@ -1153,6 +1153,45 @@ The realm, client and loopback HTTP callback were disposable test fixtures.
 The original installed harness mapped synthetic Frappe users to fixture
 subjects. The subsequent run below used the new Keycloak option.
 
+### Packaged portal entry
+
+The December 20, 2026 UTC isolated check used local application commit
+`01e8f881e91ce9a92d80016df42b2cc412f316bd` and the additional
+recovery test at `620b171ae086e6507d1ae1eaab1f96fcdf87c7b0`. The
+application source and package definition were identical. Two offline
+wheel builds had SHA-256
+`c7ac918a943a6682b013c96bf95e7673a2475a97f4822bc469d3fd09552ac739`. The wheel
+loaded in Frappe 16.65.0 with two synthetic callback configurations and
+contained the controller without a default route or the private fixture.
+The site runs installed the matching 435 application files from source.
+
+The [site-controlled entry check](quickstart.md#site-controlled-keycloak-entry)
+ran in Chromium 156.0.8078.149 with Keycloak 26.8.2 over local TLS 1.3.
+Seven disposable sites recorded 23 completed sign-ins. The first four
+runs used the application commit. The last three used the additional test.
+
+| Journey | Completed sign-ins | Observed authorization and recovery |
+| --- | ---: | --- |
+| Patient, registrar and facility | 6 | The facility member saw one resident only while assigned to that site. The other practice and withdrawn assignment were denied. |
+| Two adults at one address | 4 | Each adult needed independent verification. Revocation preserved the guarantor relationship. |
+| Guest visit and payment | 1 | Only the registrar signed in. The guest needed no account. Two processor callbacks produced one posting and one receipt. |
+| Idle sessions | 6 | Three inactive requests stopped. The active view continued and fresh sign-in restored eligible access. |
+| Interrupted invitations and patient view | 2 | Both delivery attempts stopped. A separate held return rolled back the view. A fresh sign-in added one view and still required staff verification. |
+| Appointment cancellation | 2 | Four calendar exports passed. Repeating approval preserved one cancellation and restored capacity. |
+| Rescheduled visit and billing | 2 | The finalized synthetic visit produced one frozen batch and one restricted snapshot. Simulated 999 and 277CA reports matched. No upload occurred. |
+
+The private fixture prelinked synthetic users. Keycloak authenticated the
+person. The practice made each record and roster decision. The callback
+handoff used the packaged controller, while site enablement, routes and
+view selection remained private. Cancellation at the identity provider
+and provider outages used unit doubles. The installed interruption
+occurred after authentication. The test established rollback of the
+patient view and absence of patient access. It did not test global logout.
+
+T026 still needs accepted service revisions, identity and delivery policy,
+a hosted callback and supported-device checks. T028 still needs reviewed
+pins and a release decision. No client or site was registered for deployment.
+
 ### Installed Keycloak results
 
 On December 20, 2026 UTC, Chromium 156.0.8078.149 completed six authorization

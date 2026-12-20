@@ -28,6 +28,29 @@ shared addresses and assisted recovery. Keep the guest links account-free.
 The [evidence limits](security-review.md#keycloak-sign-in-boundary) distinguish
 the identity test from the installed journey.
 
+### Site-controlled Keycloak entry
+
+Use the isolated host from `tests/patient_portal/installed_browser.md`.
+The package supplies `patient_portal.frappe_entry.PortalEntry`. A host
+must supply the site check, verification settings, private configuration
+reader, local landing method and view setup. Mount the three GET methods
+only in the disposable fixture. Leave staff signup and guest links as they are.
+
+1. Start each [Keycloak journey](#keycloak-checks-by-journey) on a fresh
+   site. Check the sign-in heading and link, HTTPS, no-store and
+   no-referrer. Confirm that each successful return leads to the fixed
+   portal screen. Check practice authorization on that screen separately.
+2. In `--delivery-timeout`, stop the patient view after the write and before
+   commit. The mobile browser must show **Sign-in unavailable** and a
+   sign-in action. Check for a 403 without a redirect. The stored view
+   count must remain unchanged. Check for zero pending and active grants.
+3. Sign in again from that page. Expect one new view and no patient access.
+   Present the assisted invitation. Confirm access stays on hold until
+   independent staff verification. Count the interrupted return separately.
+
+See the [installed entry results](security-review.md#packaged-portal-entry)
+for the tested code, fixture revisions and remaining decisions.
+
 ### Installed Keycloak callback for PP-01 and PP-02
 
 For the December 20, 2026 UTC rehearsal, the code revision was
