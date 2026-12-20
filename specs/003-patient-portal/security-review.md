@@ -701,6 +701,33 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Practice signup and portal on one site
+
+On December 20, 2026 UTC, [three separate browser contexts](quickstart.md#check-practice-signup-alongside-the-portal)
+used Keycloak on an isolated Frappe 16.65.0 site. The administrator
+returned through the existing application callback and opened New Practice
+before and after the portal checks. The unverified patient saw the invitation
+field and received HTTP 403 on opening the record. The facility roster
+returned 403 before assignment, 200 with one resident and 403 on withdrawal.
+There was no patient activation or outgoing invitation in this run.
+
+Code `314c06edd3b57857c7812cdddaac94e51eb2888d` accepts HTTPS alongside HTTP for
+the existing literal loopback test origin. It preserves the configured
+hosted origin, staff callback and disabled-by-default practice settings.
+The patient and facility callback still belongs to the private fixture.
+
+A separate registrar regression used the test registrar callback. Six
+sign-ins covered invitations from search and detail, independent verification,
+facility withdrawal and a guest checkout retried by the patient. Two simulated
+payment confirmations yielded one posting and one receipt. The backend suite
+passed 1,604 tests including 196 portal cases. Four live staffing tests
+remained skipped.
+
+These runs do not establish hosted patient access, administrator authority
+over registry data, or equivalence between the staff callback and the test
+registrar adapter. The [seven earlier journeys](#seven-journeys-with-keycloak)
+remain tied to their original code. T026 and T028 remain open.
+
 ### Seven journeys with Keycloak
 
 On December 20, 2026 UTC, all 18 scenarios for PP-01 through PP-08

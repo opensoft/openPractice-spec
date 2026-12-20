@@ -1191,6 +1191,26 @@ action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-m
 
 See [PP-06 arrival task results](security-review.md#arrival-tasks-for-the-current-visit).
 
+### Check practice signup alongside the portal
+
+On a fresh isolated site, use the native staff instructions in
+`tests/patient_portal/installed_browser.md`. Configure the test site before
+starting the application workers. Use one realm and two clients. Keep one
+fixed callback per client. Leave self-service signup off for this test.
+
+1. For an existing practice administrator, open `/start`, enter the work
+   email and choose **Next**. Complete Keycloak sign-in through
+   `open_practice.frappe_keycloak.callback` and check **New Practice**.
+2. In another browser context, sign the patient in through the disposable
+   portal callback. Confirm the invitation field appears and the patient
+   cannot open a record before independent verification.
+3. Sign the facility user in separately. Assign one site, reload and check
+   the single resident. Withdraw the assignment and reload. Verify that the
+   practice administrator can still reload **New Practice**.
+
+Run the [separate registrar journey](#repeat-the-seven-keycloak-journeys)
+on its own site. See the [evidence and scope](security-review.md#practice-signup-and-portal-on-one-site).
+
 ### Repeat the seven Keycloak journeys
 
 Use the isolated bench instructions in `tests/patient_portal/installed_browser.md`
