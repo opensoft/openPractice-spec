@@ -92,6 +92,26 @@ and the short [inactivity check](#native-sign-in-after-inactivity).
 Compare each site's public configuration with the intended Keycloak
 client before running. See [the results](security-review.md#portal-test-discovery-and-site-checks).
 
+### Test patient and guest journeys with keyboard and touch
+
+Use code `8363703` or a reviewed descendant. Run from the code leg with
+Python 3.12 in a fresh environment on Linux x86-64. Use the browser lock
+separately from the registry test environment. The host needs IANA time
+zones for Denver and UTC.
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes -r deploy/practicelab/requirements.txt
+python -m playwright install --with-deps chromium firefox
+PYTHONPATH=src python tests/patient_portal/browser_acceptance.py
+```
+
+The test uses disposable loopback sites and synthetic identities. Check
+all four results, covering keyboard and simulated touch in both browsers.
+Expect a statement, a calendar entry and a receipt in each signed-in run.
+Check that the disabled practice accepts both guest tasks without an
+invitation or account. Keep the [phone checks](#supported-phone-observations)
+separate. See the [browser results](security-review.md#keyboard-and-touch-journeys).
+
 ### Select the portal host on an isolated site
 
 Run `bash t026_host.sh "$bench"` from `tests/patient_portal` after the

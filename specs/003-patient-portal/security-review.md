@@ -2698,6 +2698,34 @@ This evidence supplements the selected T026 pair `a49f63f`
 and `992ec19`. It does not change device selection, approve a
 hosted binding or authorize release.
 
+## Keyboard and touch journeys
+
+Local code `8363703f13fb4c666e3fd7b5947dc2563e676c54` adds the
+[patient and guest browser test](quickstart.md#test-patient-and-guest-journeys-with-keyboard-and-touch)
+to the portal workflow. It changes the test and CI configuration only.
+The earlier test placed focus on buttons programmatically and clicked
+downloads with a mouse in both modes. The new test uses Tab to reach
+controls, Space for the verification checkbox and Enter to submit or
+download. The touch run taps the target and inserts text into the focused
+field. It does not simulate a phone's on-screen keyboard.
+
+On December 20, 2026 UTC, Chromium 159.0.8154.6 and Firefox 159.0 passed
+both modes on Linux and Windows at 320 by 740 CSS pixels. Each of the eight
+runs verified both staff invitation entry points, the three patient
+downloads, visit changes, one acknowledgment, one payment posting and
+one receipt. A separate site in each run completed both guest tasks with
+portal access disabled and zero accounts or invitations.
+
+A temporary fixture removed **Invite to portal** from the tab order.
+The previous test passed despite the missing stop. The new keyboard test
+caught it in both Linux browsers. The first Windows setup lacked time-zone
+data. The runner now checks for it before opening a browser. The Windows
+rerun used the existing test time-zone package.
+
+This is local evidence with simulated services. It does not establish
+physical screen-reader results, hosted identity acceptance or a GitHub
+Actions pass. T026 and T028 remain open.
+
 ## Portal test discovery and site checks
 
 [The local test steps](quickstart.md#run-the-complete-portal-test-suite)
