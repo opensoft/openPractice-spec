@@ -701,6 +701,50 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Native member sign-in for invitations
+
+The [member sign-in checks](quickstart.md#invite-patients-after-staff-sign-in)
+ran on December 20, 2026 UTC at local code `294fd5d85421af6e8dc23c8e9c490982776442f6`.
+Four registrar sessions used Work email and Next, the native staff
+callback and My Practices. The test registrar callback was absent.
+Each registrar was an existing practice member without the practice
+administrator role. Registry rights came from independent office grants.
+
+The invitation worker, site settings and staff SSO must all opt in.
+After successful native admission the portal stores the actor digest
+and callback scope in the server session. It rechecks the signed-in user,
+issuer, client, return path and current subject link before use.
+The patient and staff returns cannot substitute for one another.
+
+The first three registrar runs stopped at the browser privacy check.
+The original redirect included the synthetic staff email as a login
+hint. To preserve the prefill required by AS-05, the opt-in staff flow
+uses [pushed authorization requests](https://www.rfc-editor.org/rfc/rfc9126.html).
+The server sends the hint, callback, PKCE challenge, state and nonce to
+the configured realm. In all four registrar sign-ins, the browser request
+contained only the client ID and an opaque request reference. Keycloak
+prefilled the expected email. Tests confirmed an unavailable push stops
+the redirect. With the setting off, ordinary signup still uses its previous
+login hint. No hosted realm settings changed.
+
+| Isolated site | Keycloak sign-ins | Result |
+| --- | ---: | --- |
+| Shared mailbox | 4 | Two staff and two patients completed separate verification. The second issuer needed a separate grant. Withdrawal stopped invitations and left registry read available. Revoking one patient's access preserved the guarantor relationship. |
+| Delivery recovery | 2 | Both email attempts stopped without delivery. The interrupted patient return created no grant. A retry and in-person verification activated one record. |
+| Account-free tasks | 1 | Only the registrar signed in. Five guest contexts completed 26 requests without patient sign-in. Two simulated confirmations produced one receipt. |
+| Administrator and facility | 3 | With the new setting off, New Practice reopened. The patient still needed verification. The facility representative saw one resident only while assigned. |
+
+All four sites used the same installed application, TLS 1.3 and 24
+encrypted portal tables. No external messages were sent. The backend
+passed 1,628 tests, including 220 portal tests. Four live staffing tests
+were skipped. After replacing a Python 3.11 test helper with ExitStack,
+all 18 login tests passed on Python 3.10, 3.12 and 3.14.
+
+These are synthetic results. T026 still needs accepted services and
+policies, hosted client configuration and supported device and speech
+checks. T028 requires final review, release disposition, approved pins
+and integrated smoke.
+
 ### Installed staff invitations
 
 On December 20, 2026 UTC, the [isolated registry check](quickstart.md#enable-staff-invitations-on-an-isolated-site)

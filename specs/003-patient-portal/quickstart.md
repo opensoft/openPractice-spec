@@ -1191,6 +1191,33 @@ action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-m
 
 See [PP-06 arrival task results](security-review.md#arrival-tasks-for-the-current-visit).
 
+### Invite patients after staff sign-in
+
+Use **Sign in an existing member before inviting a patient** in
+`tests/patient_portal/installed_browser.md`. Start from an existing
+practice membership and a separately assigned registry role. Keep signup
+closed. Use two clients and one fixed return for each client. Omit the
+test registrar callback. Follow the [installed invitation setup](#enable-staff-invitations-on-an-isolated-site)
+and set `open_practice_portal_native_staff` to integer 1 on the
+disposable site with staff SSO required. Leave this setting off elsewhere.
+
+1. Start each registrar at `/start`. Enter **Work email** and choose
+   **Next**. Confirm Keycloak returns to `open_practice.frappe_keycloak.callback`.
+   Check that the work email is prefilled at Keycloak. The browser
+   authorization request should contain only the client ID and request
+   reference. Check **My Practices** for the expected practice and no
+   creation link.
+2. In the shared mailbox run, check that the second member can read the
+   registry but cannot issue invitations without separate authority.
+   Confirm both patients independently. Withdraw the duty and repeat
+   the action. Confirm the registry relationship survives access revocation.
+3. Check recovery when delivery fails and the patient retries sign-in.
+   Then disable patient sign-in on a new site and complete the guest tasks.
+   Only the registrar should sign in for the guest run.
+
+Compare [native staff results](security-review.md#native-member-sign-in-for-invitations).
+Retain aggregate counts only. Clear the disposable site and realm.
+
 ### Enable staff invitations on an isolated site
 
 Use the [staff registry build](#choose-the-staff-invitation-method) and the
