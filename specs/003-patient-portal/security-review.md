@@ -1135,6 +1135,76 @@ was at the private handoff, before SMTP. These checks leave real
 provider dispatch, retry handling, HealthLinc sign-in, deployment
 policy and T026 and T028 acceptance open.
 
+## Local portal review and recovery
+
+The December 2026 local review covered code `a57e845..813656b` and spec
+`1627f8f..dab4aea`. The [retry and recovery checks](quickstart.md#t026-retry-and-recovery-checks)
+use synthetic records. Code `672550b70deee7b09caf0de77bbd6f529a3f0ced`
+includes the corrections. No production service or external payment
+processor participated.
+
+| Earlier behavior | Local check of the correction |
+| --- | --- |
+| A staff member could confirm an earlier invitation after permission returned. | Withdrawing permission stopped the preview and confirmation. A change to the approved contact also stopped verification or activation. Recovery preserved unrelated access. |
+| Staff could revoke a later enrollment or resolve an obsolete cancellation from an old page. | The displayed access and booking revisions must still match. Changing the booked time or withdrawing eligibility superseded the request. Both old staff decisions were refused. |
+| An invalid slot or retired provider interrupted reconciliation. | A valid appointment still linked. Archived locations and retired clinicians remained unlinked. Capacity used elapsed minutes across the Denver clock change. |
+| Repeating a staff submission could send another link. | Retrying the same form sent one message. Deliberate replacement retired the original. Both guest entry fields remained available when another task was open. |
+| A revised bill could start a second checkout before the first settled. | An unresolved payment stayed visible after revision. Both new checkout paths stopped. Replaying two historical confirmations in either order kept both events for review without posting them. |
+| The staff list could lose the dispatch action or show an earlier status. | Widget tests covered changing patients during loading, leaving a record during revocation and holding in-person assistance. |
+
+Chromium and Firefox each exercised the two possible guest link orders in
+one browser context. Obsolete tabs could not change the current task. With
+two visits and two balances the keyboard checks used the second action and
+verified the affected records. Both browsers exposed different accessible
+descriptions for repeated actions. These checks do not measure speech.
+
+In a disposable Frappe 16.65.0 installation, four interruptions around
+contact restrictions and payments preserved the committed decisions.
+The registry and portal used MariaDB. Two independent checkouts produced
+two postings and two receipts. No external messages were sent.
+The installed profile controls the grant change in the same transaction.
+The integrated service owners still need to demonstrate that behavior.
+
+T026 remains open for integrated services, supported devices and spoken
+feedback. T028 still requires assembly review, smoke checks and release
+approval.
+
+## First Tab on the combined portal
+
+On December 19, 2026 UTC, the [first Tab comparison](quickstart.md#t026-first-tab-on-a-guest-link)
+used code `813656bfc3335d5b263d97898783d52af3bdecdd` with synthetic data on
+four independent Frappe 16.65.0 installations. Orca 43.1 used Chromium
+156 at 320 × 740. The test checked the focused element in the browser
+and the announcement in Speech Dispatcher separately.
+
+| Installed run | First Tab reached the action | Name and button role announced | Retry announced | Journey speech checks |
+| --- | ---: | ---: | ---: | ---: |
+| Guest visit, fill first | 5/5 | 4/5 | 5/5 | 10/10 |
+| Guest visit, type first | 5/5 | 4/5 | 5/5 | 10/10 |
+| Guest payment | 5/5 | 5/5 | 5/5 | 12/12 |
+| Signed-in visit | — | — | — | 13/13 |
+
+In both visit runs Orca announced the field on the first direct open,
+then missed **See arrival instructions** and its role. The button was
+visible and focused. Shift+Tab and Tab restored the announcement.
+Reversing code entry order did not prevent the miss. All six message
+link activations announced the button. Eight fresh desktop comparisons
+using the rendered guest page outside the installed application also
+announced it. These observations do not establish the cause.
+
+Each visit saved one acknowledgment that survived refresh. Payment
+remained pending until simulated confirmation. Two confirmations
+produced one posting and one receipt. The signed-in check retained
+the visit and downloaded one neutral calendar entry. The separate
+HealthLinc web fallback did not sign the patient in.
+
+In 12 layout checks, Chromium and Firefox 159 kept focus outlines in
+view at 320 pixels wide with normal and doubled text. The focus outline
+had 5.22 to 1 contrast against the page. The unavailable screen's
+**Return to portal** link measured 21 CSS pixels high with normal text.
+Verify touch use and the first announcement on supported devices.
+These local runs leave T026 and T028 open.
+
 ## Combined portal recovery results
 
 The isolated run on code `813656bfc3335d5b263d97898783d52af3bdecdd` combined the local review fixes

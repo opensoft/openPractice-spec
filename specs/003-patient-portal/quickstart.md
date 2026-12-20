@@ -1327,6 +1327,77 @@ published ports, no external relay and no persistent mailbox.
 Compare [mailbox and audit counts](security-review.md#invitation-email-results).
 A mismatch fails the run. Never save message content in test results.
 
+## T026 retry and recovery checks
+
+Use synthetic patients and the isolated services in this guide. Keep each
+original tab open until its replacement action succeeds.
+
+1. Confirm an invitation, withdraw the staff member's delivery permission
+   and restore it. Retry the old confirmation and dispatch. Verify the
+   attempt remains stopped. Start a fresh invitation and change the
+   patient's delivery preference before verification and before activation.
+   In both cases require a fresh decision. Test assisted recovery separately.
+2. Recover access while an old staff page is open. Submit the old revocation
+   and check that the recovered account still works. In the staff app,
+   leave the record during a delayed revocation and verify the search row
+   updates. Change patients during loading and check the original patient's
+   dispatch action remains available.
+3. Change the booked time in the scheduling fixture. Try moving and
+   cancelling from the old page. Try both staff decisions after changing
+   the appointment or making it ineligible. Check that the current booking
+   remains intact and no fee or cancellation was created.
+4. Send a link and repeat the same submission after losing the response.
+   Expect one delivery. Request a replacement explicitly. Open a visit and
+   payment message in separate tabs of the same guest browser. Repeat in
+   reverse order. Each new link should show the entry fields. The old tab
+   must stop working when the next code is accepted. Use **Resume previous
+   task** after a lost response to return to the current task.
+5. Keep a checkout unresolved while the billing owner revises the balance.
+   Both the patient and guest must see that confirmation is pending. Neither
+   can start another checkout. Replay delayed confirmations in both orders
+   using previously outstanding test rows. Keep each event once for review.
+   With a single current checkout, verify one posting and one receipt.
+6. Provide two visits, two balances and two statements. Identify each
+   action with the keyboard and a screen reader. Choose the second record
+   and check that only its state changes. Check the first announcement
+   separately from focus and retries on each supported device.
+
+Record counts only for the browser checks of synthetic delivery markers.
+Check both raw and URL-decoded observations after receiving each message.
+See [local recovery checks](security-review.md#local-portal-review-and-recovery).
+
+## T026 first Tab on a guest link
+
+Run the [spoken visit, payment and signed-in tasks](#t026-spoken-guest-links-and-visit-tasks)
+with the staff window open. Keep the guest in a separate browser context
+and set the viewport to 320 × 740 before opening the page. Use only
+synthetic codes. Preserve the first attempt even if every retry passes.
+
+| Step | Open the destination | Enter the code | Browser process |
+| --- | --- | --- | --- |
+| 1 | Directly | Fill the entire field | Same as staff |
+| 2 | Directly | Type one key at a time | Same as staff |
+| 3 | Tab and Enter on the message link | Type | Same as staff |
+| 4 | Directly | Type | Separate |
+| 5 | Tab and Enter on the message link | Type | Separate |
+
+1. Use a fresh guest context for each step. Before submitting, record
+   whether focus and speech agree on the code field. After entry, press
+   Tab once. Record focus, the spoken action name and the button role
+   independently. Return with Shift+Tab, then repeat Tab and record
+   the retry separately.
+2. Use a fresh site for each link type. On another fresh visit site,
+   swap only steps 1 and 2. Complete each journey once using the
+   keyboard link. Confirm one saved acknowledgment after refresh or one
+   posting and one receipt after repeated simulated payment confirmation.
+3. Check the unavailable link screen as well. With normal and doubled
+   text, verify the focus outline is in view. On supported phones, check
+   that **Return to portal** is easy to reach and activate. Record the
+   device, browser and screen reader. Keep desktop and device results
+   separate.
+
+See [first Tab results](security-review.md#first-tab-on-the-combined-portal).
+
 ## T026 return after a visit moves or access ends
 
 Run both payment orders from `tests/patient_portal/installed_browser.md`
@@ -1419,8 +1490,10 @@ the fictional values in `tests/patient_portal/installed_browser.md`.
 Use a separate disposable site for each run. Never place a call.
 
 1. Run `--account-free` with protected patient access disabled. Check both
-   phone numbers on the signed-out visit and payment pages, including
-   when a link has expired or been revoked.
+   phone actions on the signed-out visit and payment pages and again
+   after revocation. Run `--contact-window` on a fresh site to check expiry.
+   On each refusal page compare the displayed numbers and dial targets
+   for both scheduling and billing. Leave the calls unplaced.
 2. Run `--installed-healthlinc` with guest checkout first. Follow **Skip
    to practice help** with Enter. Check the two phone actions in order
    with Tab. Compare the displayed numbers and the dial targets on both
