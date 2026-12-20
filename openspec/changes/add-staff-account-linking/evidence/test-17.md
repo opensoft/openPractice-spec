@@ -2,7 +2,8 @@
 
 Local isolated verification on December 19, 2026 (Pacific). This records
 [the v0.2.1 acceptance cases](../../../../releases/v0.2.1.md#test-17).
-Independent review and owner closure are pending.
+This is the original run. See the [owner decision, independent review and
+follow-up checks](test-17-review.md) for the current status.
 
 ## Candidate and setup
 
@@ -85,6 +86,6 @@ Connected Logins and both chart pilot pages returned HTTP 404. The runner
 removed the labelled containers, temporary volumes, network, disposable
 realms and local run material. The code and sanitized results remain local.
 
-The technical run is complete. Practice and chart owner review, an independent
-reviewer for these revisions and the closure decision remain open. The
-v0.2.0 release and its evidence are unchanged.
+At the time of this run, practice and chart owner review, independent
+review and closure remained open. The v0.2.0 release and its evidence
+are unchanged.
