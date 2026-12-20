@@ -71,7 +71,7 @@ The configured HealthLinc fallback can proceed after T006 and its security desig
 
 - [x] T026 **Isolated synthetic MVP only.** [Owner acceptance and exact revisions](t026-acceptance.md). Run the integrated synthetic staff, patient and guest matrix against accepted owning revisions. Record browser, audit and transport evidence, pending and outage states, mobile, keyboard and screen-reader results, and direct denial tests in `specs/003-patient-portal/quickstart.md` and `specs/003-patient-portal/security-review.md`.
 - [x] T027 **Synthetic profile only.** Verify disable and recovery behavior and document operator steps in `specs/003-patient-portal/quickstart.md`. Confirm existing records and audit survive disablement and authorized guest links still work.
-- [ ] T028 Record the exact accepted spec and code revisions, runtime evidence and release owner disposition against the [OpenSpec checklist](../../openspec/changes/add-mvp-patient-portal/tasks.md). Verify the reviewed assembly pins in `contracts/code-pin.yaml` and `contracts/spec-pin.yaml` and repeat the integrated smoke before archival.
+- [ ] T028 [Review progress and remaining evidence](t028-review.md). Record the exact accepted spec and code revisions, runtime evidence and release owner disposition against the [OpenSpec checklist](../../openspec/changes/add-mvp-patient-portal/tasks.md). Verify the reviewed assembly pins in `contracts/code-pin.yaml` and `contracts/spec-pin.yaml` and repeat the integrated smoke before archival.
 
 ## Execution order
 

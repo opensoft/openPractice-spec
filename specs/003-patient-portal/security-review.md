@@ -1,5 +1,8 @@
 # Patient portal security review
 
+See the [T026 decision](t026-acceptance.md), the [integrated retest](#integrated-retest-on-aa32e0f)
+and the [T028 review](t028-review.md). Earlier entries describe their original revisions.
+
 [T026 disclosure checks](#t026-disclosure-checks)
 
 [T026 database observations](#t026-database-observations)
@@ -3129,8 +3132,10 @@ A retired history row cannot swallow a failed scheduling write.
 Missing or changed merchant configuration suppresses an unusable pay
 action and preserves the pending state. Guest billing returns only the
 amount, explanation, pending state and retry permission. HealthLinc
-requires a separate cookie host. A facility identity supplied a denial
-control only.
+requires a separate cookie host. The separate facility control checked denial,
+one authorized synthetic roster read for the assigned site, denial at the
+other practice and denial after withdrawal. Each run recorded one roster
+disclosure. Facility acceptance remains separate.
 
 ### Installed evidence
 
