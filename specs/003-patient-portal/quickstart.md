@@ -51,6 +51,33 @@ only in the disposable fixture. Leave staff signup and guest links as they are.
 See the [installed entry results](security-review.md#packaged-portal-entry)
 for the tested code, fixture revisions and remaining decisions.
 
+### Independent patient verification
+
+On a fresh isolated site, run the four-user Keycloak household case
+from `tests/patient_portal/installed_browser.md`. Give the second
+registrar patient read and guarantor verification duties. Keep invitation
+and communication permissions off for this person during these steps.
+
+1. Have the first registrar send an invitation. The patient signs in
+   and presents it. Check that the patient still cannot open the record
+   and that the second registrar cannot open the verification view.
+2. Add the practice’s portal verification grant in this office. The
+   verifier should see one pending patient, the reference field, the
+   in-person confirmation and **Activate access**. No address,
+   invitation status, send or revoke action should appear.
+3. Withdraw the grant while the form is open. Submit the form and
+   check for 403, one pending sign-in and no activation.
+4. Restore the grant. Reload, compare the reference in person and
+   explicitly confirm identity. Check for a single proof attributed
+   to the second registrar and an empty list. Withdraw the grant
+   again and check that the verifier loses the view.
+5. Continue the [invitation handoff](#invitation-handoff-between-registrars).
+   The second registrar issues the other adult’s invitation and the
+   first registrar verifies that adult. Check both actor references
+   against their respective patients.
+
+See [verification results](security-review.md#independent-verifier-results).
+
 ### Invitation handoff between registrars
 
 Use three fresh sites with the private Keycloak and SMTP fixtures in

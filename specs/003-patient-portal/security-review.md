@@ -1192,6 +1192,47 @@ T026 still needs accepted service revisions, identity and delivery policy,
 a hosted callback and supported-device checks. T028 still needs reviewed
 pins and a release decision. No client or site was registered for deployment.
 
+### Independent verifier results
+
+On December 20, 2026 UTC, synthetic [in-person verification](quickstart.md#independent-patient-verification)
+ran on code `51ead7ce102425f8e8895d0c5e3132789a4fdae7` using Frappe 16.65.0,
+Keycloak 26.8.2, Chromium 156.0.8078.149 and TLS 1.3.
+
+The second registrar signed in with patient read and guarantor duties.
+The practice granted portal verification separately. The verifier
+saw only the pending patient and the activation form. Withdrawing the
+grant before submission returned 403 and left one pending sign-in,
+zero verified identities and zero active bindings. After a fresh grant
+and reload the explicit in-person check activated the patient once.
+The protected journal recorded two prepared responses showing the
+pending patient. After the second withdrawal the view returned 403.
+
+The two patients shared a mailbox. The first registrar invited the
+first patient and the second registrar verified that patient. The
+second registrar later issued the other adult’s invitation and the
+first registrar verified that adult. The business audit matched both
+patient and verifier pairs. Revoking the second adult’s portal access
+preserved the guarantor relationship.
+
+**Two patients pending together.** On a separate local database, the
+verifier saw both pending patients. Neither reference worked for the
+other patient. Reissuing the first invitation invalidated the older
+reference and preserved the second patient’s pending verification.
+Each sign-in matched its intended patient after confirmation.
+
+**Separate checks.** The package completed invitation and independent
+verification in two practice and office scopes. Twenty focused tests
+passed. On twelve fresh SQLite databases, simultaneous requests for
+preview, confirmation, delivery and verification produced one of each
+per database. In each case the successful verifier matched the audit.
+These concurrency results are local to SQLite.
+
+The verification service is packaged. The private test host supplies
+the reader under the practice lock and mounts the test view. The
+exercise does not prescribe two staff members for every enrollment.
+T026 still needs accepted services, the hosted configuration, practice
+decisions and device evidence. T028 remains open.
+
 ### Two-registrar invitation results
 
 On December 20, 2026 UTC, local code
