@@ -28,6 +28,45 @@ shared addresses and assisted recovery. Keep the guest links account-free.
 The [evidence limits](security-review.md#keycloak-sign-in-boundary) distinguish
 the identity test from the installed journey.
 
+### Configure Keycloak separately for each portal site
+
+Use this setup for the local follow-up on `14694c0`. Keep the selected
+phone build unchanged. Use a disposable site and synthetic subjects. Follow
+[the host installation](#select-the-portal-host-on-an-isolated-site)
+before enabling portal sign-in. The site app can call
+`PortalLogin.for_site(admit_user=...)` on each request. The host checks
+the linked person against its admission policy and supplies the private
+client reader to `PortalEntry`. Keep the reader and credentials out of
+the public registration.
+
+Set `open_practice_portal_keycloak` on the site with exactly these
+three string fields. The T026 runner sets them for the portal scenarios.
+
+| Field | Meaning |
+| --- | --- |
+| `origin` | HTTPS origin of this site, without a path or trailing slash |
+| `issuer` | Full HTTPS issuer of the approved Keycloak realm |
+| `client` | Client ID registered for the portal return |
+
+For that client, register the exact origin followed by
+`/api/method/open_practice.patient_portal.sign_in.callback` for sign-in and
+`/api/method/open_practice.patient_portal.sign_in.entry` after logout.
+The native staff client continues to use the existing staff callback.
+Changing the portal client requires a fresh sign-in. Confirm the current
+site's settings on each request and leave access unavailable when the
+registration is missing. Authentication alone grants no practice access.
+
+For the two native staff-only runs, omit the portal registration,
+portal client and portal credential. Leave patient sign-in disabled.
+Use the registrar to issue the scoped links and exercise them in a
+signed-out browser. Run `--account-free` and
+`--contact-window` on separate sites. For the other five sites use
+both clients. Compare each browser return with the corresponding
+server callback. Reconcile downloads with the journal and check each
+database fixture against the same source revision.
+
+See the [site registration results](security-review.md#site-registration-results).
+
 ### Select the portal host on an isolated site
 
 Run `bash t026_host.sh "$bench"` from `tests/patient_portal` after the
@@ -2387,5 +2426,11 @@ process used for manual testing can load `America/Denver` and display
 the appointment times. Run a standalone form check before importing
 browser test dependencies. A browser rehearsal can load time-zone
 data that the manual process lacks.
+
+After booking, record the spoken confirmation separately from the
+date, local time, clinician, location and status under **Next appointment**.
+Compare the choice with the saved visit. Distinguish hearing document
+controls from retrieving a document. Check practice help, the return
+from the local companion page and sign-out in the same session.
 
 See [the Samsung results and limits](security-review.md#samsung-talkback-observations-on-a49f63f).

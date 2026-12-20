@@ -2652,6 +2652,52 @@ receipt. Staff and patient could sign in again. Both sites were removed.
 This checks the next action after inactivity. It does not measure when
 an idle screen clears.
 
+## Site registration results
+
+On December 20, 2026 UTC all seven browser workflows and five database
+checks passed on local code `14694c0f29cedbebaf8609ea761bfeb93a13a878`.
+This revision combines the billing fixture correction with
+[site-specific Keycloak settings](quickstart.md#configure-keycloak-separately-for-each-portal-site).
+The three earlier runs used the same Git tree `29cd6f5ad5b0cf3f6a6cc04aebe97b6b70a851f7`.
+The four additional runs used fresh disposable sites. Each browser
+site used Frappe 16.65.0, Keycloak 26.8.2 and the same 444 installed
+source files. Portal returns include facility users. A successful
+sign-in alone did not establish access to a practice or a patient.
+
+| Workflow | Evidence | Staff returns | Portal returns | Downloads |
+| --- | --- | ---: | ---: | ---: |
+| Patient starts checkout | Rechecked receipt | 2 | 4 | 6 |
+| Two adults share an inbox | Rechecked receipt | 2 | 4 | 6 |
+| Guest visit and payment | Rechecked receipt | 1 | 0 | 0 |
+| Guest starts checkout | New run | 2 | 4 | 6 |
+| Contact restrictions | New run | 1 | 0 | 0 |
+| Cancellation review | New run | 1 | 1 | 4 |
+| Claim rehearsal | New run | 1 | 1 | 0 |
+| **Total** | | **10** | **14** | **22** |
+
+The browser recorded 547 successful screens, 80 expected refusals
+and 23 simulated outages. The journal accounted for all 22 calendar
+and document downloads. Both staff-only realms omitted the portal
+client and its site registration. Guest retries produced one payment
+and one receipt on the account-free site. Both restricted deliveries
+stayed on hold with no checkout. Facility access required an assignment
+and ended when the practice withdrew it. The claim rehearsal used a
+mock chart and simulated acknowledgments. It sent no file to a payer.
+
+Separate database checks covered recovery, concurrent writes, payment
+reconciliation, location changes and assisted acknowledgment. Six bill
+changes followed by reversals left earlier links retired. Retrying a
+delayed confirmation left one hold, zero postings and zero receipts
+for that payment. Three pairs of concurrent operations produced one
+acknowledgment, one checkout, one posting and one receipt.
+
+The backend passed 1,663 tests including 248 portal tests. Four live
+staffing tests were skipped. Two local builds produced the same wheel.
+All disposable sites were removed. Delivery and payment were synthetic.
+This evidence supplements the selected T026 pair `a49f63f`
+and `992ec19`. It does not change device selection, approve a
+hosted binding or authorize release.
+
 ## Samsung TalkBack observations on a49f63f
 
 On December 20, 2026 UTC the [supported phone check](quickstart.md#supported-phone-observations)
@@ -2679,13 +2725,19 @@ by emulated tap or Enter also worked. The phone fixture simulates sign-in
 and uses a local signed-out HealthLinc template. The installed Keycloak
 and HealthLinc results are separate.
 
-On the repaired Samsung retry the operator opened the record and
-heard **Next appointment** and **No confirmed upcoming visit**. The
-form log shows the record opened before the observation. The operator also heard
-the date, time, clinician and West clinic booking option. This confirms
-the available choice. Booking confirmation, the remaining patient
-steps and VoiceOver still need physical evidence.
+The repaired Samsung session opened the record. The operator heard
+**Next appointment**, **No confirmed upcoming visit** and the West
+clinic option. One booking followed. TalkBack announced **Appointment confirmed** and then read January 17, 2027 at 1:00 AM, Dr. Aspen,
+West clinic and **Confirmed**. The local time matched the Denver
+fixture. The session contained one historical and one new visit.
 
+Under **My balance** the operator heard USD 0.00, **Download Statement**
+and **Download Receipt**. Practice help announced **Call scheduling**,
+**Call billing** and **Open HealthLinc**. These observations establish
+the spoken controls. No phone download was requested during the
+balance check.
+The physical return from the companion page, sign-out, guest keyboard
+checks and iPhone VoiceOver evidence remain pending.
 
 T026 remains open for supported phone evidence and owner acceptance.
 T028 still requires review, release approval, verified assembly pins
