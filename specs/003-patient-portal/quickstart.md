@@ -2234,3 +2234,48 @@ On separate disposable sites, repeat the interrupted transaction
 and simultaneous request checks. Reconnect to MariaDB before comparing
 the ledger and receipts. Compare the [standalone results](security-review.md#standalone-portal-results)
 before considering the candidate for integrated acceptance.
+
+## Integrated synthetic replay for a49f63f
+
+The application and test revision is `a49f63fa901a2b845c35bda792244d92ebd19bfa`.
+Use the requirements at `992ec1986c6446556c6b03e73d6851a7068cecc3`.
+The application tree is unchanged from `76e5f91`. Only the test changed to count both
+browser contexts used per guest message. An initial read-only
+preview exercises the alternate input method. Only the second context
+submits the form. Both must stay on the application screen.
+
+Use seven fresh, private sites with the same synthetic registry,
+scheduling, billing, invitation, administrative acknowledgment and
+delivery services. Install the separate `t026_host` app. Use the
+disposable `portal-test` realm and separate `openpractice-t026` and
+`openpractice-t026-staff` registrations. Preserve the fixed loopback
+origin and the exact portal and practice callbacks in the realm fixture.
+Use the separate HealthLinc application at `8c9b6f8`. The delivery inbox,
+text transport and payment processor are synthetic.
+
+The owner approved the link-first guest sequence. Record the opening
+title separately from the link name. Tab or Enter from the entry link
+must reach the matching blank input. Check the field name and value
+before pressing Tab once to reach the action. Test direct entry and
+switching tasks separately. Retain the first observation even if a retry
+succeeds. Compare screen-reader speech with visible focus independently.
+
+
+### What to exercise on each site
+
+| Scope | Procedure and expected result |
+| --- | --- |
+| PP-01 and PP-02 | Invite from search and detail with a masked contact. Verify identity separately. Repeat contact changes before dispatch. Confirm stopped messages stay stopped when the address returns. Use two adults sharing one inbox and browser. Check separate records through local and provider sign-out. |
+| PP-03 | Book in both orders, compete for a slot, interrupt a move and retry. Check the original appointment until success. Cancel and reload to verify one capacity return. Repeat stale selections across locations. |
+| PP-04 and PP-05 | Start once from each payment surface on separate sites. Require a shared checkout, no receipt while pending, one posting on repeated confirmation, and scoped documents. Distinguish an unavailable balance from an authorized zero. |
+| PP-06 and PP-07 | Complete the same administrative acknowledgment from separate workers. Verify the original actor, time and edition. Open HealthLinc, return to the same appointment and check a neutral calendar export. |
+| PP-08 | Disable the patient client for the two guest-only journeys. Use separate visit and payment messages. Retry in another tab, republish unchanged values, then change the instructions. Check saved state, single posting, expiry and contact withdrawal. |
+
+Record the opening, field, exact entry, next action and first retry on
+iPhone with Safari and VoiceOver and Android with Chrome and TalkBack.
+Include a fresh and a foreground tab, direct navigation, activation
+from the message and a change of task. Use only a local synthetic
+account. Never store codes or message bodies with the observations.
+
+See the [integrated results](security-review.md#integrated-synthetic-controls-for-a49f63f)
+for the observed limitations and remaining mobile work.

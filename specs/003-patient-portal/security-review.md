@@ -2440,3 +2440,73 @@ These runs used synthetic identity and billing services. T026 still
 requires the accepted owning revisions, hosted and native checks and
 supported device evidence. T028 requires reviewed pins, an integrated
 smoke check and release owner disposition.
+
+## Integrated synthetic controls for a49f63f
+
+The isolated replay used code `a49f63fa901a2b845c35bda792244d92ebd19bfa`
+with the requirements at `992ec19`. The practice installed a separate
+synthetic host. Both portal access and invitation actions remain opt-in.
+The private setup used TLS 1.3, distinct staff and portal clients and
+separate staff grants and patient verification. The facility control saw only its
+assigned test resident. Removing that assignment ended access. Facility
+acceptance remains separate.
+
+The SQLite triggers compare old and new values before incrementing the
+instruction revision or revoking a link. Repeating existing values kept
+the saved acknowledgment and payment link. Genuine changes still
+required fresh access. The installed replay checked both outcomes.
+A delayed denial rolls back the attempted operation and compares the
+current generation under lock before clearing a failed guest task.
+The denial response cannot delete the newer guest view cookie. Contract
+tests covered both generations. Two-tab retries produced one acknowledgment
+and one checkout. Flutter keeps the invitation attached to the
+current practice and patient through a history refresh and disables
+dispatch while the record is busy.
+
+
+### Installed results
+
+Seven isolated sites exercised both checkout orders, shared browser
+use, the account-free flow, cancellation, contact changes and a
+simulated claim with zero uploads. They recorded 24 completed Keycloak
+returns, 10 staff and 14 portal, including two facility controls.
+Each site verified 24 encrypted portal tables. The 22 downloads agreed
+with disclosure totals. Patient views stayed unavailable before identity
+verification and after revocation. Stale document and payment requests
+were refused. The pending view offered no receipt before simulated
+confirmation. Duplicate callbacks produced one posting and one receipt
+in each paid workflow. The inbox was local. No external messages were sent.
+
+Five additional database checks exercised four interruptions, three
+concurrent writer pairs, reconciliation after a change in amount,
+four stale location choices and eight pairs of acknowledgments.
+The assistance test used a synthetic identity. The installed sign-in
+journeys used the disposable Keycloak realm. In the shared browser,
+both adults completed separate verification with the same mailbox.
+Sign-out cleared the session before the next sign-in.
+
+A clean build passed 1,658 backend tests including 243 portal tests.
+Four live staffing tests were excluded. Flutter analysis, 151 tests
+and both web builds passed. Chromium and Firefox exercised keyboard
+and emulated touch. The seven-screen phone preflight was emulated.
+
+The page response counts were 547 successes, 80 expected denials
+and 23 expected unavailability responses. The 22 downloads are
+counted separately. Audit entries reconciled with stored actions.
+The portals used a separate application on each disposable test site.
+The application package remained disabled by default. Real delivery,
+payment services, hosted approvals and facilities were outside this run.
+
+Desktop Orca announced the correct field and first action in both
+initial keyboard trials and all ten comparison trials. Each first
+action took one Tab from the field. The title cue was spoken on
+12 of 12 openings. The opening link name was heard on 6 of 12,
+including neither initial trial. This is a remaining observation.
+All 10 visit, 12 payment and 13 signed-in navigation checks passed.
+The signed-in acknowledgment was announced in order across separate
+utterances. The phone results cannot be inferred from these observations.
+
+T026 remains open for supported-device evidence. Neither the physical
+Chrome check nor the two mobile screen-reader checks have been
+recorded. The temporary assembly check changed no repository pins.
+T028 still requires separate review and release approval.
