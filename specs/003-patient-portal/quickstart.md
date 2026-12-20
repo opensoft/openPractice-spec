@@ -2478,6 +2478,23 @@ Compare the choice with the saved visit. Distinguish hearing document
 controls from retrieving a document. Check practice help, the return
 from the local companion page and sign-out in the same session.
 
+### Guest opening and keyboard observations
+
+For each synthetic visit and payment link, start one trial at a time.
+Label direct entry, opening from the test inbox in the current tab,
+and opening from the inbox in a new tab. Note whether the destination
+tab was fresh or already in use. Record the device, input method and
+what was heard before moving focus. An inbox event does not establish
+what the destination page announced.
+
+Match the destination request to that trial before assigning a result.
+If the report predates the request, retain it as an observation and
+repeat the opening. Record silence separately from a missing observation.
+For keyboard entry, use Tab from the link, type the synthetic code and
+press Tab once. Record the focused control and what was spoken on the
+first pass. Then move back and forward for a separate retry. Never
+record the code. A paste and a swipe exercise a different path.
+
 ### Returning from HealthLinc
 
 If a local session expires, retain the failed attempt and note whether

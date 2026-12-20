@@ -2819,7 +2819,7 @@ phone runs.
 
 | Stage | Heard or observed | Corroboration and limits |
 | --- | --- | --- |
-| Entry | Both entry link names were reported. | Both notes predate the corresponding recorded page requests. Automatic announcement on opening remains unverified. |
+| Entry | Both entry link names were reported. | At both report times the last recorded page was the inbox. The automatic announcements on the destination pages remain unverified. |
 | Visit | The operator heard the editable field and its next action before a test server failure. After correction and manual paste, the first right swipe announced **See arrival instructions, button**. | The first phone attempt reported access denied. A standalone replay reproduced 403. The corrected run used the phone’s paste menu. Field speech after correction and exact keyboard entry need separate evidence. |
 | Arrival | The operator heard the instructions, **Acknowledged**, **Already acknowledged** after refresh and both phone links. | One acknowledgment was recorded. No call was required. |
 | Payment | The editable field and next action were heard. After paste the first right swipe announced **View permitted amount, button**. The operator heard USD 12.75, **Pay now** and then the pending status. | One checkout with zero postings preceded simulated confirmation. |
@@ -2875,8 +2875,9 @@ the record. After **Open my record**, the Samsung requested the
 companion and reached the local return instructions. The operator
 reported **Close this tab to return to openPractice**. The name and
 role of the preceding sign-in link have no separate spoken result.
-The physical return, refresh and sign-out, the remaining guest
-opening and keyboard checks and iPhone VoiceOver are pending.
+This attempt did not confirm the return, refresh or sign-out. See
+[the corrected phone session](#healthlinc-return-and-appointment-continuity)
+for the later return and refresh.
 
 ### Independent preview checks
 
@@ -2934,8 +2935,19 @@ On the full Samsung fixture at `92de09a`, Brett confirmed that TalkBack
 announced **Your health intake** and **Sign in to start your intake, link**.
 He saw all three help links and the whole **Open HealthLinc** link above
 Undo on return. The view source matches `28b2b86`. This device used a
-local preview and a separate West clinic appointment. Its speech evidence
-does not cover the installed sites, refresh, sign-out or iPhone VoiceOver.
+local preview and a separate West clinic appointment.
+
+In that same corrected session, the companion opened again at 19:15 UTC.
+The practice page received the refresh at 19:28 UTC. At 19:29 UTC,
+Brett confirmed that TalkBack read January 17, Dr. Aspen, West clinic
+and **Confirmed** under **Next appointment**. The operator did not
+separately report the time of day on this refresh. This checks the
+seeded appointment within one phone session. The stored identifier
+comparison above belongs to the installed Demo clinic runs.
+
+Physical sign-out, reopening, the remaining guest opening and keyboard
+trials and iPhone VoiceOver are still pending. The [guest trial procedure](quickstart.md#guest-opening-and-keyboard-observations)
+keeps first announcements separate from retries.
 
 T026 and T028 remain open for the outstanding device checks, acceptance
 of the owning revisions, review, release disposition and a smoke run
