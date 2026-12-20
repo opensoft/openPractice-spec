@@ -7,10 +7,11 @@ results nor the phone observations qualify a later candidate.
 
 ## Corrections under review
 
-[Code `7f3afd2`](https://github.com/opensoft/openPractice-code/commit/7f3afd2d2a6b3b8e85b3f6af32e963d09d3e29a1)
+[Code `f395e37`](https://github.com/opensoft/openPractice-code/commit/f395e37c37b36f04a361a4382d242acbfbf358e4)
 keeps unknown balances distinct from zero, checks the displayed appointment
 before calendar download, preserves other appointments when a publication
-time is invalid, and requires revisions. It adds sign-in help, brings the
+time is invalid, holds linked visits with an unknown end time and requires
+revisions. It adds sign-in help, brings the
 sign-out warning into the heading and associates the arrival instructions
 with the action. Returning from the lifecycle review refreshes the relevant
 staff invitation. The browser runners and their control channel now stop
@@ -34,9 +35,14 @@ was retrospective. It demonstrates regression coverage only. In the T028
 corrections, `68c3fb1` reproduced failures in 12 Python test methods and
 `18b3943` reproduced the stale staff invitation before `528c52d`.
 The runner regression at `074d7e3` failed in four subcases before `7f3afd2`
-passed them. The offline Python suite passed 438 tests on the review head
-and 808 on a temporary combined tree with main `269f655`. These counts
-overlap. Neither run used a hosted patient service.
+passed them. The linked-visit test reproduced two errors before the fix.
+The offline Python suite passed 439 tests on the review head and 809 on
+a temporary combined tree with main `269f655`. These counts
+overlap. Neither run used a hosted patient service. The same staff app tree
+passed 155 Flutter tests and static analysis. The loopback fixture passed
+keyboard and touch journeys in Chromium and Firefox. Its inputs did not
+include the installed registry adapter. Retest the linked-visit hold on the
+integrated site before release.
 
 **OpenSpec 2.2 stays open.** The reviewed records do not establish approval
 of the tests before implementation for every production change. Product
