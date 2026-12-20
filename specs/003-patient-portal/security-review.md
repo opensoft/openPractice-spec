@@ -1179,6 +1179,39 @@ and prelinked users. It did not test account provisioning or grant facility
 portal access. Integrated T026 still needs accepted service revisions,
 deployment policy, delivery and supported device evidence. T028 is open.
 
+### Installed facility membership
+
+The December 20, 2026 UTC follow-up used local code
+`972b40599107f7d329cbcce2c37a91769d27deb3` with the roster from
+[main at ac8a125](https://github.com/opensoft/openPractice-code/commit/ac8a125d4ba4b950eae660e441f6fe27b57dde5c).
+The earlier bench denied the facility member even after a synthetic
+assignment. The revised fixture reads the practice decision on each GET.
+It passes the verified Keycloak principal to the account policy and
+filters four synthetic service periods through the existing facility roster.
+
+In one mobile-sized Chromium tab, the initial landing returned HTTP 403.
+After assignment, a reload showed the one North ALF alias. The other site,
+organization and practice contributed no entries. The other registrar
+remained outside the practice. After withdrawal a reload returned HTTP 403
+and the entry was gone. The practice journal contained one prepared
+roster response for the facility viewer and only that alias. No new
+Keycloak sign-in was needed. The fixture uses synthetic service periods
+and a prelinked identity. It establishes no production membership.
+
+The five users completed six HTTPS callbacks. The run verified 98 portal
+events, assisted patient recovery and one receipt after two synthetic
+payment confirmations. A separate site with only the registrar completed
+both guest tasks and recorded no facility disclosure. Both sites were
+removed. Follow the [reproduction steps](quickstart.md#facility-assignment-in-an-open-keycloak-session).
+
+Public QA discovery matched the staff issuer and its configured endpoint
+paths. The signup page advertised Keycloak and domain routing. Its served
+signup script matched the earlier `606466c` version after line-ending
+normalization. It differed from the candidate in provider invitation
+handling. This comparison identifies one asset. It cannot establish a
+running image revision, registered callback or hosted patient sign-in.
+T026 and T028 remain open.
+
 ## Local portal review and recovery
 
 The December 2026 local review covered code `a57e845..813656b` and spec

@@ -53,6 +53,27 @@ See the [installed results](security-review.md#installed-keycloak-results)
 for the exact coverage. No shared realm or public routes are required to
 repeat this isolated run.
 
+### Facility assignment in an open Keycloak session
+
+On the local candidate at `972b40599107f7d329cbcce2c37a91769d27deb3`,
+use the same installed patient-first run. The control process owns the
+synthetic membership. Keep the facility browser tab open throughout.
+
+1. Sign in without a practice grant. Verify HTTP 403.
+2. Assign only the North ALF roster in practice A. Reload the original
+   tab. Expect HTTP 200, one roster alias and no patient or staff forms.
+   Exclude the other site, organization and practice. The registrar from
+   another practice must still receive HTTP 403.
+3. Withdraw membership. Reload the same tab and verify HTTP 403 and no
+   roster entry. Verify one roster disclosure in the practice journal
+   for the correct viewer and the one synthetic subject.
+4. On a separate site, repeat the account-free visit and payment tasks
+   with the registrar as the only Keycloak user. Verify no portal accounts
+   for patients or facility staff and no facility disclosure.
+
+See the [installed facility results](security-review.md#installed-facility-membership).
+The private test callback and roster fixture stay on the disposable sites.
+
 [T026 scenario evidence](#t026-scenario-evidence)
 
 [T026 database setup and replay](#t026-database-setup-and-replay)
