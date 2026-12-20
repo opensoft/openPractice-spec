@@ -74,6 +74,29 @@ synthetic membership. Keep the facility browser tab open throughout.
 See the [installed facility results](security-review.md#installed-facility-membership).
 The private test callback and roster fixture stay on the disposable sites.
 
+### Installed portal sign-in adapter
+
+On local code `1dcdda9fbda69e0eb1b701d6ce3beeab20785ea6`, repeat the
+[installed Keycloak callback](#installed-keycloak-callback-for-pp-01-and-pp-02)
+and [facility assignment](#facility-assignment-in-an-open-keycloak-session).
+Use the matching disposable site instructions in
+`tests/patient_portal/installed_browser.md`. The exercise requires both
+the five-user site and an independent site with only a registrar.
+
+- Verify the installed source includes `patient_portal/frappe_login.py`.
+  The application owns sign-in and rechecks the local identity link.
+  Use the private test entry point only on the disposable site.
+- Run `python -m unittest discover -s tests/patient_portal -p test_frappe_login.py`
+  with the application installed. Confirm the host configuration stays
+  bound to the sign-in and the resulting session. The adapter establishes
+  no patient binding or practice grant.
+- Check that the original and assisted patient visits use the same verified
+  subject, that the current facility assignment controls each roster read
+  and that both guest tasks remain available with enrollment disabled.
+
+See [adapter results](security-review.md#installed-portal-sign-in-adapter).
+These results do not authorize a hosted callback or select a deployment client.
+
 [T026 scenario evidence](#t026-scenario-evidence)
 
 [T026 database setup and replay](#t026-database-setup-and-replay)

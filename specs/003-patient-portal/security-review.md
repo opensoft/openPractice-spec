@@ -1212,6 +1212,36 @@ handling. This comparison identifies one asset. It cannot establish a
 running image revision, registered callback or hosted patient sign-in.
 T026 and T028 remain open.
 
+### Installed portal sign-in adapter
+
+Code `1dcdda9fbda69e0eb1b701d6ce3beeab20785ea6` moves the browser handoff,
+verified subject exchange and current identity check into the Frappe
+application. A server-selected issuer, client, origin and callback identify
+the sign-in configuration. The local session carries an opaque actor and
+a digest of that configuration. The adapter does not choose a patient,
+grant a role, send an invitation or commit the host transaction. The existing
+staff callback, application hooks and signup script were unchanged.
+
+The isolated package contained ten portal Python modules and excluded the
+test routes. Seven sign-in tests passed against that package. They covered
+repeat sign-in, configuration changes, browser continuity, cancellation,
+missing or disabled accounts, a withdrawn link and HTTPS site selection.
+They were also part of the 159 portal cases in the backend regression run.
+
+On the five-user site, six Keycloak callbacks completed. Patient access
+remained on hold before verification. Assisted recovery succeeded. The
+facility user saw one authorized resident after assignment and none after
+withdrawal. The other practice remained outside that assignment. On a
+second site only the registrar signed in. Both guest tasks completed with
+no patient account or facility disclosure. Two simulated payment confirmations
+per site produced one posting and one receipt per site. Both sites were
+removed after the checks.
+
+The test owns the private HTTP endpoint, disposable realm, local identity
+links and view selection. No shared-site registration, public callback
+or live practice policy was included. T026 and T028 remain open.
+[Reproduction steps](quickstart.md#installed-portal-sign-in-adapter)
+
 ## Local portal review and recovery
 
 The December 2026 local review covered code `a57e845..813656b` and spec
