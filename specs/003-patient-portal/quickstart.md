@@ -935,7 +935,8 @@ temporary sites were removed. T026 and T028 remain open.
 
 ## Invite from Flutter registry search and the current patient record
 
-Use the synthetic build instructions in `tests/patient_portal/installed_browser.md`
+For the current build, [choose the staff invitation method](#choose-the-staff-invitation-method).
+The original synthetic build instructions in `tests/patient_portal/installed_browser.md` apply
 at code `3fd5df3db45d3f53a8e228fadf9d20ab88ca0375`. Enable `OPENPRACTICE_SYNTHETIC_PORTAL` only for that
 build. The standard registry omits the controls. The disposable Frappe site
 supplies the test handler and inbox. This extends the staff portal checks
@@ -1189,6 +1190,26 @@ action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-m
    Move the appointment and verify that the new instructions are due.
 
 See [PP-06 arrival task results](security-review.md#arrival-tasks-for-the-current-visit).
+
+### Choose the staff invitation method
+
+Use the Flutter staff registry with the locked dependencies. Run
+`flutter test test/portal_invitation_test.dart` without a build setting.
+Check that the invitation controls are hidden. Calling the status helper
+or requesting `portal_invitation` directly must stop before HTTP. Check
+that a malformed method leaves ordinary registry calls available.
+
+For the disposable site only, build Flutter web with
+`--dart-define=OPENPRACTICE_PORTAL_INVITATION_METHOD=open_practice._t026.invitation_v1`.
+The old boolean flag applies only to historical builds. The value must
+name a dotted method under `open_practice` ending in `.invitation_v1`.
+The client supplies the current site and the `/api/method/` prefix.
+
+Use the [registry invitation steps](#invite-from-flutter-registry-search-and-the-current-patient-record)
+and compare the [two builds](security-review.md#staff-invitation-routing).
+Repeat the installed journeys below with the same configured bundle.
+Keep the method unset for ordinary builds until the site handler and
+delivery service have been accepted.
 
 ### Check the registry journal in the installed portal
 

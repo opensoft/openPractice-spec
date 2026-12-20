@@ -701,6 +701,33 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Staff invitation routing
+
+On December 20, 2026 UTC, the [staff registry check](quickstart.md#choose-the-staff-invitation-method)
+reproduced a status request to the ordinary registry API when invitations
+were disabled. Local code `58ed8abcf7facdb65e786828eb315d1317654482` checks the configured method for both
+invitation entry points before dispatch. The default web build omitted
+the disposable handler. In Chromium, the default build used a simulated
+registry for practice selection, search and record detail. It made only
+the three expected calls (`staff_contexts`, `search_candidates` and
+`read_patient`) and showed no invitation controls. The isolated build
+selected the test method explicitly. Flutter analysis and all 150 tests
+passed, including 15 invitation cases.
+
+The three [installed journeys](#registry-journal-results-by-journey)
+used the same configured staff JavaScript bundle. Keycloak handled five
+staff sign-ins, five patient sign-ins and one facility representative's
+sign-in. The 259 prepared responses matched the prior journey totals.
+The staff registry issued, replaced and revoked invitations on the
+disposable Frappe site. Mail stayed in the local test inboxes.
+
+Selecting a method grants no access. Keycloak handles sign-in for
+patients, staff and facility users. The application still checks practice,
+office, patient and current authority. Guest links do not create accounts.
+The test handler remains outside the deployed package. T026 still needs
+accepted services, client and callback configuration, and device evidence.
+T028 still needs independent review, approved pins and integrated smoke.
+
 ### Registry journal results by journey
 
 The [installed journal checks](quickstart.md#check-the-registry-journal-in-the-installed-portal)
