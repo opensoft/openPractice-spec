@@ -2355,3 +2355,37 @@ Keep all mail local and use only synthetic data.
 | `--no-healthlinc` | Set `open_practice_healthlinc_url` to `/intake` | Repeat on the second site. Refresh the record on both sites. Check one visit, two history rows and the same visit thread. Compare HealthLinc counts before and after. |
 
 See [the installed recovery and help results](security-review.md#native-staff-recovery-and-practice-help-results).
+
+## Native sign-in after inactivity
+
+Run [the short and full checks](#t026-full-idle-interval) again with
+the installed native registrar from `tests/patient_portal/installed_browser.md`.
+Use separate disposable sites, a private synthetic Keycloak realm and
+`--split-clients --native-registrars` on each. Start with Work email
+and Next. Count the same registrar twice, once before inactivity and
+once after fresh sign-in. Expect four patient sign-ins. Reconcile each
+client separately against the successful returns on the server.
+
+For `--idle`, verify that the one-minute test ends by restoring the
+original 15-minute setting. For `--idle-default`, read the original
+setting and leave it unchanged. Wait for the full interval in real
+time. Record the active refresh, elapsed time and refused actions.
+Check the audit, disclosures, booking, acknowledgment and billing
+records before any fresh activity. See [the results](security-review.md#native-inactivity-results).
+
+## Supported phone observations
+
+On the [selected synthetic build](#integrated-synthetic-replay-for-a49f63f),
+record operator observations separately from server events. Match
+each test inbox link with its page load before attributing speech to
+opening that page. Check the field, next action, submit result and
+saved state separately. Record retries without replacing the first
+attempt. Do not retain codes or message bodies.
+
+Before the patient check on Windows, verify that the same Python
+process used for manual testing can load `America/Denver` and display
+the appointment times. Run a standalone form check before importing
+browser test dependencies. A browser rehearsal can load time-zone
+data that the manual process lacks.
+
+See [the Samsung results and limits](security-review.md#samsung-talkback-observations-on-a49f63f).

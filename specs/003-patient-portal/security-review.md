@@ -2617,3 +2617,76 @@ The three runs used isolated networks with no published ports. All
 24 portal tables on each site had encrypted tablespaces. The test
 resources were removed. These local results supplement T026. Physical
 speech checks, owning service decisions and T028 review remain open.
+
+## Native inactivity results
+
+On December 20, 2026 UTC [the native sign-in runs](quickstart.md#native-sign-in-after-inactivity)
+used `7c266fe478c792f1fd27da53579edf40b244742a` on two isolated synthetic sites. The application
+manifest matched all 444 files from `a49f63fa901a2b845c35bda792244d92ebd19bfa`. Both used Frappe
+16.65.0, Keycloak 26.8.2, Chromium 156.0.8078.149 and TLS 1.3.
+
+The earlier native runner refused the two inactivity modes before
+launch. The regression test reproduced both errors. The runner now
+counts the returning registrar’s second sign-in. The 12 Keycloak
+journey tests passed within the 244-test portal suite. Each site
+recorded two staff returns and four patient returns on separate
+clients. Browser and server agreed on all portal responses.
+
+| Interval | Active refresh | Idle check | Idle actions refused | HTTP 200 | HTTP 403 |
+| --- | --- | --- | --- | --- | --- |
+| 60 s | 39 s | 63 s | 3 | 39 | 4 |
+| 900 s | 540 s | 903 s | 5 | 43 | 6 |
+
+Each 403 total includes one denial during enrollment. The three
+inactive signed-in actions were staff detail, patient acknowledgment
+and calendar download. The full interval also covered guest arrival
+and payment views. No file downloaded. The disclosure journal remained at 26. Audit
+counts, appointment and financial records were unchanged during
+these actions. The active patient retained the 10:00 appointment.
+
+The short run restored the original interval. On the full run the
+setting remained at 900 seconds. Reopening the valid guest links after
+expiry allowed one acknowledgment and displayed only USD 15.40. Both
+runs ended with one acknowledgment, no checkout, no payment and no
+receipt. Staff and patient could sign in again. Both sites were removed.
+This checks the next action after inactivity. It does not measure when
+an idle screen clears.
+
+## Samsung TalkBack observations on a49f63f
+
+On December 20, 2026 UTC the [supported phone check](quickstart.md#supported-phone-observations)
+used `a49f63fa901a2b845c35bda792244d92ebd19bfa` with requirements `992ec1986c6446556c6b03e73d6851a7068cecc3`. The operator used
+Samsung SM-F956U1, Android 17, Chrome 151.0.7922.137 and
+TalkBack 17.0.1.942047762. These are partial operator reports
+and synthetic transaction counts, separate from the earlier automated
+phone runs.
+
+| Stage | Heard or observed | Corroboration and limits |
+| --- | --- | --- |
+| Entry | Both entry link names were reported. | Both notes predate the corresponding recorded page requests. Automatic announcement on opening remains unverified. |
+| Visit | The operator heard the editable field and its next action before a test server failure. After correction and manual paste, the first right swipe announced **See arrival instructions, button**. | The first phone attempt reported access denied. A standalone replay reproduced 403. The corrected run used the phone’s paste menu. Field speech after correction and exact keyboard entry need separate evidence. |
+| Arrival | The operator heard the instructions, **Acknowledged**, **Already acknowledged** after refresh and both phone links. | One acknowledgment was recorded. No call was required. |
+| Payment | The editable field and next action were heard. After paste the first right swipe announced **View permitted amount, button**. The operator heard USD 12.75, **Pay now** and then the pending status. | One checkout with zero postings preceded simulated confirmation. |
+| Refresh | **No payment due**, USD 0.00 and no guest receipt download. Switching tasks announced code entry and the practice help link. | Two matching confirmations left one posting, one matching receipt and no portal access. The guest fixture closed and its temporary files were removed. |
+
+On the first signed-in attempt the operator heard **Open my record** followed by
+**Unavailable**. Standalone Windows reproduction identified missing
+Denver time-zone data. The failed run returned 403 on the third
+request. The repaired fixture loaded that data before any browser
+dependencies and passed six requests. Chromium and Firefox rehearsals
+passed. In separate desktop checks, opening the record after 60 seconds
+by emulated tap or Enter also worked. The phone fixture simulates sign-in
+and uses a local signed-out HealthLinc template. The installed Keycloak
+and HealthLinc results are separate.
+
+On the repaired Samsung retry the operator opened the record and
+heard **Next appointment** and **No confirmed upcoming visit**. The
+form log shows the record opened before the observation. The operator also heard
+the date, time, clinician and West clinic booking option. This confirms
+the available choice. Booking confirmation, the remaining patient
+steps and VoiceOver still need physical evidence.
+
+
+T026 remains open for supported phone evidence and owner acceptance.
+T028 still requires review, release approval, verified assembly pins
+and smoke testing on the approved revisions.
