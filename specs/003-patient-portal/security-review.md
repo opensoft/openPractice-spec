@@ -1276,6 +1276,58 @@ T026 remains open for integrated services, supported devices and spoken
 feedback. T028 still requires assembly review, smoke checks and release
 approval.
 
+## Guest entry link and code field
+
+The December 20, 2026 UTC run used local code
+`2b8bc822e3e8b300712da2b7091c962bcd8ec4ed`. The original
+[direct field check](#first-guest-entry-and-reader-mode) found a typing
+mismatch and missed action announcements. The same static URLs now
+target a link for the correct task. Tab, Enter or a tap moves focus into
+the matching field. The code stays separate from the URL. See the
+[reproduction steps](quickstart.md#check-the-first-guest-entry-with-a-desktop-screen-reader).
+
+An earlier heading target could send Firefox focus back to practice help
+after inspecting the field. With the native link, Chromium 159 and Firefox
+159 passed keyboard and touch emulation for both guest journeys at 320 CSS
+pixels. All 16 layout cases retained visible focus, including doubled text.
+The link, field and button each measured at least 44 × 44 CSS pixels.
+
+On four disposable Frappe 16.65.0 sites, Chromium 156 and Orca 43.1 used
+default automatic reading. The staff fixture booked and issued the link.
+Desktop typing on the first direct open matched the synthetic visit code
+and payment code exactly. Separate sites started with whole-field fill
+and desktop paste. All four used the same five navigation comparisons.
+
+| Check | Observed |
+| --- | --- |
+| Field name and next-action hint after Tab | 26/26 |
+| Button name and role after entry in the five-case matrix | 20/20 |
+| Button name and role on retry in that matrix | 20/20 |
+| Entry link name before Tab after keyboard message activation | 12/12 |
+| Entry link name before Tab after direct navigation | 4/14 |
+
+The first and last two rows count every measured open, including the two
+initial desktop typing attempts and four separate completion journeys.
+The middle rows count the comparison matrix alone. The speech monitor
+checked dispatch of the fixed label before the first Tab, following a
+2.6-second wait after opening the page. The entry link received focus
+on every open. Its initial automatic announcement remains inconsistent. Preserve this result when repeating
+the check on supported browsers and devices.
+
+All three visit sites kept one acknowledgment after refresh. On the
+payment site two simulated confirmations produced one posting and one
+receipt. On two further sites only the registrar signed in through
+Keycloak 26.8.2. One site verified revocation, replacement, separate
+guest and assisted acknowledgments, and one posting and receipt. The
+other verified contact restrictions, expiry and assisted completion
+without payment. Each recorded 22 audit events. All six sites used TLS
+1.3 and 24 encrypted portal tables. All were removed.
+
+These results cover local synthetic delivery and checkout. T026 still
+needs accepted service revisions and supported-device evidence. T028
+still needs independent review, verified assembly pins and release
+approval.
+
 ## First guest entry and reader mode
 
 On December 20, 2026 UTC, the [desktop entry checks](quickstart.md#check-the-first-guest-entry-with-a-desktop-screen-reader)

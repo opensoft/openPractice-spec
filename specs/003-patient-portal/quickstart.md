@@ -1480,8 +1480,10 @@ synthetic codes. Preserve the first attempt even if every retry passes.
 | 4 | Directly | Type | Separate |
 | 5 | Tab and Enter on the message link | Type | Separate |
 
-1. Use a fresh guest context for each step. Before submitting, record
-   whether focus and speech agree on the code field. After entry, press
+1. Use a fresh guest context for each step. Verify that the message
+   focuses **Enter your visit code** or **Enter your payment code**.
+   Record landing speech separately. Press Tab once to reach the field.
+   Check the field name and focus before typing. After entry, press
    Tab once. Record focus, the spoken action name and the button role
    independently. Return with Shift+Tab, then repeat Tab and record
    the retry separately.
@@ -1557,8 +1559,11 @@ In the code repository, install Playwright, Chromium and Firefox. With
 `src` on the Python import path, run
 `python tests/patient_portal/browser_acceptance.py`. The guest
 cases open the two code fragments at 320 × 740 while protected access is
-disabled. For keyboard input, check the focused field **before** filling
-it. Tab once to the matching action. Press Enter, wait for **Skip to
+disabled. Verify only the matching entry link appears. Test Enter and
+touch on that link without submitting. In a fresh context, press Tab once
+from the entry link or tap the field directly. Check focus **before**
+entry and compare the exact code in memory before continuing. Tab once
+to the matching action. Press Enter, wait for **Skip to
 practice help** to receive focus on the new page, then continue with Tab.
 While a payment is pending, **Pay now** comes before **Refresh**.
 
@@ -1587,10 +1592,10 @@ booking and issue. Use the [first Tab matrix](#t026-first-tab-on-a-guest-link)
 with a fresh guest browser context. Keep the read-all setting at its
 default. Retain the very first result even if later trials pass.
 
-1. Open the visit fragment directly. Check that the visit field is
-   focused. Record whether the reader is in browse or focus mode and
-   whether automatic reading is active. Keep the spoken hint separate
-   from the button announcement.
+1. Open the visit fragment directly. Repeat on a fresh payment site.
+   Check focus on the entry link, press Tab once and check focus on
+   the matching field. Record reader mode and automatic reading at both
+   stops. Keep the field hint separate from the button announcement.
 2. Send the synthetic code through the virtual desktop keyboard. Compare
    the field value with the code in memory. Keep only whether the field
    is empty, exactly matches and still has focus. Never submit a mismatch.
@@ -1608,7 +1613,8 @@ default. Retain the very first result even if later trials pass.
    devices with the accepted staff and delivery services. Keep a changed
    test profile out of default-settings acceptance.
 
-[Isolated observations](security-review.md#first-guest-entry-and-reader-mode)
+[Earlier direct field observations](security-review.md#first-guest-entry-and-reader-mode)
+· [Guest entry link results](security-review.md#guest-entry-link-and-code-field)
 
 ## T026 spoken guest links and visit tasks
 
@@ -1618,19 +1624,20 @@ text delivery and payment processor inside the fixture. Use fictional
 contacts. Supply each synthetic code separately from its link.
 
 1. At 320 × 740, open each guest link in Chromium and Firefox with a
-   keyboard and with touch emulation. Check that the visible, focused
-   field matches the link. The visit link ends in `#visit-code` and the
-   payment link ends in `#payment-code`. One Tab from the field must
-   reach the matching action.
+   keyboard and with touch emulation. The visit URL ends in `#visit-code`
+   and the payment URL ends in `#payment-code`. Each targets a separate
+   entry link. Check that following it moves focus to the correct blank
+   field without sending a request. Also test Tab from the entry link.
+   One Tab from the field must reach the matching action.
 2. With Orca and Chromium, leave patient sign-in disabled for both guest
-   tests. Open the visit email. Listen for **Visit link code** before
-   filling it. Press Tab and listen for **See arrival instructions**.
-   Compare the first Tab with the next attempt after Shift+Tab.
+   tests. Open the visit email and press Tab from the entry link.
+   Listen for **Visit link code** before filling it. Press Tab and listen for **See arrival instructions**.
+   Compare this announcement with the retry after Shift+Tab.
    Use a separate guest browser process and also repeat in a new
    context in the staff browser. Keep staff and guest sessions separate.
    Read the check-in directions, acknowledge once and refresh. Confirm
    the saved status and both practice phone actions.
-3. Open the simulated payment text. Listen for **Payment link code**,
+3. Open the simulated payment text. Tab to **Payment link code**,
    then enter the code. Check the permitted amount, pending status and
    post-confirmation balance. Repeat the processor confirmation and
    check for exactly one posting and one receipt in the fixture. Guests
@@ -1678,8 +1685,8 @@ synthetic sites for each run. Keep external delivery off.
 1. Start with `--account-free`. Only the registrar signs in. Send the
    visit email and simulated payment text through the staff page.
    Open each message link in its own signed-out browser. Check that the
-   matching field is visible and no balance or visit instructions appear.
-   Enter the separate code from that message.
+   correct entry link has focus and no balance or visit instructions
+   appear. Move into the matching field and enter the separate code.
 2. Revoke and replace each link. Acknowledge the visit as a guest, repeat
    with staff assistance and change the instructions. Confirm each version
    keeps the first person who acknowledged it. Submit the same payment
