@@ -701,6 +701,36 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Seven journeys with native staff sign-in
+
+Local code `d489bb3d55aae32d0efdbe4477e2801e1d3360d8` passed the
+[seven journeys](quickstart.md#check-all-seven-journeys-with-existing-practice-members)
+on separate disposable sites with synthetic data. This change affects tests
+and their instructions only. Keycloak authenticated patients, staff and
+facility users. The two local clients kept separate callbacks. The hosted
+client arrangement remains open.
+
+All ten registrar sign-ins used **Work email**, **Next**, Keycloak and
+**My Practices**. Each showed only the expected practice. The server
+recorded ten staff returns and twelve portal returns, with no returns to
+the test registrar callback. The second practice's registrar was denied
+access to the first practice. Both payment orders denied facility access
+before assignment and after withdrawal. The installed HealthLinc site
+retained zero portal users.
+
+The two guest-only journeys used no patient sign-in. Shared-mailbox adults
+had separate proofs. The cancellation restored capacity without a fee.
+Four payment exercises each produced one simulated receipt. The Colorado
+rehearsal froze one file and read simulated 999 and 277CA results. No
+claim was uploaded and no external message was sent.
+
+The backend passed 1,632 tests, including 224 portal tests. Four live
+staffing tests were skipped. The seven sites used TLS and each had 24
+encrypted portal tables. T026 still needs accepted services, practice
+policies, hosted configuration and supported device and speech checks.
+T028 still needs final review, release disposition, approved pins and
+integrated smoke.
+
 ### Native member sign-in for invitations
 
 The [member sign-in checks](quickstart.md#invite-patients-after-staff-sign-in)

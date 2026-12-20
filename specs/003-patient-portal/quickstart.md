@@ -1191,6 +1191,34 @@ action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-m
 
 See [PP-06 arrival task results](security-review.md#arrival-tasks-for-the-current-visit).
 
+### Check all seven journeys with existing practice members
+
+Use the [member sign-in setup](#invite-patients-after-staff-sign-in) on a
+new disposable site for each row in `tests/patient_portal/installed_browser.md`.
+Choose the seven rows below. The delivery timeout is a separate recovery check.
+Use Keycloak for every signed-in user. Keep the account-free guest link
+available without a patient login.
+
+| Journey | Work email sign-ins | Patient or facility sign-ins | Check |
+| --- | ---: | ---: | --- |
+| Guest pays first | 2 | 4 | One shared checkout, one receipt |
+| Patient pays first | 2 | 4 | Same outcome with the order reversed |
+| Shared mailbox | 2 | 2 | Separate verification for each adult |
+| Cancellation | 1 | 1 | One cancellation, no fee, capacity restored |
+| Account-free guest | 1 | 0 | Visit and payment links work without a patient account |
+| Expired contact window | 1 | 0 | Both contacts held, no checkout |
+| Colorado claim rehearsal | 1 | 1 | One frozen file and two simulated acknowledgments |
+
+In both payment orders, confirm each registrar sees exactly their own practice
+under **My Practices**. Expect 403 when the second registrar opens the first
+practice's portal. Verify that the facility user can see the assigned resident
+only while assigned. Open visit help with the keyboard and by touch. Check
+that the return keeps the same visit and creates no HealthLinc account.
+
+Reconcile the browser counts with the staff and portal callbacks in the
+local server log. Require zero returns through the test registrar callback.
+Retain totals only. See the [isolated results](security-review.md#seven-journeys-with-native-staff-sign-in).
+
 ### Invite patients after staff sign-in
 
 Use **Sign in an existing member before inviting a patient** in
