@@ -21,8 +21,10 @@ at a facility. Start in a fresh browser context for each sign-in.
    restores access and that the earlier patient view stays closed.
 
 The isolated test uses synthetic practice decisions. For T026, repeat these
-checks through accepted sign-in, practice and delivery services. Verify both
-staff entry points, shared-address handling and recovery in the installed app.
+checks through Keycloak for patients, staff and facility users. Record the
+accepted service revisions and callback configuration. Verify practice
+access and delivery independently, including both staff entry points,
+shared addresses and assisted recovery. Keep the guest links account-free.
 The [evidence limits](security-review.md#keycloak-sign-in-boundary) distinguish
 the identity test from the installed journey.
 
@@ -1577,6 +1579,36 @@ the URL, the link text and the results. Submit only once at the end of
 each comparison.
 
 See [the keyboard and speech results](security-review.md#guest-keyboard-and-speech-results).
+
+### Check the first guest entry with a desktop screen reader
+
+On a new disposable site, keep the staff window open after automated
+booking and issue. Use the [first Tab matrix](#t026-first-tab-on-a-guest-link)
+with a fresh guest browser context. Keep the read-all setting at its
+default. Retain the very first result even if later trials pass.
+
+1. Open the visit fragment directly. Check that the visit field is
+   focused. Record whether the reader is in browse or focus mode and
+   whether automatic reading is active. Keep the spoken hint separate
+   from the button announcement.
+2. Send the synthetic code through the virtual desktop keyboard. Compare
+   the field value with the code in memory. Keep only whether the field
+   is empty, exactly matches and still has focus. Never submit a mismatch.
+   Discard the reader log and clipboard with the disposable desktop.
+3. If the field still has focus, press Tab once. Check visible focus,
+   the spoken action name and the button role separately. Return with
+   Shift+Tab. Clear the field, repeat desktop entry and record the
+   retry separately. Close this context without submitting.
+4. On a fresh site, start from the message and use Tab and Enter on the
+   link before typing. Repeat with whole-field fill and clipboard paste as
+   first actions on separate sites. Keep browser-generated key events
+   separate from desktop input.
+5. Complete the task once through a fresh keyboard-opened message.
+   Confirm one guest acknowledgment after refresh. Repeat on the supported
+   devices with the accepted staff and delivery services. Keep a changed
+   test profile out of default-settings acceptance.
+
+[Isolated observations](security-review.md#first-guest-entry-and-reader-mode)
 
 ## T026 spoken guest links and visit tasks
 

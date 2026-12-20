@@ -1276,6 +1276,45 @@ T026 remains open for integrated services, supported devices and spoken
 feedback. T028 still requires assembly review, smoke checks and release
 approval.
 
+## First guest entry and reader mode
+
+On December 20, 2026 UTC, the [desktop entry checks](quickstart.md#check-the-first-guest-entry-with-a-desktop-screen-reader)
+used local code `1dcdda9fbda69e0eb1b701d6ce3beeab20785ea6`,
+Frappe 16.65.0, Chromium 156 and Orca 43.1 at 320 × 740 CSS pixels.
+The staff fixture booked and issued an arrival link automatically.
+The separate [installed Keycloak runs](#installed-keycloak-results)
+cover sign-in. The following observations concern account-free visits.
+
+Each row starts on a fresh site. The field received browser focus on
+every first attempt. The name and role column measures speech after
+Tab, excluding the field's advance hint.
+
+| First visit action | Reader at field | Exact entry | Name and role on Tab |
+| --- | --- | --- | --- |
+| Direct, whole-field fill, two sites | Browse on both | 2/2 | 0/2 |
+| Direct, desktop paste | Browse, reading | Yes | No |
+| Direct, desktop typing | Browse, reading | No | Yes |
+| Tab and Enter on message, desktop typing | Focus, idle | Yes | Yes |
+| Direct, desktop typing with automatic reading off in a disposable profile | Focus, idle | Yes | Yes |
+
+The first three fill and paste attempts each reached the button in one
+Tab. The other twelve comparisons on those sites announced its name and
+role, as did all fifteen retries. Active reading was sampled at the field
+on the second fill and the paste run. The first fill measured mode alone.
+
+On the direct desktop typing attempt, the field retained focus and
+contained text that differed from the issued code. No mismatched value
+was submitted. After Tab and Shift+Tab the reader reported focus mode,
+and retyping matched. The button announcement alone would have missed the
+entry failure. An earlier direct attempt also stopped at the equality
+check. A separate run stopped before booking and produced no measurements.
+
+All six completed sites retained one acknowledgment after refresh and no
+payment. Twelve offline checks with the same guest markup, including four
+desktop typing checks, passed first Tab and retry. The cause remains
+uncertain. Keep the default direct-open failure visible for T026. The
+changed profile is a diagnostic control only. T028 remains open.
+
 ## Staff input and first Tab
 
 On December 20, 2026 UTC the [staff input comparison](quickstart.md#separate-staff-input-from-guest-input)
