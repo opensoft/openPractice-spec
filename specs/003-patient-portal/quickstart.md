@@ -33,8 +33,8 @@ the identity test from the installed journey.
 Use the isolated host from `tests/patient_portal/installed_browser.md`.
 The package supplies `patient_portal.frappe_entry.PortalEntry`. A host
 must supply the site check, verification settings, private configuration
-reader, local landing method and view setup. Mount the three GET methods
-only in the disposable fixture. Leave staff signup and guest links as they are.
+reader, local landing method and view setup. Enable the [packaged methods](#use-the-packaged-portal-callback)
+only on a disposable site. Leave staff signup and guest links as they are.
 
 1. Start each [Keycloak journey](#keycloak-checks-by-journey) on a fresh
    site. Check the sign-in heading and link, HTTPS, no-store and
@@ -1191,6 +1191,25 @@ action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-m
 
 See [PP-06 arrival task results](security-review.md#arrival-tasks-for-the-current-visit).
 
+### Use the packaged portal callback
+
+Use a fresh synthetic site for each run. Follow the worker and site setup
+in `tests/patient_portal/installed_browser.md`. Only the isolated worker
+uses `OPEN_PRACTICE_PORTAL_SIGN_IN=1`. On the test site, set
+`open_practice_portal_sign_in` to integer 1 and supply
+`open_practice.portal_site.controller()`. Keep the site binding, account
+mappings, credentials and access decisions outside the wheel.
+
+Register the portal return on the disposable HTTPS origin at
+`/api/method/open_practice.patient_portal.sign_in.callback`.
+Use the existing staff callback for practice setup. Keep the temporary
+registrar adapter separate. Run the administrator check below, the
+guest-first journey and the [interrupted sign-in](#site-controlled-keycloak-entry).
+Count completed sign-ins separately from interrupted returns and grants.
+
+See the [isolated results](security-review.md#application-owned-portal-callback).
+These settings apply only to this rehearsal.
+
 ### Check practice signup alongside the portal
 
 On a fresh isolated site, use the native staff instructions in
@@ -1201,7 +1220,7 @@ fixed callback per client. Leave self-service signup off for this test.
 1. For an existing practice administrator, open `/start`, enter the work
    email and choose **Next**. Complete Keycloak sign-in through
    `open_practice.frappe_keycloak.callback` and check **New Practice**.
-2. In another browser context, sign the patient in through the disposable
+2. In another browser context, sign the patient in through the packaged
    portal callback. Confirm the invitation field appears and the patient
    cannot open a record before independent verification.
 3. Sign the facility user in separately. Assign one site, reload and check

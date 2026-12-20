@@ -701,6 +701,38 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Application-owned portal callback
+
+On December 20, 2026 UTC, three [isolated browser runs](quickstart.md#use-the-packaged-portal-callback)
+used code `d51650681df303060c72c7da12aff36b99725bf0` with Frappe 16.65.0 and Keycloak
+26.8.2. The application now supplies entry, begin and callback for
+patients and people acting for facilities. The test host still supplies
+the site binding, synthetic account links, permissions and landing screen.
+
+| Journey | Completed sign-ins | Observed outcome |
+| --- | ---: | --- |
+| Practice administrator, patient and facility representative | 3 | New Practice opened twice. The patient needed verification. The roster returned 403, 200 and 403 before, during and after assignment. |
+| Guest checkout followed by patient and registrar actions | 6 | Booking retry preserved the visit. Two simulated confirmations produced one posting and one receipt. Both staff invitation entry points worked. |
+| Interrupted return and assisted recovery | 2 | The interrupted return gave 403 and added no view or grant. A fresh sign-in added one view. Only in-person verification activated access. |
+
+The three sites recorded seven successful portal returns. One administrator
+used the existing signup callback and three registrar sign-ins used the test
+adapter. The interrupted return is excluded. No messages left the isolated
+environment.
+
+Two offline builds produced identical wheels without the site fixture.
+The default worker registered zero portal sign-in routes. With explicit
+worker opt-in, Frappe registered three methods, each declaring GET. Frappe
+16.65.0 also registers QUERY for GET handlers. A site must opt in separately
+and supply a controller with a matching HTTPS origin and fixed return.
+The backend suite passed 1,609 tests including 201 portal cases. Four live
+staffing checks were skipped.
+
+The [previous results](#practice-signup-and-portal-on-one-site) used
+a fixture callback. T026 still needs accepted service bindings, the hosted
+client decision and supported-device evidence. T028 still needs review,
+release disposition, pins and integrated smoke.
+
 ### Practice signup and portal on one site
 
 On December 20, 2026 UTC, [three separate browser contexts](quickstart.md#check-practice-signup-alongside-the-portal)
@@ -714,7 +746,7 @@ There was no patient activation or outgoing invitation in this run.
 Code `314c06edd3b57857c7812cdddaac94e51eb2888d` accepts HTTPS alongside HTTP for
 the existing literal loopback test origin. It preserves the configured
 hosted origin, staff callback and disabled-by-default practice settings.
-The patient and facility callback still belongs to the private fixture.
+At this revision the private fixture supplied the patient and facility callback.
 
 A separate registrar regression used the test registrar callback. Six
 sign-ins covered invitations from search and detail, independent verification,
