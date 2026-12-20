@@ -1191,6 +1191,31 @@ action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-m
 
 See [PP-06 arrival task results](security-review.md#arrival-tasks-for-the-current-visit).
 
+### Check the staff identity during an invitation
+
+Use the [configured staff build](#choose-the-staff-invitation-method) on
+an isolated site. Both search and detail use the same handler. The site
+selects the practice and office, supplies the current Keycloak principal,
+resolves registry grants and provides a portal on the registry transaction.
+The registry owns the practice lock and final commit. The handler installs
+no HTTP method.
+
+1. From the code leg in Linux run
+   `PYTHONPATH=src python3 -B -m unittest discover -s tests/patient_portal -p test_installed_invitations.py -v`.
+   The `test_binding_` cases change synthetic host responses within one request.
+2. Check a stable reader and sign-in. The site reads both again before
+   recording the response and releases one status. A missing sign-in or
+   mismatched office must stop before the portal opens.
+3. Change the person before delivery, change the client during revocation,
+   or change the reader during preview. Withhold the result and verify the
+   original state, audit and delivery count. A different person cannot
+   retire an earlier reader's confirmation.
+4. Repeat the [installed journeys](#check-the-registry-journal-in-the-installed-portal).
+   Compare the prepared response counts, actors and subjects with the
+   prior run. Keep the test method off shared sites.
+
+See [the handler results](security-review.md#staff-identity-at-invitation-time).
+
 ### Choose the staff invitation method
 
 Use the Flutter staff registry with the locked dependencies. Run

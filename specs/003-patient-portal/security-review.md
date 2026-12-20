@@ -701,6 +701,36 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Staff identity at invitation time
+
+On December 20, 2026 UTC, four [focused checks](quickstart.md#check-the-staff-identity-during-an-invitation)
+failed on `58ed8ab`. The handler checked the initial sign-in and office
+reader only once. On local code `ddb7ec7427476e4ebfa3891d2ca5d11f4e931820`, the packaged
+`RegistryInvitationHandler` repeats those checks before preparing the
+response, while the invitation and any queued delivery are still provisional.
+The site supplies the current Keycloak identity and registry grants.
+Invitation authority and patient verification remain independent.
+
+All 27 invitation and verification tests passed. The seven new checks
+include a person change before dispatch, a client change during revocation,
+a changed reader during preview and an expired sign-in during status.
+The provisional changes rolled back. No invitation was sent to a real
+address. A separate installation of the Python wheel repeated the change
+of person in two synthetic practices. Each kept the confirmation and
+subsequently accepted one dispatch under the original sign-in.
+
+Three isolated Frappe 16.65.0 sites used the same staff UI and updated
+handler. Five staff sign-ins, five patient sign-ins and one
+facility sign-in completed through Keycloak. All 259 prepared responses
+matched [the earlier journeys](#registry-journal-results-by-journey)
+by type and journey. The identity changes within a request were simulated
+in the focused tests. The installed browsers exercised ordinary sign-in,
+assignment withdrawal and restored staff authority.
+
+T026 still needs owner-approved services, the hosted client and callback,
+and supported-device evidence. T028 still needs independent review,
+approved pins, integrated smoke and release disposition.
+
 ### Staff invitation routing
 
 On December 20, 2026 UTC, the [staff registry check](quickstart.md#choose-the-staff-invitation-method)
