@@ -1985,6 +1985,30 @@ each comparison.
 
 See [the keyboard and speech results](security-review.md#guest-keyboard-and-speech-results).
 
+### Verify the guest keyboard instruction with staff signed in
+
+Use two new disposable sites, one for a visit and one for a payment.
+Follow the [existing member setup](#invite-patients-after-staff-sign-in)
+with only the registrar in the Keycloak test realm. Disable patient sign-in.
+Have the registrar use **Work email** and **Next**, open the registry,
+book the visit and issue the appropriate link. Leave the staff window open.
+Start each guest in a separate signed-out browser context.
+
+1. Repeat the [guest entry comparison](#guest-code-page-title-and-first-focus).
+   Measure the first 2.6 seconds before pressing Tab. Record the common
+   title, **Press Tab to reach the code field** and the specific entry
+   link name separately. A title cue cannot prove that the link was spoken.
+2. Press Tab once. Require the matching field, its label and the next
+   action. Check desktop typing and a second entry after Shift+Tab.
+   Compare only in memory. Discard the synthetic code and reader trace.
+3. Complete each task through its message link. After refresh, verify
+   one guest acknowledgment or one simulated posting and receipt. Include
+   the pending state and duplicate confirmation. Require zero patient
+   logins, enrollments and external deliveries.
+4. Repeat with a delivered message on each supported device. Record
+   device speech and any assistance needed separately from desktop
+   speech dispatch. See the [desktop results](security-review.md#guest-keyboard-instruction-with-native-sign-in).
+
 ### Guest code page title and first focus
 
 Run the [first guest entry checks](#check-the-first-guest-entry-with-a-desktop-screen-reader)

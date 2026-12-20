@@ -1815,6 +1815,52 @@ T026 remains open for integrated services, supported devices and spoken
 feedback. T028 still requires assembly review, smoke checks and release
 approval.
 
+## Guest keyboard instruction with native sign-in
+
+Code `7894621bb2697e49effe0d9961668846c14dca20` adds **Press Tab to reach the code field**
+to the shared entry title and explains both tap and keyboard entry on
+the page. The title stays the same for visit, payment and resumable
+tasks. It contains no code or patient details.
+
+In the [desktop checks](quickstart.md#verify-the-guest-keyboard-instruction-with-staff-signed-in),
+Orca 43.1 sent the following phrases to speech dispatch in Chromium
+156.0.8078.129 at 320 × 740. Each task ran on its own Frappe 16.65.0
+site. Only the synthetic registrar signed in through Keycloak. The
+first two counts measure the first 2.6 seconds. The final two measure
+the first Tab into the field.
+
+| Navigation | Keyboard instruction | Specific entry link name | Field label | Next action |
+| --- | ---: | ---: | ---: | ---: |
+| Immediate navigation | 8/8 | 0/8 | 8/8 | 8/8 |
+| Tab brought forward before navigation | 2/2 | 2/2 | 2/2 | 2/2 |
+| Address bar | 2/2 | 2/2 | 2/2 | 2/2 |
+| Keyboard activation from a message | 6/6 | 6/6 | 6/6 | 6/6 |
+| Separate browser process | 2/2 | 2/2 | 2/2 | 2/2 |
+| All | 20/20 | 12/20 | 20/20 | 20/20 |
+
+On the prior code `d489bb3`, the immediate opens announced the
+specific link name on 0/16 attempts. In eight additional
+immediate opens, Orca dispatched the name within five seconds on
+0/4 attempts with the staff window in front and
+0/4 with a neutral tab in front. On the revised code, the instruction was dispatched
+on 8/8 immediate opens and the specific link name
+on 0/8.
+Overall, the link name was present on 24/40 earlier opens and
+12/20 revised opens. The instruction provides a fallback.
+Retest the missed announcements on supported devices.
+
+Desktop typing and retries matched both codes. Task completion
+through the synthetic messages preserved one acknowledgment after
+refresh and one receipt after two simulated confirmations. Neither
+guest signed in. A separate run verified the two-tab retries. Chromium
+and Firefox also passed keyboard, emulated touch and 16 narrow layout
+checks. The backend passed 1,633 tests, with four live staffing tests
+skipped.
+
+These results cover a virtual desktop. T026 still requires supported
+devices and readers, approved services, practice policies and hosted
+configuration. T028 remains open.
+
 ## Guest code page announcements
 
 On December 20, 2026 UTC, the [opening comparison](quickstart.md#guest-code-page-title-and-first-focus)
