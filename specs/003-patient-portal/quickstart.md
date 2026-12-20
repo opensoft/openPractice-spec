@@ -2577,3 +2577,24 @@ references from the preceding return check.
    exchange browsers without exchanging records.
 
 See the [installed sign-out results](security-review.md#installed-sign-out-after-healthlinc-return).
+
+## Reconcile the seven installed journeys
+
+Use the driver and flag combinations in
+`tests/patient_portal/installed_browser.md` at `acd133e`. Keep each run on
+fresh sites with separate Keycloak clients and native registrars.
+
+1. Run the three sign-out journeys above. Add `--account-free` and
+   `--contact-window` on separate sites, each with `--staff-only` during
+   realm setup. Check for one staff callback and zero portal callbacks
+   in each guest-only run.
+2. Run `--cancellation` and `--claim-rehearsal` separately. Use the mock
+   chart, a local claim file and simulated acknowledgments. Verify one
+   restored slot after a repeated cancellation decision and a single
+   frozen claim after a repeated preparation. Keep external delivery off.
+3. Compare the application manifest and driver digest across all seven
+   runs. Count staff and portal callbacks separately. Match the browser
+   page counts to the server responses by status, adding one success
+   per logged download. Investigate any extra response or disclosure.
+
+See the [per-journey counts and database results](security-review.md#t026-installed-journeys-and-recovery-on-acd133e).

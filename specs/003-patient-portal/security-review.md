@@ -3013,3 +3013,45 @@ This supplements the selected `a49f63f` rehearsal. It covers the installed
 browser journey with synthetic services. The remaining physical screen-reader
 checks, service approvals, release review and smoke on accepted pins still
 belong to T026 and T028.
+
+## T026 installed journeys and recovery on acd133e
+
+On December 20, 2026 UTC, seven isolated browser runs used the same
+444 source files and acceptance driver from `acd133e`. The first three
+runs above used spec `6647865`. Spec `a9ab09f` added the sign-out procedure
+and results before the four remaining runs. The requirements stayed the
+same. All seven used synthetic records, private services and local message
+receivers.
+
+| Journey | Staff callbacks | Portal callbacks | Page responses | Downloads |
+| --- | ---: | ---: | ---: | ---: |
+| Guest starts checkout | 2 | 5 | 217 | 6 |
+| Patient starts checkout | 2 | 5 | 215 | 6 |
+| Shared mailbox | 2 | 4 | 52 | 6 |
+| Guest without an account | 1 | 0 | 65 | 0 |
+| Guest contact window | 1 | 0 | 64 | 0 |
+| Cancellation | 1 | 1 | 31 | 4 |
+| Local claim rehearsal | 1 | 1 | 14 | 0 |
+
+The browser recorded 555 successful page responses, 80 expected access
+refusals and 23 expected service outages. The 22 additional successful
+responses in the server counts matched the calendar, statement and
+receipt disclosures. The two guest-only runs needed no portal account.
+The cancellation decision restored capacity once. Only the wrapped
+visit with a finalized mock chart produced a frozen claim. Its two
+simulated acknowledgments were accepted locally. No claim was uploaded.
+
+Five fresh Frappe 16.65.0 database runs used the same application source.
+Two workers racing on each of three operations produced one acknowledgment,
+one checkout and one simulated posting with one receipt. Eight assisted
+completions recorded one completion audit entry apiece and preserved the actor and
+time. Four selection races rejected stale choices. Reconciliation kept
+the affected bill on hold after reconnect and let an unrelated bill
+settle. Recovery passed four interruptions and six billing reversals.
+
+Separate builds produced the same wheel with SHA-256
+`907fa9108a1751707aaf2ee171cfc7800e17bd223652342f863b9ce17010414b`.
+A temporary merge with `d1f6e6c` passed 325 portal tests on each of
+Python 3.10, 3.12 and 3.14. This compatibility check left the application
+candidate and assembly pins unchanged. The [repeat procedure](quickstart.md#reconcile-the-seven-installed-journeys)
+covers these isolated checks. T026 and T028 remain open.
