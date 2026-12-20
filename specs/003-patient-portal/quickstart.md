@@ -2478,4 +2478,28 @@ Compare the choice with the saved visit. Distinguish hearing document
 controls from retrieving a document. Check practice help, the return
 from the local companion page and sign-out in the same session.
 
-See [the Samsung results and limits](security-review.md#samsung-talkback-observations-on-a49f63f).
+### Returning from HealthLinc
+
+If a local session expires, retain the failed attempt and note whether
+the companion page was requested. For a retry, use a fresh synthetic
+session with the same appointment already booked. Compare the visit
+before and after the handoff within that session. A seeded visit
+cannot establish continuity across sessions.
+
+1. Sign in and choose **Open my record**. In this phone fixture,
+   Practice help shows only phone links until the record opens.
+   Note the appointment, clinician, time, location and status.
+2. Choose **Skip to practice help** and **Open HealthLinc**. In the
+   new tab record the spoken heading and the name and role of
+   **Sign in to start your intake** separately. No login is needed.
+   If the local preview says **Return to the practice tab**, record
+   that separately from the link announcement.
+3. Close the companion tab. In the original tab choose **Refresh my record**.
+   Compare the spoken visit details with the appointment in step 1.
+4. Choose **Sign out** and record the announcement. Check the help
+   links on the immediate response and after reopening the patient
+   page. Verify that sign-in is available and that no appointment
+   or balance is visible.
+
+See the [Samsung observations](security-review.md#samsung-talkback-observations-on-a49f63f)
+and the separate [browser and installed site checks](security-review.md#supplemental-portal-checks-on-8363703).

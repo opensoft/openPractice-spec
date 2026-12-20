@@ -2762,6 +2762,52 @@ The full 900-second results belong to [the previous run](#native-inactivity-resu
 The three sites recorded four staff and six patient Keycloak returns
 in total and were removed. Phone speech and release approval are separate.
 
+## Supplemental portal checks on 8363703
+
+On December 20, 2026 UTC, two disposable Frappe sites used
+`8363703f13fb4c666e3fd7b5947dc2563e676c54` with spec
+`07df83972898a8232bd964e19f2d14b2f9364c86`, synthetic identities,
+native Keycloak sign-in and separate HealthLinc databases.
+Both sites were removed. No live messages or payments were sent.
+
+- **Interrupted invitation** (`--delivery-timeout`). Both email
+  handoffs stopped, one from patient details and one from registry
+  search. The test inbox received zero messages. An in-person handoff
+  succeeded. After an interrupted first view and fresh sign-in, the
+  patient still needed independent verification. One verified access
+  record remained.
+- **Default inactivity** (`--idle-default`). The 900-second setting
+  stayed unchanged. One patient refreshed at 540 seconds and kept
+  the 10:00 visit. At 903 seconds five idle actions were refused.
+  They were the staff read, patient acknowledgment, calendar download,
+  guest acknowledgment and guest balance refresh. No protected record
+  changed and no file or payment was produced by those attempts.
+  Fresh sign-in restored staff and patient access. There were two
+  staff and four patient Keycloak returns in this run. Fresh guest
+  links reopened the visit and payment views. One acknowledgment
+  followed, with no checkout or receipt.
+
+For the browser checks, the driver came from `8363703`. Seven portal
+and synthetic service inputs matched the selected `a49f63f` build
+byte for byte. Linux WebKit 27.2 passed six journeys covering the
+signed-in and guest flows with keyboard, touch and mobile touch. Each
+of the three guest runs recorded one acknowledgment and one simulated
+posting without enrollment or invitation.
+
+At 320 × 480, the first guest entry run passed 16 combinations.
+Eight taps on the blank test inbox page timed out before navigation.
+A local inbox page with a mobile viewport fixed the fixture.
+All 24 combinations then passed with ordinary taps or keyboard input,
+normal or doubled text, both visit and payment links and three entry
+paths (direct, current tab and new tab). The checks covered field
+focus, the next action, empty input, exact entry and the permitted
+result. These browser runs do not establish spoken output on a phone.
+
+Chromium, Firefox and two WebKit viewport checks also opened the
+local signed-out HealthLinc page in a separate tab without an opener
+or referrer. Refresh retained the appointment. After simulated sign-out
+the next page load hid the record. See the [phone procedure](quickstart.md#returning-from-healthlinc).
+
 ## Samsung TalkBack observations on a49f63f
 
 On December 20, 2026 UTC the [supported phone check](quickstart.md#supported-phone-observations)
@@ -2800,8 +2846,54 @@ and **Download Receipt**. Practice help announced **Call scheduling**,
 **Call billing** and **Open HealthLinc**. These observations establish
 the spoken controls. No phone download was requested during the
 balance check.
-The physical return from the companion page, sign-out, guest keyboard
-checks and iPhone VoiceOver evidence remain pending.
+
+### HealthLinc handoff
+
+The operator saw **Site cannot be reached** after the temporary
+server closed 45 minutes after the booking. The first session
+recorded no request for the companion page.
+
+The retry used the same portal build with the signed-out HealthLinc
+template from `8c9b6f8c5d5d1becaa44c7c73dd78a42eb4f8cb5`.
+A fresh synthetic session had the same West clinic appointment
+already booked. The manual fixture's three-hour inactivity window
+is independent of the installed site's 15-minute setting.
+
+The Samsung requested the companion page after record access.
+The operator heard **Your health intake** and later reported
+**Page cannot be found**. Chromium reproduced HTTP 404 when
+activating the template's sign-in link. Its destination fell outside
+the local preview's route. The corrected preview kept navigation
+within the fixture and displayed instructions to return to the
+practice tab. Chromium and Firefox reached it with HTTP 200.
+The preview collects no credentials and cannot verify HealthLinc
+sign-in.
+
+In a fresh session on the corrected fixture, Practice help initially
+lacked **Open HealthLinc**. The session had signed in without opening
+the record. After **Open my record**, the Samsung requested the
+companion and reached the local return instructions. The operator
+reported **Close this tab to return to openPractice**. The name and
+role of the preceding sign-in link have no separate spoken result.
+The physical return, refresh and sign-out, the remaining guest
+opening and keyboard checks and iPhone VoiceOver are pending.
+
+### Independent preview checks
+
+In Chromium and Firefox, both keyboard activation and emulated
+touch opened the local return instructions, went back to the
+companion and returned to the appointment. The same visit details
+survived refresh. Practice help showed both phone links before
+record access and added **Open HealthLinc** once the record opened.
+
+An additional Chromium check found that the simulated sign-out page
+kept the old companion link until reload. A second run confirmed
+this. Clearing the destination when the rehearsal ends the session
+fixed the independent harness. All four combinations then showed
+only the phone links immediately after sign-out and on reopening.
+The visit and balance stayed hidden. This change did not alter the
+Samsung session or the installed Frappe handler, which already
+renders a guest view on sign-out.
 
 T026 remains open for supported phone evidence and owner acceptance.
 T028 still requires review, release approval, verified assembly pins
