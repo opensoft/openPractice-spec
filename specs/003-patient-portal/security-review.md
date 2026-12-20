@@ -1179,6 +1179,38 @@ and prelinked users. It did not test account provisioning or grant facility
 portal access. Integrated T026 still needs accepted service revisions,
 deployment policy, delivery and supported device evidence. T028 is open.
 
+### Shared address and invitation recovery
+
+On December 20, 2026 UTC the [journey checks](quickstart.md#keycloak-checks-by-journey)
+ran on local code `1c058e0eb69599150d49be759193ddbdce00de72`. The runner previously expected
+six sign-ins for every signed-in patient journey. The household realm also
+lacked an independent verifier. The runner now checks the exact realm
+members and the sign-ins completed by each user for that journey.
+Only the full journey records the facility membership result.
+
+Nine disposable sites completed 27 Keycloak callbacks in Chromium
+156.0.8078.149 with Frappe 16.65.0 and Keycloak 26.8.2. Each used
+TLS 1.3 and 24 encrypted portal tables. No external messages were sent.
+
+| Journey | Observed outcome |
+| --- | --- |
+| Two adults sharing a mailbox | Separate sign-ins and verification were required. The audit attributed verification and assignment to different staff. Revocation left one active patient and preserved the guarantor relationship. Two payment callbacks produced one receipt. |
+| Invitation delivery | Both failed handoffs stopped with no mail in the inbox. A new assisted handoff opened one record after staff verification. |
+| Patient first | The facility member saw one North ALF resident only during assignment. Reload after withdrawal returned HTTP 403. The local inbox received nine messages. |
+| Guest | The registrar signed in. Guest tasks completed without patient enrollment. |
+| Companion absent or incomplete | Both sites kept practice help and the rescheduled visit available. |
+| Cancellation | Four calendar downloads succeeded before approval. Approval restored capacity and the obsolete download was refused. |
+| Billing | The replacement visit produced one frozen test 837P and one snapshot. Both acknowledgments were simulated. There was no upload. |
+| One-minute idle interval | Three inactive actions were refused. The active patient could continue. Fresh staff and patient sign-ins worked. |
+
+The backend suite passed 1,567 cases including 165 portal cases. Three
+openHR site checks and one live QuickBooks Time check lacked environments.
+All nine disposable setups were removed. The 15-minute interval was
+covered in the earlier fixture only. The new runs used prelinked users
+and a private callback. T026 still needs the accepted hosted client,
+practice grants, delivery and supported-device results. T028 still needs
+independent review, assembly verification and release approval.
+
 ### Installed facility membership
 
 The December 20, 2026 UTC follow-up used local code

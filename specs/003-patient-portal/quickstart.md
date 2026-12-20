@@ -55,6 +55,38 @@ See the [installed results](security-review.md#installed-keycloak-results)
 for the exact coverage. No shared realm or public routes are required to
 repeat this isolated run.
 
+### Keycloak checks by journey
+
+Use code `1c058e0eb69599150d49be759193ddbdce00de72`.
+Follow `tests/patient_portal/installed_browser.md` on a fresh disposable
+site for each row. Use the private HTTPS callback with synthetic subjects.
+The setup flag selects the realm. The bridge flag selects the browser task.
+Count completed Keycloak callbacks separately from payment confirmations.
+
+| Realm setup | Bridge flag | Expected sign-ins |
+| --- | --- | --- |
+| `--household` | `--household` | One per adult, one registrar and one independent verifier |
+| Default | `--delivery-timeout` | One registrar and one patient |
+| Default | `--installed-healthlinc --patient-first` | Six across the five users above |
+| `--staff-only` | `--account-free` | One registrar |
+| Default | `--no-healthlinc` | One registrar and one patient on each of two sites |
+| Default | `--cancellation` or `--claim-rehearsal` | One registrar and one patient per run |
+| Default | `--idle` | Two registrar and four patient sign-ins |
+
+For the shared address, verify the second adult cannot open a record
+before independent proof. Check the verifier and the registrar are
+different people in the registry audit. Revoke the second adult’s
+access, then read the guarantor relationship again.
+
+For recovery, simulate a failed invitation from patient details and
+another from staff search. Check both show stopped, the inbox stays
+empty and staff can verify a new in-person handoff. On the two
+companion tests, omit the destination on one site and use `/intake`
+on the other. Confirm both practice phone numbers remain available.
+
+See [shared address and invitation recovery](security-review.md#shared-address-and-invitation-recovery)
+for the isolated results and remaining integration checks.
+
 ### Facility assignment in an open Keycloak session
 
 On the local candidate at `972b40599107f7d329cbcce2c37a91769d27deb3`,
