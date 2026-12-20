@@ -108,8 +108,16 @@ The runner removed the disposable realms, sites, containers, anonymous volumes,
 internal network and private run material. Readback found zero labelled Test 17
 containers and networks and no run directory. Only sanitized evidence is retained.
 
-The revised run addresses the independent ID-07 finding. Independent confirmation
-of the revised builds remains open. Brett's owner acceptance covers the original
-isolated synthetic pilot. This record grants no release approval. No hosted CI,
-real partner, patient matching, portal, signing, shared QA or production testing
-is claimed. Test 14 and v0.2.0 retain their own evidence.
+The openPractice MVP main thread independently reviewed the corrected
+openPractice and openChart revisions above and the run recorded in spec
+`12632fe761cfee1ab82849d7c858caaa5062cb0b`. It confirmed the ID-07
+finding resolved for the isolated pilot and the binding client's three-user
+scope. It retained the limit on user management beyond linking. This was
+a read-only review of the code and evidence, with one isolated execution
+by the implementation thread.
+
+Brett accepted Test 17 as practice and chart owner for the original isolated
+synthetic pilot. The technical checks and independent follow-up are complete
+for that scope. No release approval is implied. No hosted CI, real partner,
+patient matching, portal, signing, shared QA or production testing is claimed.
+Test 14 and v0.2.0 retain their own evidence.

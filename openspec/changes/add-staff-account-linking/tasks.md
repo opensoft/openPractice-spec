@@ -14,4 +14,4 @@
 
 - [x] 3.1 Repeat all ten cases against the selected builds with the isolated Keycloak realms. Record the outcomes separately from Test 14 and obtain independent review of the original revisions. The [repeat run](evidence/test-17-review.md#observations) includes the pending launch identified in review.
 - [x] 3.2 Remove all test resources, verify the original sign-in path and attach sanitized results and remaining limits to the release decision.
-- [ ] 3.3 Obtain independent confirmation of the ID-07 correction and revised client permissions on the requalified builds.
+- [x] 3.3 Obtain independent confirmation of the ID-07 correction and revised client permissions on the requalified builds. The openPractice MVP main thread [confirmed the fix and remaining scope limit](evidence/test-17-review.md#cleanup-and-decision).
