@@ -3216,7 +3216,9 @@ The following figures describe the original installed runs.
 - The browser counted 555 successful pages. Adding the 22 authorized
   downloads gives 577 successes on the server. Both sides counted 80
   expected refusals and 23 outages, for 680 portal responses. The native
-  route logs recorded 10 staff and 16 patient callbacks separately.
+  route logs recorded 10 staff-client and 16 portal-client callbacks.
+  The latter include one facility sign-in per checkout order. A callback
+  records a sign-in and does not establish access to any patient.
 - In **each** checkout order the unassigned facility request returned 403.
   While assigned, the user could see one synthetic resident at that facility
   (200). The other practice and the withdrawn assignment returned 403.
