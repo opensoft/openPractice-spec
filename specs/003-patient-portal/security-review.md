@@ -1192,6 +1192,46 @@ T026 still needs accepted service revisions, identity and delivery policy,
 a hosted callback and supported-device checks. T028 still needs reviewed
 pins and a release decision. No client or site was registered for deployment.
 
+### Keycloak client comparison
+
+On December 20, 2026 UTC, [four installed journeys](quickstart.md#compare-keycloak-client-configurations)
+ran on code `f1b110ff25c915b8f256ab07886c08f6fbb71cf1` with Frappe 16.65.0, Keycloak
+26.8.2, Chromium 156.0.8078.149 and TLS 1.3. Each site used a separate
+private realm with synthetic users and one or two clients. The site
+can check a linked user's eligibility for an entry point before
+creating a local session and on subsequent identity reads.
+
+| Journey | Shared client | Registrar client | Patient and facility client |
+| --- | ---: | ---: | ---: |
+| Household, shared configuration | 4 | 0 | 0 |
+| Household, separate configuration | 0 | 2 | 2 |
+| Patient first with facility assignment | 0 | 2 | 4 |
+| Interrupted delivery and recovery | 0 | 1 | 1 |
+
+The browser checked each client and its exact callback. Both household
+runs matched on 19 recorded outcomes, browser response counts and
+registry response counts. Two patients used one email address. Each
+needed independent proof. The second registrar lost verification
+authority with the form open, regained it and activated the first
+patient once. The other registrar verified the second patient.
+Revoking the second patient’s portal access preserved the guarantor
+assignment and the first patient’s receipt.
+
+The facility user needed an active site assignment to see one resident.
+The landing withheld the view before assignment and after withdrawal.
+During recovery, a separate held return rolled back the view. The
+fresh return still required proof. No external messages were sent.
+
+The registrar client in this comparison uses the portal login adapter.
+An offline check of the same wheel intercepted the outgoing request
+for the existing practice-admin callback, then both portal callbacks
+and the admin callback again. The original staff default held both
+times. The simulated service returned an error for each request.
+This checked route selection only. The private
+client names and route mounts do not select a hosted configuration.
+The results cover the synthetic PP-01 and PP-02 flows. They confer no
+facility release approval. T026 and T028 remain open.
+
 ### Independent verifier results
 
 On December 20, 2026 UTC, synthetic [in-person verification](quickstart.md#independent-patient-verification)

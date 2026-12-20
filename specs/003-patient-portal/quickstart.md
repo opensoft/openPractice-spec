@@ -51,6 +51,28 @@ only in the disposable fixture. Leave staff signup and guest links as they are.
 See the [installed entry results](security-review.md#packaged-portal-entry)
 for the tested code, fixture revisions and remaining decisions.
 
+### Compare Keycloak client configurations
+
+Use the same code and four synthetic identities on two new sites for
+the [independent verification journey](#independent-patient-verification).
+Run `--household` in the default configuration on the first site. Follow
+**Separate registrar and patient sign-in on one realm** in
+`tests/patient_portal/installed_browser.md` on the second site. Run
+the full patient-first journey and the interrupted delivery journey
+with separate clients on two more sites.
+
+Check the client and exact return requested at Keycloak, the completed
+browser return and the subsequent Frappe outcome separately. Count a
+return to an unavailable view as a completed sign-in only when Keycloak
+sign-in succeeded. Exclude a callback that rolled back the patient view.
+Keep both identity and service credentials inside the private fixture.
+
+Compare the two household runs for the same user roles, staff and
+patient browser outcomes, pending sign-ins, independent verifications,
+prepared views, deliveries, payments, receipts and retained guarantor
+assignment. Check the [client comparison](security-review.md#keycloak-client-comparison)
+before choosing an integrated profile.
+
 ### Independent patient verification
 
 On a fresh isolated site, run the four-user Keycloak household case
