@@ -2279,3 +2279,29 @@ account. Never store codes or message bodies with the observations.
 
 See the [integrated results](security-review.md#integrated-synthetic-controls-for-a49f63f)
 for the observed limitations and remaining mobile work.
+
+## Recheck payment links across billing revisions
+
+Use code `c10cce7ec6e4c20d1fa13c7d60b9799ec64ef833` with the same PP-01 through
+PP-08 requirements at `992ec1986c6446556c6b03e73d6851a7068cecc3`.
+Only the five files under `tests/patient_portal/` changed from
+`a49f63fa901a2b845c35bda792244d92ebd19bfa`.
+
+Start with the [seven isolated journeys](#integrated-synthetic-replay-for-a49f63f).
+Use the corrected MariaDB fixture for every site. For the database
+recovery check, run both programs in `tests/patient_portal/installed_recovery.md`
+on the same disposable bench, in order.
+
+1. Issue a guest payment link. Republish identical values and confirm the
+   link still works. Start a separate checkout before withdrawing eligibility.
+2. Change and restore the value before the next read. Check eligibility,
+   guest permission, visibility, patient, amount and explanation independently.
+   The old link must stay retired for both viewing and checkout in all six cases.
+3. Deliver the delayed simulated confirmation twice. Require one held event,
+   the outstanding balance and no new posting or receipt. Retry a current
+   checkout independently and verify one posting and one receipt.
+4. Check a rollback, a change on a different bill, an explicit higher
+   revision and attempted lower or missing revisions. Issue each statement
+   against the revision read from the billing owner.
+
+See [the corrected fixture results](security-review.md#integrated-billing-recheck-on-c10cce7).

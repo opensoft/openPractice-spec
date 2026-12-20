@@ -11,7 +11,7 @@ The single Speckit feature owns executable implementation tasks.
 
 ## 2. Speckit Handoff
 
-- [ ] 2.1 After ratification, create one Speckit feature covering PP-01 through PP-08. Carry forward the staff and patient journeys, the roadmap decision, and the dependency and acceptance evidence.
+- [x] 2.1 After ratification, create one Speckit feature covering PP-01 through PP-08. Carry forward the staff and patient journeys, the roadmap decision, and the dependency and acceptance evidence. [Feature handoff at b2ee513](https://github.com/opensoft/openPractice-spec/blob/b2ee513f754981335ccb1d2d0e8af6531e5e5f57/specs/003-patient-portal/spec.md#requirements) · [Completed source trace](../../../specs/003-patient-portal/checklists/requirements.md#planning-and-acceptance)
 - [ ] 2.2 At planning, verify the Constitution Check and complete the security review for staff invitations, record and practice scope, guest links, downloads, payment confirmation and log hygiene. Use synthetic patient and payment fixtures.
 
 ## 3. MVP Acceptance

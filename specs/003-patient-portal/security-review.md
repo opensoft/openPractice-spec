@@ -2506,7 +2506,43 @@ All 10 visit, 12 payment and 13 signed-in navigation checks passed.
 The signed-in acknowledgment was announced in order across separate
 utterances. The phone results cannot be inferred from these observations.
 
-T026 remains open for supported-device evidence. Neither the physical
-Chrome check nor the two mobile screen-reader checks have been
-recorded. The temporary assembly check changed no repository pins.
-T028 still requires separate review and release approval.
+The original replay left mobile checks open. The subsequent physical
+Chrome result and remaining spoken checks are recorded below. The
+temporary assembly check changed no repository pins.
+
+## Integrated billing recheck on c10cce7
+
+The original installed billing fixture kept revision 1 after a value
+changed and returned to its original state between requests. Five old
+payment links still permitted checkout. One delayed confirmation
+posted and produced a receipt. The local SQLite reference held it.
+
+The [corrected rehearsal](quickstart.md#recheck-payment-links-across-billing-revisions)
+used synthetic data on code `c10cce7ec6e4c20d1fa13c7d60b9799ec64ef833` with the same
+application and staff UI as `a49f63fa901a2b845c35bda792244d92ebd19bfa`.
+The app wheel matched byte for byte at the original build timestamp.
+All 432 unpacked files matched across build timestamps. The new
+revision changes the disposable billing owner, statement setup, tests
+and test instructions only.
+
+| Check | Isolated result |
+| --- | --- |
+| Billing revisions | All six changes and reversals advanced the revision from 1 to 3. The earlier links stayed retired. A repeated late event left one hold and no new payment or receipt. |
+| Unaffected payments | A rollback preserved access. A higher revision affected only its own bill. Lower and missing revisions were refused. A matching posting preserved access to the paid view. |
+| Seven installed journeys | The guest-first run and recovery evidence already matched the corrected tree. Six other browser journeys and four other database checks ran again on that tree. All used Frappe 16.65.0. The two account-free journeys worked with patient sign-in disabled. |
+| Sign-in and pages | The isolated Keycloak realm returned 10 staff and 14 portal sign-ins. The browser recorded 547 successes, 80 expected denials and 23 unavailable responses. The 22 document and calendar downloads were counted separately. |
+| Payment and claim | Four separate journeys each recorded one payment and one receipt. Cancelled, scheduled and unsigned visits stayed on hold. Preparing the finalized mock chart twice returned the same billing case. One frozen Meds Rx claim received a simulated 999 and 277CA. No claim was uploaded. |
+| Recovery and concurrency | Four interruption points, three simultaneous writer pairs, stale charge reconciliation after reconnect, four location races and eight competing assistance pairs passed. |
+| Local regression | 1,659 backend tests passed including 244 portal tests. Four live staffing tests remained excluded. |
+
+The separate physical Samsung Chrome checks ran twice on `a49f63f`.
+Each passed all seven guest screens using programmatic focus and input
+over a local connection. The repeat checked exact entry, pending state
+and one receipt after duplicate confirmation. The screen source matches
+`c10cce7`. Those checks did not measure touch gestures or speech.
+
+T026 stays open for iPhone Safari with VoiceOver and Android Chrome
+with TalkBack. The corrected fixture supplies additional synthetic
+evidence only. Hosted identity, delivery and processor approval,
+live payer responses, facility acceptance and the T028 release
+decision remain separate.
