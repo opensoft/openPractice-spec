@@ -2305,3 +2305,36 @@ on the same disposable bench, in order.
    against the revision read from the billing owner.
 
 See [the corrected fixture results](security-review.md#integrated-billing-recheck-on-c10cce7).
+
+## Signed-in appointment and billing speech on a49f63f
+
+Repeat the [installed journeys](#integrated-synthetic-replay-for-a49f63f)
+on a fresh synthetic site for each path. Start with the Session Desk
+appointment at 09:00. Use Keycloak and the separate in-person verification
+step. Run Chromium at 320 × 740 with Orca and a virtual speech sink.
+Record focus separately from speech. Keep the browser response, the
+spoken status and the owning record as separate checks.
+
+1. **PP-03** Use Tab and Enter to book 10:00, then move 09:00 to 11:00.
+   Listen for the original and destination times on the move control.
+   Use heading navigation and Down Arrow to read **Next appointment**.
+   Expect 09:00, then 10:00 after the move.
+2. Request cancellation at 10:00. Check the immediate announcement and
+   reopen the patient record. Read the time, clinician, clinic, time
+   zone and pending status before reaching **Visits and history**.
+   Approve as staff. Verify 11:00 becomes first. Repeat for 11:00 and
+   check the empty state again after reload. Require two distinct
+   no-fee dispositions and history on the original visit threads.
+3. **PP-04 and PP-05** Download the original USD 15.40 statement.
+   Take the billing fixture offline. Hear the unavailable state and
+   billing assistance. With the unavailable page still open, restore
+   billing and correct the amount to USD 12.75. Use Shift+Tab from
+   **Call billing** to reach **Refresh my record** and press Enter.
+4. Check the amount and explanation. Pay by keyboard, confirm the
+   pending announcement and refresh before settlement. Submit the same
+   synthetic confirmation twice. Refresh and hear USD 0.00. Verify the
+   receipt and corrected statement downloads against the issued bytes.
+   Use Shift+Tab from the help link to reach **Sign out**, then Enter.
+   Check a fresh tab before completing Keycloak sign-out.
+
+See [the speech results and limits](security-review.md#signed-in-speech-results-on-a49f63f).

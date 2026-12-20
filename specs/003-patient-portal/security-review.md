@@ -2546,3 +2546,38 @@ with TalkBack. The corrected fixture supplies additional synthetic
 evidence only. Hosted identity, delivery and processor approval,
 live payer responses, facility acceptance and the T028 release
 decision remain separate.
+
+## Signed-in speech results on a49f63f
+
+On December 20, 2026 UTC the [appointment and billing checks](quickstart.md#signed-in-appointment-and-billing-speech-on-a49f63f)
+ran on the selected code `a49f63fa901a2b845c35bda792244d92ebd19bfa` against
+`992ec1986c6446556c6b03e73d6851a7068cecc3`. All four completed runs used the same
+444 application files, Frappe 16.65.0, Keycloak 26.8.2, Chromium
+156.0.8078.129 and Orca 43.1. Each used one staff and one patient
+sign-in with synthetic data. The runs used the original fixture.
+The [separate billing correction](#integrated-billing-recheck-on-c10cce7)
+covers changes reversed between reads.
+
+| Journey | First literal matches | Repeat | Recorded outcomes per run |
+| --- | ---: | ---: | --- |
+| Appointment changes | 21 of 23 | 23 of 23 | One booked visit and one moved visit. The move retained its thread. Both pending requests kept their place until staff approval. Two no-fee dispositions and no upcoming appointment remained after reload. |
+| Patient billing and exit | 19 of 20 | 20 of 20 | The unavailable view withheld amounts and documents. Checkout remained pending until confirmation. Two confirmations produced one posting and one receipt. The three downloads matched their issued content. After local sign-out, a fresh tab showed guest code entry and no balance. |
+
+Immediate announcements after Enter passed on the first runs. The
+first line-reading checks missed the literal pending phrase twice and
+the billing help phrase once. The repeats required every consecutive
+word in order, allowing punctuation and line boundaries. They checked
+the pending summary after a fresh read. On both occasions, Orca split
+the pending status across utterances and finished it before the history
+heading. Billing was refreshed from the existing outage page. The
+matcher accepted 10 formatting cases and rejected 970 negative cases
+across both phrases. Application code stayed the same.
+
+A separate billing attempt failed in the test driver after sign-out
+when the final assertion referenced an undefined name. The fresh repeat
+used the same browser steps with the result assertion restored. The four
+completed runs recorded 113 successful page responses and 6 downloads.
+
+These checks measure Orca output to its speech service. Physical
+TalkBack and VoiceOver acceptance, owning service approval and T028
+release review remain open.
