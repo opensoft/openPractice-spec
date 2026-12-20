@@ -2945,8 +2945,29 @@ separately report the time of day on this refresh. This checks the
 seeded appointment within one phone session. The stored identifier
 comparison above belongs to the installed Demo clinic runs.
 
-Physical sign-out, reopening, the remaining guest opening and keyboard
-trials and iPhone VoiceOver are still pending. The [guest trial procedure](quickstart.md#guest-opening-and-keyboard-observations)
+### Samsung sign-out and reopening
+
+At 19:34 UTC on December 20, Brett heard **Signed out of openPractice**
+and **Sign in with Keycloak, button** on the corrected Samsung fixture.
+The same test server recorded sign-out and another page request
+19 seconds later. The record stayed closed. The reopened page showed
+sign-in and practice help with no appointment, history or balance.
+Speech after reopening and the immediate footer contents were not
+confirmed on the phone. This local simulation does not exercise the
+Keycloak logout endpoint.
+
+A separate Chromium and Firefox replay of the phone fixture found that
+the immediate response still showed **Open HealthLinc** until reload.
+Clearing the fixture destination at sign-out left the two telephone
+links on both responses. The active phone test was unchanged. The
+Frappe screen already renders a guest page on local logout. Code
+`a0b9041` adds a regression test for the configured phone links and
+the absence of the companion destination on sign-out and guest
+reopening. This test uses a simulated Frappe host. The application
+files match `28b2b86`.
+
+The remaining guest opening and keyboard trials, the outstanding
+phone observations and iPhone VoiceOver are still pending. The [guest trial procedure](quickstart.md#guest-opening-and-keyboard-observations)
 keeps first announcements separate from retries.
 
 T026 and T028 remain open for the outstanding device checks, acceptance

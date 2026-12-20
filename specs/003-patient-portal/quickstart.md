@@ -2515,8 +2515,12 @@ cannot establish continuity across sessions.
    Compare the spoken visit details with the appointment in step 1.
 4. Choose **Sign out** and record the announcement. Check the help
    links on the immediate response and after reopening the patient
-   page. Verify that sign-in is available and that no appointment
-   or balance is visible.
+   page. At each point record sight and speech separately. Verify that
+   sign-in is available and that no appointment, history or balance
+   is visible. With both practice numbers configured, check for
+   **Call scheduling** and **Call billing** and no **Open HealthLinc**.
+   The standalone fixture must clear its companion destination when
+   it ends the simulated patient session.
 
 See the [Samsung observations](security-review.md#samsung-talkback-observations-on-a49f63f)
 and the separate [browser and installed site checks](security-review.md#supplemental-portal-checks-on-8363703).
