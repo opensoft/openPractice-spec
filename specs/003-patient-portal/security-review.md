@@ -1192,6 +1192,39 @@ T026 still needs accepted service revisions, identity and delivery policy,
 a hosted callback and supported-device checks. T028 still needs reviewed
 pins and a release decision. No client or site was registered for deployment.
 
+### Guest retries without sign-in
+
+On December 20, 2026 UTC, [three isolated sites](quickstart.md#repeat-a-guest-task-from-another-tab)
+ran code `e63bc004fb7eb9a7b32ea048f3d21c17a3f06551` with Frappe 16.65.0, Keycloak 26.8.2,
+Chromium 156.0.8078.149 and TLS 1.3. Each site had a single synthetic
+registrar sign-in. Patient access was disabled. Neither openPractice
+nor HealthLinc had a patient account for these journeys.
+
+| Run | Guest contexts | Guest screen requests | Other guest requests |
+| --- | ---: | ---: | ---: |
+| Shared client | 5 | 26 | 0 |
+| Separate registrar client | 5 | 26 | 0 |
+| Contact and deadline checks | 6 | 21 | 0 |
+
+In both retry runs the guest submitted the arrival form twice from
+two tabs. The visit retained one guest completion. Staff completed
+the revised instructions once. Both payment submissions returned a
+pending result. Two simulated confirmations produced one posting and
+one receipt. After refresh, both tabs showed no payment due.
+
+The journal recorded eight arrival views and seven payment views
+across five guest grants per retry run. Resuming and submitting from
+the other tab added two views per task. Refreshing the other payment
+tab after confirmation added one more. Neither the additional reads
+nor a staff retry created another completion for the same version.
+
+In the third run, expired or withdrawn links stayed closed. At visit
+start the arrival task closed and the payment remained available.
+There was one assisted completion and no checkout. Only the private
+SMTP receiver and simulated text and payment services were used.
+Browser request counts cover the guest contexts. Hosted services and
+supported-device speech still need acceptance. T026 and T028 remain open.
+
 ### Keycloak client comparison
 
 On December 20, 2026 UTC, [four installed journeys](quickstart.md#compare-keycloak-client-configurations)

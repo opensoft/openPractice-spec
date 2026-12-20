@@ -51,6 +51,33 @@ only in the disposable fixture. Leave staff signup and guest links as they are.
 See the [installed entry results](security-review.md#packaged-portal-entry)
 for the tested code, fixture revisions and remaining decisions.
 
+### Repeat a guest task from another tab
+
+Use the isolated setup in `tests/patient_portal/installed_browser.md`.
+Use a new site for each row. Disable patient portal access and omit
+patient accounts. Only the synthetic registrar signs in.
+
+| Keycloak fixture | Browser journey |
+| --- | --- |
+| `--staff-only` | `--account-free` |
+| `--split-clients --staff-only` | `--account-free` |
+| `--split-clients --staff-only` | `--contact-window` |
+
+1. Open each delivered guest link in a fresh browser context. Count
+   requests from all tabs in that context, including the first navigation.
+   Every request must go to the guest screen. Record counts only.
+2. With arrival instructions visible, open the home page in a second
+   tab in that same context and resume the task. Submit both open forms.
+   Verify one guest acknowledgment for that version. Check that a later
+   staff retry preserves the guest as the first person to acknowledge it.
+3. Repeat with the payment form. Require one pending checkout and no
+   posting or receipt before confirmation. Send the same synthetic
+   confirmation twice. Refresh both tabs. Check that both report no
+   payment due and that the ledger has one posting and one receipt.
+4. Compare both client configurations. On the third site check link
+   expiry, contact permission changes and visit start. See the
+   [guest retry results](security-review.md#guest-retries-without-sign-in).
+
 ### Compare Keycloak client configurations
 
 Use the same code and four synthetic identities on two new sites for
@@ -1182,7 +1209,8 @@ writes these entries.
    booking commit leaves one prepared record view. A retry adds one more
    view while retaining one booking.
 4. Match each prepared download to its business audit count. In the
-   account-free run check six arrival views and four payment views across
+   account-free run with [two tabs](#repeat-a-guest-task-from-another-tab),
+   check eight arrival views and seven payment views across
    five distinct guest grants. No patient activation should appear.
 
 See [the isolated journal results](security-review.md#prepared-portal-responses-in-the-registry-journal).
