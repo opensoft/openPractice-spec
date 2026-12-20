@@ -51,6 +51,35 @@ only in the disposable fixture. Leave staff signup and guest links as they are.
 See the [installed entry results](security-review.md#packaged-portal-entry)
 for the tested code, fixture revisions and remaining decisions.
 
+### Invitation handoff between registrars
+
+Use three fresh sites with the private Keycloak and SMTP fixtures in
+`tests/patient_portal/installed_browser.md`. Run the patient-first,
+household and delivery-timeout journeys. The ordinary registry build
+leaves these invitation controls off.
+
+1. Check that [Flutter search and detail](#invite-from-flutter-registry-search-and-the-current-patient-record)
+   agree on the status after issue, replacement and revocation.
+2. In the household journey, sign in as two staff members and two adults
+   who share an email address. Give the second registrar read and
+   guarantor verification duties first. Confirm invitation status is
+   unavailable until the practice grants both invitation and contact
+   resolution authority for this office.
+3. Have the second registrar preview the invitation. The first registrar
+   should see its current status. Attempt to confirm from the first
+   registrar using each displayed revision. Both attempts must stop
+   without sending. Only the issuer may complete this confirmation.
+4. Confirm, dispatch and repeat dispatch as the issuer. Check one message
+   for the second adult. Require fresh verification by the first registrar
+   before access. Compare both roster identities with the protected audit.
+5. Withdraw the second registrar’s invitation and contact authority.
+   Check that invitation status is unavailable again and that the
+   separately granted patient read still works. Check recovery from
+   delivery interruptions on the third site.
+
+See [two-registrar results](security-review.md#two-registrar-invitation-results).
+Use the private test endpoint only for isolated acceptance.
+
 ### Installed Keycloak callback for PP-01 and PP-02
 
 For the December 20, 2026 UTC rehearsal, the code revision was

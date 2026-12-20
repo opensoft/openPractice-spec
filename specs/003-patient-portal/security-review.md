@@ -1192,6 +1192,40 @@ T026 still needs accepted service revisions, identity and delivery policy,
 a hosted callback and supported-device checks. T028 still needs reviewed
 pins and a release decision. No client or site was registered for deployment.
 
+### Two-registrar invitation results
+
+On December 20, 2026 UTC, local code
+`65ff59d887360291550aa825fc2ea995c267ea5e` supplied the packaged
+registry invitation operation. The host owns the active staff session,
+practice lock, current registry grants, contact decision and audit
+anchor. The operation checks the named roster entry and selected office.
+The site must still supply an approved endpoint and delivery service.
+
+Three disposable sites ran the [staff handoff](quickstart.md#invitation-handoff-between-registrars)
+with Frappe 16.65.0, Keycloak 26.8.2, Chromium 156.0.8078.149 and TLS 1.3.
+The patient-first run used both Flutter views. The second-issuer checks
+used the same private operation through the registry browser session.
+
+| Check | Observed result |
+| --- | --- |
+| Read and guarantor verification only | The second registrar could read the record. Invitation status returned 404 before the invitation and contact grants and after their withdrawal. |
+| Two staff members view the same attempt | The first registrar could see the status. Confirming the issuer’s revision returned 409. Confirming from the observer’s own status returned 404. Neither sent a message. |
+| Issuer confirmation and dispatch | The second registrar’s audit showed one preview, one confirmation and one send. Retrying dispatch returned 409. The journal recorded four prepared replies for the issuer and two for the observer. |
+| Independent patient verification | The second adult needed verification by the first registrar. Revoking portal access preserved the guarantor assignment. |
+| Delivery failure | Two failed deliveries left no sent invitation email. A fresh assisted handoff still required verification. |
+
+**Separate local checks.** All 15 invitation tests passed, including the
+interruption matrix. In 12 disposable SQLite databases, 36 paired requests
+produced one preview, one confirmation and one email per database. A change
+of staff identity before preparing a reply rolled back the preview. These
+overlap checks did not use the installed database. The offline wheel
+contained the invitation service and exercised two practice and office
+scopes without the private endpoint.
+
+T026 remains open for the approved site, delivery provider, service
+revisions, supported devices and owner decisions. T028 still requires
+reviewed assembly pins, integrated smoke checks and a release decision.
+
 ### Installed Keycloak results
 
 On December 20, 2026 UTC, Chromium 156.0.8078.149 completed six authorization
