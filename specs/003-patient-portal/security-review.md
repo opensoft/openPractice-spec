@@ -1150,10 +1150,34 @@ Revoking site membership stopped the roster action. Patient recovery issued
 a new binding and the earlier view remained closed.
 
 The realm, client and loopback HTTP callback were disposable test fixtures.
-The installed browser harness still maps synthetic Frappe users to test
-subjects. It does not run the Keycloak redirect. Integrated T026 still needs
-the accepted realm and client configuration, installed HTTPS callback,
-practice decisions and delivery service. T028 remains open.
+The original installed harness mapped synthetic Frappe users to fixture
+subjects. The subsequent run below used the new Keycloak option.
+
+### Installed Keycloak results
+
+On December 20, 2026 UTC, Chromium 156.0.8078.149 completed six authorization
+code sign-ins on a disposable Frappe 16.65.0 site and Keycloak 26.8.2.
+The browser, login page and callback used TLS 1.3 with a local test CA.
+PKCE, state, nonce and the signed response were checked on the server.
+The browser had no Frappe password. The site used five prelinked synthetic
+identities and retained the practice's separate authorization checks.
+
+Both registrar entry points reflected invitation changes. The first patient
+remained on hold until staff confirmed independent proof. The other
+registrar and the unassigned facility member received a denial after
+sign-in. Sharing an invitation address did not share record access.
+The practice revoked access, then verified a fresh in-person handoff
+after delivery permission changed. The repeated sign-in returned to the
+same identity. The previous patient view and superseded invitation proofs
+remained unusable.
+
+The temporary SMTP inbox accepted nine messages. The guest and patient
+shared one checkout. Two callbacks produced one posting and one receipt.
+The payment processor and payment texts were synthetic. All test services
+and temporary data were removed. This run used a private fixture callback
+and prelinked users. It did not test account provisioning or grant facility
+portal access. Integrated T026 still needs accepted service revisions,
+deployment policy, delivery and supported device evidence. T028 is open.
 
 ## Local portal review and recovery
 

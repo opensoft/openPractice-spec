@@ -26,6 +26,33 @@ staff entry points, shared-address handling and recovery in the installed app.
 The [evidence limits](security-review.md#keycloak-sign-in-boundary) distinguish
 the identity test from the installed journey.
 
+### Installed Keycloak callback for PP-01 and PP-02
+
+For the December 20, 2026 UTC rehearsal, the code revision was
+`75bf2d29e2e77d98406ef6b22cfebcbe79e6792c`. Use the matching
+`tests/patient_portal/installed_browser.md` instructions for Keycloak,
+the installed companion and the disposable mail receiver. Run the
+patient-first journey once on each fresh isolated bench.
+
+| Browser user | Sign-ins | Expected practice result |
+| --- | --- | --- |
+| Granted registrar | 1 | Search and detail share invitation state and verification decisions. |
+| First patient | 2 | Await independent proof, open the record, lose access on revocation and sign in again for assisted recovery. |
+| Second patient | 1 | The shared delivery address gives no access to the first patient's record. |
+| Other practice registrar | 1 | Sign-in succeeds and the practice denies the record request. |
+| Facility member without a grant | 1 | Sign-in succeeds and the practice denies the record request. |
+
+Require six HTTPS callbacks in five browser contexts. Check that the
+returning subject matches the first identity when Keycloak requests only
+the password. Verify an old proof cannot activate a replaced or expired
+invitation. On withdrawal of the contact permission, stop dispatch.
+Check the assisted replacement and the original guest links separately.
+Read only aggregate mail, audit and callback counts.
+
+See the [installed results](security-review.md#installed-keycloak-results)
+for the exact coverage. No shared realm or public routes are required to
+repeat this isolated run.
+
 [T026 scenario evidence](#t026-scenario-evidence)
 
 [T026 database setup and replay](#t026-database-setup-and-replay)
