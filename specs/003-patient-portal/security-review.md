@@ -701,6 +701,36 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Installed staff invitations
+
+On December 20, 2026 UTC, the [isolated registry check](quickstart.md#enable-staff-invitations-on-an-isolated-site)
+ran at code `e62fad1817be7bcf8caae443fc31c51e46db542c`. The Frappe 16.65.0
+package registered `open_practice.patient_portal.staff.invitation_v1` for authenticated POST only
+after worker opt-in. The site checks HTTPS and its own setting before
+loading the binding. The endpoint compares the request host and origin,
+uses the registry session and CSRF checks and resolves the current office
+reader and communication authority under the practice lock.
+
+Five new tests failed before the endpoint existed. They passed on Python
+3.10, 3.12 and 3.14. All 150 Flutter tests passed. Only the explicitly
+configured web build contained the invitation method. The backend suite
+passed 1,620 tests including 212 portal tests. Four live staffing checks
+were skipped.
+
+| Synthetic journey | Observed result |
+| --- | --- |
+| Keycloak registrar, guest and patient | Search and detail shared the invitation state. Two stale dispatches returned 409. Search stayed available after invitation permission was withdrawn. The audit event counts (100 total), disclosure counts and nine local messages matched the prior run. |
+| Delivery recovery | Two failed email handoffs stopped. Assisted verification produced one grant with no email delivery. |
+| Practice and facility access with invitations disabled | New Practice reopened. The unverified patient received 403. The facility representative saw one resident only during assignment. |
+| Guest visit and simulated payment with patient sign-in disabled | All 26 guest requests used the screen. Two confirmations left one checkout and one receipt. |
+
+These runs used two local Keycloak clients for staff and portal users,
+test site bindings and local delivery. All four sites used TLS 1.3 and
+24 encrypted portal tables. No external messages were sent. T026 still
+needs the accepted hosted client arrangement, owner services and policies,
+and supported-device and screen-reader evidence. T028 still needs final
+review, release disposition, accepted pins and integrated smoke.
+
 ### Installed portal and guest screen
 
 On December 20, 2026 UTC, four [isolated browser runs](quickstart.md#open-the-installed-portal-screen)

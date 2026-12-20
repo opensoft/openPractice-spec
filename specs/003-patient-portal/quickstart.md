@@ -1191,6 +1191,29 @@ action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-m
 
 See [PP-06 arrival task results](security-review.md#arrival-tasks-for-the-current-visit).
 
+### Enable staff invitations on an isolated site
+
+Use the [staff registry build](#choose-the-staff-invitation-method) and the
+synthetic setup in `tests/patient_portal/installed_browser.md`. Check that
+the default build has no invitation controls and the default worker has
+no invitation method. For the isolated run only, set
+`OPEN_PRACTICE_PORTAL_INVITATIONS=1` on the Frappe worker and set
+`open_practice_portal_invitations` to integer 1 on that site.
+Patient sign-in and the guest screen have separate settings.
+
+Have `open_practice.portal_site.invitation_controller()` supply
+`StaffInvitations` with the exact HTTPS origin, practice, office,
+current Keycloak principal reader and portal factory. Keep portal writes
+in the same transaction as the registry response. Use a registrar with
+patient read and communication permissions. Open the same patient in
+search and detail, then issue an invitation using local delivery.
+Verify both screens refresh, a stale attempt triggers no second delivery
+and the registry records the prepared response.
+
+Compare the [isolated results](security-review.md#installed-staff-invitations).
+Keep the worker, site and Flutter controls disabled for shared use until
+the owning services and delivery policy have been accepted.
+
 ### Open the installed portal screen
 
 Use the isolated browser setup in `tests/patient_portal/installed_browser.md`.
@@ -1314,8 +1337,8 @@ Check that the invitation controls are hidden. Calling the status helper
 or requesting `portal_invitation` directly must stop before HTTP. Check
 that a malformed method leaves ordinary registry calls available.
 
-For the disposable site only, build Flutter web with
-`--dart-define=OPENPRACTICE_PORTAL_INVITATION_METHOD=open_practice._t026.invitation_v1`.
+After [enabling staff invitations](#enable-staff-invitations-on-an-isolated-site) on the disposable site, build Flutter web with
+`--dart-define=OPENPRACTICE_PORTAL_INVITATION_METHOD=open_practice.patient_portal.staff.invitation_v1`.
 The old boolean flag applies only to historical builds. The value must
 name a dotted method under `open_practice` ending in `.invitation_v1`.
 The client supplies the current site and the `/api/method/` prefix.
