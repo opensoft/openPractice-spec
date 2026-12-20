@@ -701,6 +701,47 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Patient sign-out and shared browser results
+
+The [shared browser journey](quickstart.md#patient-sign-out-on-a-shared-browser)
+passed on local code `7286f5091bf2842cea546cbc6ea89a226c7f1050` using Frappe 16.65.0,
+Keycloak 26.8.2 and Chromium 156.0.8078.149.
+The two synthetic adults shared a mailbox. Staff verified them independently.
+The patient header offers **Sign out** before and after opening a record.
+The application ends its local login and clears the browser's portal view
+before the patient follows the separate Keycloak sign-out link.
+
+Both browsers showed the guest code page in a fresh tab after local sign-out.
+Both patients confirmed at Keycloak, returned to the configured entry and
+signed in on the other browser. Only the first patient saw the receipt.
+The spouse downloaded their own statement four times across the journey,
+including once after switching browsers. The first run stopped at the
+previous expectation of three. The successful rerun reconciled all six
+household downloads with the registry audit. Revoking the spouse's access
+left one active binding, one booking, one payment, one receipt and the
+guarantor relationship intact.
+
+The [seven installed journeys](quickstart.md#check-all-seven-journeys-with-existing-practice-members)
+on this revision recorded ten native staff returns and fourteen patient or
+facility returns. All 22 downloads reconciled. The two guest-only journeys
+needed no patient sign-in. The claim rehearsal used simulated acknowledgments
+and uploaded nothing. The backend passed 1,637 tests, including 229 portal
+tests. Four live staffing tests were skipped.
+
+In a separate 320 × 370 layout check, Shift+Tab reached the header button
+from the practice help shortcut. Enter or a tap selected sign-out in all
+16 Chromium and Firefox combinations. At double text size the shortcut's
+initial focus placed the header above the viewport in all four touch cases.
+Scrolling back to the top exposed the entire button. The test intercepted
+the form submission locally. The installed runs verified both sign-out steps.
+
+These results cover fresh navigation in the isolated browser. They do not
+establish that sign-out erases already displayed pages or downloaded files.
+The earlier immediate-open speech limitation remains open. T026 still needs
+accepted service revisions, practice policies, hosted configuration and
+supported devices. T028 still needs review, owner disposition, approved pins
+and integrated smoke.
+
 ### Seven journeys with native staff sign-in
 
 Local code `d489bb3d55aae32d0efdbe4477e2801e1d3360d8` passed the

@@ -193,7 +193,7 @@ Count completed Keycloak callbacks separately from payment confirmations.
 
 | Realm setup | Bridge flag | Expected sign-ins |
 | --- | --- | --- |
-| `--household` | `--household` | One per adult, one registrar and one independent verifier |
+| `--household` | `--household` | Two per adult, one registrar and one independent verifier |
 | Default | `--delivery-timeout` | One registrar and one patient |
 | Default | `--installed-healthlinc --patient-first` | Six across the five users above |
 | `--staff-only` | `--account-free` | One registrar |
@@ -1203,7 +1203,7 @@ available without a patient login.
 | --- | ---: | ---: | --- |
 | Guest pays first | 2 | 4 | One shared checkout, one receipt |
 | Patient pays first | 2 | 4 | Same outcome with the order reversed |
-| Shared mailbox | 2 | 2 | Separate verification for each adult |
+| Shared mailbox | 2 | 4 | Verify both adults, sign out, then exchange browsers |
 | Cancellation | 1 | 1 | One cancellation, no fee, capacity restored |
 | Account-free guest | 1 | 0 | Visit and payment links work without a patient account |
 | Expired contact window | 1 | 0 | Both contacts held, no checkout |
@@ -1218,6 +1218,33 @@ that the return keeps the same visit and creates no HealthLinc account.
 Reconcile the browser counts with the staff and portal callbacks in the
 local server log. Require zero returns through the test registrar callback.
 Retain totals only. See the [isolated results](security-review.md#seven-journeys-with-native-staff-sign-in).
+
+### Patient sign-out on a shared browser
+
+Use the installed `--household` journey with two synthetic patients
+who share an email address. Keep their Keycloak identities and verification
+decisions separate. The disposable portal client registers
+`https://127.0.0.1:8443/api/method/open_practice.patient_portal.sign_in.entry`
+as its post-logout return. Keep the sign-in callback unchanged.
+
+1. Verify the two patients, assign one as the other's guarantor and complete
+   the simulated payment. Only the patient who paid should see the receipt.
+2. Use **Sign out** in the patient header on each browser, once by keyboard
+   and once by touch. Confirm the local sign-out message. Open the portal
+   in a new tab on each browser before leaving for Keycloak. Expect the
+   guest code page with no patient balance.
+3. Use **Finish signing out of Keycloak**, confirm at Keycloak and verify
+   the return to **Sign in to openPractice**. The local message alone
+   does not confirm the Keycloak step.
+4. Have each adult sign in on the browser previously used by the other.
+   No balance should appear until the patient selects **Open my record**.
+   Check the first patient's receipt and the second patient's separate
+   zero-balance statement. Revoke only the second patient's portal access.
+   Check the original appointment, receipt and guarantor assignment again.
+
+Compare the [shared browser results](security-review.md#patient-sign-out-and-shared-browser-results)
+with the two staff and four patient returns. For a hosted run the identity
+owner must approve the portal client and its exact return URLs.
 
 ### Invite patients after staff sign-in
 
@@ -1473,7 +1500,9 @@ Use the private synthetic inbox. No message leaves the fixture.
    no appointment. Release a $12.75 share to the first patient. Recheck
    the spouse's statement before, during and after checkout. Confirm the
    payment twice. Only the first patient should see the new receipt.
-4. Revoke the spouse's portal access and reload both records. Expect one
+4. With Keycloak, run [patient sign-out on a shared browser](#patient-sign-out-on-a-shared-browser)
+   and repeat the spouse's statement check on the other browser.
+5. Revoke the spouse's portal access and reload both records. Expect one
    active binding, the first patient's original appointment and receipt,
    and the same guarantor assignment in the registry.
 
