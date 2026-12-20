@@ -2551,3 +2551,29 @@ for guest-first and patient-first checkout. Use synthetic records only.
    device and fixture actually tested for each observation.
 
 See [December 20 results](security-review.md#healthlinc-return-and-appointment-continuity).
+
+## Verify sign-out after HealthLinc return
+
+Use the test driver at `acd133e26cd2d0783e91a5dd40af0777b216a9a8` with
+the private Keycloak realm, native registrars and installed companion.
+On fresh sites, run `--installed-healthlinc` and repeat with
+`--installed-healthlinc --patient-first`. Use the appointment and both
+references from the preceding return check.
+
+1. Sign out of openPractice after the refresh. Check the immediate
+   response and a new portal tab before completing Keycloak sign-out.
+   Both should offer **Call scheduling** and **Call billing** with the
+   configured numbers. Neither should show **Open HealthLinc**, the
+   appointment, visit history or a balance. Confirm the fresh tab offers
+   guest code entry.
+2. Confirm sign-out at Keycloak. Follow the return to **Sign in to
+   openPractice** and sign back in. Choose **Open my record** and match
+   the visit and booking references and the complete appointment card.
+   Check that **Open HealthLinc** is available again.
+3. Continue the original scheduling, billing and recovery checks.
+   With separate clients, expect two staff callbacks and five callbacks
+   on the portal client. Include the first patient's additional sign-in.
+   Run `--household` separately and verify both adults can sign out and
+   exchange browsers without exchanging records.
+
+See the [installed sign-out results](security-review.md#installed-sign-out-after-healthlinc-return).

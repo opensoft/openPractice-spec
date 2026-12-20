@@ -2973,3 +2973,39 @@ keeps first announcements separate from retries.
 T026 and T028 remain open for the outstanding device checks, acceptance
 of the owning revisions, review, release disposition and a smoke run
 against approved assembly pins.
+
+## Installed sign-out after HealthLinc return
+
+On December 20, 2026 UTC, the local driver at
+`acd133e26cd2d0783e91a5dd40af0777b216a9a8` ran against isolated Frappe
+16.65.0 sites with Keycloak 26.8.2 and HealthLinc `8c9b6f8`. Its application
+source matched `582830a`. Only the acceptance driver, its tests and its
+instructions changed.
+
+- Both checkout orders kept the confirmed 09:00 Demo clinic visit after
+  closing HealthLinc and refreshing. The guest-first run used keyboard
+  input for sign-out. The patient-first run used simulated touch.
+- The immediate response and a fresh guest tab kept both practice phone
+  links and omitted the companion link, appointment, history and balance.
+  Before completing sign-out at Keycloak, the fresh tab offered guest
+  code entry. After confirmation, the browser returned to sign-in.
+  A fresh patient sign-in followed by **Open my record** restored the
+  companion link, the same appointment card and both stored references.
+- Each run recorded seven HTTPS sign-in callbacks. Two used the staff
+  client and five used the portal client. The first patient signed in
+  three times, including recovery later in the journey. Each simulated
+  payment had two confirmations, one posting and one receipt.
+- A separate shared-address run recorded two local and two Keycloak
+  exits. Each adult could open the correct record after exchanging
+  browsers. The six callbacks in that run included both staff members.
+
+The harness removed all three environments. In separate offline Chromium
+and Firefox checks, both signed-out pages passed and the driver rejected
+all 40 altered pages, including a stale companion link. The portal suite
+passed 250 tests on each of Python 3.10, 3.12 and 3.14. The temporary merge
+with code main `bb112b6` passed 313 on each interpreter.
+
+This supplements the selected `a49f63f` rehearsal. It covers the installed
+browser journey with synthetic services. The remaining physical screen-reader
+checks, service approvals, release review and smoke on accepted pins still
+belong to T026 and T028.
