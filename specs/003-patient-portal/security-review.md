@@ -1308,6 +1308,48 @@ T026 remains open for integrated services, supported devices and spoken
 feedback. T028 still requires assembly review, smoke checks and release
 approval.
 
+## Guest code page announcements
+
+On December 20, 2026 UTC, the [opening comparison](quickstart.md#guest-code-page-title-and-first-focus)
+used Frappe 16.65.0, Chromium 156.0.8078.129 and Orca 43.1 on disposable
+desktops at 320 × 740. On code `1c058e0`, the reader announced
+“Practice visits” on 17 opens, including 7 where it did
+not announce the entry link by name. The title gave no instruction for
+a guest with a payment or arrival code.
+
+Code `1acf10b904e145007135637160801d9eb2f2fe00` gives both guest forms a common
+title and heading, “Enter a visit or payment code”. This works with the
+existing fragment URLs and leaves any earlier task, payment amount,
+patient, practice and code out of the title. Other pages retain their
+prior titles. Four runs used two visit sites and two payment sites.
+
+| Navigation | General instruction before Tab | Specific link name before Tab | Field name after Tab |
+| --- | ---: | ---: | ---: |
+| Immediate navigation in the same browser | 14/14 | 0/14 | 14/14 |
+| Navigation after bringing the tab forward | 2/2 | 2/2 | 2/2 |
+| Keyboard entry in the address bar | 2/2 | 2/2 | 2/2 |
+| Keyboard activation from a message | 12/12 | 12/12 | 12/12 |
+| Direct navigation in a separate browser | 4/4 | 4/4 | 4/4 |
+| Total | 34/34 | 20/34 | 34/34 |
+
+Each count concerns speech dispatch during this run. It cannot establish
+what a person heard. The link was focused on every open. Orca omitted the specific
+link name on every immediate open in a new tab of the same browser.
+The title provides a fallback instruction. The first Tab announced the
+matching field and next action. In all four desktop typing checks the
+first entry and retry matched exactly. Each visit retained one
+acknowledgment. Each payment produced one receipt after two simulated
+confirmations. A separate Keycloak registrar run verified the account-free
+path without enrolling a patient.
+
+Chromium and Firefox retained visible focus on the link, field and action
+in all 16 combinations of task, browser, text size and keyboard or touch
+emulation. At 320 × 370, empty submission returned focus to the field
+without a request. The minimum measured text contrast was 7.67 to 1,
+the focus outline measured 5.22 to 1 and the field border at least
+3.69 to 1. These targeted desktop checks leave physical devices,
+supported readers and actual delivery open for T026. T028 remains open.
+
 ## Guest entry link and code field
 
 The December 20, 2026 UTC run used local code

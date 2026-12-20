@@ -1617,6 +1617,34 @@ each comparison.
 
 See [the keyboard and speech results](security-review.md#guest-keyboard-and-speech-results).
 
+### Guest code page title and first focus
+
+Run the [first guest entry checks](#check-the-first-guest-entry-with-a-desktop-screen-reader)
+with the registrar window open. Keep default automatic reading enabled.
+Use the static visit and payment URLs from the synthetic messages.
+Keep the code out of the URL, automation logs and recorded results.
+
+1. In a fresh context, navigate immediately when the tab is created.
+   Separately try bringing the blank tab to the foreground for 1.5 seconds
+   before navigating. Repeat using Ctrl+L and the desktop keyboard to
+   enter the static URL. Keep these three results separate.
+2. Also activate the link from a message with Tab and Enter. Compare a
+   direct navigation in a separate browser process. For each open, record
+   the active element and the fixed phrases sent to speech in the first
+   2.6 seconds. Do not infer the link name or role from the page title.
+3. Require a title and heading that explain what to enter. The same text
+   must appear for both tasks, even if an earlier task can resume.
+   Check the specific entry link, field label and next-action hint.
+   Tab from the link to the field and verify that the complete desktop
+   input matches before continuing. Return from the action with Shift+Tab.
+4. At 320 CSS pixels, check normal and doubled text. With a short viewport,
+   submit the empty field. Verify native validation stops the request and
+   restores field focus. Dismiss the prompt and return to the link.
+   Repeat on the supported phone and screen reader with a delivered link.
+
+See [the observed announcements](security-review.md#guest-code-page-announcements).
+Keep the first automatic link announcement separate from the task outcome.
+
 ### Check the first guest entry with a desktop screen reader
 
 On a new disposable site, keep the staff window open after automated
