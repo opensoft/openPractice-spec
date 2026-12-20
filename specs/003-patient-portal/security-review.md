@@ -1213,6 +1213,63 @@ T026 remains open for integrated services, supported devices and spoken
 feedback. T028 still requires assembly review, smoke checks and release
 approval.
 
+## Staff input and first Tab
+
+On December 20, 2026 UTC the [staff input comparison](quickstart.md#separate-staff-input-from-guest-input)
+used code `75bf2d29e2e77d98406ef6b22cfebcbe79e6792c` and the matrix from
+spec `23086293dcba4ece7c9468a005bdcbc72ce2518f`. Each row used a fresh
+Frappe 16.65.0 installation, local delivery fixtures, Chromium 156 and
+Orca 43.1. The guest viewport was 320 × 740. The registrar window stayed
+open. Each row retained the first attempt and four further comparisons.
+
+| Staff preparation | Guest action | Button focused | Name and role on first Tab | Retry |
+| --- | --- | ---: | ---: | ---: |
+| Automated booking and issue | Visit, fill first | 5/5 | 4/5 | 5/5 |
+| Automated booking and issue | Visit, type first | 5/5 | 4/5 | 5/5 |
+| Automated issue without booking | Payment | 5/5 | 5/5 | 5/5 |
+| Automated booking and issue | Payment | 5/5 | 4/5 | 5/5 |
+| Automated booking, keyboard issue | Visit | 5/5 | 5/5 | 5/5 |
+| Keycloak registrar, keyboard issue | Visit | 5/5 | 5/5 | 5/5 |
+| Keycloak registrar, keyboard issue | Payment | 5/5 | 5/5 | 5/5 |
+
+The first three rows repeat the original procedure. Adding a registry
+booking to the payment run reproduced the missed first announcement.
+Orca reported that read-all was preventing focus mode before the missed
+payment announcement. During keyboard issuance of the visit link, Orca
+entered focus mode when the guest field opened. Input and elapsed time
+both varied. These observations narrow the conditions for reproducing the
+issue. Keep the automated cases open as regressions.
+
+In the signed-in run on `75bf2d2`, the registrar and patient each
+completed a Keycloak callback. All 13 keyboard speech checks matched.
+The acknowledgment survived reload, the calendar held one neutral event,
+and the separate HealthLinc page opened without signing the patient in.
+
+Two guest attempts on that build stopped before staff could issue a link.
+The account-free fixture skipped the registrar binding along with patient
+accounts. Code `256ca291a29dbae260f1d527a2f07cb0207eb2fe` limits
+that test realm to the registrar and checks the callback before waiting
+for a page. Application source stayed unchanged. The last two rows above
+used this revision with one registrar callback per site and no patient
+login.
+
+On fresh sites the corrected account-free workflow retained one guest
+acknowledgment and one assisted acknowledgment for successive editions.
+Duplicate payment confirmations produced one posting and one receipt.
+The contact-window test ended with one assisted completion and no payment.
+The full five-person test retained its six callbacks, independent patient
+verification and assisted recovery.
+
+In 12 offline layout checks at 320 CSS pixels, the focus outline stayed
+visible with normal and doubled text in Chromium and Firefox. The current
+**Return to portal** link measured 44 and 88 CSS pixels high respectively.
+All four emulated taps returned to the two code fields.
+
+These results cover synthetic data and a disposable realm. Keep T026
+open for the unresolved announcements, accepted service revisions,
+practice decisions and supported phone and screen-reader results.
+T028 still needs release approval and reviewed assembly verification.
+
 ## First Tab on the combined portal
 
 On December 19, 2026 UTC, the [first Tab comparison](quickstart.md#t026-first-tab-on-a-guest-link)

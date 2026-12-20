@@ -1451,6 +1451,39 @@ synthetic codes. Preserve the first attempt even if every retry passes.
 
 See [first Tab results](security-review.md#first-tab-on-the-combined-portal).
 
+### Separate staff input from guest input
+
+Repeat the [first Tab matrix](#t026-first-tab-on-a-guest-link) with the
+[installed Keycloak callback](#installed-keycloak-callback-for-pp-01-and-pp-02).
+Use the same browser process for staff and the first guest, with separate
+contexts. Keep the original comparison as a control.
+
+1. Configure the browser running the screen reader for the same disposable
+   realm as the server. If the harness replaces the browser after importing
+   the local CA, verify the replacement before sign-in. Require the HTTPS
+   callback for the registrar. For the guest runs, pass `--staff-only` to
+   `t026_keycloak.sh` and `--account-free` to the bridge. Verify contact
+   changes on a separate site with the same realm option and
+   `--contact-window`. Neither site should have patient accounts.
+2. Book in the staff registry tab, repeat the request with the same key
+   and close that tab. Verify a single booking. On the registrar page,
+   use Tab and Enter on **Patient details**, then **Send arrival link**
+   or **Send payment link**. Listen for **Link issued**. Compare with a
+   separate run using programmatic focus and activation on those controls.
+3. Before first submission, check the field and press Tab once. Record
+   whether the button received focus and whether the reader spoke its
+   name and role. Keep the advance hint, first Tab and retry separate.
+   For Orca, count read-all and focus-mode events around the booking and
+   first Tab. Discard raw logs with the fixture. Keep only counts and
+   matches to fixed interface labels.
+4. On another site, sign in as the registrar and patient through Keycloak.
+   Verify the invitation separately. By keyboard, acknowledge the visit,
+   reload it, reach both phone links, open HealthLinc and download the
+   calendar entry. Check that opening HealthLinc did not sign anyone in.
+
+Compare against the [installed observations](security-review.md#staff-input-and-first-tab).
+Keep assisted desktop runs and supported-device checks separate.
+
 ## T026 return after a visit moves or access ends
 
 Run both payment orders from `tests/patient_portal/installed_browser.md`
