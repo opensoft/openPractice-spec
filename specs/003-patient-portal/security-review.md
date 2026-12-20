@@ -2952,9 +2952,13 @@ and **Sign in with Keycloak, button** on the corrected Samsung fixture.
 The same test server recorded sign-out and another page request
 19 seconds later. The record stayed closed. The reopened page showed
 sign-in and practice help with no appointment, history or balance.
-Speech after reopening and the immediate footer contents were not
-confirmed on the phone. This local simulation does not exercise the
-Keycloak logout endpoint.
+At 20:08 UTC, Brett confirmed that TalkBack announced **Skip to
+practice help**, **Sign in with Keycloak**, **Practice help**,
+**Call scheduling** and **Call billing** on the reopened Samsung page.
+He heard no appointment details, balance, receipts or statements. This
+observation covers the reopened page on `92de09a`. The contents of the
+immediate footer remain unconfirmed on the phone. The standalone
+simulation did not exercise the Keycloak logout endpoint.
 
 A separate Chromium and Firefox replay of the phone fixture found that
 the immediate response still showed **Open HealthLinc** until reload.
