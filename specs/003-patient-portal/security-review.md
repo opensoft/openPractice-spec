@@ -701,6 +701,45 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Seven journeys with Keycloak
+
+On December 20, 2026 UTC, all 18 scenarios for PP-01 through PP-08
+passed the [seven isolated journeys](quickstart.md#repeat-the-seven-keycloak-journeys)
+on code `ddb7ec7427476e4ebfa3891d2ca5d11f4e931820`. Four sites ran against the
+instructions at `7d586064896f289c2ac52d5cff259ac6993e94cf`. The patient-first,
+household and account-free sites used the preceding instructions. Only
+the quickstart and review notes changed between the two spec revisions.
+All sites matched the same 436-file application manifest, 35 test inputs
+and compiled staff interface.
+
+- Ten staff, ten patient and two facility sign-ins completed through local
+  Keycloak. The facility user saw one assigned resident. The application
+  refused the unassigned, other-practice and withdrawn requests. A shared
+  address never replaced independent patient verification.
+- Both checkout orders exercised a pending result before confirmation.
+  In four payment runs eight simulated callbacks produced four payments
+  and four receipts. The two guest-only runs needed no patient sign-in.
+- Chromium 156.0.8078.149 recorded 631 page responses including
+  80 expected refusals and 23 unavailable responses. The 21 downloads
+  explain the difference from 652 server responses. The six non-claim
+  journeys recorded 282 audit events. Each site used TLS 1.3 and
+  verified all 24 portal tables were encrypted.
+- The billing rehearsal held cancelled, scheduled and unsigned visits.
+  The completed visit produced one frozen submission with SHA-256
+  `fb8f13005cc117d946e2141ead29c27d0e4c01c12ce124068dd3ee1968d8f6e0`.
+  Both acknowledgments were simulated. There was no upload.
+- The check matched 27 distinct service tests to the scenarios. Changing
+  one result in a copy of each scenario's evidence caused the checker
+  to reject that scenario in all 18 cases.
+
+The browser checks covered keyboard and emulated touch. The local
+HealthLinc website, test inbox, simulated text delivery, processor and
+mock chart only establish isolated behavior. T026 still requires accepted
+service revisions and policy decisions, hosted client and callback
+configuration, supported devices and screen-reader checks. T028 remains
+open for independent review, approved pins, integrated smoke and release
+disposition.
+
 ### Staff identity at invitation time
 
 On December 20, 2026 UTC, four [focused checks](quickstart.md#check-the-staff-identity-during-an-invitation)

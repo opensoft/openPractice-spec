@@ -1191,6 +1191,30 @@ action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-m
 
 See [PP-06 arrival task results](security-review.md#arrival-tasks-for-the-current-visit).
 
+### Repeat the seven Keycloak journeys
+
+Use the isolated bench instructions in `tests/patient_portal/installed_browser.md`
+at the tested code revision. Start a fresh site for each row. Use one
+disposable realm with separate staff and portal clients. For the two
+guest-only rows, enable Keycloak for the registrar alone. Keep the portal
+disabled for the guest and the companion site signed out.
+
+| Bridge mode | What to check |
+| --- | --- |
+| Default, with installed HealthLinc | Start checkout as a guest. Retry as the patient. Check the original payment and receipt. |
+| `--patient-first`, with installed HealthLinc | Reverse the order. Check both invitation entry points and facility assignment, then withdraw access. |
+| `--household` | Verify two adults who share an address independently. Check statements and receipts after a responsibility change. |
+| `--cancellation` | Move a visit, check the calendar download and resolve a pending cancellation once. Check capacity again. |
+| `--account-free` | Retry the visit task and payment from a second tab. Check for one acknowledgment and one receipt. |
+| `--contact-window` | Exercise the contact restrictions and deadline. Check that the guest never receives a signed-in grant. |
+| `--claim-rehearsal` | Move a visit, complete the administrative stages and finalize the mock chart. Retry preparation and check the single frozen batch against simulated replies. |
+
+Reconcile the [18 scenarios](../../openspec/changes/add-mvp-patient-portal/specs/patient-portal/spec.md)
+with the browser actions and service tests. Count successful identity
+returns separately from practice grants. Compare browser page responses
+and downloads with server counts, then match downloads to the disclosure
+journal. Preserve the [isolated results and limits](security-review.md#seven-journeys-with-keycloak).
+
 ### Check the staff identity during an invitation
 
 Use the [configured staff build](#choose-the-staff-invitation-method) on
