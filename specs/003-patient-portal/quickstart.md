@@ -2634,3 +2634,49 @@ order uses a fresh synthetic store with signed-in access disabled.
    and check the zero balance or **Already acknowledged**, as applicable.
 
 See the [device and browser results](security-review.md#guest-entry-and-completion-by-revision).
+
+## Integrated retest on aa32e0f
+
+Use code `aa32e0ffbf6205d5a8503f94e63216725dd55c1d` with the PP-01 through
+PP-08 requirements at `792a2ce65d1bf4fbc659811275f7e9a42642cd3e`.
+Use HealthLinc `8c9b6f8c5d5d1becaa44c7c73dd78a42eb4f8cb5` on a separate
+test host and database. Keep the private inbox, text, checkout and claim
+responses synthetic. Use a new disposable site per journey. Keep the
+installed host separate from the wheel. Leave live services disabled.
+
+1. Follow the seven installed journeys above. Use the staff web build with
+   the invitation method enabled. Also verify that the default build
+   omits it. Exercise search and record invitations, the grant and contact
+   changes, assisted verification and a late revoke after navigating back.
+   Wait for the actual practice picker. A timed-out write must settle
+   before a new status read for that patient can succeed.
+2. Move a confirmed visit after another writer removes the destination or
+   advances its cutoff. Check that the original remains booked, another
+   available choice is shown and no extra history is written. Verify that
+   unavailable historical visits do not hide current visits or balances.
+   A direct action on an unverified visit must still fail.
+3. On a separate database fixture install the host, prepare the practice
+   schedule, and run `tests/patient_portal/installed_override.py` beside
+   the installed recovery, control and store modules, from the bench sites
+   directory. This command calls the owner directly. It seeds its own
+   account-free test data. Leave browser client flags off for this fixture.
+   Check the registrar, both grants, approved reason and one exception
+   for a different patient. Retry, withdraw each grant and try overlapping
+   the original patient. Compare both Desk events and the portal audit.
+4. Use `installed_recovery.py` on a fresh MariaDB site. Confirm that a
+   second writer can replace the pending cancellation request while the
+   reader holds a repeatable-read snapshot. Reject both stale decisions
+   and observe a withdrawn balance under the same transaction conditions.
+   Keep processor confirmation, duplicate retries and recovery independent.
+5. On an authorized positive balance, remove the merchant account before
+   checkout and change it while an attempt is pending. Check both views
+   for the pending or unavailable announcement, billing help, no unusable
+   payment action and no extra checkout. A guest must never receive
+   merchant fields. Restore only the synthetic test setup.
+6. Return from the separate HealthLinc host and verify the appointment,
+   practice help, sign-out and re-entry. With a same-host companion,
+   including another port, omit its link and keep telephone help usable.
+   Use the approved reduced phone scope. Keep the physical device
+   observations tied to their original revisions.
+
+See [the panel and isolated results](security-review.md#integrated-retest-on-aa32e0f).

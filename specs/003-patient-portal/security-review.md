@@ -3108,3 +3108,95 @@ did not execute those modules. The only change from `acd133e` to
 T026 remains open for acceptance of the owning service revisions and
 integrated evidence. T028 still requires review, the release decision,
 verified assembly pins and a smoke test on those pins.
+
+## Integrated retest on aa32e0f
+
+The local acceptance run used openPractice
+`aa32e0ffbf6205d5a8503f94e63216725dd55c1d`, the requirements at
+`792a2ce65d1bf4fbc659811275f7e9a42642cd3e` and HealthLinc
+`8c9b6f8c5d5d1becaa44c7c73dd78a42eb4f8cb5`. See the
+[replay procedure](quickstart.md#integrated-retest-on-aa32e0f).
+The staff build used the same Git subtree as the candidate. The wheel
+was installed separately from the disposable host on Frappe 16.65.0.
+The identity, message, patient, claim and payment data were synthetic.
+
+The expanded panel reviewed the portal and corrections in stages.
+The controls, data and maintainability reviewers rechecked their areas
+on the combined commit. A timed-out invitation write no longer allows
+a stale status read. A stopped attempt requires a new permitted action.
+Declined or withdrawn appointment choices keep the confirmed source.
+A retired history row cannot swallow a failed scheduling write.
+Missing or changed merchant configuration suppresses an unusable pay
+action and preserves the pending state. Guest billing returns only the
+amount, explanation, pending state and retry permission. HealthLinc
+requires a separate cookie host. A facility identity supplied a denial
+control only.
+
+### Installed evidence
+
+Each of the seven browser journeys used fresh resources and the same
+444-file application manifest. The portal and registrar registrations
+used separate clients. The guest-only sites had no patient login client.
+The test browser used TLS 1.3. The database inspection counted 24 encrypted
+portal tables per site. The staff and portal clients completed 10 and
+16 callbacks respectively.
+
+| Journey | Successful pages | Expected refusals | Expected outages | Downloads |
+| --- | ---: | ---: | ---: | ---: |
+| Guest first | 177 | 29 | 11 | 6 |
+| Patient first | 175 | 29 | 11 | 6 |
+| Shared mailbox | 43 | 9 | 0 | 6 |
+| Account-free | 61 | 4 | 0 | 0 |
+| Contact window | 58 | 6 | 0 | 0 |
+| Cancellation | 28 | 2 | 1 | 4 |
+| Synthetic claim | 13 | 1 | 0 | 0 |
+
+The responses matched server counts including 22 authorized downloads.
+Guest-first and patient-first payment each used one shared checkout,
+one posting after simulated confirmation and one receipt. Both retained
+the appointment on return from HealthLinc and after sign-in. The shared
+mailbox required two independent proofs. The account-free and contact
+window runs completed without patient registration or guest downloads.
+The cancellation released capacity once. Only the completed mock visit
+produced a frozen claim. No claim or payment left the fixture.
+
+On separate installed sites, two connections retained the older snapshot
+while cancellation requests were replaced and financial eligibility was
+withdrawn. Both stale decisions were refused and the locked read saw the
+withdrawal. Six financial reversals and retry after interruption passed.
+The reconciliation exercise preserved the hold across reconnection while
+another bill could settle. Concurrent acknowledgment, checkout and
+confirmation produced one result apiece. Eight assisted completions
+each produced one completion audit entry. Four stale selection races
+failed closed. An additional installed command test verified a named
+scheduler with explicit extra capacity, one approved reason, a second
+patient and a single auditable exception across retries. Grant withdrawal,
+an unauthorized user and same-patient overlap were refused.
+
+### Scope and limitations
+
+The backend run passed 1,677 tests including 262 portal tests. Four
+external staffing tests stayed separate. The staff client passed analysis,
+both web builds and 154 tests. Chromium and Firefox passed keyboard and
+touch runs including eight same-tab guest sequences. The emulation checks
+covered seven screens at each of three sizes.
+Orca 43.1 matched all 12 first actions after one Tab and all 12
+opening titles. It spontaneously read the entry link on six of the
+12 landings. The title and the link have distinct roles. The approved
+link-first procedure does not require a spontaneous link announcement.
+Orca matched 35 subsequent keyboard steps across the visit, payment and
+signed-in runs. These three extra speech probes used the earlier
+`992ec19` procedure with the exact new code and staff build. The only
+spec changes since then are the handoff checklist and evidence notes.
+All seven primary browser journeys used the requirements at `792a2ce`.
+
+The prior Samsung observations remain tied to the builds identified
+above. This run changed invitation and billing behavior and did not
+repeat physical phone testing. Brett approved the reduced manual scope
+and deferred iPhone VoiceOver until after v0.9.0. No iPhone pass is
+claimed.
+
+T026 awaits owner acceptance of the service revisions and PP-01 through
+PP-08 evidence within this scope. T028, real delivery, live payments,
+hosted identity registration and facility acceptance remain separate.
+Temporary assembly validation did not change release pins.
