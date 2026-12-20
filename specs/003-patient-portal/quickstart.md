@@ -2355,11 +2355,11 @@ succeeds. Compare screen-reader speech with visible focus independently.
 | PP-06 and PP-07 | Complete the same administrative acknowledgment from separate workers. Verify the original actor, time and edition. Open HealthLinc, return to the same appointment and check a neutral calendar export. |
 | PP-08 | Disable the patient client for the two guest-only journeys. Use separate visit and payment messages. Retry in another tab, republish unchanged values, then change the instructions. Check saved state, single posting, expiry and contact withdrawal. |
 
-Record the opening, field, exact entry, next action and first retry on
-iPhone with Safari and VoiceOver and Android with Chrome and TalkBack.
-Include a fresh and a foreground tab, direct navigation, activation
-from the message and a change of task. Use only a local synthetic
-account. Never store codes or message bodies with the observations.
+Follow the [approved phone scope](#supported-phone-observations).
+On Samsung Chrome, exercise both guest tasks with direct and inbox
+links, fresh and foreground tabs, typed entry, a retry and a change
+of task. Use only a local synthetic account. Never retain codes or
+message bodies with the observations.
 
 See the [integrated results](security-review.md#integrated-synthetic-controls-for-a49f63f)
 for the observed limitations and remaining mobile work.
@@ -2459,6 +2459,14 @@ records before any fresh activity. See [the results](security-review.md#native-i
 
 ## Supported phone observations
 
+On December 20, 2026 UTC, Brett approved automating the remaining
+Samsung guest checks with TalkBack off. Use browser results for focus,
+entry and task behavior. Attribute speech only to the operator's
+reports, including the [direct visit check](security-review.md#phone-scope-and-direct-visit-check).
+Keep unobserved speech unverified. Brett deferred iPhone Safari with
+VoiceOver to a version after v0.9.0. No specific version or date was
+chosen. Exclude it from this release's acceptance count.
+
 On the [selected synthetic build](#integrated-synthetic-replay-for-a49f63f),
 record operator observations separately from server events. Match
 each test inbox link with its page load before attributing speech to
@@ -2484,15 +2492,16 @@ For each synthetic visit and payment link, start one trial at a time.
 Label direct entry, opening from the test inbox in the current tab,
 and opening from the inbox in a new tab. Note whether the destination
 tab was fresh or already in use. Record the device, input method and
-what was heard before moving focus. An inbox event does not establish
-what the destination page announced.
+initial focus. For a manual speech check, record what was heard before
+moving focus. An inbox event cannot establish what the destination
+page announced.
 
 Match the destination request to that trial before assigning a result.
 If the report predates the request, retain it as an observation and
 repeat the opening. Record silence separately from a missing observation.
 For keyboard entry, use Tab from the link, type the synthetic code and
-press Tab once. Record the focused control and what was spoken on the
-first pass. Then move back and forward for a separate retry. Never
+press Tab once. Record the focused control on the first pass. Record
+speech only for a manual speech check. Then move back and forward for a separate retry. Never
 record the code. A paste and a swipe exercise a different path.
 
 ### Returning from HealthLinc

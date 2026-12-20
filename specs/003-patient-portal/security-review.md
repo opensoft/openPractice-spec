@@ -2541,8 +2541,8 @@ over a local connection. The repeat checked exact entry, pending state
 and one receipt after duplicate confirmation. The screen source matches
 `c10cce7`. Those checks did not measure touch gestures or speech.
 
-T026 stays open for iPhone Safari with VoiceOver and Android Chrome
-with TalkBack. The corrected fixture supplies additional synthetic
+Both phone checks were pending at that point. The later
+[owner decision](#phone-scope-and-direct-visit-check) sets the current scope. The corrected fixture supplies additional synthetic
 evidence only. Hosted identity, delivery and processor approval,
 live payer responses, facility acceptance and the T028 release
 decision remain separate.
@@ -2578,9 +2578,10 @@ when the final assertion referenced an undefined name. The fresh repeat
 used the same browser steps with the result assertion restored. The four
 completed runs recorded 113 successful page responses and 6 downloads.
 
-These checks measure Orca output to its speech service. Physical
-TalkBack and VoiceOver acceptance, owning service approval and T028
-release review remain open.
+These checks measure Orca output to its speech service. See the
+[current phone scope](#phone-scope-and-direct-visit-check) for the
+separate device results. Owning service approval and T028 release
+review remain open.
 
 ## Native staff recovery and practice help results
 
@@ -2970,8 +2971,8 @@ the absence of the companion destination on sign-out and guest
 reopening. This test uses a simulated Frappe host. The application
 files match `28b2b86`.
 
-The remaining guest opening and keyboard trials, the outstanding
-phone observations and iPhone VoiceOver are still pending. The [guest trial procedure](quickstart.md#guest-opening-and-keyboard-observations)
+The [phone decision](#phone-scope-and-direct-visit-check) below updates
+the remaining guest and keyboard checks. The [guest trial procedure](quickstart.md#guest-opening-and-keyboard-observations)
 keeps first announcements separate from retries.
 
 T026 and T028 remain open for the outstanding device checks, acceptance
@@ -3055,3 +3056,22 @@ A temporary merge with `d1f6e6c` passed 325 portal tests on each of
 Python 3.10, 3.12 and 3.14. This compatibility check left the application
 candidate and assembly pins unchanged. The [repeat procedure](quickstart.md#reconcile-the-seven-installed-journeys)
 covers these isolated checks. T026 and T028 remain open.
+
+## Phone scope and direct visit check
+
+On December 20, 2026 UTC, Brett approved reduced manual testing for
+Test 16. Automate the remaining Samsung guest checks with TalkBack off.
+Keep iPhone Safari with VoiceOver untested and deferred until a version
+after v0.9.0. No release or date was selected for that check.
+
+On synthetic build `a49f63f`, Brett confirmed that TalkBack announced
+the title, navigation hint and selected visit link on direct opening
+before touch. The first USB Tab moved to the empty visit field. Brett
+heard its label, edit box role and next action. The second Tab moved
+to **See arrival instructions** and he heard its name and button role.
+Shift+Tab and Tab repeated the field and button announcements in order.
+
+This sequence used no typed or submitted code. Keep its spoken evidence
+separate from the earlier paste, automated keyboard entry, payment
+and inbox openings. The [phone procedure](quickstart.md#supported-phone-observations)
+retains these distinctions. T026 and T028 remain open.
