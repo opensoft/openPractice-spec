@@ -2581,3 +2581,39 @@ completed runs recorded 113 successful page responses and 6 downloads.
 These checks measure Orca output to its speech service. Physical
 TalkBack and VoiceOver acceptance, owning service approval and T028
 release review remain open.
+
+## Native staff recovery and practice help results
+
+On December 20, 2026 UTC the [three installed checks](quickstart.md#native-staff-recovery-and-practice-help)
+used separate synthetic sites on Frappe 16.65.0, Keycloak 26.8.2 and
+Chromium 156.0.8078.149. Each completed one native staff sign-in and one
+patient sign-in through separate clients. All three used the same
+444 application files from the selected build and requirements
+`992ec1986c6446556c6b03e73d6851a7068cecc3`.
+
+**PP-01 and PP-02** · On `a49f63fa901a2b845c35bda792244d92ebd19bfa` the two interrupted
+email handoffs left two stopped audit entries, no inbox item, no
+successful email and no patient access. Both entry points showed the
+stopped state after reload. Staff confirmed one fresh assisted handoff.
+The first patient view rolled back and the retry still required
+independent identity verification. One verification and one active
+record link remained. No external email provider was involved.
+
+**PP-06 and PP-07** · The original native runner rejected
+`--no-healthlinc` before opening the browser. A regression case
+reproduced this. Test revision `2536c156438287f19c725206055282c2faf5aaca` extends the
+[corrected billing fixture](#integrated-billing-recheck-on-c10cce7)
+with the expected single registrar for this option. All 12 Keycloak
+journey tests passed as part of the 244-test portal suite.
+
+On the site with no address and the site with `/intake`, the
+HealthLinc link stayed hidden. Both telephone links had the expected
+keyboard order and dial targets before and after the move. Refresh
+showed 11:00 on the original visit thread with 10:00 cancelled. Neither
+site created a HealthLinc portal user, intake draft or telemetry event.
+No phone call, native app launch or hosted delivery was tested.
+
+The three runs used isolated networks with no published ports. All
+24 portal tables on each site had encrypted tablespaces. The test
+resources were removed. These local results supplement T026. Physical
+speech checks, owning service decisions and T028 review remain open.

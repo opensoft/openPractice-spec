@@ -2338,3 +2338,20 @@ spoken status and the owning record as separate checks.
    Check a fresh tab before completing Keycloak sign-out.
 
 See [the speech results and limits](security-review.md#signed-in-speech-results-on-a49f63f).
+
+## Native staff recovery and practice help
+
+Use a new isolated Frappe site for each row. Follow the native member
+setup in `tests/patient_portal/installed_browser.md` with
+`--split-clients --native-registrars`. Keep signup closed. Start with
+**Work email** and **Next**, check the prefilled address in Keycloak
+and return to **My Practices**. Use the patient sign-in separately.
+Keep all mail local and use only synthetic data.
+
+| Bridge option | HealthLinc address before worker startup | What to check |
+| --- | --- | --- |
+| `--delivery-timeout` | Synthetic site | Interrupt each email handoff before commit, once from patient details and once from Flutter search. Confirm both show stopped on reload. Start a fresh in-person handoff. After the failed first patient view, sign in again. Verify the practice still has to confirm identity before the patient can open the record. |
+| `--no-healthlinc` | Omit `open_practice_healthlinc_url` | Book 10:00. Use the skip link, Enter and Tab to reach **Call scheduling** and **Call billing**. Verify each telephone target and the absence of **Open HealthLinc**. Move the visit to 11:00 and repeat the checks. |
+| `--no-healthlinc` | Set `open_practice_healthlinc_url` to `/intake` | Repeat on the second site. Refresh the record on both sites. Check one visit, two history rows and the same visit thread. Compare HealthLinc counts before and after. |
+
+See [the installed recovery and help results](security-review.md#native-staff-recovery-and-practice-help-results).
