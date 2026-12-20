@@ -3196,7 +3196,7 @@ repeat physical phone testing. Brett approved the reduced manual scope
 and deferred iPhone VoiceOver until after v0.9.0. No iPhone pass is
 claimed.
 
-T026 awaits owner acceptance of the service revisions and PP-01 through
-PP-08 evidence within this scope. T028, real delivery, live payments,
+Brett [closed T026 on 2026-12-20](t026-acceptance.md) for the isolated
+synthetic MVP on these revisions. T028, real delivery, live payments,
 hosted identity registration and facility acceptance remain separate.
 Temporary assembly validation did not change release pins.
