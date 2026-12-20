@@ -1132,8 +1132,28 @@ the test benches were removed.
 The test inbox accepts invitations in the application transaction.
 The SMTP step checks receipt after that acceptance. The interruption
 was at the private handoff, before SMTP. These checks leave real
-provider dispatch, retry handling, HealthLinc sign-in, deployment
+provider dispatch, retry handling, integrated sign-in, deployment
 policy and T026 and T028 acceptance open.
+
+## Keycloak sign-in boundary
+
+In the December 20, 2026 UTC isolated check, a disposable Keycloak 26.8.2
+realm authenticated three synthetic people in Chromium. Four separate
+browser sessions included a second sign-in by the patient. The verifier
+used the existing openPractice Keycloak code exchange. The local callback
+checked browser state and passed the verified identity into the portal.
+The staff identity index matched the portal index for all three people.
+
+The local practice model required separate patient verification, staff
+assignment and site membership. Switching to an unassigned account failed.
+Revoking site membership stopped the roster action. Patient recovery issued
+a new binding and the earlier view remained closed.
+
+The realm, client and loopback HTTP callback were disposable test fixtures.
+The installed browser harness still maps synthetic Frappe users to test
+subjects. It does not run the Keycloak redirect. Integrated T026 still needs
+the accepted realm and client configuration, installed HTTPS callback,
+practice decisions and delivery service. T028 remains open.
 
 ## Local portal review and recovery
 

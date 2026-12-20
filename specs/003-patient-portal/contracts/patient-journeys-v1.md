@@ -1,9 +1,12 @@
 # Patient journeys 1.0 · Isolated synthetic acceptance
 
 Brett approved T002–T005 and the stopped-attempt amendment for synthetic
-Test 16. This record applies only to the isolated rehearsal. HealthLinc
-supplies the sign-in identity. The practice independently verifies identity.
-The earlier Keycloak client suggestion is superseded for this profile.
+Test 16. This record applies only to the isolated rehearsal.
+
+Brett selected Keycloak for patient, staff and facility user sign-in.
+This supersedes the earlier synthetic HealthLinc identity choice.
+HealthLinc remains the PP-07 companion destination. A guest visit or
+payment link requires neither a Keycloak session nor portal enrollment.
 No hosted login, routing, payment, live contact or facility access is admitted.
 The dependent interfaces below are local owner substitutes. No existing site
 is configured and no default route is installed.
@@ -11,8 +14,17 @@ is configured and no default route is installed.
 ## Single-practice authorization
 
 Each globally unique registry patient key belongs to one practice and office.
-The caller adapter supplies the authenticated staff identity or the verified
-HealthLinc issuer, audience and subject. Browser form values cannot choose them.
+The host validates the Keycloak response against its configured issuer and
+client. After checking the browser flow and signed response it identifies
+a person by issuer and subject. Browser fields, email addresses and email
+domains cannot determine the identity or confer a practice role. Changing
+the signed-in person invalidates access through the prior patient view.
+
+The practice must verify a patient match independently. Staff need a current
+practice assignment. A person acting for a facility needs current membership
+for that practice and site. Each operation requires its own authorization.
+The facility record itself never signs in. A shared identity provider implies
+no shared record rights and does not choose a deployment realm or client.
 An office grant is checked on every staff operation. Identity verification is an
 explicit in-person staff decision bound to a short-lived pending sign-in.
 List and detail share one invitation operation. Preview, confirm and dispatch

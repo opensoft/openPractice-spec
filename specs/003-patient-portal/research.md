@@ -13,7 +13,7 @@ eight requirements. Integrated acceptance remains open.
 
 | Portal use | Evidence available | What the owner still needs to confirm |
 | --- | --- | --- |
-| Staff invitations and verified access (PP-01, PP-02) | The registry supplies search, detail and contact decisions. [Staff checks](quickstart.md#staff-invitations-and-assisted-recovery-on-the-isolated-site) exercised both invitation entry points with test identities and [email received over local SMTP](security-review.md#invitation-email-results). | The deploying practice must authorize staff grants, delivery, identity proof and recovery. Verify sign-in through the accepted HealthLinc service and the actual delivery adapter. |
+| Staff invitations and verified access (PP-01, PP-02) | The registry supplies search, detail and contact decisions. [Staff checks](quickstart.md#staff-invitations-and-assisted-recovery-on-the-isolated-site) exercised both invitation entry points with test identities and [email received over local SMTP](security-review.md#invitation-email-results). | The deploying practice must authorize staff grants, delivery, identity proof and recovery. Verify Keycloak sign-in with the approved realm and clients, and delivery through the accepted adapter. |
 | Appointments and preparation (PP-03, PP-06) | The [installed Session Desk](quickstart.md#installed-session-desk-and-patient-portal) exercised the shared schedule and visit thread with the local adapter. | The scheduling and practice owners must accept the action, capacity, exception, preparation and disposition contracts against the [revenue-cycle draft](https://github.com/opensoft/openPractice-spec/pull/11). |
 | Balances, issued documents and guest payment (PP-04, PP-05, PP-08) | A synthetic owner supplied the patient share and documents. The local processor confirmed a payment once. [Household and billing replays](quickstart.md#t026-database-setup-and-replay) | The billing and payments owners must accept the versioned projection, document scope, checkout and processor confirmation contract, including the separate CR-24 amendment. |
 | Visit link without an account (PP-08) | The isolated practice owns instructions. The test records an acknowledgment for one visit and instruction version, including assisted completion. [Guest recovery](quickstart.md#installed-guest-transaction-recovery) | Identify the deployed service, its task identifier, completion owner, link authority and assistance rules. |
@@ -44,7 +44,7 @@ The local adapters also call `resolve_invitation_email`,
 `guest_contact_binding`, `shared_schedule` and `capacity_available`.
 Those functions are absent from the released code. The synthetic Flutter
 build routes invitations to `tests/patient_portal/_t026.py`, which the
-harness installs only on a disposable site. Its HealthLinc identity is a
+harness installs only on a disposable site. Its earlier HealthLinc identity was a
 test fixture. Do not infer that installing v0.2.0 enables portal invitations
 or that its recovery result qualifies the combined tree.
 
@@ -101,6 +101,11 @@ retains the decisions for interfaces, review and release.
 Brett confirmed the product, billing and practice decisions for this isolated
 profile. The [synthetic contract](contracts/patient-journeys-v1.md) records
 T002–T005 including the stopped-attempt amendment. Confirm the destination and
-recheck it at dispatch. A later restoration cannot revive the attempt. The
-selected patient sign-in is HealthLinc with separate practice verification.
+recheck it at dispatch. A later restoration cannot revive the attempt.
+
+Brett subsequently selected Keycloak for patients, staff and facility users.
+This replaces the earlier patient sign-in fixture. The practice still verifies
+patient identity and grants each staff assignment or site membership separately.
+HealthLinc retains its companion role. For integrated T026, record the accepted
+issuer, client audiences, service revisions, practice policy and delivery path.
 Live and shared-site policy choices stay separate from this approval.

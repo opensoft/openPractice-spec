@@ -1,5 +1,31 @@
 # Patient portal quickstart
 
+## Keycloak sign-in for Test 16
+
+Use the [patient journey contract](contracts/patient-journeys-v1.md).
+Keep the HealthLinc companion link and account-free tasks separate.
+Use named synthetic users for a patient, a staff member and a person
+at a facility. Start in a fresh browser context for each sign-in.
+
+1. Use a disposable Keycloak realm and an authorization code client with
+   PKCE S256. Limit the callback to the test server. Bind the response to
+   the initiating browser and consume its state once. The server uses the
+   existing openPractice verifier for the signed identity and nonce.
+2. Before any grant, each person must have an empty account list. Verify
+   that the patient cannot open the record before the practice confirms
+   the pending invitation. Sign in again and check the same patient binding.
+3. Assign staff access and separate facility membership for one practice
+   and site. Check each permitted action and refuse the other selection.
+   Withdraw membership and repeat the roster operation in the same session.
+4. Revoke the patient binding. Check that a fresh assisted verification
+   restores access and that the earlier patient view stays closed.
+
+The isolated test uses synthetic practice decisions. For T026, repeat these
+checks through accepted sign-in, practice and delivery services. Verify both
+staff entry points, shared-address handling and recovery in the installed app.
+The [evidence limits](security-review.md#keycloak-sign-in-boundary) distinguish
+the identity test from the installed journey.
+
 [T026 scenario evidence](#t026-scenario-evidence)
 
 [T026 database setup and replay](#t026-database-setup-and-replay)
