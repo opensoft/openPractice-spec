@@ -3075,3 +3075,36 @@ This sequence used no typed or submitted code. Keep its spoken evidence
 separate from the earlier paste, automated keyboard entry, payment
 and inbox openings. The [phone procedure](quickstart.md#supported-phone-observations)
 retains these distinctions. T026 and T028 remain open.
+
+## Guest entry and completion by revision
+
+On December 20, 2026 UTC, the [approved phone scope](quickstart.md#supported-phone-observations)
+passed on Samsung SM-F956U1, Android 17 and Chrome 151.0.7922.137.
+TalkBack was off for automation. The earlier [spoken observations](#phone-scope-and-direct-visit-check)
+remain the evidence for speech. iPhone Safari with VoiceOver stays
+deferred until after v0.9.0.
+
+| Evidence | Code tested | Observed result |
+| --- | --- | --- |
+| Samsung guest entry | `a49f63f` with spec `992ec19` | All 36 combinations passed. Both tasks opened directly, in the inbox tab and in a new tab, fresh or with another task active. The 24 keyboard cases reached the action on the first and repeat Tab. All 12 touch cases passed. |
+| Samsung patient page | `92de09a` with corrected standalone sign-out fixture | Six screens passed. The prebooked appointment matched after refresh. Sign-out and reopening kept both phone links and omitted the appointment, financial details and companion link. |
+| Installed services | `acd133e` | Seven [isolated journeys](#t026-installed-journeys-and-recovery-on-acd133e) used Keycloak with separate staff and patient clients. The two guest-only runs had no patient client. |
+| [Same-tab guest completion](quickstart.md#switch-between-guest-tasks-in-one-tab) | `dd3bca7` | Both starting orders passed in Chromium and Firefox with keyboard and simulated touch. Each of eight runs switched tasks three times and recorded one acknowledgment, checkout, posting and receipt. No portal account was created. |
+
+The initial phone trials exposed problems with the driver's Enter event
+and tap coordinates. The completed rerun used corrected input events.
+It exercised entry, exact typing, focus and switching. It submitted no
+acknowledgment or payment. The separate browser runs confirmed those
+actions using synthetic services. No external payment was sent.
+
+All seven files loaded by the standalone phone fixtures match between
+`92de09a` and `dd3bca7`. Only footer styling differs in those inputs
+from `a49f63f`. The installed application also changes site-specific
+Keycloak registration and the shared callback constant in
+`frappe_login.py`, `frappe_site.py` and `sign_in.py`. The phone fixtures
+did not execute those modules. The only change from `acd133e` to
+`dd3bca7` is the browser test.
+
+T026 remains open for acceptance of the owning service revisions and
+integrated evidence. T028 still requires review, the release decision,
+verified assembly pins and a smoke test on those pins.

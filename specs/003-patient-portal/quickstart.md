@@ -2607,3 +2607,30 @@ fresh sites with separate Keycloak clients and native registrars.
    per logged download. Investigate any extra response or disclosure.
 
 See the [per-journey counts and database results](security-review.md#t026-installed-journeys-and-recovery-on-acd133e).
+
+## Switch between guest tasks in one tab
+
+At code `dd3bca79fe1881d5844a326cb0c5cb55d79710fd`, run the existing
+browser acceptance suite from the code root with its Chromium, Firefox
+and time zone dependencies installed.
+
+```sh
+PYTHONPATH=src python3 -B tests/patient_portal/browser_acceptance.py
+```
+
+Read both `same_tab` entries for each browser and input method. Each
+order uses a fresh synthetic store with signed-in access disabled.
+
+1. Start with a visit link. Acknowledge the instructions, choose **Use
+   another link** and enter the payment code. Start checkout. Switch back
+   to the visit and check that the acknowledgment remains. Reopen payment
+   and retry while confirmation is pending.
+2. Repeat starting with the payment link. Check that switching leaves
+   both fields empty and the previous task cannot be resumed. Each task
+   should show only its own information.
+3. In each order require one checkout and no receipt until confirmation.
+   Deliver the same simulated confirmation twice. Verify a single posting,
+   receipt and acknowledgment with no enrollment. Refresh the final task
+   and check the zero balance or **Already acknowledged**, as applicable.
+
+See the [device and browser results](security-review.md#guest-entry-and-completion-by-revision).
