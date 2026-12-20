@@ -1190,6 +1190,31 @@ action. See [PP-06 calendar results](security-review.md#calendar-after-a-visit-m
 
 See [PP-06 arrival task results](security-review.md#arrival-tasks-for-the-current-visit).
 
+### Check the registry journal in the installed portal
+
+Use a new disposable site per row from the [journal results](security-review.md#registry-journal-results-by-journey).
+Follow the two-client setup in `tests/patient_portal/installed_browser.md`.
+Use the ordinary five-user realm for the patient-first run, the household
+fixture for the shared mailbox and the registrar-only fixture for the guest run.
+
+1. Run the six portal cases in `tests/registry/test_audit.py`. Check
+   that the writer shares the caller's transaction and that a scope
+   mismatch, missing practice lock or inconsistent viewer and response
+   leave the journal unchanged.
+2. For the full run use `--installed-healthlinc --patient-first`. Include
+   both staff entry points, downloads and facility membership withdrawal.
+   Use the last Flutter registry read for the final counts.
+3. Run `--household` with a second issuer and independent verifier.
+   Compare the two patient activations and the verification responses.
+4. Run `--account-free` with patient access disabled. Reconcile the
+   [two-tab retries](#repeat-a-guest-task-from-another-tab) with the
+   five guest grants, including both final payment views.
+5. Have the separate controller verify the practice checkpoint and read
+   the journal. Count only entries with source `patient_portal` and
+   reason `prepared`. Match subjects to the authorized view, guest
+   requests to the grant and issued downloads to the business events.
+   Count the full journal sequence separately. Retain aggregate results.
+
 ### Checking the journal for protected portal responses
 
 Use the disposable setup in `tests/patient_portal/installed_browser.md`.

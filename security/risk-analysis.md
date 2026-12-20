@@ -42,6 +42,14 @@ integration. The priority and accountable control owner are unchanged.
 | R-PP-06 | A guest link grants broader access, replays improperly, or fails when the signed-in portal is disabled. | High | Visit-task and payment owners | PP-08. Test both links in a signed-out browser with portal access disabled and no HealthLinc account. Prove denial after expiry and revocation, denial of wrong-task access, and one completion across retries. Verify the staff-assisted task and absence of a portal session. | Synthetic scope accepted. Task, grant revision and stale-tab checks passed for both disabled-portal guest journeys. Verify real link delivery and deployed task authorization. |
 | R-PP-07 | Disablement or recovery loses records or audit, re-enables revoked access, or interrupts valid guest work. | High | Release operator and portal owner | T027. Disable new invitations and signed-in access, exercise direct requests, verify retained records and audit, and repeat both valid guest paths. Record the runtime revision and recovery steps. | Synthetic scope accepted. Disablement and restoration retained records, guest actions and audit rows. Verify installed recovery, operator roles and release evidence. |
 
+On December 20, 2026 UTC, the [isolated portal journal checks](../specs/003-patient-portal/security-review.md#registry-journal-results-by-journey)
+covered R-PP-02, R-PP-06 and R-PP-07 on local code `e46bc04cf1efd8d615d1d20c5eeb56ee34121555`.
+The registry records the prepared subjects and viewer within the
+caller's transaction. The application must resolve current authority
+and supply only opaque references. A guest grant cannot identify the
+person holding it. Confirm that mapping and checkpoint custody on the
+accepted integration. The earlier review and risk ratings are unchanged.
+
 ## December 17 registry review record
 
 The [eight T050 dispositions for cd36321](../specs/002-patient-registry/security-review.md#t050-evidence-for-cd36321)

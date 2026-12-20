@@ -701,6 +701,37 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Registry journal results by journey
+
+The [installed journal checks](quickstart.md#check-the-registry-journal-in-the-installed-portal)
+ran on December 20, 2026 UTC on local code `e46bc04cf1efd8d615d1d20c5eeb56ee34121555` with Frappe 16.65.0,
+Keycloak 26.8.2, Chromium 156.0.8078.149 and TLS 1.3. The portal fixture now
+calls the packaged `registry.audit.record_portal_response` operation.
+The registry checks the office and practice against the resolved actor,
+validates the response type and subject list and writes under the
+practice lock. The caller still owns authorization, commit and the
+independent checkpoint. The method has no HTTP route.
+
+| Synthetic journey | Keycloak sign-ins | Prepared portal responses | Final practice sequence |
+| --- | ---: | ---: | ---: |
+| Patient first, staff registry and site roster | 6 | 172 | 232 |
+| Two adults sharing an address | 4 | 38 | 52 |
+| Guest links and second-tab retries | 1 | 49 | 61 |
+
+All 259 prepared responses across 11 types matched the prior counts
+by journey and type. The controller also checked the actor references,
+practice, office, subjects and source against each site's fixture.
+The full practice sequence includes other registry operations. Each
+site began with a separate journal. A prepared response records what
+the application prepared, even if the browser did not receive it.
+
+A guest event identifies the independent link grant. The caller must
+supply that reference, never a link code. The registry cannot infer
+who holds the link or independently establish which subjects a screen
+was entitled to display. Six tests cover writer behavior in isolation.
+Hosted integration, independent review, checkpoint custody, T026 and
+T028 remain open. This run grants no facility or release approval.
+
 ### Prepared portal responses in the registry journal
 
 The disposable T026 adapter records one entry per prepared, protected
