@@ -701,6 +701,50 @@ local inboxes and sent no external messages. The disposable sites were
 removed. T026 still needs accepted services and device coverage. T028
 still needs release disposition and an integrated smoke test on reviewed pins.
 
+### Separate portal host
+
+The [site selection checks](quickstart.md#select-the-portal-host-on-an-isolated-site)
+ran on local code `a5c4dd015e70824d10ad418b6720c026d6590cd2` after incorporating main `6d6e5bbe838a2b24bf86d52073dd70b5e2b2daed`.
+The two checks for switching sites and unavailable hosts failed on the
+earlier implementation. All eight route tests passed on the candidate.
+Each request checked the current site's installed apps. The host selection
+came from site configuration. Identity and grant checks stayed separate.
+
+Seven disposable sites installed the synthetic `t026_host` app using
+Frappe 16.65.0. The portal host, test controller and comparison callback
+were absent from the openPractice package. On the shared-browser bench,
+we read the installed modules and compared their hashes with the source.
+The companion site listed only Frappe and HealthLinc and had no portal host.
+Keycloak 26.8.2 returned ten
+staff sign-ins through the native practice callback and fourteen patient
+or facility sign-ins through the portal callback. Each facility test saw
+one resident during the assignment and lost access after withdrawal.
+Two adults sharing a mailbox signed out and exchanged browsers. Each saw
+only their own record. Both guest-only journeys kept patient sign-in off.
+The audit and browser totals agreed on 22 downloads. The backend passed
+1,656 tests, including 241 portal tests. Four live staffing tests were skipped.
+
+A separate guest-only rerun used `1a6edf7fdba0f1b4f70d224efefce973469c7bb1`.
+This follow-up kept the host code unchanged and corrected the synthetic
+SQLite triggers. An unchanged update previously retired the visit link.
+The regression reproduced the failure before the fix. Afterward, the
+acknowledgment remained complete and the payable amount remained available.
+Actual instruction and eligibility changes still invalidated their links.
+
+The installed MariaDB fixture replayed the same values twice through its
+existing adapter. The guest could retry from a second tab. One guest
+acknowledgment and one assisted acknowledgment covered two instruction
+versions. Two payment tabs produced one checkout, one posting and one receipt.
+The follow-up passed 1,657 backend tests including 242 portal tests, with the
+same four live staffing skips. The seven-journey results above belong to
+the parent revision.
+
+This checks the Frappe integration with a synthetic host. The in-memory
+enrollment model from main has separate unit tests. It does not supply the
+practice's identity proof. T026 still needs accepted service revisions,
+a hosted binding and policy, delivery evidence and supported device checks.
+T028 still needs the owner's decision, reviewed pins and integrated smoke.
+
 ### Patient sign-out and shared browser results
 
 The [shared browser journey](quickstart.md#patient-sign-out-on-a-shared-browser)

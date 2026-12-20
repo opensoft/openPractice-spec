@@ -28,6 +28,38 @@ shared addresses and assisted recovery. Keep the guest links account-free.
 The [evidence limits](security-review.md#keycloak-sign-in-boundary) distinguish
 the identity test from the installed journey.
 
+### Select the portal host on an isolated site
+
+Run `bash t026_host.sh "$bench"` from `tests/patient_portal` after the
+base app check and companion setup. Confirm `t026_host` appears alongside
+`frappe` and `open_practice` on the registry site only. Check that
+`open_practice_portal_host_app` names `t026_host`. The test app supplies
+its own `portal_site.py`. Leave the openPractice package untouched.
+
+The worker and site switches for sign-in, invitations and the screen
+remain independent. When enabled over HTTPS, these routes look for
+`controller()`, `invitation_controller()` and `screen_controller()`
+respectively in the selected app's `portal_site` module. The app must
+be installed on that site and available on its bench. Existing sites
+without the setting retain the bundled module lookup. A configured host
+that is missing, invalid or uninstalled must never select a different
+app. Run `test_portal_routes.py` for these cases.
+
+Repeat the [seven journeys](#check-all-seven-journeys-with-existing-practice-members)
+with fresh sites. Verify that the separate companion site retains its own
+app list. See the [site binding results](security-review.md#separate-portal-host).
+The synthetic package is for disposable sites only. A hosted owner must
+supply a reviewed binding, the identity settings and practice policies.
+
+In a fresh `--account-free` run, repeat the same visit, instructions and
+billing values after a guest acknowledges the visit and before the guest
+opens the payment form in another tab. Expect a single guest acknowledgment,
+the same payable amount and one checkout on retry. Change the instructions
+and confirm that the old visit link stops working. Revoke the payment link
+and check that a replacement is necessary. Use
+`Journeys.test_repeated_owner_snapshot_preserves_visit_and_payment` in
+`test_workflows.py` for the corresponding SQLite regression.
+
 ### Site-controlled Keycloak entry
 
 Use the isolated host from `tests/patient_portal/installed_browser.md`.
@@ -1283,7 +1315,7 @@ no invitation method. For the isolated run only, set
 `open_practice_portal_invitations` to integer 1 on that site.
 Patient sign-in and the guest screen have separate settings.
 
-Have `open_practice.portal_site.invitation_controller()` supply
+Have `t026_host.portal_site.invitation_controller()` supply
 `StaffInvitations` with the exact HTTPS origin, practice, office,
 current Keycloak principal reader and portal factory. Keep portal writes
 in the same transaction as the registry response. Use a registrar with
@@ -1301,7 +1333,7 @@ the owning services and delivery policy have been accepted.
 Use the isolated browser setup in `tests/patient_portal/installed_browser.md`.
 The worker must opt in with `OPEN_PRACTICE_PORTAL_SCREEN=1` and the disposable
 site must set `open_practice_portal_screen` to integer 1. Provide
-`open_practice.portal_site.screen_controller()` for the configured HTTPS
+`t026_host.portal_site.screen_controller()` for the configured HTTPS
 origin. This adapter supplies practice authorization, owner transactions,
 facility membership and private view storage.
 
@@ -1329,7 +1361,7 @@ Use a fresh synthetic site for each run. Follow the worker and site setup
 in `tests/patient_portal/installed_browser.md`. Only the isolated worker
 uses `OPEN_PRACTICE_PORTAL_SIGN_IN=1`. On the test site, set
 `open_practice_portal_sign_in` to integer 1 and supply
-`open_practice.portal_site.controller()`. Keep the site binding, account
+`t026_host.portal_site.controller()`. Keep the site binding, account
 mappings, credentials and access decisions outside the wheel.
 
 Register the portal return on the disposable HTTPS origin at
