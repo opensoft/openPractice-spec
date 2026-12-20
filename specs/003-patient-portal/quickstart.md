@@ -2647,6 +2647,31 @@ test host and database. Keep the private inbox, text, checkout and claim
 responses synthetic. Use a new disposable site per journey. Keep the
 installed host separate from the wheel. Leave live services disabled.
 
+Use the earlier seven-journey section only for its argument combinations.
+For the historical run use the `aa32e0f` driver, tests, host, wheel and
+staff build together. For T028 take **all** of these from the exact code
+pin under review. Record both assembly pins and the HealthLinc revision
+before running. A mixed build cannot serve as the merged smoke.
+
+The setup in `tests/patient_portal/installed_browser.md` assumes an
+external isolated runner. The registry script supplies the bench setup
+and storage checks. Running `deploy/registry/run-bench-tests.sh` alone
+does not create the portal runner. For each journey the runner must
+create its own disposable bench, proxy and browser, internal network,
+site databases and temporary storage. Register cleanup before starting
+them, publish no ports and use synthetic identities only. Check storage
+before seeding and again after browser exit, including the portal tables.
+Use native registrars and separate clients as specified in the argument
+table. Guest-only sites use `--staff-only`.
+
+Enable the optional Mailpit receiver to reproduce the recorded email
+counts. Follow “Invitations and guest messages on the disposable bench”
+in that same document. Add the mail container to cleanup before the
+bench, then run `bash t026_mail.sh "$bench"` before starting workers.
+Check for nine messages and 18 reads in each checkout order. Keep
+text and payment confirmations simulated. Run with Python assertions
+enabled and record the browser, server and disclosure totals separately.
+
 1. Follow the seven installed journeys above. Use the staff web build with
    the invitation method enabled. Also verify that the default build
    omits it. Exercise search and record invitations, the grant and contact

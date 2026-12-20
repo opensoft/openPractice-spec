@@ -14,9 +14,11 @@
 ## Planning and acceptance
 
 - [x] Feature specification and source trace complete for OpenSpec handoff 2.1.
-- [ ] Accept owning invitation/identity and scheduling/billing/guest interfaces with exact revisions for tasks 1.1 and 1.2.
+- [x] **Isolated synthetic MVP only.** [T026 decision](../t026-acceptance.md). Accept owning invitation/identity and scheduling/billing/guest interfaces with exact revisions for tasks 1.1 and 1.2.
 - [ ] Complete Constitution Check and reviewed security design for task 2.2, with synthetic evidence.
-- [ ] Verify running staff, patient, and signed-out guest journeys for tasks 3.1 through 3.3.
+- [x] **Isolated synthetic MVP only.** [T026 decision](../t026-acceptance.md). Verify running staff, patient, and signed-out guest journeys for tasks 3.1 through 3.3.
 - [ ] Verify accepted revisions and assembly pins for task 3.4.
+
+The [T028 review](../t028-review.md) tracks the remaining evidence for 2.2 and 3.4.
 
 See the [plan](../plan.md), [dependency evidence](../research.md), and [OpenSpec checklist](../../../openspec/changes/add-mvp-patient-portal/tasks.md).

@@ -35,7 +35,11 @@ was retrospective. It demonstrates regression coverage only. In the T028
 corrections, `68c3fb1` reproduced failures in 12 Python test methods and
 `18b3943` reproduced the stale staff invitation before `528c52d`.
 The runner regression at `074d7e3` failed in four subcases before `7f3afd2`
-passed them. The linked-visit test reproduced two errors before the fix.
+passed them. The linked-visit test at `f64094d` reproduced errors for both a
+single visit and a list before `f395e37` held the unresolved visit.
+The local QA and Flutter reviewers approved the designs for the new
+portal and lifecycle regressions before their runs. This narrow review
+does not cover the original implementation sequence.
 The offline Python suite passed 439 tests on the review head and 809 on
 a temporary combined tree with main `269f655`. These counts
 overlap. Neither run used a hosted patient service. The same staff app tree
@@ -53,6 +57,24 @@ cannot be established, retain the gap for resolution under the constitution.
 Review the [security evidence](security-review.md#integrated-retest-on-aa32e0f)
 and [risk analysis](../../security/risk-analysis.md#feature-003--patient-portal)
 on the final proposed revisions.
+
+## Checks on the merged pair
+
+1. Record the approved code and spec commits and compare them to both
+   gitlinks and the tree digests in the assembly contracts. Check out that
+   assembly recursively and run `make validate`. Repeat review if either
+   component or the target branch changes.
+2. Repeat the [seven journeys](quickstart.md#integrated-retest-on-aa32e0f)
+   and [reconcile the results](security-review.md#t028-evidence-reconciliation).
+   Also check both staff record routes after revoking an invitation, a
+   missing visit end time alone and in a list, a stale calendar form,
+   and an unavailable balance alongside a zero balance. Confirm that the
+   original booking, audit and payment state survive a refused action.
+3. Repeat default inactivity, disable and recovery on separate disposable
+   sites. Record the runtime versions, build digests, observed results,
+   approved device limits, cleanup and release-owner decision for that pair.
+   Use simulated claim responses only. Live Novitasphere acceptance remains
+   pending.
 
 ## Remaining acceptance
 

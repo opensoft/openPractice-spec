@@ -3205,3 +3205,51 @@ Brett [closed T026 on 2026-12-20](t026-acceptance.md) for the isolated
 synthetic MVP on these revisions. T028, real delivery, live payments,
 hosted identity registration and facility acceptance remain separate.
 Temporary assembly validation did not change release pins.
+
+## T028 evidence reconciliation
+
+On December 20, 2026 UTC the expanded local review reconciled all seven
+[installed journeys](#integrated-retest-on-aa32e0f) from code `aa32e0f`.
+The [T026 decision](t026-acceptance.md) covers only the isolated synthetic MVP.
+The following figures describe the original installed runs.
+
+- The browser counted 555 successful pages. Adding the 22 authorized
+  downloads gives 577 successes on the server. Both sides counted 80
+  expected refusals and 23 outages, for 680 portal responses. The native
+  route logs recorded 10 staff and 16 patient callbacks separately.
+- In **each** checkout order the unassigned facility request returned 403.
+  While assigned, the user could see one synthetic resident at that facility
+  (200). The other practice and the withdrawn assignment returned 403.
+  The audit recorded one roster disclosure per order. This control leaves
+  facility acceptance pending.
+- The isolated receiver recorded nine messages and 18 reads in each
+  checkout order. No external delivery was tested.
+
+The rows below sum whole diagnostic streams over the seven sites.
+The status stream includes other routes. Its totals cannot be used as
+portal page counts. Each before and after observation used 31 matcher
+controls. None of the configured markers matched the captured streams.
+
+| Stream | Lines before | Lines after |
+| --- | ---: | ---: |
+| Application | 115,300 | 116,343 |
+| Site | 63,084 | 64,127 |
+| Server | 35 | 35 |
+| Status | 14 | 1,003 |
+| Proxy | No baseline | 294 |
+
+The [900-second idle check](#supplemental-portal-checks-on-8363703)
+used `8363703`. The next request after expiry was refused. That test did
+not measure an already open screen clearing without a request. The seven
+journeys above did not repeat the default idle check.
+
+### Review limits for the proposed release
+
+The [corrections](t028-review.md#corrections-under-review) on `f395e37`
+have local regression coverage. Repeat the installed workflow, clinical
+boundary, access, payment, audit, idle, disable and recovery checks on
+the exact merged pair. Keep one synthetic office per practice for the
+invitation fixture. Multi-office acceptance and operational performance
+remain separate. The [seven risks](../../security/risk-analysis.md#feature-003--patient-portal)
+retain their owners and priorities. Item 2.2 also requires resolution of
+the [test-first evidence](t028-review.md#test-first-evidence).

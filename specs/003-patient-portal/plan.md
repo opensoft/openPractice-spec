@@ -19,6 +19,12 @@ Deliver the approved staff invitation, signed-in patient and independent guest j
 
 Against openPractice Constitution v1.0.0, ratified 2026-08-24.
 
+The table records the original planning review. For the later isolated
+decision see [T026](t026-acceptance.md#t028-and-release-limits). For the
+current candidate see [T028](t028-review.md) and the
+[evidence reconciliation](security-review.md#t028-evidence-reconciliation).
+The original test approval sequence remains unresolved for item 2.2.
+
 | Principle | Design and verification requirement | Status |
 | --- | --- | --- |
 | I. Data safeguards | TLS 1.2+, encrypted protected data at rest, least-privilege practice/record authorization on every read, mutation and download, tamper-evident auditable disclosures with actor, subject, time and origin, and idle session expiry. Inspect app and proxy diagnostics for sensitive identifiers and link credentials. | Plan includes safeguards. Exact authentication, delivery, session and audit controls require accepted designs and tests. |

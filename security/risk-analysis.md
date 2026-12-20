@@ -24,6 +24,14 @@ Residual-risk decisions require the implementation review and its supporting evi
 
 ## Feature 003 · Patient Portal
 
+**December 20, 2026 UTC · T028 preparation.** The [T026 decision](../specs/003-patient-portal/t026-acceptance.md)
+covers synthetic staff, patient and guest journeys on `aa32e0f`.
+The [reconciliation](../specs/003-patient-portal/security-review.md#t028-evidence-reconciliation)
+identifies the installed controls and separate idle result. The
+[proposed corrections](../specs/003-patient-portal/t028-review.md)
+on `f395e37` require fresh integrated evidence. All seven high risks below
+remain open for operational use. The earlier entries record their original scope.
+
 [Independent T008 review](../specs/003-patient-portal/security-review.md#isolated-patient-workflows) · December 18, 2026.
 The reviewer accepted the seven controls on code `68897ca` with the local
 contract `77826a2`. Each risk remains open for the corresponding installed
