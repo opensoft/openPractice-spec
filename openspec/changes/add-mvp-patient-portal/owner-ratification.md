@@ -33,6 +33,7 @@ workflow interfaces and integrated MVP acceptance.
 Speckit feature reference — [003-patient-portal](../../../specs/003-patient-portal/spec.md).
 
 The feature records handoff 2.1 in its [checklist](../../../specs/003-patient-portal/checklists/requirements.md).
-Owning-interface confirmation, the security review, and integrated acceptance
-remain open. The [dependency evidence](../../../specs/003-patient-portal/research.md)
+Brett subsequently [accepted the isolated service interfaces and integrated
+results](../../../specs/003-patient-portal/t026-acceptance.md) on 2026-12-20.
+The Constitution Check and release handoff remain open. The [dependency evidence](../../../specs/003-patient-portal/research.md)
 identifies the required decisions and release evidence.
