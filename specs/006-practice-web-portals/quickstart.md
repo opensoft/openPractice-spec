@@ -1,5 +1,17 @@
 # Exercise Feature 006 locally
 
+## v0.3.0 source rehearsal
+
+From the assembled `code/` directory use Python 3.10 or later with the project test dependencies installed. Use only the supplied fictional practices.
+
+```sh
+python3 -I -B scripts/verify_portal_release.py
+```
+
+Check the output against [the case record](../../releases/v0.3.0-evidence.md). Follow the [candidate walkthrough](https://github.com/opensoft/openPractice-code/blob/3ac4cd2c994197916159da1e8504dce7547d9355/apps/rounds_lab/README.md) for the browser pass. Stop the loopback process when finished. [Installed checks and recovery](release-handoff.md) require separate evidence.
+
+## Historical walkthrough
+
 Run this from the root of [openPractice-code at `6fc511c`](https://github.com/opensoft/openPractice-code/blob/6fc511c9c767c9c207ee51b5961d785b487f088d/apps/rounds_lab/README.md) with Python 3.10 or later. Use fictional information only. Keep the server on loopback.
 
 ```sh

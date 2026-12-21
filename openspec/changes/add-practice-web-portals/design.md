@@ -149,7 +149,11 @@ External identifiers are namespaced by source, practice and facility site. A ver
 
 Start with disabled portal access and synthetic practices. Register sites and explicitly verify memberships and service links. Never infer grants from existing visits. Exercise the [acceptance checklist](tasks.md) before a pilot. Enable each practice and optional connector separately. To roll back, disable the affected capability or connector, revoke its sessions, reconcile in-flight operations and preserve the underlying records and audit history.
 
-## Open Questions
+## Installed decisions
+
+Use the [decision and recovery record](../../../specs/006-practice-web-portals/release-handoff.md) and the [versioned contracts](../../../specs/006-practice-web-portals/plan.md). Default to a held operation for missing proof or route authority, hidden discretionary disclosures and explicit schedule review. Keep unapproved connectors and contract activation disabled. The remaining choices belong to each deployment.
+
+## Questions for deployment owners
 
 - Which evidence proves representation for each operation and triggers renewal? Which CRM fields, purposes and authorities may synchronize for this deployment?
 - Which territories, travel sources, buffers, freeze periods and approved cost rates apply? Which people may approve plans and activate agreements?

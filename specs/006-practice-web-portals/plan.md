@@ -1,12 +1,12 @@
 # Delivery plan · Feature 006
 
-Use one [specification](spec.md) and one [task list](tasks.md) for the three concurrent efforts. The feature branches in openPractice-spec and openPractice-code share the name `006-practice-web-portals`. Integrate code here before any candidate pin change. Neither this development work nor its examples advance the assembly.
+Use one [specification](spec.md) and one [task list](tasks.md) for the three concurrent efforts. The initial development branch was `006-practice-web-portals`. Review `v030-portal-release` across the three repositories. Match the assembly pins to the exact source and [recorded results](../../releases/v0.3.0-evidence.md). Use the [installation and recovery decisions](release-handoff.md) before any installed exercise.
 
 | Workstream | Starting contract | Integration check |
 | --- | --- | --- |
-| Accounts | The identity provider supplies a verified principal. The registry confirms the subject. A trusted reviewer supplies evidence, scope and expiry. | Check the current selection and authorized patient set again at confirmation. |
-| Group scheduling | The practice supplies local day, site, eligible windows and durations. The caller supplies selections and a retry key. | Return separate appointments or no change. Send distinct outstanding needs to planning. |
-| Scheduling intelligence | The practice supplies eligible sites, positive minutes or an unknown duration, dated travel estimates, overhead and protected time. | Compare routes and retain each remaining need. Reserve labor costs and fee simulations for authorized management. |
+| [Accounts](contracts/access-v1.md) | The identity provider supplies a verified principal. The registry confirms the subject. A trusted reviewer supplies evidence, scope and expiry. | Check the current selection and authorized patient set again at confirmation. |
+| [Group scheduling](contracts/calendar-v1.md) | The practice supplies local day, site, eligible windows and durations. The caller supplies selections and a retry key. | Return separate appointments or no change. Send distinct outstanding needs to planning. |
+| [Scheduling intelligence](contracts/planning-v1.md) | The practice supplies eligible sites, positive minutes or an unknown duration, dated travel estimates, overhead and protected time. | Compare routes and retain each remaining need. Reserve labor costs and fee simulations for authorized management. |
 
 ## Isolation and sequence
 
