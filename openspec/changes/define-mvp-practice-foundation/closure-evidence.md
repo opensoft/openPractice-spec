@@ -48,12 +48,10 @@ were refused. The run created no new billing cases.
 SL-11 exercised synthetic hits and misses on the running image without
 live CMS requests. The numeric and search controls used a mock registry.
 The internal site was `practicelab.localhost`. The packaged tests also
-covered the `practicelab.opensoft.dev` fixture name. Keep
-[task 2.2](../add-onboarding-npi-lookup/tasks.md) open. Confirm the intended
-image for Tenant #645 or an approved replacement. Record the passing
-deployment checks and running digest, repeat SL-11 on that digest and
-link the results here before closing the task.
+covered the `practicelab.opensoft.dev` fixture name. Task 2.2 remained open after that isolated run.
 The shared QA service and production were outside this run.
+
+**December 21, 2026 · [Hosted SL-11 passed on the approved replacement](../add-onboarding-npi-lookup/tasks.md#hosted-sl-11-on-the-selected-shared-qa-images).** The shared QA frontend `85b53a8` and backend `62d9982` matched the running digests before and after the test. Live CMS lookup, manual entry, a synthetic miss and synthetic save and reload all passed. The evidence includes the deployment checks, full image digests and separate zero-call assertions for both synthetic paths. This closes task 2.2 for the approved pair only. Live Novitasphere acceptance remains pending.
 
 ## Governance Evidence
 
@@ -111,7 +109,7 @@ The connector unit test `test_an_unresolved_retry_does_not_issue_another_create`
 
 The owner-approved setup is one primary office and one legal entity for either practice type. PO-01 through PO-03 come from the [approved setup draft](https://github.com/opensoft/openPractice-spec/blob/6408bd64c6c9251d6aafa19374b6674d777f67f6/openspec/changes/define-mvp-practice-foundation/specs/practice-onboarding/spec.md). The [hosted signup checks](../add-account-signup/tasks.md#hosted-qa-acceptance-at-assembly-pinned-1cfa7fb) cover work-email verification, Keycloak, and saving a single practice without an operator invite. Company creation, linking, and retry were also exercised on the tree merged as `d0e1032`. [Disposable browser and openHR acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47801572980/job/146568697007)
 
-The [SL-11 hosted checks](../add-onboarding-npi-lookup/specs/service-location-register/spec.md#requirement-sl-11-distinguish-cms-organization-npis-from-synthetic-practice-identifiers) on `606466c` verified CMS lookup and the synthetic fixture's saved prefix. The [d0e1032 QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/645) still needs its required check and hosted rerun on the target digest.
+The [SL-11 hosted checks](../add-onboarding-npi-lookup/specs/service-location-register/spec.md#requirement-sl-11-distinguish-cms-organization-npis-from-synthetic-practice-identifiers) on `606466c` verified CMS lookup and the synthetic fixture's saved prefix. The [d0e1032 QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/645) was superseded for SL-11 by the [approved QA pair](../add-onboarding-npi-lookup/tasks.md#hosted-sl-11-on-the-selected-shared-qa-images).
 
 The staff Session Desk uses the saved primary office as a clinic. The disposable registry upgrade at `5e19073` preserved that clinic across migration replay. A named scheduler could register a remote assisted living facility, record the practice's agreement, and book in-person or telemedicine sessions. The browser reloaded the same agreement and booking. The setup and scheduling grants are separate. T049 still requires the hosted registry upgrade with explicitly approved staff access. [Registry acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47828044374/job/146659349791) · [Registry location contract](https://github.com/opensoft/openPractice-spec/blob/c0e459f1424329315c6f1fbda291e6036ffd5b63/specs/002-patient-registry/contracts/registry-api.md#register-an-assisted-living-facility)
 
