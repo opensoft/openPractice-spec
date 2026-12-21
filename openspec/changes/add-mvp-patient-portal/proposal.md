@@ -72,6 +72,9 @@ test-first requirement for future changes and all security, financial,
 data, audit and integration controls. Record any use of this alternative
 distinctly from proof of original compliance.
 
-This is a proposal only. The assembly constitution governs ratification.
-Items 2.2 and 3.4 stay open. No merge, deployment, publication, live
-processing or shared environment change is authorized.
+On 2026-12-21 UTC, [assembly #86](https://github.com/opensoft/openPractice/pull/86)
+ratified the narrow amendment. The owner accepted the precise historical
+limits in the [plan addendum](../../../specs/003-patient-portal/t028-evidence-addendum.md).
+[Item 2.2](tasks.md#2-speckit-handoff) is complete only for this synthetic pair.
+Item 3.4 and T028 remain open. All other merges, deployment, publication
+and shared environment changes remain on hold.
