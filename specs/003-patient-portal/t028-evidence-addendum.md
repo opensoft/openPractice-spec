@@ -119,12 +119,13 @@ The test harness separately recorded four failed optimized-Python subcases at `0
 ## Requirement checks on synthetic data
 
 On Python 3.14.11 the candidate passed 271 portal, 34 registry portal and
-18 audit tests without skips. Each comparison ran the first linked method
-from the corrected revision against both source versions. Its parsed body
-matches the candidate. The failure location refers to the corrected test
-file used on the earlier source. Execution stopped there. Later assertions
-and additional candidate controls are separate evidence. Fixtures can
-differ across revisions.
+18 audit tests without skips. Each comparison selected the first linked method
+from the corrected revision for both source versions. On the earlier side,
+seven reached the indicated assertion and PP-07 stopped at module import.
+All eight passed on the corrected side and on the candidate. The line links
+identify the first observed failures in the corrected test files. Each
+method's parsed body matches the candidate. Fixtures can differ. Later
+assertions and additional candidate controls are separate evidence.
 
 | Requirement | Earlier → corrected source | First result on earlier source | Passing method and candidate controls |
 | --- | --- | --- | --- |
