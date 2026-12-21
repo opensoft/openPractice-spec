@@ -68,6 +68,7 @@ test("EHR pins remain fixed even if the checksum manifest is regenerated", () =>
     [join(ehr, "openpractice-ehr-patient-link-1.0.schema.json"), "82d87592de7101a5aa0ac4a4c926a4c5ebced906f48508ca4961685905f600a3"],
     [clinicalPath("1.0"), "9ae9648bd803f3bae6ee04fc0123409b741b8466a9a013f19d4dd91def07900d"],
     [clinicalPath("2.0"), "716d24015cb1a25455241f54681435ee1b79bad0bc028c3438e1710b4317da73"],
+    [join(ehr, "openpractice-ehr-documentation-status-1.0.schema.json"), "173ae7bdb56fca3a15e9a6bf4f5807417e8071158ac8ec0ef00301d2ac1cbe6d"],
   ];
   for (const [path, digest] of pins) {
     assert.equal(createHash("sha256").update(readFileSync(path)).digest("hex"), digest, path);

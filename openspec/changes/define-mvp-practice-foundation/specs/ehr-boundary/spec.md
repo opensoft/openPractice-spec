@@ -487,3 +487,14 @@ openPractice SHALL operate fully with no EHR linked, and the EHR contracts SHALL
 #### Scenario: Deployment has no EHR
 - **WHEN** an openPractice deployment configures no EHR
 - **THEN** registration, scheduling, billing and accounting integration operate, and charges are entered manually
+
+### Requirement: Status-only documentation response for the isolated handoff
+The system SHALL use an independently pinned status response and SHALL retain a billing hold until matching final evidence is available.
+
+#### Scenario: Explicit unsigned status
+- **WHEN** a mapped encounter has an authorized clinician start and no signature
+- **THEN** the practice displays the waiting message with the filing clock and creates no draft
+
+#### Scenario: Unconfirmed status
+- **WHEN** an exact authorized response is unavailable
+- **THEN** the practice cannot infer an unsigned state or create a draft
