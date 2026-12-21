@@ -5,7 +5,7 @@ still applies to code `aa32e0f`, spec `cb47da1` and HealthLinc `8c9b6f8`.
 The corrections have a [separate review](t028-evidence-addendum.md). Neither the historical installed
 results nor the phone observations qualify a later candidate.
 
-## Corrections under review
+## Reviewed corrections
 
 [Code `f395e37`](https://github.com/opensoft/openPractice-code/commit/f395e37c37b36f04a361a4382d242acbfbf358e4)
 keeps unknown balances distinct from zero, checks the displayed appointment
@@ -45,8 +45,8 @@ a temporary combined tree with main `269f655`. These counts
 overlap. Neither run used a hosted patient service. The same staff app tree
 passed 155 Flutter tests and static analysis. The loopback fixture passed
 keyboard and touch journeys in Chromium and Firefox. Its inputs did not
-include the installed registry adapter. Retest the linked-visit hold on the
-integrated site before release.
+include the installed registry adapter. The [installed retest](t028-closure.md)
+subsequently verified the linked-visit hold.
 
 **OpenSpec 2.2 was resolved on December 21, 2026 UTC for this pair.**
 The owner accepted the historical limitations under the ratified amendment.
@@ -75,11 +75,10 @@ retain their installed and operational limits.
    Use simulated claim responses only. Live Novitasphere acceptance remains
    pending.
 
-## Remaining acceptance
+## Isolated disposition
 
-[OpenSpec 3.4](../../openspec/changes/add-mvp-patient-portal/tasks.md) requires
-the release owner's disposition and the actual reviewed, merged revisions
-of both components. Verify both assembly gitlinks and pin digests and repeat
-the integrated staff, patient and guest smoke on those pins before closing
-T028. Keep device limits, facility acceptance, live services, deployment and
-publication separate. This record grants no authority to merge or release.
+[OpenSpec 3.4](../../openspec/changes/add-mvp-patient-portal/tasks.md),
+T028 and Test 16 closed for the isolated synthetic MVP on December 21, 2026 UTC.
+The [closure record](t028-closure.md) identifies the accepted revisions,
+approval, build digests, integrated checks, cleanup and device limits.
+Deployment and publication remain on hold.

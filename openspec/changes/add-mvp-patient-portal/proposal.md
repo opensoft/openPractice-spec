@@ -76,5 +76,6 @@ On 2026-12-21 UTC, [assembly #86](https://github.com/opensoft/openPractice/pull/
 ratified the narrow amendment. The owner accepted the precise historical
 limits in the [plan addendum](../../../specs/003-patient-portal/t028-evidence-addendum.md).
 [Item 2.2](tasks.md#2-speckit-handoff) is complete only for this synthetic pair.
-Item 3.4 and T028 remain open. All other merges, deployment, publication
-and shared environment changes remain on hold.
+[Item 3.4 and T028](../../../specs/003-patient-portal/t028-closure.md) closed
+after the reviewed assembly merge and isolated retest. Deployment and
+publication remain on hold. Shared QA and production are unchanged.

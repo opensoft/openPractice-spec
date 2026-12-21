@@ -1,7 +1,7 @@
 # Patient portal security review
 
 See the [T026 decision](t026-acceptance.md), the [integrated retest](#integrated-retest-on-aa32e0f)
-and the [T028 review](t028-review.md). Earlier entries describe their original revisions.
+and the [T028 closure](t028-closure.md). Earlier entries describe their original revisions.
 
 [T026 disclosure checks](#t026-disclosure-checks)
 
