@@ -46,9 +46,10 @@ acceptance.
 ## Local verification and limits
 
 All 12 strict OpenSpec items and 45 Node validation tests passed. Ten
-deliberate changes to the evidence were rejected. The focused comparisons
-and the 271 portal, 34 registry portal and 18 audit tests ran offline on
-the exact code review head. The panel used retained browser, protected
+deliberate changes to the evidence were rejected. The eight focused comparisons ran offline
+on the earlier and corrected revisions listed in the addendum. On the
+exact code review head, 271 portal, 34 registry portal and 18 audit tests
+passed offline. The panel used retained browser, protected
 CI and Flutter evidence. It did not repeat those runs or qualify an
 installed site.
 
