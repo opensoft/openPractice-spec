@@ -16,6 +16,13 @@
 - [x] T007 [US3] Implement the offline rounds simulator, duration and territory estimates and financial examples in rounds_simulator.py.
 - [x] T008 [US1] [US2] [US3] Connect synthetic identities, scheduling and route comparison in a local-only walkthrough. Exercise the combined flows and record limitations.
 
+## Source candidate deliverables
+
+- [x] S01 [US1] Define [access, proof, relationship and guest boundaries](contracts/access-v1.md) for 030-01 through 030-04.
+- [x] S02 [US2] Define [booking, occurrence, closeout and Rebalance behavior](contracts/calendar-v1.md) for 030-05 through 030-08.
+- [x] S03 [US3] Define [territories, disclosure, pricing and scheduling inputs](contracts/planning-v1.md) for 030-09 through 030-11.
+- [x] S04 Record the [local source results](../../releases/v0.3.0-evidence.md) and [installation and recovery criteria](release-handoff.md) separately from installed acceptance.
+
 ## Next integrations
 
 - [ ] T009 [US1] Reconcile Feature 003 decisions and v0.2.1 identity work. Verify invitation, recovery, matching, authorized representation, account administration and audit against persistent practice records (030-01–04).

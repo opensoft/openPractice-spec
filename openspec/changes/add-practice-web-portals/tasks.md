@@ -2,6 +2,8 @@
 
 This checklist tracks decisions and proof for [one proposed change](proposal.md). Track implementation in [Feature 006](../../../specs/006-practice-web-portals/tasks.md) and coordinate with [Feature 003](../../../specs/003-patient-portal/tasks.md). Record the candidate, reviewer, date and sanitized result separately for each case. No box is satisfied by a proposal or a simulator alone.
 
+See the [source case record](../../../releases/v0.3.0-evidence.md) and [versioned interface plan](../../../specs/006-practice-web-portals/plan.md). These provide inputs to the checks below. Record separate installed evidence before checking them off.
+
 ## 1. Dependencies
 
 - [ ] 1.1 Reconcile the [amended ruling 32](https://github.com/opensoft/openPractice-spec/pull/179) with the [relationship boundary](specs/practice-relationships/spec.md). Verify purpose, directions, identity matching, retries, revocation and offline operation before approving any connector.
