@@ -3253,5 +3253,6 @@ boundary, access, payment, audit, idle, disable and recovery checks on
 the exact merged pair. Keep one synthetic office per practice for the
 invitation fixture. Multi-office acceptance and operational performance
 remain separate. The [seven risks](../../security/risk-analysis.md#feature-003--patient-portal)
-retain their owners and priorities. Item 2.2 also requires resolution of
-the [test-first evidence](t028-review.md#test-first-evidence).
+retain their owners and priorities. For the isolated pair, see the
+[December 21 technical and security disposition](t028-evidence-addendum.md#technical-and-security-review).
+It resolves 2.2 with alternative evidence. The installed retest belongs to 3.4.

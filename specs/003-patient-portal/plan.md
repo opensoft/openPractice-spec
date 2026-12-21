@@ -23,7 +23,9 @@ The table records the original planning review. For the later isolated
 decision see [T026](t026-acceptance.md#t028-and-release-limits). For the
 current candidate see [T028](t028-review.md) and the
 [evidence reconciliation](security-review.md#t028-evidence-reconciliation).
-The original test approval sequence remains unresolved for item 2.2.
+On December 21, 2026 UTC the [separate Complexity Tracking addendum](t028-evidence-addendum.md#complexity-tracking)
+resolved item 2.2 under constitution 2.0.0 for the isolated synthetic
+review pair. The original approval chronology remains incomplete.
 
 | Principle | Design and verification requirement | Status |
 | --- | --- | --- |

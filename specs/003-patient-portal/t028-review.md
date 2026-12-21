@@ -2,7 +2,7 @@
 
 The review covers isolated synthetic use only. The [T026 owner decision](t026-acceptance.md)
 still applies to code `aa32e0f`, spec `cb47da1` and HealthLinc `8c9b6f8`.
-The corrections below need their own review. Neither the historical installed
+The corrections have a [separate review](t028-evidence-addendum.md). Neither the historical installed
 results nor the phone observations qualify a later candidate.
 
 ## Corrections under review
@@ -48,15 +48,14 @@ keyboard and touch journeys in Chromium and Firefox. Its inputs did not
 include the installed registry adapter. Retest the linked-visit hold on the
 integrated site before release.
 
-**OpenSpec 2.2 stays open.** The reviewed records do not establish approval
-of the tests before implementation for every production change. Product
-decisions, a later PR review and T026 acceptance cannot establish that
-sequence. Match original dated approvals to the tests and corresponding
-failure records before claiming compliance. Where the original sequence
-cannot be established, retain the gap for resolution under the constitution.
-Review the [security evidence](security-review.md#integrated-retest-on-aa32e0f)
-and [risk analysis](../../security/risk-analysis.md#feature-003--patient-portal)
-on the final proposed revisions.
+**OpenSpec 2.2 was resolved on December 21, 2026 UTC for this pair.**
+The owner accepted the historical limitations under the ratified amendment.
+The [addendum](t028-evidence-addendum.md) preserves the available original
+evidence, the inconclusive comparisons and the equivalent controls. A later
+run cannot establish when the original tests were approved. The
+[security review](security-review.md#t028-evidence-reconciliation) and
+[risk analysis](../../security/risk-analysis.md#feature-003--patient-portal)
+retain their installed and operational limits.
 
 ## Checks on the merged pair
 

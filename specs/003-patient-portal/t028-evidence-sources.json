@@ -1,0 +1,173 @@
+{
+  "archive": {
+    "entries": 142,
+    "inventory_sha256": "f2e62e61c1dd4499ad81fded17af05113421a0fa50ce19ced098aad2bab0a97c",
+    "sha256": "9857dbbc9cd3843e241fbe2fba3c424ee42f6a69dbfdbaf2366040ad5dc15f43"
+  },
+  "checklist_commit": "604bb0e8a41397cb4ee3ade799c6ea2f4ff31ab6",
+  "code": "f395e37c37b36f04a361a4382d242acbfbf358e4",
+  "contrasts": [
+    {
+      "assertions": [
+        "self.assertTrue(refreshed[\"assist\"])"
+      ],
+      "corrected_pass": true,
+      "earlier": "dd3bca79fe1881d5844a326cb0c5cb55d79710fd",
+      "earlier_lines": [
+        "206"
+      ],
+      "earlier_types": [
+        "AssertionError"
+      ],
+      "fixed": "aa32e0ffbf6205d5a8503f94e63216725dd55c1d",
+      "log": "370676c61e67ec3c344850ecd2cbf52662f0f359e02aaf95032a029d0659a456",
+      "method": "test_stopped_delivery_refresh_offers_fresh_assistance_only_with_current_grant",
+      "path": "tests/patient_portal/test_installed_invitations.py",
+      "pp": "PP-01"
+    },
+    {
+      "assertions": [
+        "self.verifier.assert_called_once_with(self.config, {}, \"first\", callback=\"/staff\")"
+      ],
+      "corrected_pass": true,
+      "earlier": "b8997feac259e438cae976d6a19fe1e0d3e5566f",
+      "earlier_lines": [
+        "22"
+      ],
+      "earlier_types": [
+        "AssertionError"
+      ],
+      "fixed": "75bf2d29e2e77d98406ef6b22cfebcbe79e6792c",
+      "log": "baf7e41b238f19350afd7a4f226dcaaa8afbb690f1e4a82cb121811e5f39d5d5",
+      "method": "test_return_paths_keep_one_identity",
+      "path": "tests/patient_portal/test_identity.py",
+      "pp": "PP-02"
+    },
+    {
+      "assertions": [
+        "self.assertIn(\"already processed\", \" \".join(self.view(\"book\", **first).result))"
+      ],
+      "corrected_pass": true,
+      "earlier": "392392825cb735aa85f254aa42d3afd2f6571c13",
+      "earlier_lines": [
+        "89"
+      ],
+      "earlier_types": [
+        "AssertionError"
+      ],
+      "fixed": "33057dcf242fbe4144474e6b0daabb8587e7d3c1",
+      "log": "ee5e2bbce6a58554252340fe8574e82211a68946fb52fc100653eaac1c318804",
+      "method": "test_booking_replay_after_move_then_cancellation_shows_no_false_confirmation",
+      "path": "tests/patient_portal/test_feedback.py",
+      "pp": "PP-03"
+    },
+    {
+      "assertions": [
+        "self.assertIn(\"Balance unavailable\", page)"
+      ],
+      "corrected_pass": true,
+      "earlier": "18b39437611af53df48089b9e0da450c6ba1bb7d",
+      "earlier_lines": [
+        "423"
+      ],
+      "earlier_types": [
+        "AssertionError"
+      ],
+      "fixed": "528c52d521c04357f62848571b9deb89a720b0a6",
+      "log": "3652729dbb1ecd4c00abb58ea1c9278f7fb766202c6c7892f2148e8698b3752a",
+      "method": "test_unavailable_with_zero_is_not_all_clear_before_checkout",
+      "path": "tests/patient_portal/test_workflows.py",
+      "pp": "PP-04"
+    },
+    {
+      "assertions": [
+        "self.assertIn(f\"Download Statement \u00b7 Document {number} \u00b7 \", page)"
+      ],
+      "corrected_pass": true,
+      "earlier": "813656bfc3335d5b263d97898783d52af3bdecdd",
+      "earlier_lines": [
+        "225"
+      ],
+      "earlier_types": [
+        "AssertionError"
+      ],
+      "fixed": "672550b70deee7b09caf0de77bbd6f529a3f0ced",
+      "log": "31481e60a22333c6b13e39cb068beb6e18bf324fc3dde30c653a7946540d03f9",
+      "method": "test_multiple_statements_have_distinct_download_labels",
+      "path": "tests/patient_portal/test_workflows.py",
+      "pp": "PP-05"
+    },
+    {
+      "assertions": [
+        "with self.assertRaises(Held):"
+      ],
+      "corrected_pass": true,
+      "earlier": "18b39437611af53df48089b9e0da450c6ba1bb7d",
+      "earlier_lines": [
+        "63"
+      ],
+      "earlier_types": [
+        "AssertionError"
+      ],
+      "fixed": "528c52d521c04357f62848571b9deb89a720b0a6",
+      "log": "bc53d84f84f6479b6dfef394f4b66ef2032deac7724354301cb4820c0c7e6896",
+      "method": "test_calendar_form_expires_after_a_move_or_publication_change",
+      "path": "tests/patient_portal/test_feedback.py",
+      "pp": "PP-06"
+    },
+    {
+      "assertions": [],
+      "corrected_pass": true,
+      "earlier": "a57e845481878de3b6a757d30fb26afe5656b403",
+      "earlier_lines": [],
+      "earlier_types": [
+        "ImportError",
+        "ModuleNotFoundError"
+      ],
+      "fixed": "82a71959f4f02c65065ddfc722ee7e255b9f4df1",
+      "log": "6aefb138848512e680743c1dcded5ecf5a5b0fbcdaa5ff6c1463c37e69c55f90",
+      "method": "test_unconfigured_healthlinc_keeps_visit_actions",
+      "path": "tests/patient_portal/test_keyboard_entry.py",
+      "pp": "PP-07"
+    },
+    {
+      "assertions": [
+        "self.assertIn(\"#\" + anchor + \"-input\", page.links)"
+      ],
+      "corrected_pass": true,
+      "earlier": "1dcdda9fbda69e0eb1b701d6ce3beeab20785ea6",
+      "earlier_lines": [
+        "157"
+      ],
+      "earlier_types": [
+        "AssertionError"
+      ],
+      "fixed": "2b8bc822e3e8b300712da2b7091c962bcd8ec4ed",
+      "log": "6762caff9d6e200c77c59d42d30e0ce57220aeb31f47049604b8266a0d6a93e4",
+      "method": "test_guest_message_links_have_distinct_code_targets_without_access",
+      "path": "tests/patient_portal/test_keyboard_entry.py",
+      "pp": "PP-08"
+    }
+  ],
+  "draft": "5f7da61c2ea48b0a3e577df55bb78f70eee4b68d",
+  "index_sha256": "1e44e0c77367882c9f5bc3780daa7e745b380d313799de8e26d1fdf89a48ba01",
+  "ratification": "80da127aa3c22b909e416bb8f4e022e7c64775fe",
+  "receipts": {
+    "split-b16-r410-results-confirm410.json": "23d34adaa6db5f0ab358f9eac79e5e67ee261788f60ef8939567b82c69f3eaaf",
+    "split-b16-r410-results-uifinal410.json": "15d243ac19f22f2fb81a56ec819998c1803a7bb832acd0575e320e715f32e5aa",
+    "t028-gate22-designs.json": "8b59e2476a9e50938a6e9e389abac844ed63658584a7a5e881252ba70ca31cdb",
+    "t028-gate22-footer.json": "2d382132424dafa8ec4dfd315afecb0e2abbb85943a8c4f8d867d37e9d7710ba",
+    "t028-gate22-github.json": "1ea242371056c4c8de55ba4b02426f3c322dffa233772fb1f67a9d755b0c12b3",
+    "t028-gate22-index.json": "1e44e0c77367882c9f5bc3780daa7e745b380d313799de8e26d1fdf89a48ba01",
+    "t028-gate22-manifest.json": "98344989d1ac03b51f34b592a6f9b7fd9dd596866ea171f1d770a181b8c61143",
+    "t028-gate22-mapped.json": "4f3d45d487c86f1c66cd65cf9bea4f3a82de45fc1c25b12e86c1297dfd9c4a39",
+    "t028-gate22-pairs.json": "0f62d36038e87df9aa09a036f213515e81d61a74a16740f0e84224671e12873b",
+    "t028-gate22-panel-5f7da61-contrasts.json": "d52d875f408dd96a92bc2e749a5583ac291c0fb51667b226af0989fce7970ebf",
+    "t028-gate22-panel-5f7da61-validation.json": "92f2d532fcbc2f2633009fd59f665831ae3f7bf9c1d8356187ef36af2d25c489",
+    "t028-gate22-replay.json": "ac6f3a5c979bdd464e239f12e90d017f7bcea79c41d28382c40198e6e0d0672c",
+    "t028-gate22-staff.json": "4cf2e9f2c4cf5cd633461f8bcc2231d67e432dbd84d5baf35cad4fd40e1878f8",
+    "t028-review-aa32e0f/governance/control22.json": "2937cc05a100277f52c947e1b7f687059e249429b3c21e4db543d69f773ef547"
+  },
+  "reviewed_addendum": "cabff17e9b8f36e2a8ed3f93da26d514c41175a9",
+  "spec": "5328e99fda3b05cabc70125c10af72297933961a"
+}
