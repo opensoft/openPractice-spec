@@ -46,7 +46,7 @@ counts is a count of prior approvals.
 The 32 historical inventory entries include preparation and observation records. The 14 rounds below match the failing test content to the test file on a subsequent passing tree. There are 15 file matches because round 359 covered two suites. Only the round 375 file is byte-identical at the review head. A match establishes a file and suite sequence. It need not be the first failure, the first correction or a behavioral failure. Approval before implementation remains unverified for every row.
 
 | Round | Test file and SHA-256 prefix | Failure UTC | Earlier source → passing tree commit | Pass UTC and suite count |
-| --- | --- | --- | --- |
+| --- | --- | --- | --- | --- |
 | 349 | `tests/patient_portal/test_feedback.py` · `56a39b70aa61` | 2026-12-19 19:03:04 | [bba2e6c](https://github.com/opensoft/openPractice-code/commit/bba2e6ca8f7a5b10a51b7d33996726fcaa78ab0b) → [3923928](https://github.com/opensoft/openPractice-code/commit/392392825cb735aa85f254aa42d3afd2f6571c13) | 2026-12-19 19:07:58 · portal 63 |
 | 359 | `tests/patient_portal/test_installed_invitations.py` · `abca8dcdb185` | 2026-12-19 23:48:33 | [813656b](https://github.com/opensoft/openPractice-code/commit/813656bfc3335d5b263d97898783d52af3bdecdd) → [672550b](https://github.com/opensoft/openPractice-code/commit/672550b70deee7b09caf0de77bbd6f529a3f0ced) | 2026-12-20 00:13:01 · portal 117 |
 | 359 | `tests/registry/test_portal_invitations.py` · `fd3e26d2f5df` | 2026-12-19 23:48:33 | [813656b](https://github.com/opensoft/openPractice-code/commit/813656bfc3335d5b263d97898783d52af3bdecdd) → [672550b](https://github.com/opensoft/openPractice-code/commit/672550b70deee7b09caf0de77bbd6f529a3f0ced) | 2026-12-20 00:13:01 · registry 1026 |
