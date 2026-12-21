@@ -10,8 +10,8 @@ const evidence = "releases/v0.3.0-evidence.md";
 test("each v0.3.0 acceptance case has one local result and a separate installed check", () => {
   const cases = text => text.split("\n").filter(line => line.startsWith("| 030-"))
     .map(line => line.split("|").slice(1, -1).map(field => field.trim()));
-  const expected = cases(read("releases/v0.3.0.md")).map(([id]) => id);
-  assert.equal(new Set(expected).size, 11);
+  const expected = Array.from({ length: 11 }, (_, index) => `030-${String(index + 1).padStart(2, "0")}`);
+  assert.deepEqual(cases(read("releases/v0.3.0.md")).map(([id]) => id), expected);
   const results = cases(read(evidence));
   assert.deepEqual(results.map(([id]) => id), expected);
   let count = 0;
