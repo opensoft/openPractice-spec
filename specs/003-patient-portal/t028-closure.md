@@ -35,13 +35,17 @@ All eleven shape files passed their digest checks.
 | Reproducible wheel | `6655916907ff885dd2ab4a205f1f6ca5f46a2e294ce54e77120b697617061e64` |
 | Default staff JavaScript | `c5c3131b187daa620eea1da2eaf737d3cb25a6800644e57eec753575f4fcb6b7` |
 | Invitation-enabled staff JavaScript | `ceea6261011bfd9c9d0ebfedeb4bc2b9f2e3954aba695736eaafa85b94f9d4be` |
-| Local QA summary | `91b2a28a7ceb28ef911a28ac7737c6f16e7cbfd6bb7c0e19954d993335abe996` |
+| Original seven journeys and related checks, `qa-summary.json` | `91b2a28a7ceb28ef911a28ac7737c6f16e7cbfd6bb7c0e19954d993335abe996` |
+| Additional same-host checks, `same-host-summary.json` | `4eb658d8ffa69cbb1343c53eaa05b2992f44b5e867cb88efab5799c2904be103` |
+
+The release owner retains both local summaries. Request either by filename
+and verify its SHA-256 against the table before using it as evidence.
 
 ## Isolated acceptance
 
 The [T026 decision](t026-acceptance.md) defines the service and device limits.
-The [new integrated run](quickstart.md#integrated-retest-on-aa32e0f) followed the
-same seven journeys with all practice inputs taken from the merged code.
+The seven installed journeys followed the [integrated replay procedure](quickstart.md#integrated-retest-on-aa32e0f)
+with all practice inputs taken from the merged code.
 Frappe 16.65.0, Keycloak 26.8.2 and Chromium 156.0.8078.149 ran in isolation.
 The test host stayed outside the wheel. The seven sites recorded 658 browser
 responses, 22 downloads, 10 staff callbacks and 16 portal callbacks.
@@ -52,8 +56,14 @@ The observed refusals and unavailable states matched the test cases.
 | PP-01 and PP-02 | Both staff invitation routes, independent verification, expiry, withdrawal and assisted recovery passed. Revoking access preserved the registry relationship. |
 | PP-03 | Capacity races, authorized exceptions, cancellation and retry passed. A missing end time held a visit alone and in a list. A move invalidated the stale calendar form. Rejected requests preserved the booking, audit and financial records. |
 | PP-04 and PP-05 | Guest-first and patient-first checkout each produced a single posting and receipt. An unavailable balance beside a zero share offered no payment or all-clear. Withdrawal blocked obsolete downloads. |
-| PP-06 and PP-07 | Practice help, visit preparation, return from the separate HealthLinc site and the same-host fallback passed. |
+| PP-06 and PP-07 | Practice help, visit preparation and return from the separate HealthLinc site passed. |
 | PP-08 | Both guest workflows passed with patient sign-in disabled. A stopped contact attempt stayed stopped. Retrying in another tab did not duplicate a payment or acknowledgment. |
+
+Two additional installed browser checks on `36c2149` verified the same-host
+fallback separately from the seven journeys and the offline guard test.
+With the companion URL on the practice host, both at the same origin and
+on a different port, practice help remained available and the portal omitted
+the HealthLinc link. Both temporary sites were removed.
 
 Five separate database runs covered recovery, stale selections, concurrent
 writers, staff assistance and payment reconciliation. After 903 seconds the

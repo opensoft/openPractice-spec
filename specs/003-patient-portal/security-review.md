@@ -3247,7 +3247,7 @@ journeys above did not repeat the default idle check.
 
 ### Review limits for the proposed release
 
-The [corrections](t028-review.md#corrections-under-review) on `f395e37`
+The [corrections](t028-review.md#reviewed-corrections) on `f395e37`
 have local regression coverage. Repeat the installed workflow, clinical
 boundary, access, payment, audit, idle, disable and recovery checks on
 the exact merged pair. Keep one synthetic office per practice for the
