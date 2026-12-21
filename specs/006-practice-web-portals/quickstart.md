@@ -46,10 +46,12 @@ Use the [v0.3.0 release cases](../../releases/v0.3.0.md) to compare each observa
 
 Use a fresh exercise with the returning login. Keep the same exercise as you switch between the family, practice and Willow Court.
 
-1. Use **Add Login** to register and approve the four family members. In [family search](https://github.com/opensoft/openPractice-code/blob/6fc511c9c767c9c207ee51b5961d785b487f088d/apps/rounds_lab/README.md#find-family-appointments-around-rounds), select Monday, January 11 and Dr. Lee. His morning trip is protected. With standard visits and **Noon or later**, book 12:00–13:30. Keep the four appointment references.
+1. Use **Add Login** to register and approve the four family members. In [family search](https://github.com/opensoft/openPractice-code/blob/6fc511c9c767c9c207ee51b5961d785b487f088d/apps/rounds_lab/README.md#find-family-appointments-around-rounds), select Monday, January 11 and Dr. Lee. His morning trip is protected. With standard visits and **Noon or later**, book 12:00–13:30. Check the four names and consecutive times on the confirmation page.
 2. [Publish standing rounds](https://github.com/opensoft/openPractice-code/blob/6fc511c9c767c9c207ee51b5961d785b487f088d/apps/rounds_lab/README.md#book-recurring-visits-at-willow-court) and book all four available dates for A1, then A4. Do not skip Wednesday. Check eight bookings across January 11, 13, 18 and 22.
 3. [Close Monday](https://github.com/opensoft/openPractice-code/blob/6fc511c9c767c9c207ee51b5961d785b487f088d/apps/rounds_lab/README.md#close-the-round-with-one-missed-visit) with A1 unavailable and A4 seen. Pause after confirming closeout. As Dr. Lee, [request A4’s follow-up](https://github.com/opensoft/openPractice-code/blob/6fc511c9c767c9c207ee51b5961d785b487f088d/apps/rounds_lab/README.md#request-a-follow-up-after-a-completed-visit). Willow Court should see 15 pending minutes for February 8. No time is reserved for A4.
-4. In Willow Court’s **Monday progress**, confirm A1’s replacement on February 8 at 09:30–09:45. Only that slot is consumed. Check that A4 remains pending, the eight originals stay on record, both billing holds remain and the family references are unchanged. A second confirmation cannot book another replacement.
+4. In Willow Court’s **Monday progress**, confirm A1’s replacement on February 8 at 09:30–09:45. Check the **Round calendar** for the original visits and the replacement. Switch to **My Accounts → Plan rounds → Standing rounds → Monday progress** to verify A4 is pending and both billing holds remain.
+
+The Python checks cover capacity and duplicate confirmation. A separate local script also compared the four family appointment references before and after rebooking. Those references are internal to the lab.
 
 ### US3 · Capacity, coverage and optional services (030-07 through 030-11)
 
@@ -57,7 +59,7 @@ Use a fresh exercise with the returning login. Keep the same exercise as you swi
 - Compare the default Rebalance with **Compare estimates → Use reviewed times**. Reviewed travel changes the weekly comparison. A new booking invalidates an old proposal. Weekly and manual triggers are invoked explicitly in tests.
 - In **Territories**, simulate a qualified hire to close the eight-hour North gap. In South, each prospect fits alone. Together they need 98 minutes against 60 available in the walkthrough.
 - Check the zero-volume coverage example above. The billing tests separately reconcile $75 facility, $45 patient and $180 insurance under all 16 disclosure settings. Costs and prices require a separate management grant.
-- Try the offline scheduling facts example with a 30-minute manual override. The override survives the outage. Clearing it leaves a missing estimate for review.
+- In **Visit estimates**, set a 30-minute override for A1 and select **Connectors off**. The override survives the outage. **Clear override** leaves a missing estimate for review.
 
 ## Remaining boundaries
 
