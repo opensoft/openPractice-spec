@@ -6,7 +6,8 @@ The single Speckit feature owns executable implementation tasks.
 Brett accepted items 1.1, 1.2 and 3.1 through 3.3 for the **isolated
 synthetic MVP only** on 2026-12-20. The [T026 decision](../../../specs/003-patient-portal/t026-acceptance.md)
 records the service revisions, evidence and device limits. Item 2.2 was resolved separately on December 21 UTC.
-Item 3.4 and T028 remain open. No release or hosted acceptance is implied.
+[Item 3.4 and T028 closed](../../../specs/003-patient-portal/t028-closure.md)
+on December 21 UTC for the isolated synthetic MVP. Deployment and publication remain on hold.
 
 ## 1. Review and Ratification
 
@@ -40,4 +41,4 @@ Item 3.4 and T028 remain open. No release or hosted acceptance is implied.
 - [x] 3.1 Accept evidence that staff can invite from both entry points and that expiry, reissue, revocation, restricted channels and shared contacts preserve the correct patient scope.
 - [x] 3.2 Accept signed-in evidence for the balance and confirmed payment, next appointment and all appointment actions, visit preparation and calendar download, issued statements and receipts, accessible practice help, and the HealthLinc link. Verify capacity races, retries, cancellation history, and billing scope using the integrated scheduler and payment workflows.
 - [x] 3.3 Accept both account-free visit and payment journeys with signed-in portal access disabled and no HealthLinc account. Record the result alongside the signed-in MVP acceptance.
-- [ ] 3.4 Reconcile the approved spec with feature evidence and verify the merged leg revisions and assembly pins before archival.
+- [x] 3.4 Reconcile the approved spec with feature evidence and verify the merged leg revisions and assembly pins before archival.
