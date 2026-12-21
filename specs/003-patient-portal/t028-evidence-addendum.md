@@ -162,6 +162,12 @@ merges. Nineteen comparisons reproduced at least one failed assertion.
 Seventeen reported errors only. All corrected suites passed. Twelve module
 imports failed across four comparisons. Those records identify only the module.
 
+In the table below, Python failures and errors count distinct names per module for each outcome. Repeated subcases
+of the same method count once. A failed import counts as one error for
+that module. For example, the row for `528c52d` counts the whole-cents
+method once. The separate [retrospective checks](#retrospective-checks)
+report its four failed subcases individually.
+
 All eight corrected Flutter runs passed. On the earlier side six recorded a
 Flutter framework exception and two stopped at setup or compilation.
 The original `assertion` flag identifies the framework banner. All eight
