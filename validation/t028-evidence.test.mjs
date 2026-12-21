@@ -8,6 +8,7 @@ const read = name => readFileSync(new URL(name, dir), "utf8").replaceAll("\r\n",
 const doc = read("t028-evidence-addendum.md");
 const original = read("t028-alternative-evidence.json");
 const index = JSON.parse(original);
+const sources = JSON.parse(read("t028-evidence-sources.json"));
 
 function table(text, heading, width) {
   const lines = text.split("\n");
@@ -44,13 +45,41 @@ function checkFirstLink(cell, item) {
   assert.ok(cell.startsWith("[`" + item.method + "`](" + url + ")"), "Wrong first link for " + item.pp);
 }
 
+const checklist = read("../../openspec/changes/add-mvp-patient-portal/tasks.md");
+const runUrl = "https://github.com/opensoft/openPractice-code/actions/runs/" + index.approvals.run;
+const receiptName = "t028-gate22-github.json";
+
+function checkDecision(text, refs) {
+  assert.match(refs.checklist_commit, /^[a-f0-9]{40}$/);
+  assert.match(refs.reviewed_addendum, /^[a-f0-9]{40}$/);
+  assert.notEqual(refs.checklist_commit, refs.reviewed_addendum);
+  assert.ok(text.includes("The checklist at `" + refs.checklist_commit + "`"), "Wrong checklist revision");
+  assert.ok(text.includes("original decision at `" + refs.reviewed_addendum + "`"), "Wrong addendum revision");
+  assert.ok(checklist.includes("`" + refs.reviewed_addendum + "`"), "Checklist cites a different addendum");
+  assert.ok(text.includes("[protected run](" + runUrl + ")"), "Wrong protected run");
+  assert.ok(text.includes("[protected job](" + index.approvals.job_url + ")"), "Wrong protected job");
+  assert.equal(refs.receipts[receiptName], index.source_digests.github.receipt, "Wrong run receipt");
+}
+
+test("The reviewed addendum, subsequent checklist and protected run retain distinct references", () => {
+  checkDecision(doc, sources);
+  const invalid = "0".repeat(40);
+  assert.throws(() => checkDecision(doc.replace(sources.reviewed_addendum, invalid), sources),
+    /Wrong addendum revision/);
+  assert.throws(() => checkDecision(doc, {...sources, checklist_commit: invalid}), /Wrong checklist revision/);
+  assert.throws(() => checkDecision(doc.replace(runUrl + ")", runUrl + "0)"), sources), /Wrong protected run/);
+  assert.throws(() => checkDecision(doc.replace(index.approvals.job_url, runUrl), sources),
+    /Wrong protected job/);
+  const receipts = {...sources.receipts, [receiptName]: "0".repeat(64)};
+  assert.throws(() => checkDecision(doc, {...sources, receipts}), /Wrong run receipt/);
+});
+
 test("The addendum binds the original index, retrieval digest and eight observed contrasts", () => {
-  const sources = JSON.parse(read("t028-evidence-sources.json"));
   const digest = createHash("sha256").update(original).digest("hex");
   assert.equal(sources.index_sha256, digest);
   assert.equal(sources.code, index.code);
   assert.equal(sources.spec, index.spec);
-  for (const hash of [digest, sources.archive.sha256, sources.ratification, sources.decision]) {
+  for (const hash of [digest, sources.archive.sha256, sources.ratification]) {
     assert.match(hash, /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/);
     assert.ok(doc.includes(hash), "Missing reference " + hash);
   }
@@ -82,7 +111,6 @@ test("The addendum binds the original index, retrieval digest and eight observed
 });
 
 test("Swapping two valid PP-02 links cannot change which method demonstrates the failure", () => {
-  const sources = JSON.parse(read("t028-evidence-sources.json"));
   const item = sources.contrasts.find(c => c.pp === "PP-02");
   const cell = table(doc, "Requirement", 4)[1][3];
   const [first, second] = cell.split(" · ");

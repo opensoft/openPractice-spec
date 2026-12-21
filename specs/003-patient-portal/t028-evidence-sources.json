@@ -4,6 +4,7 @@
     "inventory_sha256": "f2e62e61c1dd4499ad81fded17af05113421a0fa50ce19ced098aad2bab0a97c",
     "sha256": "9857dbbc9cd3843e241fbe2fba3c424ee42f6a69dbfdbaf2366040ad5dc15f43"
   },
+  "checklist_commit": "604bb0e8a41397cb4ee3ade799c6ea2f4ff31ab6",
   "code": "f395e37c37b36f04a361a4382d242acbfbf358e4",
   "contrasts": [
     {
@@ -148,7 +149,6 @@
       "pp": "PP-08"
     }
   ],
-  "decision": "604bb0e8a41397cb4ee3ade799c6ea2f4ff31ab6",
   "draft": "5f7da61c2ea48b0a3e577df55bb78f70eee4b68d",
   "index_sha256": "1e44e0c77367882c9f5bc3780daa7e745b380d313799de8e26d1fdf89a48ba01",
   "ratification": "80da127aa3c22b909e416bb8f4e022e7c64775fe",
@@ -168,5 +168,6 @@
     "t028-gate22-staff.json": "4cf2e9f2c4cf5cd633461f8bcc2231d67e432dbd84d5baf35cad4fd40e1878f8",
     "t028-review-aa32e0f/governance/control22.json": "2937cc05a100277f52c947e1b7f687059e249429b3c21e4db543d69f773ef547"
   },
+  "reviewed_addendum": "cabff17e9b8f36e2a8ed3f93da26d514c41175a9",
   "spec": "5328e99fda3b05cabc70125c10af72297933961a"
 }
