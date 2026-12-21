@@ -53,3 +53,25 @@ outcome through the owning payment workflow.
 The HealthLinc app and gateway 1.0 message contract retain their existing scope.
 The staff practice-admin signup flow remains a separate identity and permission
 path. The portal does not display clinical records or offer clinical messaging.
+
+## T028 evidence proposal for item 2.2
+
+On 2026-12-20 Pacific, the owner conditionally accepted the isolated
+synthetic MVP for the following pair and authorized review of a narrow
+constitutional amendment.
+
+- openPractice-code #113 at `f395e37c37b36f04a361a4382d242acbfbf358e4`
+- openPractice-spec #183 at `5328e99fda3b05cabc70125c10af72297933961a`
+
+Limit the proposal to the unavailable historical test-approval evidence
+identified in the [T028 review](../../../specs/003-patient-portal/t028-review.md).
+Require a record of the gaps, retrospective regression checks, independent
+technical and security reviews, protected CI on the exact pair and explicit
+owner acceptance of the remaining evidence limitation. Preserve the
+test-first requirement for future changes and all security, financial,
+data, audit and integration controls. Record any use of this alternative
+distinctly from proof of original compliance.
+
+This is a proposal only. The assembly constitution governs ratification.
+Items 2.2 and 3.4 stay open. No merge, deployment, publication, live
+processing or shared environment change is authorized.
