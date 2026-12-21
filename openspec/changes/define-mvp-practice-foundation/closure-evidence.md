@@ -140,7 +140,7 @@ The November foundation pair requires per-peer admission of the exact version an
 
 The synthetic openChart response check on code `6c88fbc` validated the generic billing, Meds Rx flu, Session Desk, and registry-linked flu fixtures against both clinical-facts schemas. The owner-ratified schema and the billing reader refused the test response with unadmitted version `1.1`. [Acceptance code PR #59](https://github.com/opensoft/openPractice-code/pull/59)
 
-This comparison predates the December 12 decision. The later [owner record and companion comparison](owner-ratification.md#owner-decision-and-companion-verification) document the exact inputs for task 1.3. Feature 2 still depends on the registry foundation and separate verification of the landed peer implementation.
+This comparison predates the December 12 decision. The later [owner record and companion comparison](owner-ratification.md#owner-decision-and-companion-verification) document the exact inputs for task 1.3. Feature 2 requires [task 1.2 and a merged Feature 1](tasks.md#2-speckit-feature-handoff-shape-a). Its tests use an EHR contract double. A pending openChart implementation can be recorded at landing under task 4.2. Live interoperation waits for openChart ratification and implementation.
 
 ### Exact paired openChart review
 

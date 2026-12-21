@@ -38,11 +38,13 @@ A separate offline billing test on the same backend image rejected both syntheti
 
 The successful browser run signed out and removed its test draft. A separate read confirmed the original user and access count with no remaining setup. The hosted test created no Company and submitted no claim. Live Novitasphere acceptance remains pending.
 
-| Local QA evidence | SHA-256 |
-| --- | --- |
-| Deployment before the test | `5816575d1af6171cc8e30408346271e7c8b766a5d885de0a9a0d895c7b9cc4d1` |
-| Deployed backend tests | `f445dacf8dead09c641690bfbb1783d09999c47f36ccbc2ac0cbc992f13f5926` |
-| Browser and database readbacks | `9ecf83114b62410bf5e3f2510b1e81ef92cb9ab49a355ee3b67d72f3c9c18141` |
-| Deployment after the test | `cd6e95f667975359d6f071185364fde4b9f0e38e03f8585475f848b9ff2a7c79` |
-| Offline billing test | `fa3cd540dd8d6880401a87d6a5c63ac38bfa59489db038b99a44970a0b35ffd5` |
-| Hosted verification summary | `656538fa7c7eac7320fcca3b32ef174efc672c43f235bf4fab269f69d01a753e` |
+For the December 21 SL-11 run, request the following local evidence files from the QA operator. Verify each SHA-256 digest before relying on a copy.
+
+| Local QA evidence | Retained filename | SHA-256 |
+| --- | --- | --- |
+| Deployment before the test | `sl11-selected-before.json` | `5816575d1af6171cc8e30408346271e7c8b766a5d885de0a9a0d895c7b9cc4d1` |
+| Deployed backend tests | `sl11-hosted-85b53a8-62d9982-preflight3.json` | `f445dacf8dead09c641690bfbb1783d09999c47f36ccbc2ac0cbc992f13f5926` |
+| Browser and database readbacks | `sl11-hosted-85b53a8-62d9982-browser-ed4aff2dc47cf233.json` | `9ecf83114b62410bf5e3f2510b1e81ef92cb9ab49a355ee3b67d72f3c9c18141` |
+| Deployment after the test | `sl11-selected-after.json` | `cd6e95f667975359d6f071185364fde4b9f0e38e03f8585475f848b9ff2a7c79` |
+| Offline billing test | `sl11-qa-billing-boundary.json` | `fa3cd540dd8d6880401a87d6a5c63ac38bfa59489db038b99a44970a0b35ffd5` |
+| Hosted verification summary | `sl11-hosted-85b53a8-62d9982-result.json` | `656538fa7c7eac7320fcca3b32ef174efc672c43f235bf4fab269f69d01a753e` |
