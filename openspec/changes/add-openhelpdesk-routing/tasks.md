@@ -1,7 +1,7 @@
 ## 1. Agree on the handoffs
 
 - [ ] 1.1 Record the Feature 059 owner's review of the engineering handoff, including permitted technical fields, approval steps and receipt recovery. Link the reviewed interface and decision here.
-- [ ] 1.2 Record the practice and private integration owners' review of human assignment, medXfactory delegation, revocation and urgent escalation. Verify the decision covers both editions without expanding Feature 059 access.
+- [ ] 1.2 Record the practice and private integration owners' review of the versioned responder interface, human default, medXfactory delegation, revocation and urgent escalation. Verify the decision covers both editions without expanding Feature 059 access.
 
 ## 2. Prepare the implementation handoff
 

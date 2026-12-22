@@ -13,6 +13,11 @@ Both editions SHALL show the intended recipient before submission and route appr
 - **THEN** Feature 059 receives one software ticket for the correct project, the engineering Formen coordinate investigation and resolution under existing approvals, and the requester can follow its status
 - **AND** engineering receives no patient identifiers, clinical or billing records, practice correspondence, raw logs or private attachments
 
+#### Scenario: A reporter has practice access only
+- **WHEN** someone without engineering project membership reports a suspected bug
+- **THEN** practice staff retain the report and an authorized project member may submit a separate sanitized reproduction
+- **AND** the reporter receives no engineering access and their identity stays with the practice
+
 #### Scenario: Delivery is uncertain
 - **WHEN** the provider accepts a report but the acknowledgement is lost
 - **THEN** the original receipt is reconciled before any resend, and an unresolved result stays pending without creating a duplicate or switching destinations
@@ -40,13 +45,37 @@ The system SHALL route medical and billing inquiries to the requesting practice'
 - **THEN** the practice invokes its urgent clinical escalation immediately, without waiting for ticket processing, a payment decision or either factory
 - **AND** only the authorized handoff reference and status remain in the routing record
 
+### Requirement: Interchangeable practice responders
+
+openPractice SHALL provide a versioned practice responder interface with a human default. The server SHALL select the responder using the practice's authorized configuration. MedxPractice MAY supply a compatible medXfactory adapter without changing the requester interface, the underlying practice ticket or the engineering route.
+
+#### Scenario: Missing or incompatible adapter
+- **WHEN** no private responder is configured or its interface version is unsupported
+- **THEN** an authorized human receives the work, regardless of any responder suggested by the client
+- **AND** no practice content is sent to the unavailable adapter or Feature 059
+
+#### Scenario: Change responder with work in flight
+- **WHEN** a human hands a ticket to medXfactory and later takes it back
+- **THEN** each change advances the assignment revision and invalidates earlier queued actions and approvals, including those from the same human
+- **AND** the practice keeps one ticket and its history, reconciles any uncertain delivery against the original receipt and holds further delivery until the outcome is known
+- **AND** neither switch invokes engineering, even when Feature 059 is connected
+
+### Requirement: Practice delivery authority
+
+Only the practice service SHALL deliver a practice reply or close a ticket. It SHALL check the current assignment, authority and approvals, then commit the operation against that revision atomically with respect to reassignment. Responders can propose actions only.
+
+#### Scenario: Reassignment races a reply
+- **WHEN** a practice handoff and an approved reply compete for the same revision
+- **THEN** a winning handoff prevents the old reply, while a committed delivery requires reconciliation of its original receipt before another attempt
+- **AND** neither an adapter nor an advisory tool can bypass the practice service to send or close
+
 ### Requirement: Domain and practice isolation
 
 The system SHALL keep uncertain or mixed reports with authorized practice staff. It SHALL prevent cross-practice and cross-domain access through ticket views, searches, files, notifications and audit records.
 
 #### Scenario: A billing dispute exposes a software defect
 - **WHEN** a reviewer confirms that a disputed charge also reveals a software defect
-- **THEN** the original question remains with the practice and the reviewer can submit a separate sanitized reproduction to Feature 059
+- **THEN** the original question remains with the practice and only an authorized engineering project member can submit a separate sanitized reproduction to Feature 059
 - **AND** resolving the engineering ticket neither closes the practice ticket nor changes a charge
 
 #### Scenario: Incorrect category or unauthorized reader
