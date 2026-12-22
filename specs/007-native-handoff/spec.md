@@ -7,6 +7,10 @@ under `openspec/changes/define-openpractice-boundary/contracts/`. Both
 applications must use the exact schema digest below. The restored contract
 does not extend the original decision to new builds or live traffic.
 
+The [December 22 installed rerun](evidence.md#pinned-assembly-rerun-on-december-22-2026-utc)
+passed on openPractice `89d7a6a` and openChart `03acc82` with synthetic patients.
+Live Colorado Novitasphere acceptance remains pending.
+
 ## Test 14 amendment approved for isolated synthetic use on 2026-12-18
 
 Brett is accountable for both applications. Use one practice issuer, dedicated

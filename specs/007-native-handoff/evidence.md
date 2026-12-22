@@ -38,3 +38,28 @@ Two clean Frappe 16.65.0 runs used separate chart and practice sites, disposable
 | `op-t14-forms-dd57a4eef7` | 117 | 41 | `8d656caef3080bb35f791177fd14ea3b706e430caee331b962c13508ba417594` |
 
 Cleanup verified zero trial containers, networks and volumes. Local source refs, build caches and aggregate evidence remain. Live admission, resolving reviewed identities, multiple issuers, operational patient data, payer submissions, deployment, publication, shared QA and production are outside this result. The decision covers only this trial. Publication, deployment and live payer submission remain on hold.
+
+## Pinned assembly rerun on December 22, 2026 UTC
+
+**Test 14 passed on isolated Frappe 16.65.0 sites with synthetic patients.** This rerun leaves the December 18 owner decision scoped to the original trial.
+
+| Project | Assembly | Code | Spec |
+| --- | --- | --- | --- |
+| openPractice | [`89d7a6a`](https://github.com/opensoft/openPractice/commit/89d7a6a2d02be057c466e5c38e158b03139e9dff) | `702f712` | `604c505` |
+| openChart | [`03acc82`](https://github.com/opensoft/openChart/commit/03acc824c9fcece056e17e83a033dbe86af262d8) | `2b15aeb` | `2ec5cfb` |
+
+- **First-time matching.** Two patients shared a birth date. Staff explicitly confirmed one existing chart link and one new chart. When a chart changed, the stale comparison wrote no link and staff had to compare again. After three lost replies, a fresh process recovered the original decisions and found exactly two active identifiers. A name mismatch, a birth date mismatch and a missing birth date each triggered identity review.
+- **Approval retries.** The two services rejected all 16 invalid approval cases without changing the ledger. Missing practice approval blocked the first attempt before transmission. Loss of chart approval after the receiver acted left the second attempt pending. Once approvals were restored, the third attempt succeeded with the original message ID and identical bytes. The receiver added one receipt. Replay left the ledger unchanged.
+- **Unsigned holds.** The clinic and assisted living visits stayed on hold after reload, even when one filing deadline elapsed. Neither unsigned nor unconfirmed documentation produced a draft. Signing one visit left the other on hold.
+- **One draft per finalized chart.** Both clinical-facts versions (1.0 and 2.0) returned billing facts for the matching encounter, including confirmation of clinician finalization and diagnosis `Z23`. For each visit, two simultaneous billing requests and a later retry returned the same draft. A fresh process found two distinct drafts with empty charges and zero claim batches.
+
+The final focused run passed all 495 tests with zero skips using the pinned schemas. The verifier rejected 31 incomplete evidence samples. Both runs used internal networks with no published ports. Cleanup removed 10 containers, two networks, 20 temporary volumes and the local test image.
+
+| Local evidence | SHA-256 |
+| --- | --- |
+| `op-9421-staff-a5944ad76f.json` | `5aab073f28b1961e4ef602b7f9c718e93210a2731439028cb1b4c6e43977b77f` |
+| `op-9421-restore-fb99de620990.json` | `441f68c3078ce95997f0aa00d4bf192fe28ef6ad6f7c156cf593ffd0c0b54472` |
+| `focused.json` | `b8c2837b104d560fbe740f202bda1c4b2276d6e4c5fc06353c5d13c4a949dddf` |
+| `verified.json` | `1bd7bbb63042ab9c45ccdf540d1ba58aca498cb39633371c89950a692fd29ac7` |
+
+**Live Colorado Novitasphere acceptance remains pending.** No claim was uploaded and no live 999 or 277CA was received. Shared QA and production were unchanged.
