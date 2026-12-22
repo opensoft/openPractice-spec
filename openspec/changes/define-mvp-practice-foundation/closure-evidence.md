@@ -6,14 +6,15 @@ This record collects acceptance evidence for OpenSpec change `define-mvp-practic
 
 ## Feature 1 — Administrative Patient Registry
 
-The Shape A owner record approves the exact foundation revision `748903b`.
+Brett Heap approved the ordered Shape A handoff for
+[foundation revision `8af7ede`](https://github.com/opensoft/openPractice-spec/tree/8af7ede49fd2360e06f77b43fd52ec71b9b8b88e/openspec/changes/define-mvp-practice-foundation)
+on December 12, 2026. The [owner record](owner-ratification.md) identifies
+the exact input tree and companion revision. The
+[November decision](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md)
+covered `748903b`, before the addition of office onboarding.
 The [registry implementation plan](../../../specs/002-patient-registry/plan.md)
 and [traceability matrix](../../../specs/002-patient-registry/traceability.md)
-identify the governing scenarios and their acceptance owners. The foundation
-main branch still needs adoption of the ratified artifacts. Its proposed
-adoption conflicts in the proposal and task files, which require reconciliation
-while preserving the exact approved revision and later approved changes.
-[Owner ratification](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md)
+identify the governing scenarios and their acceptance owners.
 
 The candidate `4e9f5ca2fae9fb87fd81f24f953b7a2896f50724` passed the pinned
 post-merge Frappe bench. The [registry quickstart](../../../specs/002-patient-registry/quickstart.md)
@@ -28,10 +29,11 @@ T045 passed the isolated upgrade from the published `606466c` source to
 sites onto `4e9f5ca`, preserved the PracticeLab setup, clinic and Company, and
 verified named registrar access and both setup-only and cross-practice denials.
 The same rehearsal recovered the frozen test 837P and checked synthetic
-acknowledgments. Hosted upgrade T049, deployed diagnostics and named security
-reviewer dispositions under T050, and approved landing, pins and promoted
-smoke and recovery under T051 remain pending. Colorado filing still requires
-the enrolled test transmission and payer acknowledgments.
+acknowledgments. That rehearsal left T049, T050 and T051 open. The later
+[v0.2.0 record](#stable-v020-source-and-isolated-acceptance) identifies the
+exact release and isolated environment where all three passed.
+Live Colorado acceptance still requires an enrolled test transmission
+and correlated payer acknowledgments.
 [Published-source T045](../../../specs/002-patient-registry/quickstart.md#rehearsal-with-published-image-digests) ·
 [Shared candidate rehearsal](../../../specs/002-patient-registry/security-review.md#shared-image-for-registry-candidate-4e9f5ca) ·
 [Release checklist](../../../specs/002-patient-registry/tasks.md#phase-7--integration-security-and-release)
@@ -48,17 +50,15 @@ were refused. The run created no new billing cases.
 SL-11 exercised synthetic hits and misses on the running image without
 live CMS requests. The numeric and search controls used a mock registry.
 The internal site was `practicelab.localhost`. The packaged tests also
-covered the `practicelab.opensoft.dev` fixture name. Keep
-[task 2.2](../add-onboarding-npi-lookup/tasks.md) open. Confirm the intended
-image for Tenant #645 or an approved replacement. Record the passing
-deployment checks and running digest, repeat SL-11 on that digest and
-link the results here before closing the task.
+covered the `practicelab.opensoft.dev` fixture name. Task 2.2 remained open after that isolated run.
 The shared QA service and production were outside this run.
+
+**December 21, 2026 · [Hosted SL-11 passed on the approved replacement](../add-onboarding-npi-lookup/tasks.md#hosted-sl-11-on-the-selected-shared-qa-images).** The shared QA frontend `85b53a8` and backend `62d9982` matched the running digests before and after the test. Live CMS lookup, manual entry, a synthetic miss and synthetic save and reload all passed. The evidence includes the deployment checks, full image digests and separate zero-call assertions for both synthetic paths. This closes task 2.2 for the approved pair only. Live Novitasphere acceptance remains pending.
 
 ## Governance Evidence
 
-- Exact-revision owner approval: [Shape A ratification record](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md). Governing revision adoption is tracked at landing.
-- Shape A governs the ordered feature handoff. Feature 1 is `002-patient-registry` and is planned for alpha.2.
+- The [December 12 ratification](https://github.com/opensoft/openPractice-spec/blob/9a1df62030986f19dfc06dc13c1a57e35d160ec9/openspec/changes/define-mvp-practice-foundation/owner-ratification.md) covers the ordered feature handoff. Each feature retains its own prerequisites. Runtime activation, peer admission and data migration require separate authorization.
+- Feature 1 is [002-patient-registry](../../../specs/002-patient-registry/spec.md). The [registry tasks](../../../specs/002-patient-registry/tasks.md#phase-7--integration-security-and-release) distinguish isolated acceptance from later release requirements.
 - Feature 1 Constitution Check against v1.0.0: [implementation plan](../../../specs/002-patient-registry/plan.md#constitution-check). Other features: _pending_.
 - Feature 1 planning-stage [security review](../../../specs/002-patient-registry/security-review.md) and [living risk-analysis entries](../../../security/risk-analysis.md). [Observed standalone controls](../../../specs/002-patient-registry/security-review.md#observed-implementation-evidence) are mapped for review. Hosted implementation review and merge sign-off: _pending_.
 - Spec Kit feature identifier and path for Patient Registry: [002-patient-registry](../../../specs/002-patient-registry/spec.md). Other feature paths: _pending_.
@@ -111,11 +111,11 @@ The connector unit test `test_an_unresolved_retry_does_not_issue_another_create`
 
 The owner-approved setup is one primary office and one legal entity for either practice type. PO-01 through PO-03 come from the [approved setup draft](https://github.com/opensoft/openPractice-spec/blob/6408bd64c6c9251d6aafa19374b6674d777f67f6/openspec/changes/define-mvp-practice-foundation/specs/practice-onboarding/spec.md). The [hosted signup checks](../add-account-signup/tasks.md#hosted-qa-acceptance-at-assembly-pinned-1cfa7fb) cover work-email verification, Keycloak, and saving a single practice without an operator invite. Company creation, linking, and retry were also exercised on the tree merged as `d0e1032`. [Disposable browser and openHR acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47801572980/job/146568697007)
 
-The [SL-11 hosted checks](../add-onboarding-npi-lookup/specs/service-location-register/spec.md#requirement-sl-11-distinguish-cms-organization-npis-from-synthetic-practice-identifiers) on `606466c` verified CMS lookup and the synthetic fixture's saved prefix. The [d0e1032 QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/645) still needs its required check and hosted rerun on the target digest.
+The [SL-11 hosted checks](../add-onboarding-npi-lookup/specs/service-location-register/spec.md#requirement-sl-11-distinguish-cms-organization-npis-from-synthetic-practice-identifiers) on `606466c` verified CMS lookup and the synthetic fixture's saved prefix. The [d0e1032 QA rollout](https://github.com/opensoft/Opensoft-Tenant/pull/645) was superseded for SL-11 by the [approved QA pair](../add-onboarding-npi-lookup/tasks.md#hosted-sl-11-on-the-selected-shared-qa-images).
 
-The staff Session Desk uses the saved primary office as a clinic. The disposable registry upgrade at `5e19073` preserved that clinic across migration replay. A named scheduler could register a remote assisted living facility, record the practice's agreement, and book in-person or telemedicine sessions. The browser reloaded the same agreement and booking. The setup and scheduling grants are separate. T049 still requires the hosted registry upgrade with explicitly approved staff access. [Registry acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47828044374/job/146659349791) · [Registry location contract](https://github.com/opensoft/openPractice-spec/blob/c0e459f1424329315c6f1fbda291e6036ffd5b63/specs/002-patient-registry/contracts/registry-api.md#register-an-assisted-living-facility)
+The staff Session Desk uses the saved primary office as a clinic. The disposable registry upgrade at `5e19073` preserved that clinic across migration replay. A named scheduler could register a remote assisted living facility, record the practice's agreement, and book in-person or telemedicine sessions. The browser reloaded the same agreement and booking. The setup and scheduling grants are separate. That run did not establish T049. See the [later isolated upgrade and recovery](#stable-v020-source-and-isolated-acceptance) for the accepted release. [Registry acceptance](https://github.com/opensoft/openPractice-code/actions/runs/47828044374/job/146659349791) · [Registry location contract](https://github.com/opensoft/openPractice-spec/blob/c0e459f1424329315c6f1fbda291e6036ffd5b63/specs/002-patient-registry/contracts/registry-api.md#register-an-assisted-living-facility)
 
-The [broader onboarding draft](https://github.com/opensoft/openPractice-spec/tree/9f07b1987e9f3b8387dc903d162db4eb193bbebf/openspec/changes/add-practice-onboarding) retains the business verification, credentialing, payer enrollment, and activation decisions for owner review. The foundation's exact-revision ratification remains pending.
+The [broader onboarding draft](https://github.com/opensoft/openPractice-spec/tree/9f07b1987e9f3b8387dc903d162db4eb193bbebf/openspec/changes/add-practice-onboarding) retains the business verification, credentialing, payer enrollment, and activation decisions for owner review. The December 12 [foundation decision](owner-ratification.md) covers [PO-01 through PO-03](specs/practice-onboarding/spec.md). The broader onboarding decisions remain separate.
 
 ## Boundary and Merge Evidence
 
@@ -136,11 +136,11 @@ OpenSpec 1.3.1 strict validation exited 0 for `define-mvp-practice-foundation` a
 
 Both pairs use `openpractice-ehr-patient-link/1.0` and `openpractice-ehr-clinical-facts/1.0`. openChart stores the reciprocal administrative identifier in namespace `openpractice`, and openPractice stores the chart identifier in namespace `openchart`. EB-02 and PL-03 require a configured issuer that is stable, unique to its deployment, and independent of its host path. Both sides compare issuer, namespace, and value together.
 
-The owner-ratified foundation pair requires per-peer admission of the exact version and digest, and its clinical-facts schema supports coded retraction reasons. The draft pair uses the earlier same-MAJOR rule and schema digests. The `1.0` label alone cannot identify which schema a peer has admitted. [Owner ratification](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md) · [openChart boundary PR #2](https://github.com/opensoft/openChart-spec/pull/2)
+The November foundation pair requires per-peer admission of the exact version and digest, and its clinical-facts schema supports coded retraction reasons. The draft pair uses the earlier same-MAJOR rule and schema digests. The `1.0` label alone cannot identify which schema a peer has admitted. [Owner ratification](https://github.com/opensoft/openPractice-spec/blob/5e34a07951bbcebd0215270967160028fde746b3/openspec/changes/define-mvp-practice-foundation/owner-ratification.md) · [openChart boundary PR #2](https://github.com/opensoft/openChart-spec/pull/2)
 
 The synthetic openChart response check on code `6c88fbc` validated the generic billing, Meds Rx flu, Session Desk, and registry-linked flu fixtures against both clinical-facts schemas. The owner-ratified schema and the billing reader refused the test response with unadmitted version `1.1`. [Acceptance code PR #59](https://github.com/opensoft/openPractice-code/pull/59)
 
-The foundation owner record for this draft, the separately approved openChart boundary, and the landed peer implementation remain release gates. Feature 2 also requires the merged registry foundation. This comparison supports the technical portion of task 1.3.
+This comparison predates the December 12 decision. The later [owner record and companion comparison](owner-ratification.md#owner-decision-and-companion-verification) document the exact inputs for task 1.3. Feature 2 requires [task 1.2 and a merged Feature 1](tasks.md#2-speckit-feature-handoff-shape-a). Its tests use an EHR contract double. A pending openChart implementation can be recorded at landing under task 4.2. Live interoperation waits for openChart ratification and implementation.
 
 ### Exact paired openChart review
 
