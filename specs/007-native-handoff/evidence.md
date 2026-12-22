@@ -63,3 +63,29 @@ The final focused run passed all 495 tests with zero skips using the pinned sche
 | `verified.json` | `1bd7bbb63042ab9c45ccdf540d1ba58aca498cb39633371c89950a692fd29ac7` |
 
 **Live Colorado Novitasphere acceptance remains pending.** No claim was uploaded and no live 999 or 277CA was received. Shared QA and production were unchanged.
+
+## Test 14 after openPractice PR 95
+
+**Passed on December 22, 2026 at 14:02 UTC.** This rerun used synthetic patients on isolated Frappe 16.65.0 sites after [assembly PR #95](https://github.com/opensoft/openPractice/pull/95) advanced the practice spec. The December 18 owner decision still covers only the original trial.
+
+| Project | Assembly | Code | Spec |
+| --- | --- | --- | --- |
+| openPractice | [`31376ec`](https://github.com/opensoft/openPractice/commit/31376ec216023a95013f062afe2abb0534021f10) | `702f712` | `c53c203` |
+| openChart | [`03acc82`](https://github.com/opensoft/openChart/commit/03acc824c9fcece056e17e83a033dbe86af262d8) | `2b15aeb` | `2ec5cfb` |
+
+- **First-time matching.** Two patients shared a birth date. Staff confirmed a link to an existing chart for one patient and created a chart for the other. A stale comparison wrote no link. After three lost replies and retries, the test counted exactly two active external identifiers before restart. A fresh process then recovered all three original decisions. A name mismatch, a birth date mismatch and a missing birth date each triggered identity review.
+- **Approval retries.** Across both services, all 16 invalid approval cases were rejected without changing the ledger. Missing practice approval prevented the first send. After the receiver replied on the second attempt, the test cleared chart approval in the sender’s local copy of the approval record. Delivery remained pending. Once approval was restored, the third attempt succeeded with the same message ID and identical bytes. The receiver recorded one new receipt. Replay left the ledger unchanged.
+- **Unsigned holds.** The clinic and assisted living visits stayed on hold after reload. Unsigned and unconfirmed documentation produced zero drafts. Finalizing one chart left the other visit on hold.
+- **One draft per finalized chart.** Clinical-facts versions 1.0 and 2.0 returned billing facts for the matching encounter, confirming clinician finalization and diagnosis `Z23`. For each visit, two concurrent requests from separate sessions and a later retry returned the same draft. A fresh process found two distinct drafts with empty charges and zero claim batches.
+
+All 495 focused tests passed with no skips. The verifier rejected 31 incomplete evidence samples. Both runs used internal networks with no published ports. Cleanup removed ten containers, two networks, 20 temporary volumes and the disposable image.
+
+| Local evidence | SHA-256 |
+| --- | --- |
+| `op-9521-staff-9df95d3916.json` | `8c9501083b8d32b6f41e2f550cf7770444bfca3e20274af22d50760ddb20554f` |
+| `op-9521-restore-abafd0dae867.json` | `ea9126f0c91071c1e4567e576f482e75794fe6d2b7cc9496a9acb9f4f1c3256a` |
+| `focused.json` | `eb3d6172b1bb32c6069571742de1a73ed73f8dc5190d32fee9fefe1c35cdc75f` |
+| `verified.json` | `e3d1fedc6681f67fa8d9cc3254c69794a450bf736e2fb9cc5314c71420d8a4fd` |
+| `local-cleanup.json` | `cee3cc016d359603211227bc7b5bc4f99dc83d475e5ddb12019c94865f07ffb8` |
+
+**Live Colorado Novitasphere acceptance remains pending.** No claim was uploaded and no live 999 or 277CA was received. Shared QA and production were unchanged.

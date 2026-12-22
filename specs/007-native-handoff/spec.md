@@ -9,6 +9,9 @@ does not extend the original decision to new builds or live traffic.
 
 The [December 22 installed rerun](evidence.md#pinned-assembly-rerun-on-december-22-2026-utc)
 passed on openPractice `89d7a6a` and openChart `03acc82` with synthetic patients.
+The [rerun after openPractice PR #95](evidence.md#test-14-after-openpractice-pr-95)
+passed on openPractice `31376ec` and openChart `03acc82`. It verified first-time
+matching, approval retries, unsigned holds and one draft per finalized chart.
 Live Colorado Novitasphere acceptance remains pending.
 
 ## Test 14 amendment approved for isolated synthetic use on 2026-12-18
