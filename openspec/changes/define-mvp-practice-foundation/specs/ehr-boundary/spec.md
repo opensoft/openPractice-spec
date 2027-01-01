@@ -46,15 +46,10 @@ A `link_existing` request SHALL require an explicit confirmation at governance t
 - **THEN** no link is created
 
 ### Requirement: EB-05 Linkage conflicts enter identity review with a single resolver
-A link SHALL enter identity review, never a merge, when any of the following holds:
+Any one condition in either part of EB-05 SHALL send the link to identity review, never a merge. Part 1 covers:
 - the openPractice reference is already active on a different EHR patient;
 - the EHR patient already holds an active `openpractice` reference from the same issuer with a different value;
 - the EHR reports that `link_existing` demographics disagree with its record;
-- the EHR reports an empty date of birth on its record;
-- the EHR holds an update for review;
-- openPractice finds that an EHR reference returned to it is already linked to a different openPractice patient.
-
-Each review SHALL have exactly one resolver, the side that raised it. Only that side SHALL send `link.review_resolved`, with outcome `confirmed` or `revoked`. Two kinds of review SHALL NOT resolve as `confirmed`, because each would leave two openPractice patients on one EHR patient: a review the EHR raises because the EHR patient already holds a different active `openpractice` reference from the same issuer, and its mirror, a review openPractice raises because an EHR reference returned to it is already linked to a different openPractice patient. A revocation of the same `link_id` by either side SHALL win over any concurrent or later confirmation. While a review is open, no demographic update SHALL be applied on that link. Resolution MUST NOT merge, overwrite or delete either patient record.
 
 #### Scenario: Two openPractice patients claim one EHR patient
 - **WHEN** a link request targets an EHR patient that already holds an active `openpractice` reference with a different value from the same issuer
@@ -67,6 +62,25 @@ Each review SHALL have exactly one resolver, the side that raised it. Only that 
 #### Scenario: A revocation crosses a confirmation
 - **WHEN** openPractice revokes a link while the EHR is confirming the same link's review
 - **THEN** the link ends revoked on both sides
+
+#### Scenario: All conditions for EB-05
+
+- **WHEN** this requirement applies
+- **THEN** all the following obligations apply without exception
+
+Each review SHALL have exactly one resolver, the side that raised it. Only that side SHALL send `link.review_resolved`, with outcome `confirmed` or `revoked`. Two kinds of review SHALL NOT resolve as `confirmed`, because each would leave two openPractice patients on one EHR patient: a review the EHR raises because the EHR patient already holds a different active `openpractice` reference from the same issuer, and its mirror, a review openPractice raises because an EHR reference returned to it is already linked to a different openPractice patient. A revocation of the same `link_id` by either side SHALL win over any concurrent or later confirmation. While a review is open, no demographic update SHALL be applied on that link. Resolution MUST NOT merge, overwrite or delete either patient record.
+
+### Requirement: EB-05 part 2 adds independent identity review triggers
+
+A link SHALL enter identity review, never a merge, when any one of these holds, even if no trigger in part 1 holds:
+- the EHR reports an empty date of birth on its record;
+- the EHR holds an update for review;
+- openPractice finds that an EHR reference returned to it is already linked to a different openPractice patient.
+
+#### Scenario: A single trigger suffices
+
+- **WHEN** any one condition in this part holds
+- **THEN** the link enters review with the same resolver, confirmation and revocation rules as part 1
 
 ### Requirement: EB-06 Administrative demographic changes are published through the versioned link contract
 openPractice SHALL be the source of administrative demographic changes for linked patients. It SHALL publish each change to every active link as a `demographics.updated` message under contract `openpractice-ehr-patient-link/1.0`. Each message SHALL carry:

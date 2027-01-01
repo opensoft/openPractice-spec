@@ -156,15 +156,8 @@ No guarantor or patient name, address or contact SHALL reach a destination whose
 - **THEN** the invoice is raised to the payer customer, identified by payer name and identifier
 
 ### Requirement: AI-11 Accounting dates are the date of service, the finalization date and the statement terms
-In both posting modes, postings SHALL use these accounting dates:
+In both posting modes, postings SHALL follow all four parts of AI-11. The service-date rules are:
 - in `customer-detail` mode, every invoice, debit-note and credit-note line SHALL carry its date of service; in `summary-journal` mode, charge totals SHALL be grouped by date of service, subject to AI-15's minimum group size, and carry no per-visit date;
-- the posting date of a charge posting (an invoice, debit note or credit note, or a summary-journal charge total) SHALL be the date of service when that period is open in the destination; otherwise it SHALL be the first open date, the line keeps the date of service, and the posting is flagged as a late charge;
-- the posting date of a payment, payment application, refund, reversal, deposit or journal posting SHALL be its own event date: the receipt date of a payment, the application date of an application, the issue date of a refund, and the bank line's posted date for a deposit or other bank-line event. The same closed-period rule applies: when that period is closed, the posting date SHALL be the first open date and the posting is flagged with the same flag;
-- a re-estimate made at a close (AI-12) SHALL be dated in the period being closed when that period is open in the destination, and otherwise on the first open date;
-- the invoice date SHALL be the charge-finalization date;
-- the due date SHALL come from the statement terms that apply to the customer.
-
-The adapter's recorded or sync timestamp SHALL be stored separately and SHALL NOT be an accounting date.
 
 #### Scenario: Charges finalized two days after the visit
 - **WHEN** a visit on November 10 is finalized on November 12 and November is open in the destination
@@ -173,6 +166,45 @@ The adapter's recorded or sync timestamp SHALL be stored separately and SHALL NO
 #### Scenario: A payment arrives weeks after the visit
 - **WHEN** a payment for a November 10 visit is received on December 3 and December is open in the destination
 - **THEN** the payment posts with posting date December 3, not the date of service
+
+#### Scenario: All conditions for AI-11
+
+- **WHEN** this requirement applies
+- **THEN** all the following obligations apply without exception
+
+The adapter's recorded or sync timestamp SHALL be stored separately and SHALL NOT be an accounting date.
+
+### Requirement: AI-11 part 2 sets charge posting dates
+
+In both posting modes, postings SHALL use these accounting dates:
+- the posting date of a charge posting (an invoice, debit note or credit note, or a summary-journal charge total) SHALL be the date of service when that period is open in the destination; otherwise it SHALL be the first open date, the line keeps the date of service, and the posting is flagged as a late charge;
+
+#### Scenario: Charge dates depend on the open period
+
+- **WHEN** a charge is posted in either mode
+- **THEN** the destination period determines the posting date without replacing the service date on the line
+
+### Requirement: AI-11 part 3 sets other event dates
+
+Both modes SHALL use these event dates:
+- the posting date of a payment, payment application, refund, reversal, deposit or journal posting SHALL be its own event date: the receipt date of a payment, the application date of an application, the issue date of a refund, and the bank line's posted date for a deposit or other bank-line event. The same closed-period rule applies: when that period is closed, the posting date SHALL be the first open date and the posting is flagged with the same flag;
+
+#### Scenario: The event controls the accounting date
+
+- **WHEN** a payment or other listed event is posted in either mode
+- **THEN** its own event date and the stated closed-period rule apply independently of the sync timestamp
+
+### Requirement: AI-11 part 4 dates estimates and invoices
+
+In both posting modes, postings SHALL use these accounting dates:
+- a re-estimate made at a close (AI-12) SHALL be dated in the period being closed when that period is open in the destination, and otherwise on the first open date;
+- the invoice date SHALL be the charge-finalization date;
+- the due date SHALL come from the statement terms that apply to the customer.
+
+#### Scenario: Closing and invoice dates have distinct sources
+
+- **WHEN** the accounting dates are assigned in either mode
+- **THEN** the closing period governs re-estimates, finalization governs the invoice date and the applicable terms govern the due date
 
 ### Requirement: AI-12 Net revenue is the constrained expected entitlement, estimated at the date of service and re-estimated at each close
 In both posting modes, the system SHALL recognize net revenue as the constrained expected entitlement (ruling 30, superseding ruling 22). At the date of service it SHALL post the gross charge as a gross line together with its gross-to-net deduction, so that the net equals the constrained expected entitlement. The estimate SHALL come from a versioned estimator, using fee-schedule or contract terms, the payer's observed adjudication history (the FD-2 learned baseline), portfolio collection experience and any approved overlay. It SHALL be constrained so that a significant reversal is not probable. A payer with no history SHALL receive a conservative constrained estimate; there SHALL be no gross-then-adjust fallback.
@@ -297,22 +329,6 @@ Customer-detail postings created by this contract SHALL contain only:
 - dates of service on lines;
 - neutral financial labels from the schema's fixed list.
 
-A neutral label SHALL NOT reveal the type of service. Under any recipient profile, customer-detail postings MUST NOT contain any of the following:
-- chart notes or other clinical content;
-- diagnoses, or diagnosis or procedure codes or descriptions;
-- medication lists;
-- results;
-- full claim payloads;
-- EHR medical-record numbers;
-- service-revealing reason categories or descriptions;
-- full bank account or routing numbers (BAB-10).
-
-Unless the batch's recipient profile adds the field under AI-10, customer-detail postings also MUST NOT contain:
-- the name of any person other than the customer, such as a patient who is not the guarantor;
-- dates of birth, or addresses, telephone numbers or email addresses other than the customer's billing address and billing contact;
-- government identifiers, member or group identifiers, or payer claim control numbers;
-- a payer relationship on a guarantor-account customer, which the schema admits only as a profile field.
-
 #### Scenario: A practice has a service-specific revenue category
 - **WHEN** an invoice line comes from a reason category whose internal name describes a sensitive service
 - **THEN** the line sent to the destination carries the neutral label `patient_services_revenue`, and the internal category name stays out of the posting
@@ -328,6 +344,52 @@ Unless the batch's recipient profile adds the field under AI-10, customer-detail
 #### Scenario: A recipient profile lists a bank account number
 - **WHEN** a proposed recipient-profile version lists a refund bank account or routing number field
 - **THEN** the version is refused, and no posting carries a full bank account or routing number
+
+#### Scenario: All conditions for AI-16
+
+- **WHEN** this requirement applies
+- **THEN** all the following obligations apply without exception
+
+Apply all four parts of AI-16 together. A recipient profile cannot override the exclusions in part 2.
+
+### Requirement: AI-16 part 2 excludes sensitive fields under every profile
+
+A neutral label SHALL NOT reveal the type of service. Under any recipient profile, customer-detail postings MUST NOT contain any of the following:
+- chart notes or other clinical content;
+- diagnoses, or diagnosis or procedure codes or descriptions;
+- medication lists;
+- results;
+- full claim payloads;
+- EHR medical-record numbers;
+- service-revealing reason categories or descriptions;
+- full bank account or routing numbers (BAB-10).
+
+#### Scenario: No profile can override the exclusions
+
+- **WHEN** any customer-detail posting is assembled
+- **THEN** no field listed here may be included even if the recipient profile requests it
+
+### Requirement: AI-16 part 3 limits personal and contact fields
+
+Unless the batch's recipient profile adds the field under AI-10, customer-detail postings also MUST NOT contain:
+- the name of any person other than the customer, such as a patient who is not the guarantor;
+- dates of birth, or addresses, telephone numbers or email addresses other than the customer's billing address and billing contact;
+
+#### Scenario: Personal fields need an explicit profile entry
+
+- **WHEN** a customer-detail posting is assembled
+- **THEN** the fields listed here are excluded unless added under AI-10 and the absolute exclusions in part 2 still apply
+
+### Requirement: AI-16 part 4 limits identifiers and payer relationships
+
+Unless the batch's recipient profile adds the field under AI-10, customer-detail postings also MUST NOT contain:
+- government identifiers, member or group identifiers, or payer claim control numbers;
+- a payer relationship on a guarantor-account customer, which the schema admits only as a profile field.
+
+#### Scenario: The field exception remains narrow
+
+- **WHEN** a customer-detail posting is assembled
+- **THEN** the fields listed here are excluded unless added under AI-10 and the absolute exclusions in part 2 still apply
 
 ### Requirement: AI-17 Revenue bank lines are read from the destination, with statement upload as a fallback
 The adapter SHALL read revenue-related bank lines from the destination with `bank_lines.read`: deposits, chargebacks, payer takebacks, processor fees and refund disbursements. Where the destination cannot supply them, an uploaded bank statement SHALL be the fallback. Lines outside those categories SHALL be labelled "accounting system's" and SHALL NOT be reconciled. Each explained deposit SHALL produce exactly one `deposit.post`, equal to the bank line, composed of clearing-account releases and named lines, including an `other_route_share` line for any share that funds another route's balances (BAB-14). Each refund disbursement line SHALL be matched to the issued refund recorded with `refund.post` (BAB-07).
@@ -410,7 +472,7 @@ A changed field list SHALL require a new version. No version SHALL permit conten
 - **THEN** its profile is a version of the same shape, validated against the canonical schema, with each field's purpose, recipient and authority
 
 ### Requirement: AI-21 The accounting boundary is covered by contract tests
-Each adapter SHALL pass contract tests covering:
+Each adapter SHALL pass contract tests covering all three parts of AI-21. Part 1 covers:
 - every operation;
 - idempotent replay and indeterminate-outcome lookup;
 - `supersedes` handling;
@@ -418,19 +480,42 @@ Each adapter SHALL pass contract tests covering:
 - the mode lock;
 - dates and late-charge flagging, including close re-estimate dating;
 - constrained-estimate revenue, evidence-driven true-ups and the absence of any gross-then-adjust fallback;
+
+#### Scenario: CI runs the adapter suite
+- **WHEN** CI runs the ERPNext adapter's contract tests
+- **THEN** they pass against a contract double or a disposable synthetic instance, reached over REST, with no access to a vendor's production service
+
+#### Scenario: All conditions for AI-21
+
+- **WHEN** this requirement applies
+- **THEN** all the following obligations apply without exception
+
+The tests SHALL run against a contract double or a disposable destination instance loaded with synthetic data only. Tests MUST NOT depend on live vendor services or real PHI.
+
+### Requirement: AI-21 part 2 covers reconciliation and sensitive data
+
+Each adapter SHALL also pass contract tests covering:
 - summary-journal control-account reconciliation by payer class;
 - the AI-13 events;
 - reconciliation;
 - the absence of PHI in keys and diagnostics;
 - the AI-10 and AI-16 customer-field rules: the BAA gate, the recipient-profile version and the exclusions;
 - the absence of customer records in summary-journal mode (AI-15);
+
+#### Scenario: Contract coverage includes privacy and reconciliation
+
+- **WHEN** the adapter contract tests are assessed
+- **THEN** every check in this part applies alongside parts 1 and 3, with synthetic data only
+
+### Requirement: AI-21 part 3 covers posting controls and recipient documents
+
+Each adapter SHALL also pass contract tests covering:
 - the AI-22 rules against posting to records the contract does not own and against a second collectible balance;
 - the single deposit poster and `other_route_share` composition (BAB-14), and refund-disbursement matching (AI-17);
 - event dates for payments, refunds and deposits (AI-11);
 - recipient-profile documents validated against the AI-23 shape.
 
-The tests SHALL run against a contract double or a disposable destination instance loaded with synthetic data only. Tests MUST NOT depend on live vendor services or real PHI.
+#### Scenario: Posting tests complete the contract suite
 
-#### Scenario: CI runs the adapter suite
-- **WHEN** CI runs the ERPNext adapter's contract tests
-- **THEN** they pass against a contract double or a disposable synthetic instance, reached over REST, with no access to a vendor's production service
+- **WHEN** the adapter contract tests are assessed
+- **THEN** the suite must cover every entry in this part as well as parts 1 and 2 without depending on live vendor services
