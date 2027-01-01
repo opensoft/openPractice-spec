@@ -1,17 +1,12 @@
 ## ADDED Requirements
 
 ### Requirement: ER-01 openPractice keeps a routing record only, with no clinical content
-openPractice SHALL keep a routing record for every accepted inquiry, and that record SHALL hold only (ruling 34):
+openPractice SHALL keep a routing record for every accepted inquiry. Only the fields across both parts of ER-01 may appear in that record (ruling 34). Part 1 covers:
 - the routing id and the gateway link;
 - whether the patient or a representative submitted it;
 - the submitted, routed, acknowledgment and closing times;
 - the proposed and applied category;
 - the proposed and applied urgency, with every raise and its source;
-- the current owner and lane;
-- HealthLinc's request reference, the conversation source and conversation reference (ruling 51), and the reply-path reference;
-- the handoff state and the clock policy version.
-
-For a clinical item, the routing record SHALL be all that openPractice keeps. No question text, reply text or other clinical content SHALL be stored in openPractice, in line with constitution Principle IV. Administrative question and reply text is kept only under PG-10 and PG-11.
 
 #### Scenario: A clinical question is routed
 - **WHEN** a clinical inquiry is routed to openChart
@@ -20,6 +15,25 @@ For a clinical item, the routing record SHALL be all that openPractice keeps. No
 #### Scenario: Someone tries to attach clinical content
 - **WHEN** a user or integration tries to attach a note or message text to a clinical routing record
 - **THEN** the attempt is refused and nothing is stored
+
+#### Scenario: All conditions for ER-01
+
+- **WHEN** this requirement applies
+- **THEN** all the following obligations apply without exception
+
+For a clinical item, the routing record SHALL be all that openPractice keeps. No question text, reply text or other clinical content SHALL be stored in openPractice, in line with constitution Principle IV. Administrative question and reply text is kept only under PG-10 and PG-11.
+
+### Requirement: ER-01 part 2 completes the permitted routing fields
+
+The only additional fields openPractice SHALL permit in the ER-01 routing record are:
+- the current owner and lane;
+- HealthLinc's request reference, the conversation source and conversation reference (ruling 51), and the reply-path reference;
+- the handoff state and the clock policy version.
+
+#### Scenario: The routing record stays bounded
+
+- **WHEN** a routing record is stored
+- **THEN** it contains no fields outside the combined lists in parts 1 and 2 and no clinical content
 
 ### Requirement: ER-02 HealthLinc's coach, medXfactory's medical AI or the patient's red-flag checklist proposes category and urgency, and openPractice's fixed rules apply them
 openPractice SHALL take the category and urgency that HealthLinc's coach or medXfactory's medical AI proposes, or that HealthLinc's red-flag checklist yields for a message written straight to the doctor, and apply them through openPractice's routing rules (rulings 44, 51 and 71). The inquiry names its proposer as `proposal_source`: `coach_triage`, `medical_ai_triage` or `patient_checklist`. The two AIs use the conservative defaults: an uncertain category is proposed as clinical, an uncertain urgency as urgent, and urgency is never lowered. The checklist proposes `urgent` on any red flag, with HealthLinc's emergency guidance, `routine` with no red flag, and `priority` when the patient skips it (tension T-12); the patient may raise the result but never lower it, and the message is clinical. The rules SHALL be a fixed, versioned rule set that ships with openPractice. Practice configuration SHALL be limited to staff lanes, practice hours and the on-call roster (FD-1 as amended by ruling 38; design call DC-17).
@@ -109,19 +123,10 @@ The contract follows PG-01's versioning rules: a shared MAJOR version is compati
 - **THEN** it rejects the offer with `schema_invalid`, and openPractice alerts the office manager under ER-07
 
 ### Requirement: ER-05 The handoff is reference-only and carries exactly the stated fields
-A `handoff.offer` SHALL carry exactly these fields, and no others (design call DC-2):
+A `handoff.offer` SHALL carry exactly the fields applicable across all four parts of ER-05 and no others (design call DC-2). Part 1 covers:
 - the routing id, as `handoff_id`;
 - the identity state, `linked`, `link_in_review` or `unlinked` (ER-06);
 - for `linked` and `link_in_review`, the EB-01 `link_id` and the EHR patient triple from that link;
-- for `unlinked`, no link and no EHR triple, but an `unlinked_identity` holding only the legal name, date of birth and administrative sex, a minimal subset of the `openpractice-ehr-patient-link/1.0` snapshot (`define-mvp-practice-foundation`, SHA-256 `76f465e144893000de4bd2240adb9f547899e2e8100315f698c3cc6cb885b802`), with the same shapes;
-- HealthLinc's request reference and reply-path reference;
-- where the conversation lives, as `conversation_source`: `healthlinc` for a conversation HealthLinc holds (a coach conversation, a direct message to the doctor or an administrative thread) or `medxfactory` for a medical-AI conversation, and the `conversation_ref` in that system (ruling 51);
-- the category `clinical` and the urgency;
-- the submitted, routed, acknowledge-by and respond-by times;
-- the clock policy reference;
-- the origin, and an opaque split-group reference for a split question.
-
-It MUST NOT carry the message body, question text, reply text, a medical-AI transcript, attachments or any other clinical content, and the schema SHALL refuse any other field. openChart SHALL fetch the conversation by reference from whichever system holds it, HealthLinc or medXfactory, through `openchart-conversation-retrieval/1.0`, the neutral conversation-retrieval contract that openChart owns in its change `define-clinical-message-inbox` and that HealthLinc and medXfactory implement (ruling 69). The clinician's reply SHALL go from openChart to HealthLinc over openChart's reply path, never through openPractice. Both are companion-change items.
 
 #### Scenario: An offer is built
 - **WHEN** openPractice builds a `handoff.offer`
@@ -134,6 +139,47 @@ It MUST NOT carry the message body, question text, reply text, a medical-AI tran
 #### Scenario: openChart cannot fetch the message
 - **WHEN** openChart reports `content_unavailable` for a handoff
 - **THEN** openPractice alerts the office manager, and runs ER-09's fallback if the item is urgent
+
+#### Scenario: All conditions for ER-05
+
+- **WHEN** this requirement applies
+- **THEN** all the following obligations apply without exception
+
+It MUST NOT carry the message body, question text, reply text, a medical-AI transcript, attachments or any other clinical content, and the schema SHALL refuse any other field. openChart SHALL fetch the conversation by reference from whichever system holds it, HealthLinc or medXfactory, through `openchart-conversation-retrieval/1.0`, the neutral conversation-retrieval contract that openChart owns in its change `define-clinical-message-inbox` and that HealthLinc and medXfactory implement (ruling 69). The clinician's reply SHALL go from openChart to HealthLinc over openChart's reply path, never through openPractice. Both are companion-change items.
+
+### Requirement: ER-05 part 2 governs unlinked identity
+
+The same `handoff.offer` SHALL follow this identity rule:
+- for `unlinked`, no link and no EHR triple, but an `unlinked_identity` holding only the legal name, date of birth and administrative sex, a minimal subset of the `openpractice-ehr-patient-link/1.0` snapshot (`define-mvp-practice-foundation`, SHA-256 `76f465e144893000de4bd2240adb9f547899e2e8100315f698c3cc6cb885b802`), with the same shapes;
+
+#### Scenario: Unlinked identity remains minimal
+
+- **WHEN** the handoff is unlinked
+- **THEN** only the specified unlinked identity subset is sent in place of the link and EHR triple
+
+### Requirement: ER-05 part 3 identifies the conversation by reference
+
+The same `handoff.offer` SHALL also carry:
+- HealthLinc's request reference and reply-path reference;
+- where the conversation lives, as `conversation_source`: `healthlinc` for a conversation HealthLinc holds (a coach conversation, a direct message to the doctor or an administrative thread) or `medxfactory` for a medical-AI conversation, and the `conversation_ref` in that system (ruling 51);
+
+#### Scenario: The offer locates the conversation
+
+- **WHEN** a handoff is offered
+- **THEN** the applicable source and references locate the conversation without carrying its contents
+
+### Requirement: ER-05 part 4 records routing and deadlines
+
+The same `handoff.offer` SHALL also carry:
+- the category `clinical` and the urgency;
+- the submitted, routed, acknowledge-by and respond-by times;
+- the clock policy reference;
+- the origin, and an opaque split-group reference for a split question.
+
+#### Scenario: The offer records its applicable routing fields
+
+- **WHEN** a handoff is offered
+- **THEN** the clock and routing fields listed here accompany the fields from the other three parts with the split reference required for a split question
 
 ### Requirement: ER-06 Every handoff states its identity state, and urgent and priority items are offered even when the link is uncertain
 openPractice SHALL offer a handoff with `identity_state` `linked` when the patient has an active EB-01 link to the EHR that is not in identity review (EB-05) and not under a demographic hold (EB-08) (design call DC-24). openPractice MUST NOT guess a chart in any state.
@@ -322,16 +368,7 @@ When Hermes does not draft an item, it SHALL route to that lane's staff. Lanes S
 - **THEN** the reply is refused, because no openPractice lane answers clinical items
 
 ### Requirement: ER-12 Misfiled items are re-routed, and mixed questions are split, so no clinical part stays in openPractice
-Staff MAY re-route a misfiled item (ruling 44). Every re-route SHALL keep the item owned and SHALL never lower its urgency. Re-routing between administrative lanes is tier 2.
-
-When staff or an agent find that an administrative item is clinical, the rules SHALL route it as clinical at once (design call DC-14). openPractice SHALL then:
-- hand it off to openChart by HealthLinc's message reference, with origin `recategorized_from_administrative`;
-- remove the stored question text from openPractice, with a removal event that holds no PHI;
-- tell HealthLinc with `inquiry.recategorized`.
-
-A mixed question SHALL be split so that no clinical part stays in openPractice. HealthLinc splits a mixed question at intake into parts, each with its own reference. When staff find a mixed item later, openPractice SHALL route the item's HealthLinc reference to openChart as clinical, remove the stored text, and ask HealthLinc to resubmit only the administrative part.
-
-openPractice staff cannot judge content they never see. A clinical item SHALL therefore move to administration only when openChart returns it as `returned_not_clinical`; HealthLinc then resubmits it as administrative. Backup copies of removed text age out under backup retention, and the removal is not described beyond that scope. Where the removed text had been sent to the agent layer or its model provider, openPractice SHALL require those copies to be deleted under the AH-02 agreements, and SHALL record the request and its confirmation with no PHI.
+Staff MAY re-route a misfiled item (ruling 44). Every re-route SHALL keep the item owned and SHALL never lower its urgency. Re-routing between administrative lanes is tier 2. A clinical finding SHALL trigger the immediate steps in ER-12 part 2.
 
 #### Scenario: An administrative item turns out to be clinical
 - **WHEN** a front-desk staff member flags an administrative item as clinical
@@ -352,6 +389,27 @@ openPractice staff cannot judge content they never see. A clinical item SHALL th
 #### Scenario: A re-route would lower urgency
 - **WHEN** an `urgent` item is re-routed to another lane whose default is `routine`
 - **THEN** the item keeps `urgent`
+
+#### Scenario: All conditions for ER-12
+
+- **WHEN** this requirement applies
+- **THEN** all the following obligations apply without exception
+
+A mixed question SHALL be split so that no clinical part stays in openPractice. HealthLinc splits a mixed question at intake into parts, each with its own reference. When staff find a mixed item later, openPractice SHALL route the item's HealthLinc reference to openChart as clinical, remove the stored text, and ask HealthLinc to resubmit only the administrative part.
+
+openPractice staff cannot judge content they never see. A clinical item SHALL therefore move to administration only when openChart returns it as `returned_not_clinical`; HealthLinc then resubmits it as administrative. Backup copies of removed text age out under backup retention, and the removal is not described beyond that scope. Where the removed text had been sent to the agent layer or its model provider, openPractice SHALL require those copies to be deleted under the AH-02 agreements, and SHALL record the request and its confirmation with no PHI.
+
+### Requirement: ER-12 part 2 reroutes an administrative item found to be clinical
+
+When staff or an agent find that an administrative item is clinical, the rules SHALL route it as clinical at once (design call DC-14). openPractice SHALL then:
+- hand it off to openChart by HealthLinc's message reference, with origin `recategorized_from_administrative`;
+- remove the stored question text from openPractice, with a removal event that holds no PHI;
+- tell HealthLinc with `inquiry.recategorized`.
+
+#### Scenario: A clinical finding triggers all three steps
+
+- **WHEN** staff or an agent identify an administrative item as clinical
+- **THEN** routing changes immediately, the reference is handed off, the stored text is removed and HealthLinc is notified
 
 ### Requirement: ER-13 Items route at every hour, with on-call cover
 openPractice SHALL route items at every hour. Clinical items SHALL hand off to openChart at any hour; openChart owns after-hours clinical cover in its queue. openPractice SHALL keep a practice-hours calendar and an on-call roster. For every hour, the roster names the on-call clinician and the administrative cover (change A WI-05).
@@ -438,13 +496,7 @@ The tests SHALL run against openChart and HealthLinc contract doubles, with synt
 - **THEN** schema validation fails, and the test expects that failure
 
 ### Requirement: ER-18 A clinician's clinical-need marker reaches openPractice through the handoff contract
-A clinician MAY record in openChart that a patient clinically needs an appointment (`appointment_needed`) or continued clinical messaging and medical-AI consults (`messaging_continuity`) (ruling 50; design call DC-32). openChart SHALL send each marker to openPractice as `clinical_need.marker` under `openpractice-clinical-handoff/1.0`, on the patient's EB-01 link. The marker SHALL carry:
-- its id, a coded kind, and the action, `mark` or `withdraw`;
-- openChart's opaque reference to the clinician who recorded it, so it is attributed;
-- when it was recorded and, for `mark`, a `valid_until` time;
-- for `mark`, its origin: `clinician_judgment`, or `urgent_escalation` with the routing id (`related_handoff_id`) of the urgent handoff it arose from.
-
-The marker SHALL carry no reason, note or other clinical content (constitution Principle IV), and the schema refuses any other field. openPractice SHALL record each marker with its attribution, acknowledge it with `message.ack`, and honor it until `valid_until` or its withdrawal. openPractice SHALL honor an `urgent_escalation` origin only when its own routing record shows that routing id with applied urgency `urgent` on that link; otherwise it SHALL reject the marker with `origin_not_verified`, and the marker allows nothing. openPractice MUST NOT create, change or infer a marker itself, and no openPractice user or agent can record one.
+A clinician MAY record in openChart that a patient clinically needs an appointment (`appointment_needed`) or continued clinical messaging and medical-AI consults (`messaging_continuity`) (ruling 50; design call DC-32). openChart SHALL send each marker to openPractice as `clinical_need.marker` under `openpractice-clinical-handoff/1.0`, on the patient's EB-01 link. Every marker SHALL satisfy ER-18 part 2.
 
 #### Scenario: A clinician marks an appointment as needed
 - **WHEN** a clinician in openChart marks that a held patient needs an appointment
@@ -461,3 +513,23 @@ The marker SHALL carry no reason, note or other clinical content (constitution P
 #### Scenario: Staff try to mark a need in openPractice
 - **WHEN** a staff member tries to mark an appointment as clinically needed in openPractice
 - **THEN** no marker is created, because only a clinician in openChart can record one
+
+#### Scenario: All conditions for ER-18
+
+- **WHEN** this requirement applies
+- **THEN** all the following obligations apply without exception
+
+The marker SHALL carry no reason, note or other clinical content (constitution Principle IV), and the schema refuses any other field. openPractice SHALL record each marker with its attribution, acknowledge it with `message.ack`, and honor it until `valid_until` or its withdrawal. openPractice SHALL honor an `urgent_escalation` origin only when its own routing record shows that routing id with applied urgency `urgent` on that link; otherwise it SHALL reject the marker with `origin_not_verified`, and the marker allows nothing. openPractice MUST NOT create, change or infer a marker itself, and no openPractice user or agent can record one.
+
+### Requirement: ER-18 part 2 defines the clinical need marker fields
+
+The `clinical_need.marker` under ER-18 SHALL carry:
+- its id, a coded kind, and the action, `mark` or `withdraw`;
+- openChart's opaque reference to the clinician who recorded it, so it is attributed;
+- when it was recorded and, for `mark`, a `valid_until` time;
+- for `mark`, its origin: `clinician_judgment`, or `urgent_escalation` with the routing id (`related_handoff_id`) of the urgent handoff it arose from.
+
+#### Scenario: Actions determine the marker fields
+
+- **WHEN** a clinician records or withdraws a marker
+- **THEN** the listed fields apply to the specified action and no clinical content or extra field is allowed
